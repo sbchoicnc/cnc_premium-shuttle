@@ -70,21 +70,12 @@
 
     .header-bus-bg {
       position: absolute;
-      right: -14px;
-      bottom: -8px;
-      width: 240px;
-      height: auto;
-      opacity: 0.22;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.24;
       pointer-events: none;
       z-index: 0;
-    }
-
-    @media (min-width: 640px) {
-      .header-bus-bg {
-        right: 18px;
-        width: 280px;
-        opacity: 0.24;
-      }
     }
 
     .header-inner {
@@ -405,11 +396,11 @@
 
     .slot-btn .slot-time {
       font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
-      font-size: clamp(18px, 4.6vw, 22px);
+      font-size: clamp(16px, 4.1vw, 20px);
       font-weight: 900;
       letter-spacing: -0.03em;
       color: #fde047;
-      line-height: 1.15;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
@@ -578,10 +569,11 @@
     }
 
     .stop-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
+      font-size: 15px;
+      font-weight: 900;
       color: var(--red);
+      letter-spacing: -0.02em;
     }
 
     .stop-map-link {
@@ -783,37 +775,42 @@
 </head>
 <body>
   <header class="header">
-    <!-- 45인승 노란 셔틀버스 은은한 배경 일러스트 -->
-    <svg class="header-bus-bg" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- 차체 -->
-      <path d="M24 34 C24 22 34 16 48 16 L278 16 C292 16 300 24 302 38 L306 94 C307 104 300 110 290 110 L26 110 C18 110 14 104 14 96 L24 34 Z" fill="#facc15" />
-      <!-- 지붕 하이라이트 & 에어컨 -->
-      <rect x="86" y="10" width="90" height="7" rx="3.5" fill="#fde047" />
-      <rect x="192" y="11" width="44" height="6" rx="3" fill="#fde047" />
-      <!-- 전면 유리 -->
-      <path d="M266 26 L293 26 C297 26 299 30 300 36 L302 64 L266 64 Z" fill="#1e293b" opacity="0.65" />
-      <!-- 45인승 측면 창문들 (여러 칸) -->
-      <rect x="34" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
-      <rect x="70" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
-      <rect x="106" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
-      <rect x="142" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
-      <rect x="178" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
-      <rect x="214" y="28" width="32" height="32" rx="4" fill="#1e293b" opacity="0.58" />
+    <!-- 상단 배너 전체에 은은하게 깔리는 45인승 노란 셔틀버스 -->
+    <svg class="header-bus-bg" viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- 도로 라인 -->
+      <rect x="0" y="156" width="800" height="4" fill="#fde047" opacity="0.35" />
+      <!-- 45인승 대형 노란 버스 (상단 배너 전체 폭) -->
+      <path d="M56 38 C56 22 70 14 90 14 L718 14 C740 14 752 24 756 44 L764 128 C766 140 756 148 742 148 L60 148 C48 148 42 140 44 128 L56 38 Z" fill="#facc15" />
+      <!-- 지붕 에어컨 유닛 -->
+      <rect x="210" y="6" width="180" height="9" rx="4.5" fill="#fef08a" />
+      <rect x="430" y="7" width="120" height="8" rx="4" fill="#fef08a" />
+      <!-- 전면 대형 유리 -->
+      <path d="M686 28 L742 28 C748 28 751 34 752 44 L756 84 L686 84 Z" fill="#1e293b" opacity="0.62" />
+      <!-- 45인승 측면 대형 창문 8칸 -->
+      <rect x="74" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="148" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="222" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="296" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="370" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="444" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="518" y="30" width="66" height="46" rx="6" fill="#1e293b" opacity="0.55" />
+      <rect x="592" y="30" width="62" height="46" rx="6" fill="#1e293b" opacity="0.55" />
       <!-- 출입문 -->
-      <rect x="250" y="28" width="12" height="72" rx="3" fill="#eab308" stroke="#1e293b" stroke-width="1.5" opacity="0.7" />
+      <rect x="660" y="30" width="20" height="106" rx="4" fill="#eab308" stroke="#1e293b" stroke-width="2" opacity="0.68" />
       <!-- 측면 라인 -->
-      <rect x="22" y="68" width="224" height="6" rx="2" fill="#ca8a04" opacity="0.7" />
+      <rect x="52" y="88" width="602" height="8" rx="3" fill="#ca8a04" opacity="0.72" />
       <!-- 하부 수납함 라인 -->
-      <line x1="94" y1="80" x2="94" y2="106" stroke="#a16207" stroke-width="2" opacity="0.55" />
-      <line x1="146" y1="80" x2="146" y2="106" stroke="#a16207" stroke-width="2" opacity="0.55" />
-      <line x1="198" y1="80" x2="198" y2="106" stroke="#a16207" stroke-width="2" opacity="0.55" />
+      <line x1="210" y1="104" x2="210" y2="142" stroke="#a16207" stroke-width="2.5" opacity="0.55" />
+      <line x1="330" y1="104" x2="330" y2="142" stroke="#a16207" stroke-width="2.5" opacity="0.55" />
+      <line x1="450" y1="104" x2="450" y2="142" stroke="#a16207" stroke-width="2.5" opacity="0.55" />
+      <line x1="570" y1="104" x2="570" y2="142" stroke="#a16207" stroke-width="2.5" opacity="0.55" />
       <!-- 헤드라이트 -->
-      <rect x="294" y="84" width="10" height="8" rx="3" fill="#fef08a" />
+      <rect x="742" y="112" width="16" height="11" rx="4" fill="#fef08a" />
       <!-- 바퀴 -->
-      <circle cx="72" cy="112" r="18" fill="#111827" />
-      <circle cx="72" cy="112" r="9" fill="#9ca3af" />
-      <circle cx="244" cy="112" r="18" fill="#111827" />
-      <circle cx="244" cy="112" r="9" fill="#9ca3af" />
+      <circle cx="154" cy="150" r="24" fill="#111827" />
+      <circle cx="154" cy="150" r="12" fill="#9ca3af" />
+      <circle cx="622" cy="150" r="24" fill="#111827" />
+      <circle cx="622" cy="150" r="12" fill="#9ca3af" />
     </svg>
 
     <div class="header-inner">
@@ -890,6 +887,34 @@
         .replace(/'/g, '&#39;');
     }
 
+    function to12hSingle(hhmm, includePeriod = true) {
+      const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return hhmm || '';
+      let h = parseInt(m[1], 10);
+      const min = m[2];
+      const period = h < 12 ? '오전' : '오후';
+      const h12 = h === 0 ? 12 : (h > 12 ? h - 12 : h);
+      return includePeriod ? `${period} ${h12}:${min}` : `${h12}:${min}`;
+    }
+
+    function format12h(str) {
+      const s = String(str || '').trim();
+      if (!s) return '';
+      if (s.includes('~')) {
+        const parts = s.split('~').map(p => p.trim());
+        if (parts.length === 2) {
+          const m1 = parts[0].match(/^(\d{1,2}):(\d{2})$/);
+          const m2 = parts[1].match(/^(\d{1,2}):(\d{2})$/);
+          if (m1 && m2) {
+            const p1 = parseInt(m1[1], 10) < 12 ? '오전' : '오후';
+            const p2 = parseInt(m2[1], 10) < 12 ? '오전' : '오후';
+            return `${to12hSingle(parts[0], true)}~${to12hSingle(parts[1], p1 !== p2)}`;
+          }
+        }
+      }
+      return to12hSingle(s, true);
+    }
+
     async function init() {
       try {
         const res = await fetch('./data.json');
@@ -962,7 +987,7 @@
 
         html += `<p class="section-label">1. 시간대 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
         slots.forEach((s, i) => {
-          const timeText = s.timeRange || s.startTime || '';
+          const timeText = format12h(s.timeRange || s.startTime || '');
           html += `
             <button type="button" class="slot-btn${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
               <span class="slot-label">${esc(s.label)}</span>
@@ -1245,7 +1270,7 @@
               <span class="stop-name">${esc(st.stopName)}</span>
             </div>
             <div class="stop-right">
-              <span class="stop-time">${esc(st.time || (mode === 'alighting' ? '순차 하차' : '-'))}</span>
+              <span class="stop-time">${esc(st.time ? format12h(st.time) : (mode === 'alighting' ? '순차 하차' : '-'))}</span>
               <a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>
               <a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
             </div>
@@ -1253,12 +1278,14 @@
         `;
       }).join('');
 
+      const range12 = v.firstTime ? `${format12h(v.firstTime)} ~ ${format12h(v.lastTime || '')}` : '';
+
       return `
         <div class="vehicle-detail">
           <div class="vehicle-head">
             <div>
               <h2 class="vehicle-name">${esc(v.name)}</h2>
-              <div class="vehicle-route">${esc(v.route || '')} ${v.firstTime ? `· ${esc(v.firstTime)} ~ ${esc(v.lastTime || '')}` : ''}</div>
+              <div class="vehicle-route">${esc(v.route || '')} ${range12 ? `· <strong style="color:var(--red);font-weight:900;">${esc(range12)}</strong>` : ''}</div>
             </div>
             <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
           </div>
@@ -1300,12 +1327,12 @@
               hits.push({
                 mode,
                 dirLabel: dir.label || dir.key,
-                slotLabel: `${slot.label} (${slot.timeRange || slot.startTime || ''})`,
+                slotLabel: `${slot.label} (${format12h(slot.timeRange || slot.startTime || '')})`,
                 sIdx,
                 vIdx,
                 vName: v.name,
                 vRoute: v.route,
-                stopsText: matchedStops.map(s => `${s.stopName}${s.time ? `(${s.time})` : ''}`).slice(0, 3).join(' · ')
+                stopsText: matchedStops.map(s => `${s.stopName}${s.time ? `(${format12h(s.time)})` : ''}`).slice(0, 3).join(' · ')
               });
             }
           });
