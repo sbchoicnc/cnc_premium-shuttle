@@ -1412,7 +1412,7 @@
 
         let html = '';
         if (currentMode === 'alighting') {
-          html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 차량은 수업 종료 10분 후 정각에 학원에서 출발하며, 정류장별 도착 시간표는 따로 없습니다.</div>`;
+          html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 차량은 수업 종료 10분 후 정각에 학원에서 출발하며, 도착 시간은 교통상황에 따라 변동됩니다.</div>`;
         }
 
         html += `<p class="section-label">1. 시간대 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
@@ -1706,7 +1706,7 @@
               <span class="stop-name">${esc(st.stopName)}</span>
             </div>
             <div class="stop-right">
-              <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '순차 하차' : '-'))}</span>
+              <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
               <a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>
               <a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
             </div>
@@ -1715,7 +1715,12 @@
       }).join('');
 
       let timeSummary = '';
-      if (v.firstTime && v.lastTime) {
+      if (mode === 'alighting') {
+        const dep = v.firstTime || (slot && slot.startTime) || '';
+        timeSummary = dep
+          ? `출발 ${format12h(dep, isSat)} · 도착 : 교통상황에 따라 변동`
+          : '도착 : 교통상황에 따라 변동';
+      } else if (v.firstTime && v.lastTime) {
         timeSummary = `출발 ${format12h(v.firstTime, isSat)} ~ 도착 ${format12h(v.lastTime, isSat)}`;
       } else if (v.firstTime) {
         timeSummary = `출발 ${format12h(v.firstTime, isSat)}`;
