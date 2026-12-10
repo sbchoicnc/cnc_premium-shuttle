@@ -623,11 +623,83 @@
       margin-top: 1px;
     }
 
+    /* Vehicle Pop-up Modal */
+    .v-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      padding: 14px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .v-modal-backdrop.open {
+      display: flex;
+    }
+
+    .v-modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      width: 100%;
+      max-width: 720px;
+      margin: auto 0;
+      padding: 16px;
+      position: relative;
+      animation: modalPop 0.16s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .v-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .v-modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
-      .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results {
+      .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top {
         display: none !important;
+      }
+      .v-modal-backdrop {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .v-modal-dialog {
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
       }
       .print-only-phone {
         display: block !important;
@@ -969,6 +1041,16 @@
     </section>
   </main>
 
+  <div class="v-modal-backdrop" id="v-modal" onclick="onModalBackdropClick(event)" role="dialog" aria-modal="true" aria-label="차량 상세 안내">
+    <div class="v-modal-dialog" id="v-modal-dialog">
+      <div class="v-modal-top">
+        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">🚌 차량 상세 노선표</span>
+        <button type="button" class="v-modal-close" onclick="closeVehicleModal()">✕ 닫기</button>
+      </div>
+      <div id="v-modal-body"></div>
+    </div>
+  </div>
+
   <script>
     let DATA = null;
     let currentMode = 'boarding';
@@ -1064,7 +1146,40 @@
     function selectVehicle(idx) {
       selectedVehicleIdx[currentMode] = idx;
       renderMain();
+      openVehicleModal();
     }
+
+    function openVehicleModal() {
+      if (!DATA) return;
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+      const slots = dirObj.timeSlots || [];
+      const sIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+      const slot = slots[sIdx];
+      const vehicles = slot ? (slot.vehicles || []) : [];
+      const vIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, vehicles.length - 1));
+      const vehicle = vehicles[vIdx];
+      if (!vehicle) return;
+
+      document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
+      document.getElementById('v-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVehicleModal() {
+      document.getElementById('v-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function onModalBackdropClick(e) {
+      if (e.target && e.target.id === 'v-modal') {
+        closeVehicleModal();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeVehicleModal();
+    });
 
     function renderMain() {
       const panel = document.getElementById('main-panel');
@@ -1099,7 +1214,7 @@
         });
         html += `</div>`;
 
-        html += `<p class="section-label">2. 차량(호차) 선택</p><div class="pill-row">`;
+        html += `<p class="section-label">2. 차량(호차) 선택 <span style="font-weight:500;">(누르면 팝업으로 열립니다)</span></p><div class="pill-row">`;
         vehicles.forEach((v, i) => {
           html += `
             <button type="button" class="pill-btn${i === vIdx ? ' active' : ''}" onclick="selectVehicle(${i})">
@@ -1110,9 +1225,6 @@
         });
         html += `</div>`;
 
-        if (vehicle) {
-          html += renderVehicleDetail(vehicle, currentMode, slot);
-        }
         panel.innerHTML = html;
         return;
       }
@@ -1477,7 +1589,7 @@
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
       renderMain();
-      document.getElementById('main-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      openVehicleModal();
     }
 
     function printCurrentVehicle() {
@@ -1547,6 +1659,7 @@
     const GMAP_EMBED_URL = 'https://www.google.com/maps/d/embed?mid=1dJZOkuFFCJQfXZzi7DJU4nYSsvnF9BU';
 
     function openGoogleMap() {
+      closeVehicleModal();
       const panel = document.getElementById('gmap-panel');
       const frame = document.getElementById('gmap-mymaps-frame');
       if (frame && !frame.getAttribute('src')) {
