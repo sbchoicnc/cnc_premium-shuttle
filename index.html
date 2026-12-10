@@ -683,16 +683,23 @@
 
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
-      body { background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
+      body { display: flex !important; flex-direction: column !important; background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
       .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top {
         display: none !important;
       }
       .v-modal-backdrop {
+        order: 1 !important;
         position: static !important;
         display: block !important;
         background: none !important;
         padding: 0 !important;
         overflow: visible !important;
+      }
+      main.container {
+        order: 2 !important;
+        margin: 8px 0 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
       }
       .v-modal-dialog {
         box-shadow: none !important;
@@ -1020,7 +1027,7 @@
 
     <section class="notices-wrap" id="notices-wrap"></section>
 
-    <section class="card">
+    <section class="card no-print">
       <p class="section-label">🔍 정류장 · 호차 빠른 검색</p>
       <div class="search-box">
         <input id="search-input" class="search-input" type="search" placeholder="예: 마포, 염창, 현대파크빌, B호, C-1" />
