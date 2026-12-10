@@ -1976,6 +1976,17 @@
       document.getElementById('search-results').innerHTML = '';
     }
 
+    function recordVisit() {
+      try {
+        if (sessionStorage.getItem('cnc_shuttle_visited')) return;
+        sessionStorage.setItem('cnc_shuttle_visited', '1');
+        const kst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        fetch('https://abacus.jasoncameron.dev/hit/sbchoicnc-cnc-shuttle/total', { keepalive: true }).catch(() => {});
+        fetch('https://abacus.jasoncameron.dev/hit/sbchoicnc-cnc-shuttle/day-' + kst, { keepalive: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    recordVisit();
     init();
   </script>
 </body>
