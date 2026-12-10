@@ -615,6 +615,27 @@
       border: 0;
     }
 
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .header, .reminder-strip, .notices-wrap, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, #search-input, .clear-btn, #search-results {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+      }
+      .vehicle-detail {
+        border-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      .stop-row, .crew-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+      }
+    }
+
     .campus-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -887,17 +908,17 @@
         .replace(/'/g, '&#39;');
     }
 
-    function to12hSingle(hhmm, includePeriod = true) {
+    function to12hSingle(hhmm, showPeriod = false) {
       const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
       if (!m) return hhmm || '';
-      let h = parseInt(m[1], 10);
+      const h = parseInt(m[1], 10);
       const min = m[2];
       const period = h < 12 ? '오전' : '오후';
       const h12 = h === 0 ? 12 : (h > 12 ? h - 12 : h);
-      return includePeriod ? `${period} ${h12}:${min}` : `${h12}:${min}`;
+      return showPeriod ? `${period} ${h12}:${min}` : `${h12}:${min}`;
     }
 
-    function format12h(str) {
+    function format12h(str, isSaturday = false) {
       const s = String(str || '').trim();
       if (!s) return '';
       if (s.includes('~')) {
@@ -906,13 +927,16 @@
           const m1 = parts[0].match(/^(\d{1,2}):(\d{2})$/);
           const m2 = parts[1].match(/^(\d{1,2}):(\d{2})$/);
           if (m1 && m2) {
-            const p1 = parseInt(m1[1], 10) < 12 ? '오전' : '오후';
-            const p2 = parseInt(m2[1], 10) < 12 ? '오전' : '오후';
-            return `${to12hSingle(parts[0], true)}~${to12hSingle(parts[1], p1 !== p2)}`;
+            if (isSaturday) {
+              const p1 = parseInt(m1[1], 10) < 12 ? '오전' : '오후';
+              const p2 = parseInt(m2[1], 10) < 12 ? '오전' : '오후';
+              return `${to12hSingle(parts[0], true)}~${to12hSingle(parts[1], p1 !== p2 || p2 === '오후')}`;
+            }
+            return `${to12hSingle(parts[0], false)}~${to12hSingle(parts[1], false)}`;
           }
         }
       }
-      return to12hSingle(s, true);
+      return to12hSingle(s, isSaturday);
     }
 
     async function init() {
@@ -987,7 +1011,8 @@
 
         html += `<p class="section-label">1. 시간대 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
         slots.forEach((s, i) => {
-          const timeText = format12h(s.timeRange || s.startTime || '');
+          const isSat = (s.label || '').includes('토요일');
+          const timeText = format12h(s.timeRange || s.startTime || '', isSat);
           html += `
             <button type="button" class="slot-btn${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
               <span class="slot-label">${esc(s.label)}</span>
@@ -1010,7 +1035,7 @@
         html += `</div>`;
 
         if (vehicle) {
-          html += renderVehicleDetail(vehicle, currentMode);
+          html += renderVehicleDetail(vehicle, currentMode, slot);
         }
         panel.innerHTML = html;
         return;
@@ -1237,7 +1262,8 @@
       `;
     }
 
-    function renderVehicleDetail(v, mode) {
+    function renderVehicleDetail(v, mode, slot) {
+      const isSat = ((slot && slot.label) || '').includes('토요일');
       const driver = v.driver || {};
       const safety = v.safetyTeacher || {};
       const dDigits = (driver.phoneDigits || '').replace(/[^0-9]/g, '');
@@ -1270,7 +1296,7 @@
               <span class="stop-name">${esc(st.stopName)}</span>
             </div>
             <div class="stop-right">
-              <span class="stop-time">${esc(st.time ? format12h(st.time) : (mode === 'alighting' ? '순차 하차' : '-'))}</span>
+              <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '순차 하차' : '-'))}</span>
               <a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>
               <a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
             </div>
@@ -1278,16 +1304,25 @@
         `;
       }).join('');
 
-      const range12 = v.firstTime ? `${format12h(v.firstTime)} ~ ${format12h(v.lastTime || '')}` : '';
+      let timeSummary = '';
+      if (v.firstTime && v.lastTime) {
+        timeSummary = `출발 ${format12h(v.firstTime, isSat)} ~ 도착 ${format12h(v.lastTime, isSat)}`;
+      } else if (v.firstTime) {
+        timeSummary = `출발 ${format12h(v.firstTime, isSat)}`;
+      }
 
       return `
         <div class="vehicle-detail">
           <div class="vehicle-head">
             <div>
-              <h2 class="vehicle-name">${esc(v.name)}</h2>
-              <div class="vehicle-route">${esc(v.route || '')} ${range12 ? `· <strong style="color:var(--red);font-weight:900;">${esc(range12)}</strong>` : ''}</div>
+              <h2 class="vehicle-name">${esc(v.name)} <span style="font-size:13px;font-weight:700;color:var(--text-muted);">(${esc(mode === 'boarding' ? '등원' : '하원')} · ${esc(slot ? slot.label : '')})</span></h2>
+              <div class="vehicle-route">${esc(v.route || '')} ${timeSummary ? `· <strong style="color:var(--red);font-weight:900;">${esc(timeSummary)}</strong>` : ''}</div>
             </div>
-            <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
+              <button type="button" class="act-btn" onclick="printCurrentVehicle()" style="cursor:pointer;">🖨️ 인쇄</button>
+              <button type="button" class="act-btn" onclick="downloadVehicleExcel()" style="cursor:pointer;">📥 엑셀 다운</button>
+            </div>
           </div>
 
           <div class="crew-grid">
@@ -1324,15 +1359,16 @@
             const vMatch = (v.name || '').toLowerCase().includes(q) || (v.route || '').toLowerCase().includes(q);
             const matchedStops = (v.stops || []).filter(st => (st.stopName || '').toLowerCase().includes(q));
             if (vMatch || matchedStops.length > 0) {
+              const isSat = (slot.label || '').includes('토요일');
               hits.push({
                 mode,
                 dirLabel: dir.label || dir.key,
-                slotLabel: `${slot.label} (${format12h(slot.timeRange || slot.startTime || '')})`,
+                slotLabel: `${slot.label} (${format12h(slot.timeRange || slot.startTime || '', isSat)})`,
                 sIdx,
                 vIdx,
                 vName: v.name,
                 vRoute: v.route,
-                stopsText: matchedStops.map(s => `${s.stopName}${s.time ? `(${format12h(s.time)})` : ''}`).slice(0, 3).join(' · ')
+                stopsText: matchedStops.map(s => `${s.stopName}${s.time ? `(${format12h(s.time, isSat)})` : ''}`).slice(0, 3).join(' · ')
               });
             }
           });
@@ -1364,6 +1400,70 @@
       });
       renderMain();
       document.getElementById('main-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function printCurrentVehicle() {
+      window.print();
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadVehicleExcel() {
+      if (!DATA) return;
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey);
+      if (!dirObj) return;
+      const slots = dirObj.timeSlots || [];
+      const sIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+      const slot = slots[sIdx];
+      if (!slot) return;
+      const vehicles = slot.vehicles || [];
+      const vIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, vehicles.length - 1));
+      const v = vehicles[vIdx];
+      if (!v) return;
+
+      const isSat = (slot.label || '').includes('토요일');
+      const slotTime = format12h(slot.timeRange || slot.startTime || '', isSat);
+      const driver = v.driver || {};
+      const safety = v.safetyTeacher || {};
+
+      const header = ['구분', '시간대', '수업시간', '차량', '코스', '담당기사', '기사연락처', '차량안전선생님', '안전선생님연락처', '순번', '정류장', '시간'];
+      const rows = [header.map(csvCell).join(',')];
+
+      const stops = v.stops || [];
+      if (stops.length === 0) {
+        rows.push([
+          dirKey, slot.label, slotTime, v.name, v.route || '',
+          driver.name || '', driver.phone || '',
+          safety.name || '', safety.phone || '',
+          '', '정류장 없음', ''
+        ].map(csvCell).join(','));
+      } else {
+        stops.forEach((st, idx) => {
+          const t = st.time ? format12h(st.time, isSat) : (currentMode === 'alighting' ? '순차 하차' : '');
+          rows.push([
+            dirKey, slot.label, slotTime, v.name, v.route || '',
+            driver.name || '', driver.phone || '',
+            safety.name || '', safety.phone || '',
+            idx + 1, st.stopName, t
+          ].map(csvCell).join(','));
+        });
+      }
+
+      const bom = '\uFEFF';
+      const blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeName = `${dirKey}_${slot.label}_${v.name}`.replace(/[\\/:*?"<>|\s]+/g, '_');
+      a.download = `${safeName}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     const GMAP_EMBED_URL = 'https://www.google.com/maps/d/embed?mid=1dJZOkuFFCJQfXZzi7DJU4nYSsvnF9BU';
