@@ -352,83 +352,65 @@
       margin-top: 3px;
     }
 
-    .mode-combo-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
       background: var(--surface);
-      padding: 8px 10px;
+      padding: 8px;
       border-radius: 14px;
-      border: 1px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       box-shadow: var(--shadow);
     }
 
-    .mode-combo-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-muted);
-      white-space: nowrap;
-      padding-left: 4px;
+    @media (min-width: 540px) {
+      .mode-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
-    .mode-combo-box {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .mode-combo {
-      width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 38px 11px 14px;
+    .mode-tab {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #ffffff;
+      padding: 10px 6px;
+      border-radius: 10px;
       cursor: pointer;
-      outline: none;
-      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .mode-combo.mode-boarding {
-      background-color: #c81e2b;
-      box-shadow: 0 3px 10px rgba(200, 30, 43, 0.25);
-    }
-
-    .mode-combo.mode-alighting {
-      background-color: #1d4ed8;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
-    }
-
-    .mode-combo.mode-campus {
-      background-color: #0f766e;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
-    }
-
-    .mode-combo.mode-holidays {
-      background-color: #b45309;
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
-    }
-
-    .mode-combo option {
-      background: #ffffff;
-      color: #111827;
-      font-weight: 700;
-    }
-
-    .mode-combo-arrow {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
+    .mode-tab.active[data-mode="boarding"] {
+      background: #c81e2b;
+      border-color: #9b141f;
       color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(200, 30, 43, 0.28);
+    }
+
+    .mode-tab.active[data-mode="alighting"] {
+      background: #1d4ed8;
+      border-color: #1e40af;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+    }
+
+    .mode-tab.active[data-mode="campus"] {
+      background: #0f766e;
+      border-color: #115e59;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+    }
+
+    .mode-tab.active[data-mode="holidays"] {
+      background: #b45309;
+      border-color: #92400e;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.28);
     }
 
     .section-label {
@@ -1218,17 +1200,11 @@
       <div class="search-results" id="search-results"></div>
     </section>
 
-    <nav class="mode-combo-wrap no-print" aria-label="안내 구분">
-      <label for="mode-select" class="mode-combo-label">안내 선택</label>
-      <div class="mode-combo-box">
-        <select id="mode-select" class="mode-combo mode-boarding" onchange="setMode(this.value)">
-          <option value="boarding">🚌 등원 노선</option>
-          <option value="alighting">🏠 하원 노선</option>
-          <option value="campus">🏫 학원·등하원 위치</option>
-          <option value="holidays">📅 휴무일</option>
-        </select>
-        <span class="mode-combo-arrow">▾</span>
-      </div>
+    <nav class="mode-tabs no-print" aria-label="안내 구분">
+      <button type="button" class="mode-tab active" data-mode="boarding" onclick="setMode('boarding')">등원</button>
+      <button type="button" class="mode-tab" data-mode="alighting" onclick="setMode('alighting')">하원</button>
+      <button type="button" class="mode-tab" data-mode="campus" onclick="setMode('campus')">학원·등하원 위치</button>
+      <button type="button" class="mode-tab" data-mode="holidays" onclick="setMode('holidays')">휴무일</button>
     </nav>
 
     <section class="card" id="main-panel">
@@ -1333,11 +1309,9 @@
 
     function setMode(mode) {
       currentMode = mode;
-      const sel = document.getElementById('mode-select');
-      if (sel) {
-        sel.value = mode;
-        sel.className = 'mode-combo mode-' + mode;
-      }
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
       renderMain();
     }
 
