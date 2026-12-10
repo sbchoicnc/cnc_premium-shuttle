@@ -233,6 +233,100 @@
       color: var(--text);
     }
 
+    .holiday-alert-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      color: #ffffff;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.28);
+    }
+
+    .holiday-alert-banner .h-alert-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    .holiday-alert-banner .h-alert-text strong {
+      color: #fef08a;
+    }
+
+    .holiday-alert-banner .h-alert-btn {
+      flex-shrink: 0;
+      border: 0;
+      background: #fef08a;
+      color: #7f1d1d;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .fav-shuttle-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid #eab308;
+      border-radius: 11px;
+      padding: 8px 11px;
+      box-shadow: var(--shadow);
+    }
+
+    .fav-shuttle-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .fav-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .fav-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .fav-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fav-shuttle-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .notices-wrap {
       display: flex;
       flex-direction: column;
@@ -657,6 +751,18 @@
       border-color: var(--red);
     }
 
+    .act-btn.fav {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #ca8a04;
+    }
+
+    .act-btn.fav.active {
+      background: #eab308;
+      color: #ffffff;
+      border-color: #ca8a04;
+    }
+
     .timeline {
       display: flex;
       flex-direction: column;
@@ -828,7 +934,7 @@
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       body { display: flex !important; flex-direction: column !important; background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
-      .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top, .gmap-panel {
+      .header, .reminder-strip, .holiday-alert-banner, #holiday-alert-banner, .fav-shuttle-card, #fav-shuttle-card, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top, .gmap-panel {
         display: none !important;
       }
       .v-modal-backdrop {
@@ -1224,7 +1330,11 @@
       ※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다. &lt;보강:개별 등하원. 셔틀이용 불가&gt;
     </div>
 
+    <section class="holiday-alert-banner" id="holiday-alert-banner"></section>
+
     <section class="notices-wrap" id="notices-wrap"></section>
+
+    <div class="fav-shuttle-card no-print" id="fav-shuttle-card"></div>
 
     <section class="card no-print search-card">
       <div class="search-box">
@@ -1309,6 +1419,8 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         DATA = await res.json();
         renderNotices();
+        checkUpcomingHolidays();
+        renderFavShuttleCard();
         renderMain();
       } catch (err) {
         document.getElementById('main-panel').innerHTML =
@@ -1328,6 +1440,151 @@
           <div class="notice-body">${esc(n.message)}</div>
         </div>
       `).join('');
+    }
+
+    function checkUpcomingHolidays() {
+      if (!DATA || !DATA.holidays) return;
+      const banner = document.getElementById('holiday-alert-banner');
+      if (!banner) return;
+
+      const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      const todayStr = kstNow.toISOString().slice(0, 10);
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const todayVal = Date.UTC(ty, tm - 1, td);
+
+      const upcoming = [];
+      for (const h of DATA.holidays) {
+        if (!h.date) continue;
+        const [hy, hm, hd] = h.date.split('-').map(Number);
+        const hVal = Date.UTC(hy, hm - 1, hd);
+        const diffDays = Math.round((hVal - todayVal) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 0 && diffDays <= 3) {
+          upcoming.push({ ...h, diffDays });
+        }
+      }
+
+      if (upcoming.length === 0) {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+        return;
+      }
+
+      upcoming.sort((a, b) => a.diffDays - b.diffDays);
+      const target = upcoming[0];
+      const dateParts = target.date.split('-');
+      const dateFormatted = `${parseInt(dateParts[1], 10)}월 ${parseInt(dateParts[2], 10)}일`;
+      let msg = '';
+      if (target.diffDays === 0) {
+        msg = `🚨 [오늘 셔틀 운행 없음] 오늘은 <strong>${esc(target.name)}</strong>으로 셔틀버스가 운행되지 않습니다.`;
+      } else if (target.diffDays === 1) {
+        msg = `📢 [휴무 안내] 내일(${dateFormatted})은 <strong>${esc(target.name)}</strong>으로 셔틀 운행이 없습니다. (D-1)`;
+      } else {
+        msg = `📢 [휴무 안내] ${dateFormatted}은 <strong>${esc(target.name)}</strong>으로 셔틀 운행이 없습니다. (D-${target.diffDays})`;
+      }
+
+      banner.style.display = 'flex';
+      banner.innerHTML = `
+        <div class="h-alert-text">${msg}</div>
+        <button type="button" class="h-alert-btn" onclick="setMode('holidays')">휴무 일정 보기 ›</button>
+      `;
+    }
+
+    function getFavShuttle() {
+      try {
+        const raw = localStorage.getItem('cnc_fav_shuttle');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderFavShuttleCard() {
+      const box = document.getElementById('fav-shuttle-card');
+      if (!box) return;
+      const fav = getFavShuttle();
+      if (!fav || !fav.vehicleName) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const modeText = fav.mode === 'boarding' ? '등원' : '하원';
+      box.style.display = 'flex';
+      box.innerHTML = `
+        <div class="fav-shuttle-left">
+          <span class="fav-badge">⭐ 내 셔틀</span>
+          <strong class="fav-title">${esc(fav.vehicleName)}</strong>
+          <span class="fav-sub">${esc(modeText)} · ${esc(fav.slotLabel || '')} ${fav.route ? `(${esc(fav.route)})` : ''}</span>
+        </div>
+        <div class="fav-shuttle-actions">
+          <button type="button" class="act-btn call" onclick="openFavShuttle()">바로 보기 ›</button>
+          <button type="button" class="act-btn" onclick="clearFavShuttle()" title="내 셔틀 해제">✕</button>
+        </div>
+      `;
+    }
+
+    function openFavShuttle() {
+      const fav = getFavShuttle();
+      if (!fav || !DATA) return;
+      setMode(fav.mode);
+      const dirKey = fav.mode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[fav.mode === 'boarding' ? 0 : 1];
+      const slots = dirObj ? (dirObj.timeSlots || []) : [];
+      let sIdx = fav.slotIdx;
+      if (sIdx < 0 || sIdx >= slots.length) {
+        sIdx = slots.findIndex(s => s.label === fav.slotLabel);
+      }
+      if (sIdx < 0) sIdx = 0;
+      selectedSlotIdx[fav.mode] = sIdx;
+
+      const slot = slots[sIdx];
+      const vehicles = slot ? (slot.vehicles || []) : [];
+      let vIdx = fav.vehicleIdx;
+      if (vIdx < 0 || vIdx >= vehicles.length || vehicles[vIdx].name !== fav.vehicleName) {
+        vIdx = vehicles.findIndex(v => v.name === fav.vehicleName);
+      }
+      if (vIdx < 0) vIdx = 0;
+      selectedVehicleIdx[fav.mode] = vIdx;
+
+      renderMain();
+      openVehicleModal();
+    }
+
+    function toggleFavShuttle() {
+      const fav = getFavShuttle();
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+      const slots = dirObj ? (dirObj.timeSlots || []) : [];
+      const sIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+      const slot = slots[sIdx];
+      const vehicles = slot ? (slot.vehicles || []) : [];
+      const vIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, vehicles.length - 1));
+      const v = vehicles[vIdx];
+      if (!v) return;
+
+      const isCurrentFav = fav && fav.mode === currentMode && fav.vehicleName === v.name;
+      if (isCurrentFav) {
+        localStorage.removeItem('cnc_fav_shuttle');
+      } else {
+        const newFav = {
+          mode: currentMode,
+          slotIdx: sIdx,
+          slotLabel: slot ? slot.label : '',
+          vehicleIdx: vIdx,
+          vehicleName: v.name,
+          route: v.route || ''
+        };
+        localStorage.setItem('cnc_fav_shuttle', JSON.stringify(newFav));
+      }
+      renderFavShuttleCard();
+      openVehicleModal();
+    }
+
+    function clearFavShuttle() {
+      localStorage.removeItem('cnc_fav_shuttle');
+      renderFavShuttleCard();
+      if (document.getElementById('v-modal').classList.contains('open')) {
+        openVehicleModal();
+      }
     }
 
     function openQrModal() {
@@ -1733,6 +1990,8 @@
 
     function renderVehicleDetail(v, mode, slot) {
       const isSat = ((slot && slot.label) || '').includes('토요일');
+      const fav = getFavShuttle();
+      const isFav = fav && fav.mode === mode && fav.vehicleName === v.name;
       const driver = v.driver || {};
       const safety = v.safetyTeacher || {};
       const dDigits = (driver.phoneDigits || '').replace(/[^0-9]/g, '');
@@ -1803,6 +2062,7 @@
               <span>모바일<br/>노선표 QR</span>
             </div>
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="act-btn fav${isFav ? ' active' : ''}" onclick="toggleFavShuttle()" style="cursor:pointer;">${isFav ? '⭐ 내 셔틀 (저장됨)' : '⭐ 내 셔틀 저장'}</button>
               <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
               <button type="button" class="act-btn" onclick="printCurrentVehicle()" style="cursor:pointer;">🖨️ 인쇄</button>
               <button type="button" class="act-btn" onclick="downloadVehicleExcel()" style="cursor:pointer;">📥 엑셀 다운</button>
