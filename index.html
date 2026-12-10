@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>씨앤씨프리미엄관 셔틀버스 안내</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #f0ece3;
+      --text: #181a1f;
+      --text-muted: #5c606b;
+      --border: #e3ded4;
+      --red: #c81e2b;
+      --red-soft: rgba(200, 30, 43, 0.10);
+      --gold: #d98200;
+      --gold-soft: rgba(217, 130, 0, 0.14);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.12);
+      --orange: #c2410c;
+      --orange-soft: rgba(194, 65, 12, 0.12);
+      --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111215;
+        --surface: #1b1d22;
+        --surface-2: #24272e;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --border: #2e323b;
+        --red: #ef4444;
+        --red-soft: rgba(239, 68, 68, 0.16);
+        --gold: #f59e0b;
+        --gold-soft: rgba(245, 158, 11, 0.18);
+        --teal: #2dd4bf;
+        --teal-soft: rgba(45, 212, 191, 0.14);
+        --orange: #fb923c;
+        --orange-soft: rgba(251, 146, 60, 0.14);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      background: linear-gradient(135deg, #c81e2b 0%, #98131e 100%);
+      color: #fff;
+      padding: 16px 16px 18px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .logo-badge img {
+      display: block;
+      height: 22px;
+      width: auto;
+    }
+
+    .header-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 8px 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+    }
+
+    .quick-link.map {
+      background: #fee500;
+      color: #191919;
+      border-color: #fee500;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reminder-strip {
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 130, 0, 0.35);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .notices-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .notice-head {
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notice-body {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: pre-line;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .notice-card.open .notice-body {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--red);
+    }
+
+    .clear-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 11px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-hit {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .search-hit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .search-hit-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--red);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pill-btn .sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .pill-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .pill-btn.active .sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .vehicle-detail {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .vehicle-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .vehicle-name {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .vehicle-route {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .crew-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .crew-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .crew-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .crew-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .crew-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .act-btn.call {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .stop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .stop-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stop-name {
+      font-size: 14px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .stop-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stop-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .stop-map-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .campus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .campus-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .campus-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-2);
+    }
+
+    .campus-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .campus-floors {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .campus-addr {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .zone-box {
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .zone-box.z1 {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal);
+    }
+
+    .zone-box.z2 {
+      background: var(--orange-soft);
+      border: 1px solid var(--orange);
+    }
+
+    .holiday-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    @media (min-width: 600px) {
+      .holiday-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .holiday-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="logo-badge">
+          <img src="cnc-logo.png" alt="특목 입시 전문가 집단 씨앤씨" />
+        </div>
+      </div>
+      <h1 class="header-title">씨앤씨프리미엄관 셔틀버스 안내</h1>
+      <div class="header-sub">노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내</div>
+      <div class="quick-bar">
+        <a class="quick-link" href="tel:0226472025">📞 본관 02-2647-2025</a>
+        <a class="quick-link" href="tel:01067422025">🚐 차량팀장 010-6742-2025</a>
+        <a class="quick-link map" href="https://goo.gl/maps/Ww9hFXDmzz94m27j6" target="_blank" rel="noopener">🗺️ 전체 노선 지도 열기</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="reminder-strip">
+      ※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다. (보강·개별 등하원은 탑승 불가)
+    </div>
+
+    <section class="notices-wrap" id="notices-wrap"></section>
+
+    <section class="card">
+      <p class="section-label">🔍 정류장 · 호차 빠른 검색</p>
+      <div class="search-box">
+        <input id="search-input" class="search-input" type="search" placeholder="예: 마포, 염창, 현대파크빌, B호, C-1" />
+        <button type="button" class="clear-btn" onclick="clearSearch()">지우기</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="안내 구분">
+      <button type="button" class="mode-tab active" data-mode="boarding" onclick="setMode('boarding')">등원</button>
+      <button type="button" class="mode-tab" data-mode="alighting" onclick="setMode('alighting')">하원</button>
+      <button type="button" class="mode-tab" data-mode="campus" onclick="setMode('campus')">학원·등하원 위치</button>
+      <button type="button" class="mode-tab" data-mode="holidays" onclick="setMode('holidays')">휴무일</button>
+    </nav>
+
+    <section class="card" id="main-panel">
+      <div class="empty-msg">셔틀 노선 정보를 불러오는 중입니다...</div>
+    </section>
+  </main>
+
+  <script>
+    let DATA = null;
+    let currentMode = 'boarding';
+    let selectedSlotIdx = { boarding: 1, alighting: 1 };
+    let selectedVehicleIdx = { boarding: 0, alighting: 0 };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        DATA = await res.json();
+        renderNotices();
+        renderMain();
+      } catch (err) {
+        document.getElementById('main-panel').innerHTML =
+          '<div class="empty-msg">노선 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
+      }
+    }
+
+    function renderNotices() {
+      const wrap = document.getElementById('notices-wrap');
+      if (!DATA || !DATA.notices) return;
+      wrap.innerHTML = DATA.notices.map((n, idx) => `
+        <div class="notice-card${idx === 1 ? ' open' : ''}" id="notice-${idx}">
+          <button type="button" class="notice-head" onclick="toggleNotice(${idx})">
+            <span>📢 ${esc(n.title)}</span>
+            <span>▾</span>
+          </button>
+          <div class="notice-body">${esc(n.message)}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleNotice(idx) {
+      const el = document.getElementById(`notice-${idx}`);
+      if (el) el.classList.toggle('open');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      renderMain();
+    }
+
+    function selectSlot(idx) {
+      selectedSlotIdx[currentMode] = idx;
+      selectedVehicleIdx[currentMode] = 0;
+      renderMain();
+    }
+
+    function selectVehicle(idx) {
+      selectedVehicleIdx[currentMode] = idx;
+      renderMain();
+    }
+
+    function renderMain() {
+      const panel = document.getElementById('main-panel');
+      if (!DATA) return;
+
+      if (currentMode === 'boarding' || currentMode === 'alighting') {
+        const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+        const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+        const slots = dirObj.timeSlots || [];
+        const sIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+        const slot = slots[sIdx];
+        const vehicles = slot ? (slot.vehicles || []) : [];
+        const vIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, vehicles.length - 1));
+        const vehicle = vehicles[vIdx];
+
+        let html = '';
+        if (currentMode === 'alighting') {
+          html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 차량은 수업 종료 10분 후 정각에 학원에서 출발하며, 정류장별 도착 시간표는 따로 없습니다.</div>`;
+        }
+
+        html += `<p class="section-label">1. 시간대 선택 (${esc(dirKey)})</p><div class="pill-row">`;
+        slots.forEach((s, i) => {
+          html += `
+            <button type="button" class="pill-btn${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
+              ${esc(s.label)}
+              <span class="sub">${esc(s.timeRange || s.startTime || '')} · ${s.vehicles.length}대</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+
+        html += `<p class="section-label">2. 차량(호차) 선택</p><div class="pill-row">`;
+        vehicles.forEach((v, i) => {
+          html += `
+            <button type="button" class="pill-btn${i === vIdx ? ' active' : ''}" onclick="selectVehicle(${i})">
+              ${esc(v.name)}
+              <span class="sub">${esc(v.route || '노선 안내')}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+
+        if (vehicle) {
+          html += renderVehicleDetail(vehicle, currentMode);
+        }
+        panel.innerHTML = html;
+        return;
+      }
+
+      if (currentMode === 'campus') {
+        panel.innerHTML = `
+          <p class="section-label">🏢 씨앤씨프리미엄관 건물별 주소</p>
+          <div class="campus-grid">
+            <div class="campus-card">
+              <h3>양지빌딩 본관</h3>
+              <div class="campus-floors">프리미엄관 (본관) · 8층</div>
+              <div class="campus-addr">서울 양천구 목동서로 61</div>
+              <a class="act-btn call" href="https://place.map.kakao.com/27235301" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
+            </div>
+            <div class="campus-card">
+              <h3>광장빌딩3차</h3>
+              <div class="campus-floors">프리미엄관 (2관 3층 · 3관 4층)</div>
+              <div class="campus-addr">서울 양천구 목동서로 49</div>
+              <a class="act-btn call" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
+            </div>
+            <div class="campus-card">
+              <h3>우성어펠타운</h3>
+              <div class="campus-floors">프리미엄관 (4관 9층 · 5관 6층 · 6관 2층)</div>
+              <div class="campus-addr">서울 양천구 목동서로 67</div>
+              <a class="act-btn call" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
+            </div>
+            <div class="campus-card">
+              <h3>맥캠퍼스</h3>
+              <div class="campus-floors">프리미엄관 (7관) · 4층</div>
+              <div class="campus-addr">서울 양천구 목동서로 45</div>
+              <a class="act-btn call" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
+            </div>
+          </div>
+
+          <div class="zone-box z1">
+            <strong>🚌 차량 등하원 1구역 (양지빌딩·현대파크빌 앞 사잇길)</strong>
+            <div style="font-size:13px;margin-top:4px;">C호 · F호 · G호 · AA호 · C-1호 · M-2호 · D-1호</div>
+          </div>
+          <div class="zone-box z2">
+            <strong>🚌 차량 등하원 2구역 (부영3차·목5동주민센터 앞 사잇길)</strong>
+            <div style="font-size:13px;margin-top:4px;">B호 · D호 · H호 · K호 · M호 · R호 · Q호 · 7호 · 10호 · K-1호 · H-1호 · P호</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentMode === 'holidays') {
+        const rows = (DATA.holidays || []).map(h => `
+          <div class="holiday-item">
+            <strong>${esc(h.date)}</strong>
+            <span>${esc(h.name)}</span>
+          </div>
+        `).join('');
+        panel.innerHTML = `
+          <p class="section-label">📅 2026년 휴무 · 방학 일정</p>
+          <div class="holiday-list">${rows || '<div class="empty-msg">등록된 휴무일이 없습니다.</div>'}</div>
+        `;
+      }
+    }
+
+    function renderVehicleDetail(v, mode) {
+      const driver = v.driver || {};
+      const safety = v.safetyTeacher || {};
+      const dDigits = (driver.phoneDigits || '').replace(/[^0-9]/g, '');
+      const sDigits = (safety.phoneDigits || '').replace(/[^0-9]/g, '');
+
+      const driverActions = dDigits
+        ? `<a class="act-btn call" href="tel:${dDigits}">📞 전화</a><a class="act-btn" href="sms:${dDigits}">💬 문자</a>`
+        : `<span style="font-size:12px;color:var(--text-muted);font-weight:700;">배정 예정</span>`;
+
+      const safetyCard = (safety.name || sDigits) ? `
+        <div class="crew-card">
+          <div>
+            <div class="crew-role">차량안전선생님</div>
+            <div class="crew-name">${esc(safety.name || '담당 선생님')}</div>
+          </div>
+          <div class="crew-actions">
+            ${sDigits ? `<a class="act-btn call" href="tel:${sDigits}">📞 전화</a><a class="act-btn" href="sms:${sDigits}">💬 문자</a>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const stops = (v.stops || []).map((st, idx) => {
+        const q = encodeURIComponent(st.stopName + ' 목동');
+        const mapUrl = `https://map.kakao.com/?q=${q}`;
+        return `
+          <div class="stop-row">
+            <div class="stop-left">
+              <span class="stop-num">${idx + 1}</span>
+              <span class="stop-name">${esc(st.stopName)}</span>
+            </div>
+            <div class="stop-right">
+              <span class="stop-time">${esc(st.time || (mode === 'alighting' ? '순차 하차' : '-'))}</span>
+              <a class="stop-map-link" href="${mapUrl}" target="_blank" rel="noopener">지도</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="vehicle-detail">
+          <div class="vehicle-head">
+            <div>
+              <h2 class="vehicle-name">${esc(v.name)}</h2>
+              <div class="vehicle-route">${esc(v.route || '')} ${v.firstTime ? `· ${esc(v.firstTime)} ~ ${esc(v.lastTime || '')}` : ''}</div>
+            </div>
+          </div>
+
+          <div class="crew-grid">
+            <div class="crew-card">
+              <div>
+                <div class="crew-role">담당 기사님</div>
+                <div class="crew-name">${esc(driver.name || '미정')}</div>
+              </div>
+              <div class="crew-actions">${driverActions}</div>
+            </div>
+            ${safetyCard}
+          </div>
+
+          <p class="section-label">📍 ${mode === 'boarding' ? '탑승 정류장 및 출발 시간' : '하차 노선 안내'} (${(v.stops || []).length}곳)</p>
+          <div class="timeline">${stops || '<div class="empty-msg">등록된 정류장 정보가 없습니다.</div>'}</div>
+        </div>
+      `;
+    }
+
+    // Search handler
+    document.getElementById('search-input').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      const box = document.getElementById('search-results');
+      if (!q || !DATA) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const hits = [];
+      DATA.directions.forEach(dir => {
+        const mode = (dir.key === '등원' || dir.label === '등원') ? 'boarding' : 'alighting';
+        (dir.timeSlots || []).forEach((slot, sIdx) => {
+          (slot.vehicles || []).forEach((v, vIdx) => {
+            const vMatch = (v.name || '').toLowerCase().includes(q) || (v.route || '').toLowerCase().includes(q);
+            const matchedStops = (v.stops || []).filter(st => (st.stopName || '').toLowerCase().includes(q));
+            if (vMatch || matchedStops.length > 0) {
+              hits.push({
+                mode,
+                dirLabel: dir.label || dir.key,
+                slotLabel: `${slot.label} (${slot.timeRange || slot.startTime || ''})`,
+                sIdx,
+                vIdx,
+                vName: v.name,
+                vRoute: v.route,
+                stopsText: matchedStops.map(s => `${s.stopName}${s.time ? `(${s.time})` : ''}`).slice(0, 3).join(' · ')
+              });
+            }
+          });
+        });
+      });
+
+      if (hits.length === 0) {
+        box.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);padding:4px 2px;">검색 결과가 없습니다.</div>';
+        return;
+      }
+
+      box.innerHTML = hits.slice(0, 12).map(h => `
+        <div class="search-hit" onclick="jumpToHit('${h.mode}', ${h.sIdx}, ${h.vIdx})">
+          <div class="search-hit-top">
+            <span>[${esc(h.dirLabel)}] ${esc(h.vName)} · ${esc(h.slotLabel)}</span>
+            <span style="color:var(--red);font-size:12px;">보기 →</span>
+          </div>
+          <div class="search-hit-sub">${esc(h.stopsText || h.vRoute || '')}</div>
+        </div>
+      `).join('');
+    });
+
+    function jumpToHit(mode, sIdx, vIdx) {
+      currentMode = mode;
+      selectedSlotIdx[mode] = sIdx;
+      selectedVehicleIdx[mode] = vIdx;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      renderMain();
+      document.getElementById('main-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-results').innerHTML = '';
+    }
+
+    init();
+  </script>
+</body>
+</html>
