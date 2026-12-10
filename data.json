@@ -59,7 +59,7 @@
     {
       "id": "notice_1794823597377",
       "title": "셔틀신규노선(마포,광흥창역방향) 12월17일 정식운행예정",
-      "message": "셔틀신규노선(마포,광흥창역방향) 12월17일 정식운행예정\n(임시운행 12월14일(월)부터 12월16일(수)까지 운행)\n※ 등원 : 5:30/7:45  / 하원 : 7:55/10:10/(정각출발)\n(토요일은 차량 운행 없습니다.)\n※ 초등차량은 27년 3월경 운행 예정(등원 4:00/6:15, 하원:6:25/8:40/(정각출발))\n(토요일은 차량 운행 없습니다.)",
+      "message": "셔틀신규노선(마포,광흥창역방향) 12월17일 정식운행예정\n(임시운행 12월14일(월)부터 12월16일(수)까지 운행)\n※ 등원 : 5:30/7:45  / 하원 : 7:55/10:10/(정각출발)\n(신규 P호 노선은 토요일 운행이 없습니다.)\n※ P호 초등차량은 27년 3월경 운행 예정(등원 4:00/6:15, 하원:6:25/8:40/(정각출발))\n(신규 P호 노선은 토요일 운행이 없습니다.)",
       "important": false,
       "type": "info",
       "updatedAt": "2026-11-16T11:23:42.000Z"
@@ -1230,7 +1230,7 @@
               "route": "마포,광흥창역방향",
               "color": "blue",
               "driver": {
-                "name": "26년12월 중순경 Open예정)",
+                "name": "26년 12월 중순경 운행 예정",
                 "phone": "",
                 "phoneDigits": ""
               },
@@ -1307,7 +1307,7 @@
               "stops": [
                 {
                   "order": 1,
-                  "stopName": "새영교회                (하원:M호)",
+                  "stopName": "새영교회 (하원:M호)",
                   "time": "17:35"
                 },
                 {
@@ -1551,7 +1551,7 @@
                 },
                 {
                   "order": 10,
-                  "stopName": "마포구청역7번출구(공항Bus정유장)",
+                  "stopName": "마포구청역7번출구(공항Bus정류장)",
                   "time": "17:46"
                 },
                 {
@@ -2263,7 +2263,7 @@
               "route": "마포,광흥창역방향",
               "color": "purple",
               "driver": {
-                "name": "26년12월 중순경 Open예정)",
+                "name": "26년 12월 중순경 운행 예정",
                 "phone": "",
                 "phoneDigits": ""
               },
@@ -2447,7 +2447,7 @@
             {
               "id": "1777361436036_6nluqhsz8",
               "name": "C호",
-              "route": "영참동(주민센터방향)",
+              "route": "염창동(주민센터방향)",
               "color": "orange",
               "driver": {
                 "name": "방규찬기사님(C호)",
@@ -2811,7 +2811,7 @@
               "route": "마포,광흥창역방향",
               "color": "blue",
               "driver": {
-                "name": "미정",
+                "name": "배정 예정 (12/14 임시운행 시작)",
                 "phone": "",
                 "phoneDigits": ""
               },
@@ -3290,7 +3290,7 @@
               "route": "마포,광흥창역방향",
               "color": "purple",
               "driver": {
-                "name": "미정",
+                "name": "배정 예정 (12/14 임시운행 시작)",
                 "phone": "",
                 "phoneDigits": ""
               },
@@ -3374,118 +3374,99 @@
   "holidays": [
     {
       "date": "2026-01-01",
-      "name": "신정",
-      "type": "holiday"
+      "name": "신정"
+    },
+    {
+      "date": "2026-02-16",
+      "name": "설날 연휴"
     },
     {
       "date": "2026-02-17",
-      "name": "설날",
-      "type": "holiday"
+      "name": "설날"
     },
     {
       "date": "2026-02-18",
-      "name": "설날 대체공휴일",
-      "type": "substitute_holiday"
+      "name": "설날 연휴"
     },
     {
       "date": "2026-03-01",
-      "name": "삼일절",
-      "type": "holiday"
+      "name": "삼일절"
     },
     {
-      "date": "2026-04-15",
-      "name": "국회의원선거일",
-      "type": "holiday"
+      "date": "2026-03-02",
+      "name": "삼일절 대체공휴일"
     },
     {
       "date": "2026-05-05",
-      "name": "어린이날",
-      "type": "holiday"
+      "name": "어린이날"
     },
     {
       "date": "2026-05-24",
-      "name": "부처님오신날",
-      "type": "holiday"
+      "name": "부처님오신날"
     },
     {
       "date": "2026-05-25",
-      "name": "부처님 오신 날",
-      "type": "substitute_holiday"
+      "name": "부처님 오신 날"
     },
     {
       "date": "2026-06-03",
-      "name": "지방선거일",
-      "type": "holiday"
+      "name": "제9회 전국동시지방선거"
     },
     {
       "date": "2026-06-06",
-      "name": "현충일",
-      "type": "holiday"
+      "name": "현충일"
     },
     {
       "date": "2026-07-17",
-      "name": "제헌절",
-      "type": "holiday"
+      "name": "제헌절"
     },
     {
       "date": "2026-07-30",
-      "name": "여름방학 1일차",
-      "type": "vacation"
+      "name": "여름방학 1일차"
     },
     {
       "date": "2026-07-31",
-      "name": "여름방학 2일차",
-      "type": "vacation"
+      "name": "여름방학 2일차"
     },
     {
       "date": "2026-08-01",
-      "name": "여름방학 3일차",
-      "type": "vacation"
+      "name": "여름방학 3일차"
     },
     {
       "date": "2026-08-15",
-      "name": "광복절",
-      "type": "holiday"
+      "name": "광복절"
     },
     {
       "date": "2026-08-17",
-      "name": "광복절",
-      "type": "substitute_holiday"
+      "name": "광복절"
     },
     {
       "date": "2026-09-24",
-      "name": "추석",
-      "type": "holiday"
+      "name": "추석 연휴"
     },
     {
       "date": "2026-09-25",
-      "name": "추석 대체공휴일",
-      "type": "substitute_holiday"
+      "name": "추석"
     },
     {
       "date": "2026-09-26",
-      "name": "추석",
-      "type": "substitute_holiday"
+      "name": "추석 연휴"
     },
     {
       "date": "2026-10-03",
-      "name": "개천절",
-      "type": "holiday"
+      "name": "개천절"
     },
     {
       "date": "2026-10-05",
-      "name": "개천절",
-      "type": "substitute_holiday"
+      "name": "개천절"
     },
     {
       "date": "2026-10-09",
-      "name": "한글날",
-      "type": "holiday"
+      "name": "한글날"
     },
     {
       "date": "2026-12-25",
-      "name": "성탄절",
-      "type": "holiday"
+      "name": "성탄절"
     }
   ]
 }

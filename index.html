@@ -203,8 +203,6 @@
       white-space: nowrap;
       min-width: 0;
     }
-      border-radius: 999px;
-    }
 
     .quick-link.map {
       background: #fee500;
@@ -406,7 +404,7 @@
     .mode-tab {
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
-      color: var(--text);
+      color: #181a1f;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 800;
@@ -503,6 +501,9 @@
     @media (min-width: 700px) {
       .slot-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .slot-btn .slot-time {
+        font-size: clamp(12px, 1.3vw, 15.5px);
       }
     }
 
@@ -827,7 +828,7 @@
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       body { display: flex !important; flex-direction: column !important; background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
-      .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top {
+      .header, .reminder-strip, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, #main-panel, .v-modal-top, .gmap-panel {
         display: none !important;
       }
       .v-modal-backdrop {
@@ -1432,7 +1433,7 @@
           <span>${esc(h.name)}</span>
         </div>
       `).join('');
-      document.getElementById('v-modal-title').textContent = `📅 2026년 ${monthNum}월 휴무 · 방학 일정`;
+      document.getElementById('v-modal-title').textContent = `📅 ${monthNum}월 휴무 · 방학 일정`;
       document.getElementById('v-modal-body').innerHTML = `
         <div class="holiday-list">${rows || `<div class="empty-msg">${monthNum}월에는 등록된 휴무일이 없습니다.</div>`}</div>
       `;
@@ -1523,7 +1524,7 @@
           `;
         }
         panel.innerHTML = `
-          <p class="section-label">📅 2026년 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
+          <p class="section-label">📅 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
           <div class="month-grid">${btns}</div>
         `;
       }
@@ -1754,8 +1755,14 @@
         </div>
       ` : '';
 
+      const NON_STOP_RE = /학원출발|학원도착|전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
+      const OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
+
       const stops = (v.stops || []).map((st, idx) => {
-        const q = encodeURIComponent(st.stopName + ' 목동');
+        const sName = String(st.stopName || '').trim();
+        const isMetaRow = NON_STOP_RE.test(sName);
+        const searchTerm = OUTSIDE_MOKDONG_RE.test(sName) ? sName : `${sName} 목동`;
+        const q = encodeURIComponent(searchTerm);
         const kakaoUrl = `https://map.kakao.com/?q=${q}`;
         const googleUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
         return `
@@ -1766,8 +1773,7 @@
             </div>
             <div class="stop-right">
               <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
-              <a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>
-              <a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>
+              ${isMetaRow ? '' : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a><a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>`}
             </div>
           </div>
         `;
