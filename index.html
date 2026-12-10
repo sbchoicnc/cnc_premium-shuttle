@@ -579,6 +579,81 @@
       color: var(--text-muted);
       font-size: 13.5px;
     }
+
+    /* Interactive SVG Schematic Map inside Campus Tab */
+    .svg-map-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .svg-map-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .map-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .map-node:hover { opacity: 0.92; }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .map-zone-attach {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+    }
+    .map-zone-attach.show { display: block; }
+    .map-zone-attach.z1 { background: var(--teal-soft); border-color: var(--teal); }
+    .map-zone-attach.z2 { background: var(--orange-soft); border-color: var(--orange); }
+    .map-zone-attach-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .map-zone-attach.z1 .map-zone-attach-title { color: var(--teal); }
+    .map-zone-attach.z2 .map-zone-attach-title { color: var(--orange); }
+    .map-zone-attach-desc { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .map-zone-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .map-zone-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .campus-card.active {
+      border: 2px solid var(--red);
+      background: var(--red-soft);
+    }
+
+    .active-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -742,44 +817,8 @@
       }
 
       if (currentMode === 'campus') {
-        panel.innerHTML = `
-          <p class="section-label">🏢 씨앤씨프리미엄관 건물별 주소</p>
-          <div class="campus-grid">
-            <div class="campus-card">
-              <h3>양지빌딩 본관</h3>
-              <div class="campus-floors">프리미엄관 (본관) · 8층</div>
-              <div class="campus-addr">서울 양천구 목동서로 61</div>
-              <a class="act-btn call" href="https://place.map.kakao.com/27235301" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
-            </div>
-            <div class="campus-card">
-              <h3>광장빌딩3차</h3>
-              <div class="campus-floors">프리미엄관 (2관 3층 · 3관 4층)</div>
-              <div class="campus-addr">서울 양천구 목동서로 49</div>
-              <a class="act-btn call" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
-            </div>
-            <div class="campus-card">
-              <h3>우성어펠타운</h3>
-              <div class="campus-floors">프리미엄관 (4관 9층 · 5관 6층 · 6관 2층)</div>
-              <div class="campus-addr">서울 양천구 목동서로 67</div>
-              <a class="act-btn call" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
-            </div>
-            <div class="campus-card">
-              <h3>맥캠퍼스</h3>
-              <div class="campus-floors">프리미엄관 (7관) · 4층</div>
-              <div class="campus-addr">서울 양천구 목동서로 45</div>
-              <a class="act-btn call" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener">🧭 카카오맵 보기</a>
-            </div>
-          </div>
-
-          <div class="zone-box z1">
-            <strong>🚌 차량 등하원 1구역 (양지빌딩·현대파크빌 앞 사잇길)</strong>
-            <div style="font-size:13px;margin-top:4px;">C호 · F호 · G호 · AA호 · C-1호 · M-2호 · D-1호</div>
-          </div>
-          <div class="zone-box z2">
-            <strong>🚌 차량 등하원 2구역 (부영3차·목5동주민센터 앞 사잇길)</strong>
-            <div style="font-size:13px;margin-top:4px;">B호 · D호 · H호 · K호 · M호 · R호 · Q호 · 7호 · 10호 · K-1호 · H-1호 · P호</div>
-          </div>
-        `;
+        panel.innerHTML = renderCampusTab();
+        updateCampusHighlight();
         return;
       }
 
@@ -795,6 +834,207 @@
           <div class="holiday-list">${rows || '<div class="empty-msg">등록된 휴무일이 없습니다.</div>'}</div>
         `;
       }
+    }
+
+    const CAMPUS_BUILDINGS = [
+      { id: 'yangji', name: '양지빌딩 본관', floors: '프리미엄관 (본관) · 8층', addr: '서울 양천구 목동서로 61', kakao: 'https://place.map.kakao.com/27235301' },
+      { id: 'gwangjang', name: '광장빌딩3차', floors: '프리미엄관 (2관 3층 · 3관 4층)', addr: '서울 양천구 목동서로 49', kakao: 'https://place.map.kakao.com/10149006' },
+      { id: 'woosung', name: '우성어펠타운', floors: '프리미엄관 (4관 9층 · 5관 6층 · 6관 2층)', addr: '서울 양천구 목동서로 67', kakao: 'https://place.map.kakao.com/24002500' },
+      { id: 'mac', name: '맥캠퍼스', floors: '프리미엄관 (7관) · 4층', addr: '서울 양천구 목동서로 45', kakao: 'https://place.map.kakao.com/1313688907' }
+    ];
+
+    const CAMPUS_ZONES = {
+      z1: {
+        title: '차량 등하원 1구역 (서쪽 사잇길)',
+        desc: '양지빌딩·현대파크빌과 홈플러스 익스프레스·부영그린2차 사이 도로입니다.',
+        list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호']
+      },
+      z2: {
+        title: '차량 등하원 2구역 (동쪽 사잇길)',
+        desc: '부영그린2차와 맥캠퍼스·부영그린3차·목5동주민센터 사이 도로입니다.',
+        list: ['B호', 'D호', 'H호', 'K호', 'M호', 'R호', 'Q호', '7호', '10호', 'K-1호', 'H-1호', 'P호']
+      }
+    };
+
+    let selectedCampusId = 'yangji';
+    let selectedZoneId = '';
+
+    function selectCampusBuilding(id) {
+      selectedCampusId = id;
+      updateCampusHighlight();
+    }
+
+    function selectCampusZone(zId) {
+      selectedZoneId = zId;
+      const attach = document.getElementById('campus-zone-attach');
+      const info = CAMPUS_ZONES[zId];
+      if (attach && info) {
+        attach.className = `map-zone-attach show ${zId}`;
+        attach.innerHTML = `
+          <div class="map-zone-attach-title">🚌 ${esc(info.title)}</div>
+          <div class="map-zone-attach-desc">${esc(info.desc)}</div>
+          <div class="map-zone-pills">${info.list.map(x => `<span class="map-zone-pill">${esc(x)}</span>`).join('')}</div>
+        `;
+      }
+      const z1 = document.getElementById('c-svg-zone1');
+      const z2 = document.getElementById('c-svg-zone2');
+      if (z1 && z2) {
+        z1.style.opacity = zId === 'z2' ? '0.42' : '1';
+        z2.style.opacity = zId === 'z1' ? '0.42' : '1';
+      }
+    }
+
+    function updateCampusHighlight() {
+      CAMPUS_BUILDINGS.forEach(b => {
+        const g = document.getElementById(`c-pin-${b.id}`);
+        if (g) {
+          const isActive = b.id === selectedCampusId;
+          const box = g.querySelector('.pin-box');
+          const title = g.querySelector('.pin-title');
+          const sub = g.querySelector('.pin-sub');
+          const addr = g.querySelector('.pin-addr');
+          const dot = g.querySelector('.pin-dot');
+          if (box) {
+            box.setAttribute('fill', isActive ? 'var(--red)' : 'var(--surface)');
+            box.setAttribute('stroke', isActive ? '#ffffff' : 'var(--gold)');
+          }
+          if (title) title.setAttribute('fill', isActive ? '#ffffff' : 'var(--text)');
+          if (sub) sub.setAttribute('fill', isActive ? '#fde68a' : 'var(--gold)');
+          if (addr) addr.setAttribute('fill', isActive ? 'rgba(255,255,255,0.88)' : 'var(--text-muted)');
+          if (dot) {
+            dot.setAttribute('fill', isActive ? 'var(--red)' : 'var(--gold)');
+            dot.setAttribute('r', isActive ? '8.5' : '7');
+          }
+        }
+        const card = document.getElementById(`c-card-${b.id}`);
+        if (card) {
+          card.classList.toggle('active', b.id === selectedCampusId);
+          const badge = card.querySelector('.active-badge');
+          if (badge) badge.style.display = b.id === selectedCampusId ? 'inline-block' : 'none';
+        }
+      });
+    }
+
+    function renderCampusTab() {
+      const cards = CAMPUS_BUILDINGS.map(b => `
+        <div class="campus-card${b.id === selectedCampusId ? ' active' : ''}" id="c-card-${b.id}" onclick="selectCampusBuilding('${b.id}')" style="cursor:pointer;">
+          <h3>${esc(b.name)}<span class="active-badge" style="display:${b.id === selectedCampusId ? 'inline-block' : 'none'}">선택됨</span></h3>
+          <div class="campus-floors">${esc(b.floors)}</div>
+          <div class="campus-addr">${esc(b.addr)}</div>
+          <a class="act-btn call" href="${b.kakao}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 카카오맵 보기</a>
+        </div>
+      `).join('');
+
+      return `
+        <p class="section-label">🗺️ 한눈에 보는 캠퍼스 · 차량 등하원 배치도 (건물·구역을 눌러 보세요)</p>
+        <div class="svg-map-wrap">
+          <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="씨앤씨 목동 프리미엄관 배치도">
+            <rect width="680" height="410" fill="var(--surface-2)" />
+            <rect x="20" y="128" width="128" height="125" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="178" y="138" width="128" height="115" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="358" y="138" width="132" height="120" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="528" y="138" width="132" height="120" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="178" y="295" width="312" height="92" rx="10" fill="var(--teal-soft)" />
+            <rect x="528" y="295" width="132" height="92" rx="10" fill="var(--border)" opacity="0.45" />
+
+            <path d="M 10 112 Q 340 88 670 82" stroke="var(--border)" stroke-width="34" fill="none" />
+            <path d="M 10 112 Q 340 88 670 82" stroke="var(--surface)" stroke-width="28" fill="none" />
+            <text x="58" y="116" font-size="11" font-weight="700" fill="var(--text-muted)">목동서로 (서 → 동)</text>
+
+            <path d="M 10 276 Q 340 264 670 256" stroke="var(--border)" stroke-width="28" fill="none" />
+            <path d="M 10 276 Q 340 264 670 256" stroke="var(--surface)" stroke-width="22" fill="none" />
+            <text x="48" y="280" font-size="11" font-weight="700" fill="var(--text-muted)">목동동로</text>
+
+            <path d="M 162 104 L 162 272" stroke="var(--border)" stroke-width="18" fill="none" />
+            <path d="M 162 104 L 162 272" stroke="var(--surface)" stroke-width="14" fill="none" />
+
+            <path d="M 326 95 L 348 270" stroke="var(--border)" stroke-width="28" fill="none" />
+            <path d="M 326 95 L 348 270" stroke="var(--surface)" stroke-width="22" fill="none" />
+
+            <path d="M 508 88 L 520 262" stroke="var(--border)" stroke-width="28" fill="none" />
+            <path d="M 508 88 L 520 262" stroke="var(--surface)" stroke-width="22" fill="none" />
+
+            <text x="84" y="168" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">스타벅스 · 공영주차장</text>
+            <text x="84" y="205" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">국민건강보험공단 양천지사</text>
+            <text x="242" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행 · 프랭크버거</text>
+            <text x="242" y="218" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">현대파크빌 아파트</text>
+            <text x="424" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스 익스프레스</text>
+            <text x="424" y="200" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">IBK기업은행 · 부영그린2차</text>
+            <text x="424" y="238" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">목동5단지 B상가</text>
+            <text x="594" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목5동 주민센터</text>
+            <text x="594" y="204" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">부영그린타운 3차</text>
+            <text x="594" y="236" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">신한은행 · 스타벅스</text>
+            <text x="334" y="346" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
+
+            <g class="map-node" id="c-svg-zone1" onclick="selectCampusZone('z1')">
+              <rect x="287" y="120" width="94" height="132" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 3" />
+              <circle cx="334" cy="140" r="13" fill="var(--teal)" />
+              <text x="334" y="144" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">1구역</text>
+              <text x="334" y="167" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">C호·F호·G호</text>
+              <text x="334" y="182" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">AA호·C-1호</text>
+              <text x="334" y="197" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">M-2호·D-1호</text>
+              <text x="334" y="220" font-size="10.5" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
+              <text x="334" y="235" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">현대파크빌 앞</text>
+            </g>
+
+            <g class="map-node" id="c-svg-zone2" onclick="selectCampusZone('z2')">
+              <rect x="462" y="112" width="108" height="140" rx="12" fill="var(--orange-soft)" stroke="var(--orange)" stroke-width="2" stroke-dasharray="5 3" />
+              <circle cx="516" cy="132" r="13" fill="var(--orange)" />
+              <text x="516" y="136" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">2구역</text>
+              <text x="516" y="157" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">B호·D호·H호·K호</text>
+              <text x="516" y="172" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">M호·R호·Q호·P호</text>
+              <text x="516" y="187" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">7호 · 10호</text>
+              <text x="516" y="202" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">K-1호 · H-1호</text>
+              <text x="516" y="224" font-size="10.5" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
+              <text x="516" y="238" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">부영3차·주민센터</text>
+            </g>
+
+            <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
+              <rect class="pin-box" x="24" y="22" width="136" height="66" rx="11" fill="var(--surface)" stroke="var(--gold)" stroke-width="2" />
+              <text class="pin-title" x="92" y="43" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">우성어펠타운</text>
+              <text class="pin-sub" x="92" y="61" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">4관(9F) · 5관(6F) · 6관(2F)</text>
+              <text class="pin-addr" x="92" y="77" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">목동서로 67</text>
+              <circle class="pin-dot" cx="92" cy="106" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2" />
+            </g>
+
+            <g class="map-node" id="c-pin-yangji" onclick="selectCampusBuilding('yangji')">
+              <rect class="pin-box" x="174" y="16" width="132" height="68" rx="11" fill="var(--red)" stroke="#fff" stroke-width="2" />
+              <text class="pin-title" x="240" y="38" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">양지빌딩 (본관)</text>
+              <text class="pin-sub" x="240" y="56" font-size="11.5" font-weight="700" fill="#fde68a" text-anchor="middle">프리미엄관 본관 8층</text>
+              <text class="pin-addr" x="240" y="72" font-size="9.5" fill="rgba(255,255,255,0.88)" text-anchor="middle">목동서로 61</text>
+              <circle class="pin-dot" cx="240" cy="96" r="8.5" fill="var(--red)" stroke="#fff" stroke-width="2.5" />
+            </g>
+
+            <g class="map-node" id="c-pin-gwangjang" onclick="selectCampusBuilding('gwangjang')">
+              <rect class="pin-box" x="322" y="14" width="142" height="64" rx="11" fill="var(--surface)" stroke="var(--gold)" stroke-width="2" />
+              <text class="pin-title" x="393" y="34" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">광장빌딩3차</text>
+              <text class="pin-sub" x="393" y="52" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">2관(3층) · 3관(4층)</text>
+              <text class="pin-addr" x="393" y="68" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">목동서로 49</text>
+              <circle class="pin-dot" cx="393" cy="86" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2" />
+            </g>
+
+            <g class="map-node" id="c-pin-mac" onclick="selectCampusBuilding('mac')">
+              <rect class="pin-box" x="480" y="12" width="142" height="62" rx="11" fill="var(--surface)" stroke="var(--gold)" stroke-width="2" />
+              <text class="pin-title" x="551" y="32" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">맥캠퍼스</text>
+              <text class="pin-sub" x="551" y="50" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">7관(4층)</text>
+              <text class="pin-addr" x="551" y="65" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">목동서로 45</text>
+              <circle class="pin-dot" cx="551" cy="83" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> 선택된 건물</span>
+          <span class="legend-item"><span class="dot" style="background:var(--gold)"></span> 다른 강의실 건물</span>
+          <span class="legend-item"><span class="dot" style="background:var(--teal)"></span> 등하원 1구역</span>
+          <span class="legend-item"><span class="dot" style="background:var(--orange)"></span> 등하원 2구역</span>
+        </div>
+
+        <div class="map-zone-attach" id="campus-zone-attach"></div>
+
+        <p class="section-label">🏢 씨앤씨프리미엄관 건물별 주소</p>
+        <div class="campus-grid">${cards}</div>
+      `;
     }
 
     function renderVehicleDetail(v, mode) {
