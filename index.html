@@ -222,10 +222,13 @@
     .search-box {
       display: flex;
       gap: 8px;
+      width: 100%;
     }
 
     .search-input {
       flex: 1;
+      min-width: 0;
+      width: 100%;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -241,6 +244,7 @@
     }
 
     .clear-btn {
+      flex-shrink: 0;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
@@ -250,6 +254,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .search-results {
@@ -284,12 +289,18 @@
 
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       background: var(--surface-2);
       padding: 5px;
       border-radius: 13px;
       border: 1px solid var(--border);
+    }
+
+    @media (min-width: 540px) {
+      .mode-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
 
     .mode-tab {
@@ -302,6 +313,9 @@
       padding: 9px 6px;
       border-radius: 9px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mode-tab.active {
@@ -358,23 +372,24 @@
     /* Bold, high-contrast Time Slot Grid for 등원 · 하원 */
     .slot-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 16px;
     }
 
     @media (min-width: 700px) {
       .slot-grid {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
 
     .slot-btn {
+      min-width: 0;
       border: 1.5px solid var(--border);
       background: #1f2430;
       color: #ffffff;
       font-family: inherit;
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-radius: 13px;
       cursor: pointer;
       text-align: center;
@@ -396,12 +411,13 @@
 
     .slot-btn .slot-time {
       font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
-      font-size: clamp(16px, 4.1vw, 20px);
+      font-size: clamp(13.5px, 3.6vw, 19px);
       font-weight: 900;
       letter-spacing: -0.03em;
       color: #fde047;
       line-height: 1.2;
-      white-space: nowrap;
+      max-width: 100%;
+      word-break: keep-all;
     }
 
     .slot-btn .slot-count {
@@ -525,9 +541,10 @@
 
     .stop-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px 10px;
       padding: 10px 12px;
       border-radius: 11px;
       background: var(--surface-2);
@@ -537,7 +554,8 @@
     .stop-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex: 1 1 160px;
       min-width: 0;
     }
 
@@ -559,13 +577,15 @@
       font-size: 14px;
       font-weight: 700;
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .stop-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+      margin-left: auto;
     }
 
     .stop-time {
