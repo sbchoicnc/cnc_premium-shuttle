@@ -1230,7 +1230,7 @@
     <nav class="mode-tabs no-print" aria-label="안내 구분">
       <button type="button" class="mode-tab active" data-mode="boarding" onclick="setMode('boarding')">등원</button>
       <button type="button" class="mode-tab" data-mode="alighting" onclick="setMode('alighting')">하원</button>
-      <button type="button" class="mode-tab" data-mode="campus" onclick="setMode('campus')">학원·등하원 위치</button>
+      <button type="button" class="mode-tab" data-mode="campus" onclick="setMode('campus')">강의실·등하원 위치</button>
       <button type="button" class="mode-tab" data-mode="holidays" onclick="setMode('holidays')">휴무일</button>
     </nav>
 
@@ -1358,6 +1358,37 @@
       selectedSlotIdx[currentMode] = idx;
       selectedVehicleIdx[currentMode] = 0;
       renderMain();
+      openSlotModal(idx);
+    }
+
+    function openSlotModal(idx) {
+      if (!DATA) return;
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+      const slots = dirObj.timeSlots || [];
+      const slot = slots[idx];
+      if (!slot) return;
+      const isSat = (slot.label || '').includes('토요일');
+      const timeText = format12h(slot.timeRange || slot.startTime || '', isSat);
+      const vehicles = slot.vehicles || [];
+
+      document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · ${slot.label} (${timeText})`;
+      const pills = vehicles.map((v, i) => `
+        <button type="button" class="pill-btn" style="width:100%;justify-content:space-between;" onclick="selectVehicle(${i})">
+          <span class="pill-main">
+            <span class="pill-title">${esc(v.name)}</span>
+            <span class="pill-sub">${esc(v.route || '')}</span>
+          </span>
+          <span style="font-size:12px;font-weight:800;color:var(--red);white-space:nowrap;">노선 보기 ›</span>
+        </button>
+      `).join('');
+
+      document.getElementById('v-modal-body').innerHTML = `
+        <p class="section-label" style="margin-top:0;">차량(호차)을 선택해 주세요 (총 ${vehicles.length}대)</p>
+        <div class="pill-row" style="flex-direction:column;">${pills || '<div class="empty-msg">운행 차량이 없습니다.</div>'}</div>
+      `;
+      document.getElementById('v-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function selectVehicle(idx) {
