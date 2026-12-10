@@ -216,19 +216,20 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .reminder-strip {
       background: var(--gold-soft);
       border: 1px solid rgba(217, 130, 0, 0.35);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 10.5px;
       font-weight: 700;
+      line-height: 1.3;
       color: var(--text);
     }
 
@@ -301,9 +302,18 @@
       padding: 15px;
     }
 
+    .search-card {
+      padding: 9px 11px;
+    }
+
+    .search-card .section-label {
+      font-size: 11.5px;
+      margin: 0 0 5px;
+    }
+
     .search-box {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
     }
 
@@ -314,10 +324,10 @@
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 11px;
-      padding: 10px 13px;
+      border-radius: 8px;
+      padding: 6px 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 12.5px;
       outline: none;
     }
 
@@ -330,10 +340,10 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
-      border-radius: 11px;
-      padding: 0 12px;
+      border-radius: 8px;
+      padding: 0 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -1208,7 +1218,7 @@
 
     <section class="notices-wrap" id="notices-wrap"></section>
 
-    <section class="card no-print">
+    <section class="card no-print search-card">
       <p class="section-label">🔍 정류장 · 호차 빠른 검색</p>
       <div class="search-box">
         <input id="search-input" class="search-input" type="search" placeholder="예: 마포, 염창, 현대파크빌, B호, C-1" />
