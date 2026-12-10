@@ -886,6 +886,54 @@
       font-size: 13px;
     }
 
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .month-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .month-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      padding: 12px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .month-btn.has-holiday {
+      border-color: rgba(200, 30, 43, 0.35);
+      background: var(--red-soft);
+    }
+
+    .month-btn .m-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .month-btn .m-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .month-btn:not(.has-holiday) .m-count {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
     .empty-msg {
       text-align: center;
       padding: 24px 12px;
@@ -1071,7 +1119,7 @@
   <div class="v-modal-backdrop" id="v-modal" onclick="onModalBackdropClick(event)" role="dialog" aria-modal="true" aria-label="차량 상세 안내">
     <div class="v-modal-dialog" id="v-modal-dialog">
       <div class="v-modal-top">
-        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">🚌 차량 상세 노선표</span>
+        <span id="v-modal-title" style="font-size:13px;font-weight:700;color:var(--text-muted);">🚌 차량 상세 노선표</span>
         <button type="button" class="v-modal-close" onclick="closeVehicleModal()">✕ 닫기</button>
       </div>
       <div id="v-modal-body"></div>
@@ -1188,7 +1236,26 @@
       const vehicle = vehicles[vIdx];
       if (!vehicle) return;
 
+      document.getElementById('v-modal-title').textContent = '🚌 차량 상세 노선표';
       document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
+      document.getElementById('v-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openHolidayMonthModal(monthNum) {
+      if (!DATA) return;
+      const mm = String(monthNum).padStart(2, '0');
+      const items = (DATA.holidays || []).filter(h => String(h.date || '').slice(5, 7) === mm);
+      const rows = items.map(h => `
+        <div class="holiday-item">
+          <strong>${esc(h.date)}</strong>
+          <span>${esc(h.name)}</span>
+        </div>
+      `).join('');
+      document.getElementById('v-modal-title').textContent = `📅 2026년 ${monthNum}월 휴무 · 방학 일정`;
+      document.getElementById('v-modal-body').innerHTML = `
+        <div class="holiday-list">${rows || `<div class="empty-msg">${monthNum}월에는 등록된 휴무일이 없습니다.</div>`}</div>
+      `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1263,15 +1330,21 @@
       }
 
       if (currentMode === 'holidays') {
-        const rows = (DATA.holidays || []).map(h => `
-          <div class="holiday-item">
-            <strong>${esc(h.date)}</strong>
-            <span>${esc(h.name)}</span>
-          </div>
-        `).join('');
+        const holidays = DATA.holidays || [];
+        let btns = '';
+        for (let m = 1; m <= 12; m++) {
+          const mm = String(m).padStart(2, '0');
+          const count = holidays.filter(h => String(h.date || '').slice(5, 7) === mm).length;
+          btns += `
+            <button type="button" class="month-btn${count > 0 ? ' has-holiday' : ''}" onclick="openHolidayMonthModal(${m})">
+              <span class="m-name">${m}월</span>
+              <span class="m-count">${count > 0 ? `휴무 ${count}건` : '휴무 없음'}</span>
+            </button>
+          `;
+        }
         panel.innerHTML = `
-          <p class="section-label">📅 2026년 휴무 · 방학 일정</p>
-          <div class="holiday-list">${rows || '<div class="empty-msg">등록된 휴무일이 없습니다.</div>'}</div>
+          <p class="section-label">📅 2026년 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
+          <div class="month-grid">${btns}</div>
         `;
       }
     }
