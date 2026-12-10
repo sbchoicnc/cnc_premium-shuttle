@@ -108,6 +108,55 @@
       width: auto;
     }
 
+    .qr-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .qr-badge img {
+      display: block;
+      width: 54px;
+      height: 54px;
+    }
+
+    .qr-badge span {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .print-only-qr {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      padding: 3px 6px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .print-only-qr img {
+      width: 46px;
+      height: 46px;
+      display: block;
+    }
+
+    .print-only-qr span {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.25;
+    }
+
     .header-title {
       font-size: 21px;
       font-weight: 800;
@@ -731,6 +780,9 @@
       .print-only-phone {
         display: block !important;
       }
+      .print-only-qr {
+        display: flex !important;
+      }
       .container {
         padding: 0 !important;
         gap: 6px !important;
@@ -1061,6 +1113,10 @@
       <div class="header-top">
         <div class="logo-badge">
           <img src="cnc-logo.png" alt="특목 입시 전문가 집단 씨앤씨" />
+        </div>
+        <div class="qr-badge">
+          <img src="qr-code.png" alt="씨앤씨프리미엄관 셔틀버스 안내 QR 코드" />
+          <span>모바일 QR</span>
         </div>
       </div>
       <h1 class="header-title">씨앤씨프리미엄관 셔틀버스 안내</h1>
@@ -1606,6 +1662,10 @@
             <div>
               <h2 class="vehicle-name">${esc(v.name)} <span style="font-size:13px;font-weight:700;color:var(--text-muted);">(${esc(mode === 'boarding' ? '등원' : '하원')} · ${esc(slot ? slot.label : '')})</span></h2>
               <div class="vehicle-route">${esc(v.route || '')} ${timeSummary ? `· <strong style="color:var(--red);font-weight:900;">${esc(timeSummary)}</strong>` : ''}</div>
+            </div>
+            <div class="print-only-qr">
+              <img src="qr-code.png" alt="모바일 셔틀안내 QR" />
+              <span>모바일<br/>노선표 QR</span>
             </div>
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
