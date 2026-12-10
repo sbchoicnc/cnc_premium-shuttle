@@ -150,22 +150,6 @@
       gap: 8px;
     }
 
-    @media (min-width: 560px) {
-      .input-grid {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-    }
-
-    .field.full-span {
-      grid-column: 1 / -1;
-    }
-
-    @media (min-width: 560px) {
-      .field.full-span {
-        grid-column: auto;
-      }
-    }
-
     .field label {
       display: block;
       font-size: 11.5px;
@@ -486,7 +470,7 @@
 
   <main class="wrap">
     <section class="card">
-      <p class="sec-label"><span class="step-badge">1</span> 학생 · 하원 차량 정보 입력 (선택 사항 · 입력 시 자동 반영)</p>
+      <p class="sec-label"><span class="step-badge">1</span> 학생 정보 입력 (선택 사항 · 입력 시 자동 반영)</p>
       <div class="input-grid">
         <div class="field">
           <label for="stu-name">학생 이름</label>
@@ -495,11 +479,6 @@
         <div class="field">
           <label for="stu-phone">받는 번호 (선택)</label>
           <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
-        </div>
-        <div class="field full-span">
-          <label for="alighting-veh">하원 차량 (직접 입력 또는 선택)</label>
-          <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호 (비우면 입력란 표시)" oninput="buildSmsText()" />
-          <datalist id="alighting-veh-list"></datalist>
         </div>
       </div>
     </section>
@@ -732,74 +711,26 @@
             : '시간 확인');
 
       const dirText = mode === 'boarding' ? '등원' : '하원';
-      const startHourText = (() => {
-        const raw = (slot.startTime || (slot.timeRange || '').split('~')[0] || '').trim();
-        const m = raw.match(/^(\d{1,2}):(\d{2})$/);
-        if (!m) return slot.label || '';
-        let h = parseInt(m[1], 10);
-        const min = parseInt(m[2], 10);
-        if (h > 12) h -= 12;
-        return min === 0 ? `${h}시수업` : `${h}시${min}분수업`;
-      })();
-
-      // Match corresponding alighting departure time for boarding class
-      const alightingMap = {
-        '10:00': '2시40분학원에서 출발',
-        '16:00': '6시25분학원에서 출발',
-        '17:30': '7시55분학원에서 출발',
-        '18:15': '8시40분학원에서 출발',
-        '19:45': '10시10분학원에서 출발'
-      };
-      const slotStart24 = (slot.startTime || (slot.timeRange || '').split('~')[0] || '').trim();
-      const alightingTimeText = mode === 'alighting'
-        ? (() => {
-            const raw = (veh.firstTime || slotStart24 || '').trim();
-            const m = raw.match(/^(\d{1,2}):(\d{2})$/);
-            if (!m) return `${raw} 학원에서 출발`;
-            let h = parseInt(m[1], 10);
-            const min = parseInt(m[2], 10);
-            if (h > 12) h -= 12;
-            return min === 0 ? `${h}시학원에서 출발` : `${h}시${min}분학원에서 출발`;
-          })()
-        : (alightingMap[slotStart24] || '수업 종료 10분 후 학원에서 출발');
-
-      const dName = (veh.driver && veh.driver.name) ? veh.driver.name : '담당기사님';
-      const dPhone = (veh.driver && veh.driver.phone) ? veh.driver.phone : '';
-      const driverInfo = dPhone ? `${dName} ${dPhone}` : dName;
-      const alVehInput = (document.getElementById('alighting-veh') ? document.getElementById('alighting-veh').value : '').trim();
-      const alVehText = mode === 'alighting' ? veh.name : (alVehInput || '(하원차량 입력)');
-
-      let full = '';
+      let headerMsg = '';
       if (tplType === 'normal') {
-        const stuPrefix = stuName ? `[${stuName} 학생] ` : '';
-        full = `${stuPrefix}차량안내(${startHourText}) ${veh.name}
-(차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀버스 출발시간 및 탑승장소를 다음과 같이 안내드립니다.
-[셔틀시간표]
-●등원${veh.name}:${mode === 'boarding' ? startHourText : '등원 노선 참고'} / (출발시간:${mode === 'boarding' ? depTime : '-'} / ${stopName})
-●하원${alVehText}:${alightingTimeText}
-●운행차량 ${veh.name} (${driverInfo})
-[셔틀 이용 시 유의사항]
-※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다.
-※ 신규,시간이동,결석학생은 기사님께 미리 문자로 알려주세요.
-※ 자녀분의 안전한 등.하원을 위해 최선을 다하겠습니다. 감사합니다.`;
+        headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name}) 탑승 안내드립니다.`;
+      } else if (tplType === 'soon') {
+        headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name}) 곧 정류장에 도착 예정입니다. 탑승 준비 부탁드립니다.`;
+      } else if (tplType === 'delay') {
+        headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name})이 도로 정체로 다소 지연되고 있습니다. 조금만 기다려 주세요.`;
       } else {
-        let headerMsg = '';
-        if (tplType === 'soon') {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name}) 곧 정류장에 도착 예정입니다. 탑승 준비 부탁드립니다.`;
-        } else if (tplType === 'delay') {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name})이 도로 정체로 다소 지연되고 있습니다. 조금만 기다려 주세요.`;
-        } else {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name}) 안전하게 출발/하차 완료했습니다.`;
-        }
-        full = `[씨앤씨프리미엄관 ${veh.name}]
+        headerMsg = `${stuLine} ${dirText} 셔틀(${veh.name}) 안전하게 출발/하차 완료했습니다.`;
+      }
+
+      const full = `[씨앤씨프리미엄관 ${veh.name}]
 ${headerMsg}
 
 • 학생이름: ${stuName || '(입력)'}
 • 수업시간: ${classTime}
 • 탑승장소: ${stopName}
 • 출발시간: ${depTime}
-• 운행차량: ${veh.name} (${driverInfo})`;
-      }
+
+※ 원활한 운행을 위해 3분 전까지 나와 주시기 바랍니다.`;
 
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
