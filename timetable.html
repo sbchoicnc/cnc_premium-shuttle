@@ -358,7 +358,8 @@
             ['G호', 'G호', 'G호'],
             ['H호 (10호/7호)', 'H호,10호', 'H호,7호'],
             ['K호', 'K호', 'K호'],
-            ['M호', 'M호', 'M호']
+            ['M호', 'M호', 'M호'],
+            ['P호', 'P호', 'P호']
           ])
         : buildPairedBlocks(arr[1], arr[3], [
             ['AA호', 'AA호', null],
@@ -392,14 +393,14 @@
 
       const vehInfoHtml = isMid
         ? `
-          <div class="info-box">
-            <div class="info-hdr">차량정보</div>
-            <div class="info-body">
-              ◎ <strong>10호</strong> 5:30 등원 (H·B코스 일부)<br>
-              ◎ <strong>7호</strong> 7:45 등원, 7:55·10:10 하원<br>
-              ◎ <strong>R호</strong> 염창동(D코스) 5:30·7:45 등원, 7:55·10:10 하원<br>
-              ◎ <strong>Q호</strong> 염창동(M코스) 5:30 등원, 10:10 하원<br>
-              ◎ <strong>P호</strong> 마포·광흥창 (12/14 예정)
+          <div style="display:flex;flex-direction:column;gap:2mm;">
+            ${renderVehBox(blocks[8], blocks[8] ? blocks[8].rows.length : 6)}
+            <div class="info-box">
+              <div class="info-hdr">차량정보</div>
+              <div class="info-body" style="padding:3px 5px;line-height:1.35;">
+                ◎ <strong>10호</strong> 5:30 등원 · <strong>7호</strong> 7:45 등원 / 7:55·10:10 하원<br>
+                ◎ <strong>R호</strong>(D코스) 5:30·7:45 등원 · <strong>Q호</strong>(M코스) 5:30 등원
+              </div>
             </div>
           </div>
         `
