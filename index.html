@@ -1411,44 +1411,53 @@
     .inst-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding: 10px;
+      gap: 6px;
+      padding: 6px;
     }
 
+    /* 강사 한 칸: 강사명(왼쪽) + 강의실 호수(오른쪽)를 한 줄에 꽉 차게 */
     .inst-row {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      padding: 9px 11px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 7px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--surface);
-      line-height: 1.3;
+      line-height: 1.15;
       min-width: 0;
-      word-break: keep-all;
+      /* 이 값을 기준으로 fitInstRows()가 한 줄에 맞도록 조금씩 줄인다 */
+      font-size: clamp(13px, 4.05vw, 18px);
     }
 
     .inst-row .inst-name {
-      font-size: 16px;
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: 1em;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.2px;
-      line-height: 1.25;
-      max-width: 100%;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .inst-row .inst-room {
-      font-size: 14.5px;
+      flex: none;
+      font-size: 0.9em;
       font-weight: 800;
       color: var(--red);
       background: var(--red-soft);
-      border-radius: 6px;
-      padding: 1px 7px;
+      border-radius: 5px;
+      padding: 0.11em 0.34em;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.2px;
-      line-height: 1.35;
-      max-width: 100%;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
     }
 
     @media (max-width: 480px) {
@@ -1470,8 +1479,8 @@
       .v-modal-backdrop { padding: 10px; }
       .v-modal-dialog { padding: 12px; border-radius: 14px; }
       .ci-modal-head { padding: 10px 11px; }
-      .inst-row { padding: 7px 8px; }
-      .inst-list { padding: 8px; gap: 7px; }
+      .inst-row { padding: 5px 6px; }
+      .inst-list { padding: 5px; gap: 5px; }
       .inst-group-head { padding: 7px 10px; gap: 6px; }
     }
 
@@ -1808,7 +1817,7 @@
           }
         }
       }
-      return to12hSingle(s, isSaturday);
+      return s.replace(/\b(\d{1,2}):(\d{2})\b/g, (m) => to12hSingle(m, isSaturday));
     }
 
     async function init() {
@@ -2263,6 +2272,7 @@
       const modal = document.getElementById('v-modal');
       if (modal) modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+      fitInstRows();
     }
 
     // 층 선택 칩: 'all' 이면 모든 층 상자를, 층 이름이면 그 층만 보여 준다.
@@ -2272,6 +2282,7 @@
       campusFloorFocus = key || 'all';
       const bodyEl = document.getElementById('v-modal-body');
       if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(id);
+      fitInstRows();
     }
 
     function selectCampusZone(zId) {
@@ -2329,6 +2340,35 @@
       const info = CAMPUS_INSTRUCTORS[id];
       if (!info) return 0;
       return info.groups.reduce((n, g) => n + g.teachers.length, 0);
+    }
+
+    // 강사 한 줄 칸(강사명 + 강의실)이 넘치면 칸 폭에 맞게 글씨 크기를 조금씩 줄인다.
+    // 팝업이 열린 뒤(레이아웃이 잡힌 뒤)에만 측정되므로, 렌더 직후에 호출한다.
+    function fitInstRows() {
+      try {
+        const rows = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .inst-row'));
+        if (!rows.length) return;
+        const cells = rows.map(row => ({
+          row: row,
+          name: row.querySelector('.inst-name'),
+          room: row.querySelector('.inst-room')
+        }));
+        cells.forEach(c => { c.row.style.fontSize = ''; });
+        const overflows = () => cells.some(c => {
+          if (!c.name || !c.room) return false;
+          return c.row.scrollWidth > c.row.clientWidth + 1 ||
+            c.name.scrollWidth > c.name.clientWidth + 1 ||
+            c.room.scrollWidth > c.room.clientWidth + 1;
+        });
+        if (!overflows()) return;
+        let size = parseFloat(getComputedStyle(cells[0].row).fontSize) || 14;
+        let guard = 0;
+        while (overflows() && size > 9 && guard < 60) {
+          size -= 0.25;
+          guard++;
+          cells.forEach(c => { c.row.style.fontSize = size + 'px'; });
+        }
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
     function campusInstructorsHtml(campusId) {
@@ -2797,6 +2837,14 @@
 
     recordVisit();
     init();
+
+    // 화면 폭이 바뀌면(회전·창 크기 변경) 강사 한 줄 칸 글씨 크기를 다시 맞춘다.
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('resize', () => {
+        const modal = document.getElementById('v-modal');
+        if (modal && modal.classList.contains('open') && campusModalId) fitInstRows();
+      });
+    }
   </script>
 </body>
 </html>
