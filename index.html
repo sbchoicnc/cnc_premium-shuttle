@@ -607,17 +607,18 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* 수업시간 선택 팝업: 위쪽 시간 배너 + 큰 호차 글씨 */
+    /* 수업시간 선택 팝업: 위쪽 배너 = 방향 배지 + 수업시간 한 줄(꽉 차게) */
     .slot-pop-banner {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      flex-wrap: nowrap;
+      gap: 7px;
       background: var(--slot-hero-bg);
       border: 1.5px solid var(--slot-hero-border);
       border-radius: 14px;
-      padding: 11px 13px 12px;
+      padding: 10px 12px 11px;
       margin: 0 0 12px;
+      overflow: hidden;
     }
 
     .slot-pop-banner .slot-pop-dir {
@@ -625,7 +626,7 @@
       font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 0.02em;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #fff;
       background: var(--red);
       border-radius: 999px;
@@ -636,45 +637,19 @@
       background: #1d4ed8;
     }
 
-    .slot-pop-banner .slot-pop-name {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      color: var(--slot-hero-text);
-      word-break: keep-all;
-    }
-
-    .slot-pop-banner .slot-pop-grade {
-      flex: none;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-muted);
-      border: 1px solid var(--slot-hero-border);
-      border-radius: 999px;
-      padding: 1px 8px;
-    }
-
-    .slot-pop-banner .slot-pop-time {
+    /* 한 줄 수업시간: fitOneLine()이 폭에 맞는 글씨 크기를 넣는다(없으면 아래 기본값) */
+    .slot-pop-banner .slot-pop-line {
       display: block;
-      flex: 1 1 100%;
-      margin-top: 1px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
-      font-size: clamp(18px, 5.6vw, 23px);
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: clamp(14px, 4.4vw, 22px);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.2;
       color: var(--slot-hero-text);
-      word-break: keep-all;
-    }
-
-    .slot-pop-banner .slot-pop-time small {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      font-size: 0.6em;
-      font-weight: 800;
-      letter-spacing: 0;
-      margin-left: 5px;
-      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     .pill-btn.slot-pill-btn {
@@ -736,19 +711,50 @@
       .pill-btn.slot-pill-btn .pill-sub {
         font-size: 11.5px;
       }
-      .slot-pop-banner .slot-pop-name {
-        font-size: 16px;
-      }
     }
 
-    /* 넓은 화면(태블릿·PC): 시간을 이름과 같은 줄 오른쪽에 크게 */
-    @media (min-width: 560px) {
-      .slot-pop-banner .slot-pop-time {
-        flex: 0 1 auto;
-        margin-top: 0;
-        margin-left: auto;
-        font-size: 26px;
-      }
+    /* 차량 상세 노선표 맨 위: 수업시간 한 줄 배너 */
+    .vehicle-class-banner {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 7px;
+      background: var(--slot-hero-bg);
+      border: 1.5px solid var(--slot-hero-border);
+      border-radius: 14px;
+      padding: 9px 12px 10px;
+      margin: 0 0 12px;
+      overflow: hidden;
+    }
+
+    .vehicle-class-banner .vcb-dir {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.45;
+      color: #fff;
+      background: var(--red);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .vehicle-class-banner.dir-alighting .vcb-dir {
+      background: #1d4ed8;
+    }
+
+    .vehicle-class-banner .vcb-line {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: clamp(15px, 4.6vw, 24px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--slot-hero-text);
+      white-space: nowrap;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Bold, high-contrast Time Slot Grid for 등원 · 하원 */
@@ -1282,6 +1288,26 @@
       }
       .vehicle-head {
         margin-bottom: 6px !important;
+      }
+      .vehicle-class-banner {
+        background: #fff !important;
+        border: 1px solid #999 !important;
+        border-radius: 6px !important;
+        padding: 3px 6px !important;
+        margin: 0 0 6px !important;
+        gap: 6px !important;
+        overflow: visible !important;
+      }
+      .vehicle-class-banner .vcb-dir {
+        font-size: 9px !important;
+        padding: 1px 6px !important;
+        background: #333 !important;
+        color: #fff !important;
+      }
+      .vehicle-class-banner .vcb-line {
+        font-size: 12px !important;
+        letter-spacing: 0 !important;
+        color: #000 !important;
       }
       .vehicle-name {
         font-size: 15px !important;
@@ -1972,6 +1998,61 @@
       return s.replace(/\b(\d{1,2}):(\d{2})\b/g, (m) => to12hSingle(m, isSaturday));
     }
 
+    // 수업시간 한 줄 문구
+    //  등원: "초등수업 (4:00~6:15)" · "토요일수업 (오전 10:00~오후 2:30)"
+    //  하원: "초등 (6:25 정각출발)" · "토요일 (중등 오후 2:40 정각출발)"
+    function slotClassLine(slot, mode) {
+      const label = String((slot && slot.label) || '').trim();
+      const timeRaw = String((slot && slot.timeRange) || (slot && slot.startTime) || '').trim();
+      const isSat = label.indexOf('토요일') !== -1;
+      const shown = format12h(timeRaw, isSat);
+      if (mode === 'boarding') {
+        if (!shown) return label || '수업시간';
+        return `${label || '수업'} (${shown})`;
+      }
+      if (!shown) return label || '수업시간';
+      if (isSat) return `토요일 (${shown})`;
+      const grade = shown.match(/^(초등|중등)\s*(.*)$/);
+      if (grade && grade[2]) return `${grade[1]} (${grade[2]})`;
+      return label ? `${label} (${shown})` : shown;
+    }
+
+    // 한 줄 문구가 칸 폭에 꽉 차도록 글씨 크기를 맞춘다.
+    // 줄바꿈·말줄임 없이, 넘치면 줄이고 남으면 키운다(min~max 안에서).
+    function fitOneLine(el, maxPx, minPx) {
+      if (!el) return;
+      try {
+        const max = maxPx || 24;
+        const min = minPx || 10;
+        el.style.whiteSpace = 'nowrap';
+        if (!el.clientWidth) return;      // 화면에 그려지기 전에는 잰 값이 없으므로 그대로 둔다
+        const ref = 40;                   // 재는 기준 글씨 크기
+        el.style.fontSize = ref + 'px';
+        const measured = el.scrollWidth;
+        if (!measured) { el.style.fontSize = ''; return; }
+        let size = Math.floor((el.clientWidth / measured) * ref * 10) / 10;
+        if (size > max) size = max;
+        if (size < min) size = min;
+        el.style.fontSize = size + 'px';
+        let guard = 0;
+        while (el.scrollWidth > el.clientWidth && size > min && guard < 24) {
+          size = Math.round((size - 0.2) * 10) / 10;
+          el.style.fontSize = size + 'px';
+          guard++;
+        }
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
+    // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
+    function fitClassLines() {
+      try {
+        const vw = (typeof window !== 'undefined' && window.innerWidth) || 0;
+        const maxPx = vw >= 560 ? 30 : 26;
+        const lines = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .slot-pop-line, #v-modal-body .vcb-line'));
+        lines.forEach(function (el) { fitOneLine(el, maxPx, 11); });
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
     async function init() {
       try {
         const res = await fetch('./data.json');
@@ -2192,17 +2273,10 @@
       const slots = dirObj.timeSlots || [];
       const slot = slots[idx];
       if (!slot) return;
-      const isSat = (slot.label || '').includes('토요일');
-      const timeText = format12h(slot.timeRange || slot.startTime || '', isSat);
       const vehicles = slot.vehicles || [];
 
-      // 팝업 위쪽 배너: 등원/하원 · 수업 구분 · 큰 시간
-      const gradeMatch = String(slot.timeRange || '').match(/^(초등|중등|토요일)/);
-      const grade = gradeMatch ? gradeMatch[1] : '';
-      const timeCore = String(timeText).replace(/^(초등|중등|토요일)\s*/, '').trim();
-      const hasOnTime = /정각\s*출발$/.test(timeCore);
-      const timeMain = hasOnTime ? timeCore.replace(/\s*정각\s*출발$/, '').trim() : timeCore;
-      const timeSuffix = hasOnTime ? '정각출발' : '';
+      // 팝업 위쪽 배너: 등원/하원 + 수업시간 한 줄(예: 초등수업 (4:00~6:15))
+      const classLine = slotClassLine(slot, currentMode);
 
       document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 차량(호차) 선택`;
       const pills = vehicles.map((v, i) => `
@@ -2218,15 +2292,14 @@
       document.getElementById('v-modal-body').innerHTML = `
         <div class="slot-pop-banner${dirKey === '하원' ? ' dir-alighting' : ''}">
           <span class="slot-pop-dir">${esc(dirKey)}</span>
-          <span class="slot-pop-name">${esc(slot.label)}</span>
-          ${grade && !(slot.label || '').includes(grade) ? `<span class="slot-pop-grade">${esc(grade)}</span>` : ''}
-          <strong class="slot-pop-time">${esc(timeMain)}${timeSuffix ? `<small>${esc(timeSuffix)}</small>` : ''}</strong>
+          <strong class="slot-pop-line">${esc(classLine)}</strong>
         </div>
         <p class="section-label" style="margin-top:0;">총 ${vehicles.length}대 운행 · 차량을 누르면 노선표가 열립니다</p>
         <div class="pill-row" style="flex-direction:column;margin-bottom:0;">${pills || '<div class="empty-msg">운행 차량이 없습니다.</div>'}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
+      fitClassLines();
     }
 
     function selectVehicle(idx) {
@@ -2251,6 +2324,7 @@
       document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
+      fitClassLines();
     }
 
     let selectedHolidayMonth = 0;
@@ -2820,9 +2894,13 @@
 
       return `
         <div class="vehicle-detail">
+          <div class="vehicle-class-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
+            <span class="vcb-dir">${esc(mode === 'boarding' ? '등원' : '하원')}</span>
+            <strong class="vcb-line">${esc(slotClassLine(slot, mode))}</strong>
+          </div>
           <div class="vehicle-head">
             <div>
-              <h2 class="vehicle-name">${esc(v.name)} <span style="font-size:13px;font-weight:700;color:var(--text-muted);">(${esc(mode === 'boarding' ? '등원' : '하원')} · ${esc(slot ? slot.label : '')})</span></h2>
+              <h2 class="vehicle-name">${esc(v.name)}</h2>
               <div class="vehicle-route">${esc(v.route || '')} ${timeSummary ? `· <strong style="color:var(--red);font-weight:900;">${esc(timeSummary)}</strong>` : ''}</div>
             </div>
             <div class="print-only-qr">
@@ -3026,11 +3104,12 @@
     recordVisit();
     init();
 
-    // 화면 폭이 바뀌면(회전·창 크기 변경) 강사 한 줄 칸 글씨 크기를 다시 맞춘다.
+    // 화면 폭이 바뀌면(회전·창 크기 변경) 강사 한 줄 칸·수업시간 한 줄 글씨 크기를 다시 맞춘다.
     if (typeof window.addEventListener === 'function') {
       window.addEventListener('resize', () => {
         const modal = document.getElementById('v-modal');
         if (modal && modal.classList.contains('open') && campusModalId) fitInstRows();
+        if (modal && modal.classList.contains('open')) fitClassLines();
       });
     }
   </script>
