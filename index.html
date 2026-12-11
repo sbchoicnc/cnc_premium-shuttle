@@ -1230,17 +1230,18 @@
         align-items: center;
         justify-content: space-between;
         border-bottom: 2px solid #222;
-        padding-bottom: 4px;
-        margin-bottom: 8px;
+        padding-bottom: 5px;
+        margin-bottom: 9px;
       }
+      body.printing-campus .campus-print-header strong { font-size: 18px !important; }
       body.printing-campus .svg-map-wrap {
         border: 1px solid #777 !important;
         border-radius: 8px !important;
         margin-bottom: 6px !important;
-        max-height: 98mm !important;
+        max-height: 134mm !important;
       }
       body.printing-campus .svg-map-wrap svg {
-        max-height: 96mm !important;
+        max-height: 132mm !important;
         width: 100% !important;
       }
       body.printing-campus .campus-print-bar {
@@ -1250,58 +1251,101 @@
         display: none !important;
       }
       body.printing-campus .map-legend {
-        margin: 4px 0 6px !important;
-        font-size: 10px !important;
+        margin: 5px 0 7px !important;
+        font-size: 11px !important;
+        gap: 14px !important;
       }
       body.printing-campus .campus-teachers {
         display: none !important;
       }
       body.printing-campus .campus-grid {
         display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-columns: repeat(2, 1fr) !important;
         gap: 6px !important;
-        margin-top: 4px !important;
+        margin-top: 6px !important;
       }
       body.printing-campus .campus-card {
-        padding: 6px 7px !important;
+        padding: 9px 12px !important;
         border: 1px solid #999 !important;
         border-radius: 6px !important;
         background: #fff !important;
       }
       body.printing-campus .campus-card h3 {
-        font-size: 12px !important;
-        margin-bottom: 2px !important;
+        font-size: 15.5px !important;
+        margin-bottom: 4px !important;
       }
       body.printing-campus .campus-floors {
-        font-size: 10px !important;
-        margin-bottom: 2px !important;
+        font-size: 12.5px !important;
+        margin-bottom: 4px !important;
       }
       body.printing-campus .campus-addr {
-        font-size: 9px !important;
+        font-size: 11px !important;
         margin-bottom: 0 !important;
       }
       body.printing-campus .campus-card .act-btn {
         display: none !important;
       }
-      body.printing-campus .map-zone-attach:empty {
+      /* 화면에서 구역을 눌러 열린 1개 구역 상자는 인쇄에서 감춘다(아래 1·2구역 블록이 늘 둘 다 인쇄됨) */
+      body.printing-campus .map-zone-attach {
         display: none !important;
       }
-      body.printing-campus .map-zone-attach {
-        display: block !important;
-        margin: 6px 0 !important;
-        padding: 6px 8px !important;
+      /* 인쇄 전용: 1구역·2구역 차량 목록을 항상 두 칸으로 함께 인쇄 */
+      body.printing-campus .campus-print-zones {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 7px !important;
+        margin: 7px 0 0 !important;
+      }
+      body.printing-campus .campus-print-zones .pz {
         border: 1.5px solid #222 !important;
         border-radius: 6px !important;
-        font-size: 10px !important;
+        padding: 7px 10px 8px !important;
+        break-inside: avoid !important;
+      }
+      body.printing-campus .campus-print-zones .pz.z1 {
+        border-color: var(--teal) !important;
+        background: var(--teal-soft) !important;
+      }
+      body.printing-campus .campus-print-zones .pz.z2 {
+        border-color: var(--orange) !important;
+        background: var(--orange-soft) !important;
+      }
+      body.printing-campus .campus-print-zones .pz-title {
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        margin-bottom: 3px !important;
+      }
+      body.printing-campus .campus-print-zones .pz.z1 .pz-title { color: #0f766e !important; }
+      body.printing-campus .campus-print-zones .pz.z2 .pz-title { color: #b45309 !important; }
+      body.printing-campus .campus-print-zones .pz-desc {
+        font-size: 11px !important;
+        color: #333 !important;
+        margin-bottom: 5px !important;
+      }
+      body.printing-campus .campus-print-zones .pz-pills {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 3px !important;
+      }
+      body.printing-campus .campus-print-zones .pz-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        padding: 3px 8px !important;
+        border-radius: 5px !important;
+        background: #fff !important;
+        border: 1px solid #888 !important;
+        color: #111 !important;
+        line-height: 1.25 !important;
       }
       body.printing-campus .campus-print-footer {
         display: flex !important;
         align-items: center;
         justify-content: space-between;
-        margin-top: 6px;
-        padding-top: 4px;
+        margin-top: 8px;
+        padding-top: 6px;
         border-top: 1px solid #ccc;
-        font-size: 9.5px;
+        font-size: 10px;
         color: #333;
       }
       .v-modal-dialog {
@@ -1931,6 +1975,9 @@
     .map-node { cursor: pointer; transition: opacity 0.15s ease; }
     .map-node:hover { opacity: 0.92; }
 
+    /* 배경 글씨는 구역 상자 위에 걸쳐도 읽히도록 배경색 테두리를 두른다 */
+    .map-label { paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round; }
+
     .map-legend {
       display: flex;
       flex-wrap: wrap;
@@ -1942,6 +1989,9 @@
 
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* 인쇄 전용 1·2구역 블록: 화면에서는 보이지 않는다 */
+    .campus-print-zones { display: none; }
 
     .map-zone-attach {
       display: none;
@@ -2822,7 +2872,21 @@
       `;
     }
 
+    // 인쇄물에 늘 함께 들어가는 1구역·2구역 차량 목록 (CAMPUS_ZONES 기준)
+    function campusPrintZonesHtml() {
+      return Object.keys(CAMPUS_ZONES).map(k => {
+        const z = CAMPUS_ZONES[k];
+        return `
+          <div class="pz ${k}">
+            <div class="pz-title">🚌 ${esc(z.title)}</div>
+            <div class="pz-desc">${esc(z.desc)}</div>
+            <div class="pz-pills">${z.list.map(x => `<span class="pz-pill">${esc(x)}</span>`).join('')}</div>
+          </div>`;
+      }).join('');
+    }
+
     function renderCampusTab() {
+      const printZonesHtml = campusPrintZonesHtml();
       const cards = CAMPUS_BUILDINGS.map(b => `
         <div class="campus-card${b.id === selectedCampusId ? ' active' : ''}" id="c-card-${b.id}" onclick="selectCampusBuilding('${b.id}')" style="cursor:pointer;">
           <h3>${esc(b.name)}</h3>
@@ -2875,14 +2939,17 @@
 
             <text x="84" y="168" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">스타벅스 · 공영주차장</text>
             <text x="84" y="205" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">국민건강보험공단 양천지사</text>
-            <text x="242" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행 · 프랭크버거</text>
-            <text x="242" y="218" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">현대파크빌 아파트</text>
-            <text x="424" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스 익스프레스</text>
-            <text x="424" y="200" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">IBK기업은행 · 부영그린2차</text>
-            <text x="424" y="238" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">목동5단지 B상가</text>
-            <text x="594" y="166" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목5동 주민센터</text>
-            <text x="594" y="204" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">부영그린타운 3차</text>
-            <text x="594" y="236" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">신한은행 · 스타벅스</text>
+            <text class="map-label" x="232" y="168" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행</text>
+            <text class="map-label" x="232" y="184" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">프랭크버거</text>
+            <text class="map-label" x="232" y="222" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">현대파크빌 아파트</text>
+            <text class="map-label" x="421" y="160" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스</text>
+            <text class="map-label" x="421" y="176" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">익스프레스</text>
+            <text class="map-label" x="421" y="204" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">IBK기업은행</text>
+            <text class="map-label" x="421" y="219" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">부영그린2차</text>
+            <text class="map-label" x="421" y="243" font-size="9" fill="var(--text-muted)" text-anchor="middle">목동5단지 B상가</text>
+            <text class="map-label" x="616" y="166" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목5동 주민센터</text>
+            <text class="map-label" x="616" y="204" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">부영그린타운 3차</text>
+            <text class="map-label" x="616" y="236" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">신한은행·스타벅스</text>
             <text x="334" y="346" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
 
             <g class="map-node" id="c-svg-zone1" onclick="selectCampusZone('z1')">
@@ -2948,6 +3015,8 @@
           <span class="legend-item"><span class="dot" style="background:var(--teal)"></span> 등하원 1구역</span>
           <span class="legend-item"><span class="dot" style="background:var(--orange)"></span> 등하원 2구역</span>
         </div>
+
+        <div class="campus-print-zones">${printZonesHtml}</div>
 
         <div class="map-zone-attach" id="campus-zone-attach"></div>
 
