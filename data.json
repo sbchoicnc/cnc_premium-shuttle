@@ -2422,14 +2422,14 @@
                 "phone": "",
                 "phoneDigits": ""
               },
-              "firstTime": "",
-              "lastTime": "",
+              "firstTime": "14:40",
+              "lastTime": "14:40",
               "stopCount": 1,
               "stops": [
                 {
                   "order": 1,
                   "stopName": "학원출발(부영2차,수협,나폴레옹제과점 앞)",
-                  "time": ""
+                  "time": "14:40"
                 }
               ],
               "updatedAt": "2026-05-18T12:51:53.000Z"
