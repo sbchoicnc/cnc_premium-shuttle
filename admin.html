@@ -130,6 +130,49 @@
       gap: 7px;
     }
 
+    .sec-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .sec-header-flex .sec-label {
+      margin-bottom: 0;
+    }
+
+    .veh-status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .veh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .veh-pill.boarding {
+      background: #eff6ff;
+      border: 1.5px solid #3b82f6;
+      color: #1d4ed8;
+    }
+
+    .veh-pill.alighting {
+      background: #e0f2fe;
+      border: 1.5px solid #0284c7;
+      color: #0369a1;
+    }
+
     .step-badge {
       display: inline-flex;
       align-items: center;
@@ -486,7 +529,13 @@
 
   <main class="wrap">
     <section class="card">
-      <p class="sec-label"><span class="step-badge">1</span> 학생 · 하원 차량 정보 입력 (선택 사항 · 입력 시 자동 반영)</p>
+      <div class="sec-header-flex">
+        <p class="sec-label"><span class="step-badge">1</span> 학생 · 차량 정보 입력 (선택)</p>
+        <div class="veh-status-pills">
+          <span class="veh-pill boarding" id="badge-boarding-veh">🚌 등원차량: -</span>
+          <span class="veh-pill alighting" id="badge-alighting-veh">🏠 하원차량: -</span>
+        </div>
+      </div>
       <div class="input-grid">
         <div class="field">
           <label for="stu-name">학생 이름</label>
@@ -914,6 +963,11 @@
       const driverInfo = dPhone ? `${dName} ${dPhone}` : dName;
       const alVehInput = (document.getElementById('alighting-veh') ? document.getElementById('alighting-veh').value : '').trim();
       const alVehText = mode === 'alighting' ? activeVehName : (alVehInput || '(하원차량 입력)');
+
+      const bBadge = document.getElementById('badge-boarding-veh');
+      const aBadge = document.getElementById('badge-alighting-veh');
+      if (bBadge) bBadge.textContent = `🚌 등원차량: ${mode === 'boarding' ? activeVehName : '등원 선택'}`;
+      if (aBadge) aBadge.textContent = `🏠 하원차량: ${alVehInput || (mode === 'alighting' ? activeVehName : '미선택')}`;
 
       let full = '';
       if (tplType === 'normal') {
