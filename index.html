@@ -2009,10 +2009,14 @@
         ? `<a class="act-btn call" href="tel:${dDigits}">📞 전화</a><a class="act-btn" href="sms:${dDigits}?body=${smsBody}">💬 문자</a>`
         : `<span style="font-size:12px;color:var(--text-muted);font-weight:700;">배정 예정</span>`;
 
+      const safetyRoleLabel = (/기사|부팀장|팀장|대표/.test(safety.name || '') && !/Tr\.?/i.test(safety.name || ''))
+        ? '담당 기사님'
+        : '차량안전선생님';
+
       const safetyCard = (safety.name || sDigits) ? `
         <div class="crew-card">
           <div>
-            <div class="crew-role">차량안전선생님</div>
+            <div class="crew-role">${safetyRoleLabel}</div>
             <div class="crew-name">${esc(safety.name || '담당 선생님')}</div>
             ${safety.phone ? `<div class="print-only-phone">${esc(safety.phone)}</div>` : ''}
           </div>
