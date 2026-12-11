@@ -1179,12 +1179,12 @@
     .campus-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
-      background: var(--surface-2);
+      padding: 12px 13px;
+      background: var(--surface);
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -1195,12 +1195,13 @@
       font-weight: 800;
       line-height: 1.3;
       letter-spacing: -0.3px;
+      color: var(--text);
     }
 
     .campus-floors {
       font-size: clamp(10.5px, 3vw, 12.5px);
       font-weight: 700;
-      color: var(--red);
+      color: var(--text-muted);
       line-height: 1.35;
     }
 
@@ -1212,17 +1213,19 @@
 
     .campus-teachers {
       font-size: clamp(10.5px, 3vw, 12px);
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 1px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .campus-card .act-btn {
-      margin-top: 7px;
+      margin-top: 8px;
       width: 100%;
       font-size: clamp(10.5px, 3vw, 12px);
-      font-weight: 800;
+      font-weight: 700;
       padding: 6px 8px;
+      color: var(--text-muted);
+      background: transparent;
     }
 
     .campus-hint {
@@ -1240,11 +1243,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px 12px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-2);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       min-width: 0;
     }
 
@@ -1258,13 +1261,14 @@
       font-weight: 900;
       letter-spacing: -0.5px;
       line-height: 1.2;
+      color: var(--text);
     }
 
     .ci-floors {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: clamp(13px, 3.6vw, 14.5px);
-      font-weight: 800;
-      color: var(--red);
+      font-weight: 700;
+      color: var(--text-muted);
       line-height: 1.35;
     }
 
@@ -1285,17 +1289,14 @@
 
     .ci-total {
       display: inline-block;
-      font-size: clamp(12.5px, 3.4vw, 14px);
-      font-weight: 900;
-      color: #fff;
-      background: var(--red);
-      border-radius: 999px;
-      padding: 4px 12px;
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
+      font-weight: 800;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
     .inst-group {
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .inst-group:first-of-type {
@@ -1304,30 +1305,22 @@
 
     .inst-group-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 7px;
       font-size: clamp(14px, 3.9vw, 16px);
-      font-weight: 900;
+      font-weight: 800;
       color: var(--text);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
       word-break: keep-all;
     }
 
-    .inst-group-head .inst-group-bar {
-      width: 4px;
-      height: 15px;
-      border-radius: 2px;
-      background: var(--red);
-      flex: none;
-    }
-
     .inst-group-head .inst-group-count {
       margin-left: auto;
-      font-size: clamp(12.5px, 3.4vw, 14px);
-      font-weight: 800;
-      color: var(--red);
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
+      font-weight: 700;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
@@ -1341,11 +1334,11 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 2px;
-      padding: 8px 10px;
+      gap: 3px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--surface-2);
+      background: var(--surface);
       line-height: 1.3;
       min-width: 0;
       word-break: keep-all;
@@ -1545,19 +1538,17 @@
     }
 
     .campus-card.active {
-      border: 2px solid var(--red);
-      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      background: var(--surface);
     }
 
     .active-badge {
       display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--red);
-      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--red);
       margin-left: 6px;
+      letter-spacing: -0.2px;
       vertical-align: middle;
     }
   </style>
@@ -2245,7 +2236,6 @@
       const groupsHtml = info.groups.map(g => `
         <div class="inst-group">
           <div class="inst-group-head">
-            <span class="inst-group-bar"></span>
             <span>${esc(g.label)}</span>
             <span class="inst-group-count">(${g.teachers.length}명)</span>
           </div>
