@@ -1178,6 +1178,18 @@
       font-weight: 500;
     }
 
+    .month-btn.active {
+      border-color: #c81e2b;
+      background: #fff1f2;
+      color: #c81e2b;
+      box-shadow: 0 2px 8px rgba(200, 30, 43, 0.16);
+    }
+
+    .month-btn.active .m-name,
+    .month-btn.active .m-count {
+      color: #c81e2b !important;
+    }
+
     .empty-msg {
       text-align: center;
       padding: 24px 12px;
@@ -1691,8 +1703,14 @@
       document.body.style.overflow = 'hidden';
     }
 
+    let selectedHolidayMonth = 0;
+
     function openHolidayMonthModal(monthNum) {
       if (!DATA) return;
+      selectedHolidayMonth = monthNum;
+      document.querySelectorAll('.month-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.month) === monthNum);
+      });
       const mm = String(monthNum).padStart(2, '0');
       const items = (DATA.holidays || []).filter(h => String(h.date || '').slice(5, 7) === mm);
       const rows = items.map(h => `
@@ -1785,7 +1803,7 @@
           const mm = String(m).padStart(2, '0');
           const count = holidays.filter(h => String(h.date || '').slice(5, 7) === mm).length;
           btns += `
-            <button type="button" class="month-btn${count > 0 ? ' has-holiday' : ''}" onclick="openHolidayMonthModal(${m})">
+            <button type="button" class="month-btn${count > 0 ? ' has-holiday' : ''}${selectedHolidayMonth === m ? ' active' : ''}" data-month="${m}" onclick="openHolidayMonthModal(${m})">
               <span class="m-name">${m}월</span>
               <span class="m-count">${count > 0 ? `휴무 ${count}건` : '휴무 없음'}</span>
             </button>
