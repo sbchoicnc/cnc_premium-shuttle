@@ -9,14 +9,18 @@
 </style>
 </head>
 <body>
-<iframe id="f1" src="index.html" width="375" height="812"></iframe>
-<iframe id="f2" src="index.html" width="360" height="812"></iframe>
-<iframe id="f3" src="index.html" width="900" height="820"></iframe>
+<iframe id="f1" width="375" height="812"></iframe>
+<iframe id="f2" width="360" height="812"></iframe>
+<iframe id="f3" width="900" height="820"></iframe>
 <script>
   var params = new URLSearchParams(location.search);
   var mode = params.get('mode') || 'boarding';
   var idx = parseInt(params.get('slot') || '1', 10);
   var view = params.get('view') || 'slot';
+  var cb = params.get('cb') || String(Date.now());
+  ['f1', 'f2', 'f3'].forEach(function (id) {
+    document.getElementById(id).src = 'index.html?cb=' + cb;
+  });
   function drive(f) {
     var w = f.contentWindow;
     var tries = 0;
