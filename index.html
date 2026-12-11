@@ -1067,16 +1067,26 @@
       .print-only-qr {
         display: flex !important;
       }
+      body:not(.printing-campus) .notices-wrap,
+      body.printing-campus .notices-wrap,
+      body.printing-campus .print-only-map {
+        display: none !important;
+      }
+      body:not(.printing-campus) .print-only-map {
+        display: block !important;
+        margin-top: 8px !important;
+      }
+      .print-only-map img {
+        width: 100% !important;
+        max-height: 88mm !important;
+        object-fit: contain !important;
+        border: 1px solid #bbb !important;
+        border-radius: 6px !important;
+        display: block !important;
+      }
       .container {
         padding: 0 !important;
         gap: 6px !important;
-      }
-      .notices-wrap {
-        display: block !important;
-        margin-bottom: 6px !important;
-      }
-      .notice-card:not(:first-child) {
-        display: none !important;
       }
       .notice-card {
         box-shadow: none !important;
@@ -1448,6 +1458,10 @@
     <section class="holiday-alert-banner" id="holiday-alert-banner"></section>
 
     <section class="notices-wrap" id="notices-wrap"></section>
+
+    <div class="print-only-map" style="display:none;">
+      <img src="campus-map.jpg" alt="씨앤씨프리미엄관 캠퍼스 및 등하원 위치 지도" />
+    </div>
 
     <div class="fav-shuttle-card no-print" id="fav-shuttle-card"></div>
 
