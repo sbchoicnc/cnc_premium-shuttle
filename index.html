@@ -2524,6 +2524,15 @@
 
     let selectedHolidayMonth = 0;
 
+    // 제목의 연도는 휴무일 데이터에 들어 있는 날짜에서 뽑는다. (예: 2026년 / 2026·2027년)
+    function holidayYearLabelOf(list) {
+      const years = [...new Set((list || [])
+        .map(h => String((h && h.date) || '').slice(0, 4))
+        .filter(y => /^[0-9]{4}$/.test(y)))]
+        .sort();
+      return years.length ? years.join('·') + '년' : new Date().getFullYear() + '년';
+    }
+
     function openHolidayMonthModal(monthNum) {
       if (!DATA) return;
       selectedHolidayMonth = monthNum;
@@ -2532,13 +2541,15 @@
       });
       const mm = String(monthNum).padStart(2, '0');
       const items = (DATA.holidays || []).filter(h => String(h.date || '').slice(5, 7) === mm);
+      // 그 달에 등록된 휴무일의 연도를 쓰고, 없으면 전체 휴무일 기준 연도를 쓴다.
+      const modalYearLabel = holidayYearLabelOf(items.length ? items : (DATA.holidays || []));
       const rows = items.map(h => `
         <div class="holiday-item">
           <strong>${esc(h.date)}</strong>
           <span>${esc(h.name)}</span>
         </div>
       `).join('');
-      document.getElementById('v-modal-title').textContent = `📅 ${monthNum}월 휴무 · 방학 일정`;
+      document.getElementById('v-modal-title').textContent = `📅 ${modalYearLabel} ${monthNum}월 휴무 · 방학 일정`;
       document.getElementById('v-modal-body').innerHTML = `
         <div class="holiday-list">${rows || `<div class="empty-msg">${monthNum}월에는 등록된 휴무일이 없습니다.</div>`}</div>
       `;
@@ -2625,6 +2636,7 @@
 
       if (currentMode === 'holidays') {
         const holidays = DATA.holidays || [];
+        const holidayYearLabel = holidayYearLabelOf(holidays);
         let btns = '';
         for (let m = 1; m <= 12; m++) {
           const mm = String(m).padStart(2, '0');
@@ -2637,7 +2649,7 @@
           `;
         }
         panel.innerHTML = `
-          <p class="section-label">📅 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
+          <p class="section-label">📅 ${holidayYearLabel} 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
           <div class="month-grid">${btns}</div>
         `;
       }
