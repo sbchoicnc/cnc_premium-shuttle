@@ -519,6 +519,13 @@
           <select id="sub-veh-select" onchange="onSubVehChange()"></select>
         </div>
       </div>
+      <div id="linked-alighting-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+          <p class="sec-label" id="linked-alighting-title" style="margin:0;">↳ 연결 하원 차량 선택</p>
+          <span style="font-size:11px;color:var(--text-muted);font-weight:700;">누르면 문자 하원란에 자동 반영</span>
+        </div>
+        <div class="veh-row" id="linked-alighting-row"></div>
+      </div>
     </section>
 
     <section class="card">
@@ -730,7 +737,91 @@
       `).join('');
 
       renderSubVehCombo(vehs[vehIdx]);
+      renderLinkedAlighting(slot, vehs[vehIdx]);
       renderStops();
+      buildSmsText();
+    }
+
+    const BOARDING_TO_ALIGHTING_START = {
+      '10:00': '14:40',
+      '16:00': '18:25',
+      '17:30': '19:55',
+      '18:15': '20:40',
+      '19:45': '22:10'
+    };
+
+    function renderLinkedAlighting(boardingSlot, boardingVeh) {
+      const wrap = document.getElementById('linked-alighting-wrap');
+      const row = document.getElementById('linked-alighting-row');
+      const titleEl = document.getElementById('linked-alighting-title');
+      if (!wrap || !row || !DATA) return;
+
+      if (mode !== 'boarding' || !boardingSlot) {
+        wrap.style.display = 'none';
+        return;
+      }
+
+      const bStart = (boardingSlot.startTime || (boardingSlot.timeRange || '').split('~')[0] || '').trim();
+      const targetAlStart = BOARDING_TO_ALIGHTING_START[bStart];
+      const alDir = DATA.directions.find(d => d.key === '하원' || d.label === '하원') || DATA.directions[1];
+      const alSlot = (alDir && alDir.timeSlots || []).find(s =>
+        (s.startTime || '').trim() === targetAlStart || (s.timeRange || '').includes(targetAlStart)
+      );
+
+      if (!alSlot || !(alSlot.vehicles || []).length) {
+        wrap.style.display = 'none';
+        return;
+      }
+
+      const alInput = document.getElementById('alighting-veh');
+      const currentVal = alInput ? alInput.value.trim() : '';
+
+      // Auto-suggest matching vehicle when user hasn't manually typed one or just switched boarding vehicle
+      const alVehs = alSlot.vehicles || [];
+      const bVehName = boardingVeh ? boardingVeh.name : '';
+      const exactMatch = alVehs.find(v => v.name === bVehName);
+      if (alInput && (!currentVal || alInput.dataset.autoFilled === '1')) {
+        if (exactMatch) {
+          alInput.value = exactMatch.name;
+          alInput.dataset.autoFilled = '1';
+        }
+      }
+
+      const activeAlVal = alInput ? alInput.value.trim() : '';
+      titleEl.textContent = `↳ 연결 하원 차량 선택 (${alSlot.label} · ${format12h(alSlot.startTime || targetAlStart, bStart === '10:00')})`;
+
+      // Expand shared vehicles like R호,(수)D호 or D/R호 into selectable options too
+      const chips = [];
+      alVehs.forEach(v => {
+        const opts = getCrewOptions(v);
+        if (opts.length > 1) {
+          opts.forEach(o => {
+            chips.push({ name: o.vehName, route: v.route || o.driverName });
+          });
+        } else {
+          chips.push({ name: v.name, route: v.route || '' });
+        }
+      });
+
+      row.innerHTML = chips.map(c => `
+        <button type="button" class="veh-btn${activeAlVal === c.name ? ' active' : ''}" onclick="pickLinkedAlighting('${esc(c.name)}')">
+          <strong>${esc(c.name)}</strong>
+          <span>${esc(c.route)}</span>
+        </button>
+      `).join('');
+      wrap.style.display = 'block';
+    }
+
+    function pickLinkedAlighting(name) {
+      const alInput = document.getElementById('alighting-veh');
+      if (alInput) {
+        alInput.value = name;
+        alInput.dataset.autoFilled = '0';
+      }
+      const dir = getDir();
+      const slot = (dir.timeSlots || [])[slotIdx];
+      const veh = slot ? (slot.vehicles || [])[vehIdx] : null;
+      renderLinkedAlighting(slot, veh);
       buildSmsText();
     }
 
