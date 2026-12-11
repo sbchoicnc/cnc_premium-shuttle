@@ -661,7 +661,7 @@
           return `${to12hSingle(parts[0], false)}~${to12hSingle(parts[1], false)}`;
         }
       }
-      return to12hSingle(s, isSat);
+      return s.replace(/\b(\d{1,2}):(\d{2})\b/g, (m) => to12hSingle(m, isSat));
     }
 
     async function init() {

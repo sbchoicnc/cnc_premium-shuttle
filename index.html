@@ -2310,11 +2310,11 @@
       const dateFormatted = `${parseInt(dateParts[1], 10)}월 ${parseInt(dateParts[2], 10)}일`;
       let msg = '';
       if (target.diffDays === 0) {
-        msg = `🚨 [오늘 셔틀 운행 없음] 오늘은 <strong>${esc(target.name)}</strong>으로 셔틀버스가 운행되지 않습니다.`;
+        msg = `🚨 [오늘 셔틀 운행 없음] 오늘은 <strong>${esc(target.name)}</strong>입니다. 셔틀버스가 운행되지 않습니다.`;
       } else if (target.diffDays === 1) {
-        msg = `📢 [휴무 안내] 내일(${dateFormatted})은 <strong>${esc(target.name)}</strong>으로 셔틀 운행이 없습니다. (D-1)`;
+        msg = `📢 [휴무 안내] 내일(${dateFormatted})은 <strong>${esc(target.name)}</strong>입니다. 셔틀 운행이 없습니다. (D-1)`;
       } else {
-        msg = `📢 [휴무 안내] ${dateFormatted}은 <strong>${esc(target.name)}</strong>으로 셔틀 운행이 없습니다. (D-${target.diffDays})`;
+        msg = `📢 [휴무 안내] ${dateFormatted}은 <strong>${esc(target.name)}</strong>입니다. 셔틀 운행이 없습니다. (D-${target.diffDays})`;
       }
 
       banner.style.display = 'flex';
