@@ -761,8 +761,10 @@
 
     .slot-btn.slot-sat-center {
       grid-column: 1 / -1;
-      justify-self: center;
-      width: min(72%, 260px);
+      justify-self: stretch;
+      width: 100%;
+      max-width: none;
+      box-sizing: border-box;
     }
 
     .slot-btn {
