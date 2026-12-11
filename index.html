@@ -1042,9 +1042,6 @@
       body.printing-campus .campus-card .act-btn {
         display: none !important;
       }
-      body.printing-campus .active-badge {
-        display: none !important;
-      }
       body.printing-campus .map-zone-attach:empty {
         display: none !important;
       }
@@ -1226,6 +1223,18 @@
       padding: 6px 8px;
       color: var(--text-muted);
       background: transparent;
+    }
+
+    .campus-card .act-btn.call,
+    .ci-modal-side .act-btn.call {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .campus-card.active .act-btn.call {
+      color: var(--red);
+      border-color: rgba(200, 30, 43, 0.28);
     }
 
     .campus-hint {
@@ -1540,16 +1549,6 @@
     .campus-card.active {
       border: 1.5px solid var(--red);
       background: var(--surface);
-    }
-
-    .active-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--red);
-      margin-left: 6px;
-      letter-spacing: -0.2px;
-      vertical-align: middle;
     }
   </style>
 </head>
@@ -2263,7 +2262,7 @@
     function renderCampusTab() {
       const cards = CAMPUS_BUILDINGS.map(b => `
         <div class="campus-card${b.id === selectedCampusId ? ' active' : ''}" id="c-card-${b.id}" onclick="selectCampusBuilding('${b.id}')" style="cursor:pointer;">
-          <h3>${esc(b.name)}<span class="active-badge" style="display:${b.id === selectedCampusId ? 'inline-block' : 'none'}">선택됨</span></h3>
+          <h3>${esc(b.name)}</h3>
           <div class="campus-floors">${esc(b.floors)}</div>
           <div class="campus-addr">${esc(b.addr)}</div>
           <div class="campus-teachers">👩‍🏫 강사 ${campusTeacherCount(b.id)}명</div>
