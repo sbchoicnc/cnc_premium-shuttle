@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>미리보기 (375/360/900)</title>
+<style>
+  body { margin: 0; background: #fff; font-family: sans-serif; display: flex; gap: 12px; padding: 10px; align-items: flex-start; }
+  iframe { border: 1px solid #ddd; background: #fff; }
+</style>
+</head>
+<body>
+<iframe id="f1" src="index.html" width="375" height="812"></iframe>
+<iframe id="f2" src="index.html" width="360" height="812"></iframe>
+<iframe id="f3" src="index.html" width="900" height="820"></iframe>
+<script>
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode') || 'boarding';
+  const idx = parseInt(params.get('slot') || '1', 10);
+  const view = params.get('view') || 'slot';
+  function drive(f) {
+    const w = f.contentWindow;
+    let tries = 0;
+    const go = () => {
+      tries++;
+      if (!w || !w.DATA) { if (tries < 50) setTimeout(go, 200); return; }
+      w.setMode(mode);
+      if (view === 'vehicle') {
+        w.selectedSlotIdx[mode] = idx;
+        w.selectedVehicleIdx[mode] = 0;
+        w.openVehicleModal();
+      } else {
+        w.openSlotModal(idx);
+      }
+    };
+    go();
+  }
+  ['f1', 'f2', 'f3'].forEach((id) => {
+    const f = document.getElementById(id);
+    f.addEventListener('load', () => drive(f));
+  });
+</script>
+</body>
+</html>
