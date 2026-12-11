@@ -13,30 +13,32 @@
 <iframe id="f2" src="index.html" width="360" height="812"></iframe>
 <iframe id="f3" src="index.html" width="900" height="820"></iframe>
 <script>
-  const params = new URLSearchParams(location.search);
-  const mode = params.get('mode') || 'boarding';
-  const idx = parseInt(params.get('slot') || '1', 10);
-  const view = params.get('view') || 'slot';
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('mode') || 'boarding';
+  var idx = parseInt(params.get('slot') || '1', 10);
+  var view = params.get('view') || 'slot';
   function drive(f) {
-    const w = f.contentWindow;
-    let tries = 0;
-    const go = () => {
+    var w = f.contentWindow;
+    var tries = 0;
+    var go = function () {
       tries++;
-      if (!w || !w.DATA) { if (tries < 50) setTimeout(go, 200); return; }
-      w.setMode(mode);
+      var ready = false;
+      try { ready = w.eval('typeof DATA !== "undefined" && !!DATA'); } catch (e) { ready = false; }
+      if (!ready) { if (tries < 60) setTimeout(go, 200); return; }
+      var code;
       if (view === 'vehicle') {
-        w.selectedSlotIdx[mode] = idx;
-        w.selectedVehicleIdx[mode] = 0;
-        w.openVehicleModal();
+        code = "setMode('" + mode + "'); selectedSlotIdx['" + mode + "']=" + idx +
+               "; selectedVehicleIdx['" + mode + "']=0; openVehicleModal();";
       } else {
-        w.openSlotModal(idx);
+        code = "setMode('" + mode + "'); openSlotModal(" + idx + ");";
       }
+      try { w.eval(code); } catch (e) { document.title = 'ERR ' + e; }
     };
     go();
   }
-  ['f1', 'f2', 'f3'].forEach((id) => {
-    const f = document.getElementById(id);
-    f.addEventListener('load', () => drive(f));
+  ['f1', 'f2', 'f3'].forEach(function (id) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () { drive(f); });
   });
 </script>
 </body>
