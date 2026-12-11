@@ -193,22 +193,6 @@
       gap: 8px;
     }
 
-    @media (min-width: 560px) {
-      .input-grid {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-    }
-
-    .field.full-span {
-      grid-column: 1 / -1;
-    }
-
-    @media (min-width: 560px) {
-      .field.full-span {
-        grid-column: auto;
-      }
-    }
-
     .field label {
       display: block;
       font-size: 11.5px;
@@ -545,9 +529,14 @@
           <label for="stu-phone">받는 번호 (선택)</label>
           <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
         </div>
-        <div class="field full-span">
-          <label for="alighting-veh">하원 차량 (직접 입력 또는 선택)</label>
-          <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호 (비우면 입력란 표시)" oninput="buildSmsText()" />
+        <div class="field">
+          <label for="boarding-veh">등원 차량 (직접 입력/선택)</label>
+          <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="this.dataset.manual='1'; buildSmsText()" />
+          <datalist id="boarding-veh-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="alighting-veh">하원 차량 (직접 입력/선택)</label>
+          <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="this.dataset.manual='1'; buildSmsText()" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
       </div>
@@ -661,11 +650,25 @@
 
     function populateAlightingVehicles() {
       if (!DATA || !DATA.directions) return;
+      const bDir = DATA.directions.find(d => d.key === '등원' || d.label === '등원') || DATA.directions[0];
+      const bNames = new Set();
+      (bDir ? bDir.timeSlots || [] : []).forEach(sl => {
+        (sl.vehicles || []).forEach(v => {
+          const opts = getCrewOptions(v);
+          if (opts.length > 1) opts.forEach(o => bNames.add(o.vehName));
+          else if (v.name) bNames.add(v.name);
+        });
+      });
+      const bdl = document.getElementById('boarding-veh-list');
+      if (bdl) bdl.innerHTML = Array.from(bNames).map(n => `<option value="${esc(n)}"></option>`).join('');
+
       const alDir = DATA.directions.find(d => d.key === '하원' || d.label === '하원') || DATA.directions[1];
       const names = new Set();
       (alDir ? alDir.timeSlots || [] : []).forEach(sl => {
         (sl.vehicles || []).forEach(v => {
-          if (v.name) names.add(v.name);
+          const opts = getCrewOptions(v);
+          if (opts.length > 1) opts.forEach(o => names.add(o.vehName));
+          else if (v.name) names.add(v.name);
         });
       });
       const dl = document.getElementById('alighting-veh-list');
@@ -699,6 +702,10 @@
       vehIdx = i;
       stopIdx = 0;
       subCrewIdx = 0;
+      const bInput = document.getElementById('boarding-veh');
+      if (bInput) bInput.dataset.manual = '0';
+      const aInput = document.getElementById('alighting-veh');
+      if (aInput) aInput.dataset.manual = '0';
       renderAll();
     }
 
@@ -725,6 +732,8 @@
     function onSubVehChange() {
       const sel = document.getElementById('sub-veh-select');
       subCrewIdx = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      const bInput = document.getElementById('boarding-veh');
+      if (bInput) bInput.dataset.manual = '0';
       buildSmsText();
     }
 
@@ -866,6 +875,7 @@
       if (alInput) {
         alInput.value = name;
         alInput.dataset.autoFilled = '0';
+        alInput.dataset.manual = '1';
       }
       const dir = getDir();
       const slot = (dir.timeSlots || [])[slotIdx];
@@ -961,23 +971,36 @@
       const dName = pickedCrew ? pickedCrew.driverName : ((veh.driver && veh.driver.name) ? veh.driver.name : '담당기사님');
       const dPhone = pickedCrew ? pickedCrew.driverPhone : ((veh.driver && veh.driver.phone) ? veh.driver.phone : '');
       const driverInfo = dPhone ? `${dName} ${dPhone}` : dName;
-      const alVehInput = (document.getElementById('alighting-veh') ? document.getElementById('alighting-veh').value : '').trim();
-      const alVehText = mode === 'alighting' ? activeVehName : (alVehInput || '(하원차량 입력)');
+
+      const bVehEl = document.getElementById('boarding-veh');
+      if (bVehEl && mode === 'boarding' && bVehEl.dataset.manual !== '1') {
+        bVehEl.value = activeVehName;
+      }
+      const bVehInput = bVehEl ? bVehEl.value.trim() : '';
+      const bVehText = mode === 'boarding' ? (bVehInput || activeVehName) : (bVehInput || '(등원차량 입력)');
+
+      const alVehEl = document.getElementById('alighting-veh');
+      if (alVehEl && mode === 'alighting' && alVehEl.dataset.manual !== '1') {
+        alVehEl.value = activeVehName;
+      }
+      const alVehInput = alVehEl ? alVehEl.value.trim() : '';
+      const alVehText = mode === 'alighting' ? (alVehInput || activeVehName) : (alVehInput || '(하원차량 입력)');
 
       const bBadge = document.getElementById('badge-boarding-veh');
       const aBadge = document.getElementById('badge-alighting-veh');
-      if (bBadge) bBadge.textContent = `🚌 등원차량: ${mode === 'boarding' ? activeVehName : '등원 선택'}`;
+      if (bBadge) bBadge.textContent = `🚌 등원차량: ${bVehInput || (mode === 'boarding' ? activeVehName : '미선택')}`;
       if (aBadge) aBadge.textContent = `🏠 하원차량: ${alVehInput || (mode === 'alighting' ? activeVehName : '미선택')}`;
 
+      const headVehName = mode === 'boarding' ? bVehText : alVehText;
       let full = '';
       if (tplType === 'normal') {
         const stuPrefix = stuName ? `[${stuName} 학생] ` : '';
-        full = `${stuPrefix}차량안내(${startHourText}) ${activeVehName}
+        full = `${stuPrefix}차량안내(${startHourText}) ${headVehName}
 (차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀버스 출발시간 및 탑승장소를 다음과 같이 안내드립니다.
 [셔틀시간표]
-●등원${activeVehName}:${mode === 'boarding' ? startHourText : '등원 노선 참고'} / (출발시간:${mode === 'boarding' ? depTime : '-'} / ${stopName})
+●등원${bVehText}:${mode === 'boarding' ? startHourText : '등원 노선 참고'} / (출발시간:${mode === 'boarding' ? depTime : '-'} / ${stopName})
 ●하원${alVehText}:${alightingTimeText}
-●운행차량 ${activeVehName} (${driverInfo})
+●운행차량 ${headVehName} (${driverInfo})
 [셔틀 이용 시 유의사항]
 ※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다.
 ※ 신규,시간이동,결석학생은 기사님께 미리 문자로 알려주세요.
