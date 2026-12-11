@@ -1009,6 +1009,15 @@
         margin: 4px 0 6px !important;
         font-size: 10px !important;
       }
+      body.printing-campus .campus-layout {
+        display: block !important;
+      }
+      body.printing-campus #campus-instructors-panel {
+        display: none !important;
+      }
+      body.printing-campus .campus-teachers {
+        display: none !important;
+      }
       body.printing-campus .campus-grid {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
@@ -1192,6 +1201,137 @@
       font-size: 12.5px;
       color: var(--text-muted);
       margin-bottom: 8px;
+    }
+
+    .campus-teachers {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* 강사배치도: 왼쪽 건물 카드 + 오른쪽 강사 명단 */
+    .campus-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .campus-layout .campus-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 640px) {
+      .campus-layout {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      }
+    }
+
+    .campus-instructors {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .campus-instructors-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .campus-instructors-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+    .campus-instructors-head .ci-total {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .ci-sub {
+      margin: 7px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .inst-group {
+      margin-top: 10px;
+    }
+
+    .inst-group-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .inst-group-head .inst-group-bar {
+      width: 3px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--red);
+    }
+
+    .inst-group-head .inst-group-count {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .inst-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .inst-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .inst-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-2);
+      font-size: 12.5px;
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    .inst-row .inst-name {
+      font-weight: 700;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inst-row .inst-room {
+      flex: none;
+      font-weight: 800;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.2px;
     }
 
     .zone-box {
@@ -1937,6 +2077,25 @@
       { id: 'mac', name: '맥캠퍼스', floors: '프리미엄관 (7관) · 4층', addr: '서울 양천구 목동서로 45', kakao: 'https://place.map.kakao.com/1313688907' }
     ];
 
+    // 강사배치도 (2026-12-12 엑셀 "강사별 강의실 (4)" · 68명)
+    const CAMPUS_INSTRUCTORS = {
+      yangji: { groups: [
+        { label: '1관 · 8층', teachers: [['미나c', '1관801호'], ['멜로디', '1관802호'], ['유진', '1관803호'], ['쥬빌리', '1관804호'], ['엘레나b', '1관805호'], ['카렌b', '1관806호'], ['데이지d', '1관807호'], ['민경', '1관808호'], ['캐머런', '1관809호'], ['그레이스정', '1관810호']] },
+      ] },
+      gwangjang: { groups: [
+        { label: '2관 · 3층', teachers: [['파피', '2관301호'], ['제이린', '2관302호'], ['루시아', '2관303호'], ['아일라', '2관303호'], ['솜이', '2관304호'], ['키아라', '2관306호'], ['이나b', '2관307호'], ['썬b', '2관308호'], ['클로이d', '2관308호'], ['크리스티나b', '2관309호']] },
+        { label: '3관 · 4층', teachers: [['엘제이', '3관401호'], ['사바나', '3관402호'], ['미아', '3관403호'], ['클라라a', '3관403호'], ['제이콥b', '3관404호'], ['기드온', '3관405호'], ['희지', '3관408호']] },
+      ] },
+      woosung: { groups: [
+        { label: '4관 · 9층', teachers: [['잭슨', '4관902호'], ['에이블', '4관903호'], ['레이첼a', '4관904호'], ['지아나', '4관905호']] },
+        { label: '5관 · 6층', teachers: [['스테판', '5관601호'], ['아이리스b', '5관601호'], ['지노', '5관602호'], ['루시언', '5관603호'], ['헨리', '5관604호'], ['이안b', '5관605호'], ['대니얼', '5관606호'], ['엘리차', '5관608호'], ['마이클c', '5관609호'], ['스탠리', '5관610호'], ['서원', '5관611호'], ['노아', '5관612호'], ['제이니', '5관613호'], ['아이비b', '5관614호'], ['어거스트', '5관615호'], ['엘b', '5관616호']] },
+        { label: '6관 · 2층', teachers: [['김미나b', '6관201호'], ['정주창', '6관202호'], ['이은진', '6관203호'], ['박헌/코난', '6관204호'], ['제시카최', '6관205호'], ['김세훈', '6관206호'], ['프림로즈', '6관209호'], ['네베아', '6관210호'], ['미니', '6관211호'], ['지니어스', '6관212호'], ['황민지', '6관214호']] },
+      ] },
+      mac: { groups: [
+        { label: '7관 · 4층', teachers: [['브리사', '7관401호'], ['루나', '7관402호'], ['미키', '7관403호'], ['브라이언c', '7관404호'], ['폴', '7관405호'], ['마크', '7관406호'], ['케이시', '7관407호'], ['라일라', '7관408호'], ['셸', '7관409호'], ['잭키', '7관410호']] },
+      ] },
+    };
+
     const CAMPUS_ZONES = {
       z1: {
         title: '차량 등하원 1구역 (서쪽 사잇길)',
@@ -1956,6 +2115,7 @@
     function selectCampusBuilding(id) {
       selectedCampusId = id;
       updateCampusHighlight();
+      renderCampusInstructors();
     }
 
     function selectCampusZone(zId) {
@@ -2009,12 +2169,53 @@
       });
     }
 
+    function campusTeacherCount(id) {
+      const info = CAMPUS_INSTRUCTORS[id];
+      if (!info) return 0;
+      return info.groups.reduce((n, g) => n + g.teachers.length, 0);
+    }
+
+    function campusInstructorsHtml() {
+      const b = CAMPUS_BUILDINGS.find(x => x.id === selectedCampusId);
+      const info = CAMPUS_INSTRUCTORS[selectedCampusId];
+      if (!b || !info) return '';
+      const total = campusTeacherCount(selectedCampusId);
+      const floors = info.groups.map(g => g.label).join(' · ');
+      const groupsHtml = info.groups.map(g => `
+        <div class="inst-group">
+          <div class="inst-group-head">
+            <span class="inst-group-bar"></span>
+            <span>${esc(g.label)}</span>
+            <span class="inst-group-count">${g.teachers.length}명</span>
+          </div>
+          <div class="inst-list">
+            ${g.teachers.map(t => `<div class="inst-row"><span class="inst-name">${esc(t[0])}</span><span class="inst-room">${esc(t[1])}</span></div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      return `
+        <div class="campus-instructors-head">
+          <h3>${esc(b.name)}</h3>
+          <span class="ci-total">강사 ${total}명</span>
+        </div>
+        <p class="ci-sub">${esc(floors)} · ${esc(b.addr)}</p>
+        ${groupsHtml}
+      `;
+    }
+
+    function renderCampusInstructors() {
+      const panel = document.getElementById('campus-instructors-panel');
+      if (!panel) return;
+      panel.innerHTML = campusInstructorsHtml();
+    }
+
     function renderCampusTab() {
       const cards = CAMPUS_BUILDINGS.map(b => `
         <div class="campus-card${b.id === selectedCampusId ? ' active' : ''}" id="c-card-${b.id}" onclick="selectCampusBuilding('${b.id}')" style="cursor:pointer;">
           <h3>${esc(b.name)}<span class="active-badge" style="display:${b.id === selectedCampusId ? 'inline-block' : 'none'}">선택됨</span></h3>
           <div class="campus-floors">${esc(b.floors)}</div>
           <div class="campus-addr">${esc(b.addr)}</div>
+          <div class="campus-teachers">👩‍🏫 강사 ${campusTeacherCount(b.id)}명</div>
           <a class="act-btn call" href="${b.kakao}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 카카오맵 보기</a>
         </div>
       `).join('');
@@ -2137,8 +2338,11 @@
 
         <div class="map-zone-attach" id="campus-zone-attach"></div>
 
-        <p class="section-label">🏢 씨앤씨프리미엄관 건물별 주소</p>
-        <div class="campus-grid">${cards}</div>
+        <p class="section-label">🏢 씨앤씨프리미엄관/강사배치도</p>
+        <div class="campus-layout">
+          <div class="campus-grid">${cards}</div>
+          <div class="campus-instructors" id="campus-instructors-panel">${campusInstructorsHtml()}</div>
+        </div>
 
         <div class="campus-print-footer" style="display:none;">
           <span>※ 등하원 시 도로 정체로 인해 3분 전까지 승하차 구역에 도착해 주시기 바랍니다.</span>
