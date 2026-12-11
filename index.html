@@ -603,13 +603,10 @@
       margin-bottom: 16px;
     }
 
-    @media (min-width: 700px) {
-      .slot-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-      .slot-btn .slot-time {
-        font-size: clamp(12px, 1.3vw, 15.5px);
-      }
+    .slot-btn.slot-sat-center {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(72%, 260px);
     }
 
     .slot-btn {
@@ -1761,12 +1758,20 @@
           html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 차량은 수업 종료 10분 후 정각에 학원에서 출발하며, 도착 시간은 교통상황에 따라 변동됩니다.</div>`;
         }
 
-        html += `<p class="section-label">1. 시간대 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
-        slots.forEach((s, i) => {
+        html += `<p class="section-label">1. 수업시간 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
+        const orderedIndices = slots
+          .map((s, idx) => ({ s, idx }))
+          .sort((a, b) => {
+            const aSat = (a.s.label || '').includes('토요일') ? 1 : 0;
+            const bSat = (b.s.label || '').includes('토요일') ? 1 : 0;
+            if (aSat !== bSat) return aSat - bSat;
+            return a.idx - b.idx;
+          });
+        orderedIndices.forEach(({ s, idx: i }) => {
           const isSat = (s.label || '').includes('토요일');
           const timeText = format12h(s.timeRange || s.startTime || '', isSat);
           html += `
-            <button type="button" class="slot-btn${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
+            <button type="button" class="slot-btn${isSat ? ' slot-sat-center' : ''}${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
               <span class="slot-label">${esc(s.label)}</span>
               <span class="slot-time">${esc(timeText)}</span>
               <span class="slot-count">${s.vehicles.length}대 운행</span>
