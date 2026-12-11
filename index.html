@@ -2353,6 +2353,10 @@
           name: row.querySelector('.inst-name'),
           room: row.querySelector('.inst-room')
         }));
+        // 팝업이 열릴 때의 확대 애니메이션(scale 0.98)이 글자 폭 측정을 흔들지 않도록 잠시 끈다.
+        const dialog = document.querySelector('#v-modal .v-modal-dialog');
+        const keepAnimation = dialog ? dialog.style.animation : null;
+        if (dialog) dialog.style.animation = 'none';
         cells.forEach(c => { c.row.style.fontSize = ''; });
         // 글자가 들어갈 수 있는 폭(패딩 제외)과 실제 글자 폭을 소수점까지 비교한다.
         const textWidth = (el) => {
@@ -2368,21 +2372,23 @@
           const cs = getComputedStyle(el);
           return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
         };
-        // 강사명이 들어갈 폭보다 넓으면(반올림 여유 0.2px) 줄인다.
+        // 강사명이 들어갈 폭보다 넓으면(반올림 여유 0.5px) 줄인다.
         // 강의실 알약은 flex: none 이라 스스로 잘리지 않으므로, 줄 전체가 넘쳤는지만 따로 본다.
         const overflows = () => cells.some(c => {
           if (!c.name || !c.room) return false;
-          return textWidth(c.name) > innerWidth(c.name) - 0.2 ||
+          return textWidth(c.name) > innerWidth(c.name) - 0.5 ||
             c.row.scrollWidth > c.row.clientWidth;
         });
-        if (!overflows()) return;
-        let size = parseFloat(getComputedStyle(cells[0].row).fontSize) || 14;
-        let guard = 0;
-        while (overflows() && size > 9 && guard < 60) {
-          size -= 0.25;
-          guard++;
-          cells.forEach(c => { c.row.style.fontSize = size + 'px'; });
+        if (overflows()) {
+          let size = parseFloat(getComputedStyle(cells[0].row).fontSize) || 14;
+          let guard = 0;
+          while (overflows() && size > 9 && guard < 60) {
+            size -= 0.25;
+            guard++;
+            cells.forEach(c => { c.row.style.fontSize = size + 'px'; });
+          }
         }
+        if (dialog) dialog.style.animation = keepAnimation || '';
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
