@@ -2354,11 +2354,25 @@
           room: row.querySelector('.inst-room')
         }));
         cells.forEach(c => { c.row.style.fontSize = ''; });
+        // 글자가 들어갈 수 있는 폭(패딩 제외)과 실제 글자 폭을 소수점까지 비교한다.
+        const textWidth = (el) => {
+          try {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getBoundingClientRect().width;
+          } catch (e) {
+            return el.scrollWidth;
+          }
+        };
+        const innerWidth = (el) => {
+          const cs = getComputedStyle(el);
+          return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+        };
         const overflows = () => cells.some(c => {
           if (!c.name || !c.room) return false;
-          return c.row.scrollWidth > c.row.clientWidth + 1 ||
-            c.name.scrollWidth > c.name.clientWidth + 1 ||
-            c.room.scrollWidth > c.room.clientWidth + 1;
+          return textWidth(c.name) > innerWidth(c.name) - 0.5 ||
+            textWidth(c.room) > innerWidth(c.room) - 0.5 ||
+            c.row.scrollWidth > c.row.clientWidth;
         });
         if (!overflows()) return;
         let size = parseFloat(getComputedStyle(cells[0].row).fontSize) || 14;
