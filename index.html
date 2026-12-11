@@ -1005,15 +1005,12 @@
       body.printing-campus .campus-print-bar {
         display: none !important;
       }
+      body.printing-campus .campus-hint {
+        display: none !important;
+      }
       body.printing-campus .map-legend {
         margin: 4px 0 6px !important;
         font-size: 10px !important;
-      }
-      body.printing-campus .campus-layout {
-        display: block !important;
-      }
-      body.printing-campus #campus-instructors-panel {
-        display: none !important;
       }
       body.printing-campus .campus-teachers {
         display: none !important;
@@ -1174,170 +1171,214 @@
 
     .campus-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .campus-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      align-items: stretch;
     }
 
     .campus-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       background: var(--surface-2);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .campus-card h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
+      margin: 0;
+      font-size: clamp(13px, 3.7vw, 15.5px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
     }
 
     .campus-floors {
-      font-size: 12.5px;
+      font-size: clamp(10.5px, 3vw, 12.5px);
       font-weight: 700;
       color: var(--red);
-      margin-bottom: 4px;
+      line-height: 1.35;
     }
 
     .campus-addr {
-      font-size: 12.5px;
+      font-size: clamp(10.5px, 3vw, 12.5px);
       color: var(--text-muted);
-      margin-bottom: 8px;
+      line-height: 1.35;
     }
 
     .campus-teachers {
-      font-size: 12px;
+      font-size: clamp(10.5px, 3vw, 12px);
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-top: 1px;
     }
 
-    /* 강사배치도: 왼쪽 건물 카드 + 오른쪽 강사 명단 */
-    .campus-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-      align-items: start;
+    .campus-card .act-btn {
+      margin-top: 7px;
+      width: 100%;
+      font-size: clamp(10.5px, 3vw, 12px);
+      font-weight: 800;
+      padding: 6px 8px;
     }
 
-    .campus-layout .campus-grid {
-      grid-template-columns: minmax(0, 1fr);
+    .campus-hint {
+      margin: -2px 0 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      word-break: keep-all;
     }
 
-    @media (min-width: 640px) {
-      .campus-layout {
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
-      }
-    }
-
-    .campus-instructors {
+    /* 강사배치도 팝업: 건물 카드·지도 핀을 누르면 큰 글씨로 열림 */
+    .ci-modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--surface);
-      padding: 12px;
+      background: var(--surface-2);
+      margin-bottom: 12px;
       min-width: 0;
     }
 
-    .campus-instructors-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    .ci-modal-main {
+      min-width: 0;
+      word-break: keep-all;
     }
 
-    .campus-instructors-head h3 {
-      margin: 0;
-      font-size: 15.5px;
+    .ci-building {
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
     }
 
-    .campus-instructors-head .ci-total {
-      font-size: 12px;
+    .ci-floors {
+      margin-top: 3px;
+      font-size: clamp(13px, 3.6vw, 14.5px);
       font-weight: 800;
       color: var(--red);
+      line-height: 1.35;
     }
 
-    .ci-sub {
-      margin: 7px 0 0;
-      font-size: 12px;
+    .ci-addr {
+      margin-top: 2px;
+      font-size: clamp(12.5px, 3.4vw, 13.5px);
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.4;
+    }
+
+    .ci-modal-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex: none;
+    }
+
+    .ci-total {
+      display: inline-block;
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 900;
+      color: #fff;
+      background: var(--red);
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
     }
 
     .inst-group {
-      margin-top: 10px;
+      margin-top: 12px;
+    }
+
+    .inst-group:first-of-type {
+      margin-top: 0;
     }
 
     .inst-group-head {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 800;
+      gap: 7px;
+      font-size: clamp(14px, 3.9vw, 16px);
+      font-weight: 900;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      word-break: keep-all;
     }
 
     .inst-group-head .inst-group-bar {
-      width: 3px;
-      height: 13px;
+      width: 4px;
+      height: 15px;
       border-radius: 2px;
       background: var(--red);
+      flex: none;
     }
 
     .inst-group-head .inst-group-count {
       margin-left: auto;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 800;
+      color: var(--red);
+      white-space: nowrap;
     }
 
     .inst-list {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-    }
-
-    @media (min-width: 640px) {
-      .inst-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .inst-row {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 4px 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 10px;
       background: var(--surface-2);
-      font-size: 12.5px;
-      line-height: 1.4;
+      line-height: 1.3;
       min-width: 0;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .inst-row .inst-name {
-      font-weight: 700;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      max-width: 100%;
     }
 
     .inst-row .inst-room {
-      flex: none;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--red);
+      background: var(--red-soft);
+      border-radius: 6px;
+      padding: 1px 7px;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.2px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+
+    @media (max-width: 400px) {
+      .v-modal-backdrop { padding: 10px; }
+      .v-modal-dialog { padding: 12px; border-radius: 14px; }
+      .ci-modal-head { padding: 10px 11px; }
+      .inst-row { padding: 7px 8px; }
     }
 
     .zone-box {
@@ -2121,7 +2162,21 @@
     function selectCampusBuilding(id) {
       selectedCampusId = id;
       updateCampusHighlight();
-      renderCampusInstructors();
+      openCampusInstructorsModal(id);
+    }
+
+    function openCampusInstructorsModal(id) {
+      const campusId = id || selectedCampusId;
+      const b = CAMPUS_BUILDINGS.find(x => x.id === campusId);
+      const info = CAMPUS_INSTRUCTORS[campusId];
+      if (!b || !info) return;
+      const titleEl = document.getElementById('v-modal-title');
+      if (titleEl) titleEl.textContent = `🏢 ${b.name} · 강사 배치도`;
+      const bodyEl = document.getElementById('v-modal-body');
+      if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(campusId);
+      const modal = document.getElementById('v-modal');
+      if (modal) modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function selectCampusZone(zId) {
@@ -2181,18 +2236,18 @@
       return info.groups.reduce((n, g) => n + g.teachers.length, 0);
     }
 
-    function campusInstructorsHtml() {
-      const b = CAMPUS_BUILDINGS.find(x => x.id === selectedCampusId);
-      const info = CAMPUS_INSTRUCTORS[selectedCampusId];
+    function campusInstructorsHtml(campusId) {
+      const id = campusId || selectedCampusId;
+      const b = CAMPUS_BUILDINGS.find(x => x.id === id);
+      const info = CAMPUS_INSTRUCTORS[id];
       if (!b || !info) return '';
-      const total = campusTeacherCount(selectedCampusId);
-      const floors = info.groups.map(g => g.label).join(' · ');
+      const total = campusTeacherCount(id);
       const groupsHtml = info.groups.map(g => `
         <div class="inst-group">
           <div class="inst-group-head">
             <span class="inst-group-bar"></span>
             <span>${esc(g.label)}</span>
-            <span class="inst-group-count">${g.teachers.length}명</span>
+            <span class="inst-group-count">(${g.teachers.length}명)</span>
           </div>
           <div class="inst-list">
             ${g.teachers.map(t => `<div class="inst-row"><span class="inst-name">${esc(t[0])}</span><span class="inst-room">${esc(t[1])}</span></div>`).join('')}
@@ -2200,19 +2255,19 @@
         </div>
       `).join('');
       return `
-        <div class="campus-instructors-head">
-          <h3>${esc(b.name)}</h3>
-          <span class="ci-total">강사 ${total}명</span>
+        <div class="ci-modal-head">
+          <div class="ci-modal-main">
+            <div class="ci-building">${esc(b.name)}</div>
+            <div class="ci-floors">${esc(b.floors)}</div>
+            <div class="ci-addr">${esc(b.addr)}</div>
+          </div>
+          <div class="ci-modal-side">
+            <span class="ci-total">👩‍🏫 강사 ${total}명</span>
+            <a class="act-btn call" href="${b.kakao}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;padding:6px 12px;">🧭 카카오맵 보기</a>
+          </div>
         </div>
-        <p class="ci-sub">${esc(floors)} · ${esc(b.addr)}</p>
         ${groupsHtml}
       `;
-    }
-
-    function renderCampusInstructors() {
-      const panel = document.getElementById('campus-instructors-panel');
-      if (!panel) return;
-      panel.innerHTML = campusInstructorsHtml();
     }
 
     function renderCampusTab() {
@@ -2345,10 +2400,8 @@
         <div class="map-zone-attach" id="campus-zone-attach"></div>
 
         <p class="section-label">🏢 씨앤씨프리미엄관/강사배치도</p>
-        <div class="campus-layout">
-          <div class="campus-grid">${cards}</div>
-          <div class="campus-instructors" id="campus-instructors-panel">${campusInstructorsHtml()}</div>
-        </div>
+        <p class="campus-hint">건물 카드를 누르면 그 건물의 강사 배치도가 큰 글씨 팝업으로 열립니다.</p>
+        <div class="campus-grid">${cards}</div>
 
         <div class="campus-print-footer" style="display:none;">
           <span>※ 등하원 시 도로 정체로 인해 3분 전까지 승하차 구역에 도착해 주시기 바랍니다.</span>
