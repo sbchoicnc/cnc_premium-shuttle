@@ -31,6 +31,9 @@
       --teal-soft: rgba(15, 118, 110, 0.12);
       --orange: #c2410c;
       --orange-soft: rgba(194, 65, 12, 0.12);
+      --floor-head: #f1f5f9;
+      --floor-pill: #334155;
+      --floor-pill-text: #f8fafc;
       --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
       --radius: 16px;
     }
@@ -51,6 +54,9 @@
         --teal-soft: rgba(45, 212, 191, 0.14);
         --orange: #fb923c;
         --orange-soft: rgba(251, 146, 60, 0.14);
+        --floor-head: #242b36;
+        --floor-pill: #475569;
+        --floor-pill-text: #f8fafc;
         --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       }
     }
@@ -1303,39 +1309,110 @@
       white-space: nowrap;
     }
 
+    /* 층(관)별 구역 상자: 층마다 독립된 카드로 나누어 한눈에 구분되게 */
     .inst-group {
-      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--surface);
     }
 
-    .inst-group:first-of-type {
-      margin-top: 0;
+    .inst-group:last-child {
+      margin-bottom: 0;
     }
 
     .inst-group-head {
       display: flex;
-      align-items: baseline;
-      gap: 7px;
-      font-size: clamp(14px, 3.9vw, 16px);
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--floor-head);
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 8px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border);
       word-break: keep-all;
+    }
+
+    .inst-floor-pill {
+      display: inline-block;
+      flex: none;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--floor-pill);
+      color: var(--floor-pill-text);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .inst-gwan {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
     }
 
     .inst-group-head .inst-group-count {
       margin-left: auto;
-      font-size: clamp(12.5px, 3.4vw, 13.5px);
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
+    }
+
+    /* 층 선택 칩: 전체 / 층별로 골라 보기 */
+    .inst-floor-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: -2px 0 12px;
+      padding: 2px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .inst-floor-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .inst-floor-chip {
+      flex: none;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .inst-floor-chip .chip-gwan {
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .inst-floor-chip.active {
+      background: var(--floor-pill);
+      border-color: var(--floor-pill);
+      color: var(--floor-pill-text);
     }
 
     .inst-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+      padding: 10px;
     }
 
     .inst-row {
@@ -1394,6 +1471,8 @@
       .v-modal-dialog { padding: 12px; border-radius: 14px; }
       .ci-modal-head { padding: 10px 11px; }
       .inst-row { padding: 7px 8px; }
+      .inst-list { padding: 8px; gap: 7px; }
+      .inst-group-head { padding: 7px 10px; gap: 6px; }
     }
 
     .zone-box {
@@ -2130,19 +2209,19 @@
     // 강사배치도 (2026-12-12 엑셀 "강사별 강의실 (4)" · 68명)
     const CAMPUS_INSTRUCTORS = {
       yangji: { groups: [
-        { label: '1관 · 8층', teachers: [['미나c', '1관801호'], ['멜로디', '1관802호'], ['유진', '1관803호'], ['쥬빌리', '1관804호'], ['엘레나b', '1관805호'], ['카렌b', '1관806호'], ['데이지d', '1관807호'], ['민경', '1관808호'], ['캐머런', '1관809호'], ['그레이스정', '1관810호']] },
+        { floor: '8층', gwan: '1관', teachers: [['미나c', '1관801호'], ['멜로디', '1관802호'], ['유진', '1관803호'], ['쥬빌리', '1관804호'], ['엘레나b', '1관805호'], ['카렌b', '1관806호'], ['데이지d', '1관807호'], ['민경', '1관808호'], ['캐머런', '1관809호'], ['그레이스정', '1관810호']] },
       ] },
       gwangjang: { groups: [
-        { label: '2관 · 3층', teachers: [['파피', '2관301호'], ['제이린', '2관302호'], ['루시아', '2관303호'], ['아일라', '2관303호'], ['솜이', '2관304호'], ['키아라', '2관306호'], ['이나b', '2관307호'], ['썬b', '2관308호'], ['클로이d', '2관308호'], ['크리스티나b', '2관309호']] },
-        { label: '3관 · 4층', teachers: [['엘제이', '3관401호'], ['사바나', '3관402호'], ['미아', '3관403호'], ['클라라a', '3관403호'], ['제이콥b', '3관404호'], ['기드온', '3관405호'], ['희지', '3관408호']] },
+        { floor: '3층', gwan: '2관', teachers: [['파피', '2관301호'], ['제이린', '2관302호'], ['루시아', '2관303호'], ['아일라', '2관303호'], ['솜이', '2관304호'], ['키아라', '2관306호'], ['이나b', '2관307호'], ['썬b', '2관308호'], ['클로이d', '2관308호'], ['크리스티나b', '2관309호']] },
+        { floor: '4층', gwan: '3관', teachers: [['엘제이', '3관401호'], ['사바나', '3관402호'], ['미아', '3관403호'], ['클라라a', '3관403호'], ['제이콥b', '3관404호'], ['기드온', '3관405호'], ['희지', '3관408호']] },
       ] },
       woosung: { groups: [
-        { label: '4관 · 9층', teachers: [['잭슨', '4관902호'], ['에이블', '4관903호'], ['레이첼a', '4관904호'], ['지아나', '4관905호']] },
-        { label: '5관 · 6층', teachers: [['스테판', '5관601호'], ['아이리스b', '5관601호'], ['지노', '5관602호'], ['루시언', '5관603호'], ['헨리', '5관604호'], ['이안b', '5관605호'], ['대니얼', '5관606호'], ['엘리차', '5관608호'], ['마이클c', '5관609호'], ['스탠리', '5관610호'], ['서원', '5관611호'], ['노아', '5관612호'], ['제이니', '5관613호'], ['아이비b', '5관614호'], ['어거스트', '5관615호'], ['엘b', '5관616호']] },
-        { label: '6관 · 2층', teachers: [['김미나b', '6관201호'], ['정주창', '6관202호'], ['이은진', '6관203호'], ['박헌/코난', '6관204호'], ['제시카최', '6관205호'], ['김세훈', '6관206호'], ['프림로즈', '6관209호'], ['네베아', '6관210호'], ['미니', '6관211호'], ['지니어스', '6관212호'], ['황민지', '6관214호']] },
+        { floor: '9층', gwan: '4관', teachers: [['잭슨', '4관902호'], ['에이블', '4관903호'], ['레이첼a', '4관904호'], ['지아나', '4관905호']] },
+        { floor: '6층', gwan: '5관', teachers: [['스테판', '5관601호'], ['아이리스b', '5관601호'], ['지노', '5관602호'], ['루시언', '5관603호'], ['헨리', '5관604호'], ['이안b', '5관605호'], ['대니얼', '5관606호'], ['엘리차', '5관608호'], ['마이클c', '5관609호'], ['스탠리', '5관610호'], ['서원', '5관611호'], ['노아', '5관612호'], ['제이니', '5관613호'], ['아이비b', '5관614호'], ['어거스트', '5관615호'], ['엘b', '5관616호']] },
+        { floor: '2층', gwan: '6관', teachers: [['김미나b', '6관201호'], ['정주창', '6관202호'], ['이은진', '6관203호'], ['박헌/코난', '6관204호'], ['제시카최', '6관205호'], ['김세훈', '6관206호'], ['프림로즈', '6관209호'], ['네베아', '6관210호'], ['미니', '6관211호'], ['지니어스', '6관212호'], ['황민지', '6관214호']] },
       ] },
       mac: { groups: [
-        { label: '7관 · 4층', teachers: [['브리사', '7관401호'], ['루나', '7관402호'], ['미키', '7관403호'], ['브라이언c', '7관404호'], ['폴', '7관405호'], ['마크', '7관406호'], ['케이시', '7관407호'], ['라일라', '7관408호'], ['셸', '7관409호'], ['잭키', '7관410호']] },
+        { floor: '4층', gwan: '7관', teachers: [['브리사', '7관401호'], ['루나', '7관402호'], ['미키', '7관403호'], ['브라이언c', '7관404호'], ['폴', '7관405호'], ['마크', '7관406호'], ['케이시', '7관407호'], ['라일라', '7관408호'], ['셸', '7관409호'], ['잭키', '7관410호']] },
       ] },
     };
 
@@ -2161,6 +2240,8 @@
 
     let selectedCampusId = 'yangji';
     let selectedZoneId = '';
+    let campusModalId = '';
+    let campusFloorFocus = 'all';
 
     function selectCampusBuilding(id) {
       selectedCampusId = id;
@@ -2173,6 +2254,8 @@
       const b = CAMPUS_BUILDINGS.find(x => x.id === campusId);
       const info = CAMPUS_INSTRUCTORS[campusId];
       if (!b || !info) return;
+      campusModalId = campusId;
+      campusFloorFocus = 'all';
       const titleEl = document.getElementById('v-modal-title');
       if (titleEl) titleEl.textContent = `🏢 ${b.name} · 강사 배치도`;
       const bodyEl = document.getElementById('v-modal-body');
@@ -2180,6 +2263,15 @@
       const modal = document.getElementById('v-modal');
       if (modal) modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+    }
+
+    // 층 선택 칩: 'all' 이면 모든 층 상자를, 층 이름이면 그 층만 보여 준다.
+    function selectCampusFloor(key) {
+      const id = campusModalId || selectedCampusId;
+      if (!CAMPUS_INSTRUCTORS[id]) return;
+      campusFloorFocus = key || 'all';
+      const bodyEl = document.getElementById('v-modal-body');
+      if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(id);
     }
 
     function selectCampusZone(zId) {
@@ -2245,11 +2337,21 @@
       const info = CAMPUS_INSTRUCTORS[id];
       if (!b || !info) return '';
       const total = campusTeacherCount(id);
-      const groupsHtml = info.groups.map(g => `
-        <div class="inst-group">
+      const hasFloorChoice = info.groups.length >= 2;
+      const focus = hasFloorChoice ? (campusFloorFocus || 'all') : 'all';
+      const shown = focus === 'all' ? info.groups : info.groups.filter(g => g.floor === focus);
+      const chipsHtml = hasFloorChoice ? `
+        <div class="inst-floor-chips" role="group" aria-label="층 선택">
+          <button type="button" class="inst-floor-chip${focus === 'all' ? ' active' : ''}" onclick="selectCampusFloor('all')" aria-pressed="${focus === 'all' ? 'true' : 'false'}">전체</button>
+          ${info.groups.map(g => `<button type="button" class="inst-floor-chip${focus === g.floor ? ' active' : ''}" onclick="selectCampusFloor('${esc(g.floor)}')" aria-pressed="${focus === g.floor ? 'true' : 'false'}">${esc(g.floor)} <span class="chip-gwan">(${esc(g.gwan)})</span></button>`).join('')}
+        </div>
+      ` : '';
+      const groupsHtml = shown.map(g => `
+        <div class="inst-group" data-floor="${esc(g.floor)}">
           <div class="inst-group-head">
-            <span>${esc(g.label)}</span>
-            <span class="inst-group-count">(${g.teachers.length}명)</span>
+            <span class="inst-floor-pill">${esc(g.floor)}</span>
+            <span class="inst-gwan">${esc(g.gwan)}</span>
+            <span class="inst-group-count">${g.teachers.length}명</span>
           </div>
           <div class="inst-list">
             ${g.teachers.map(t => `<div class="inst-row"><span class="inst-name">${esc(t[0])}</span><span class="inst-room">${esc(t[1])}</span></div>`).join('')}
@@ -2268,6 +2370,7 @@
             <a class="act-btn call" href="${b.kakao}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;padding:6px 12px;">🧭 카카오맵 보기</a>
           </div>
         </div>
+        ${chipsHtml}
         ${groupsHtml}
       `;
     }
