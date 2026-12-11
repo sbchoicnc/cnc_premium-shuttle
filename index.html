@@ -34,6 +34,9 @@
       --floor-head: #f1f5f9;
       --floor-pill: #334155;
       --floor-pill-text: #f8fafc;
+      --slot-hero-bg: #eef3fd;
+      --slot-hero-border: #c7d8f6;
+      --slot-hero-text: #0b1a3a;
       --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
       --radius: 16px;
     }
@@ -57,6 +60,9 @@
         --floor-head: #242b36;
         --floor-pill: #475569;
         --floor-pill-text: #f8fafc;
+        --slot-hero-bg: #1c2532;
+        --slot-hero-border: #33445c;
+        --slot-hero-text: #eef4ff;
         --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       }
     }
@@ -601,6 +607,140 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
+    /* 수업시간 선택 팝업: 위쪽 시간 배너 + 큰 호차 글씨 */
+    .slot-pop-banner {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      background: var(--slot-hero-bg);
+      border: 1.5px solid var(--slot-hero-border);
+      border-radius: 14px;
+      padding: 11px 13px 12px;
+      margin: 0 0 12px;
+    }
+
+    .slot-pop-banner .slot-pop-dir {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      color: #fff;
+      background: var(--red);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .slot-pop-banner.dir-alighting .slot-pop-dir {
+      background: #1d4ed8;
+    }
+
+    .slot-pop-banner .slot-pop-name {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--slot-hero-text);
+      word-break: keep-all;
+    }
+
+    .slot-pop-banner .slot-pop-grade {
+      flex: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      border: 1px solid var(--slot-hero-border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .slot-pop-banner .slot-pop-time {
+      display: block;
+      flex: 1 1 100%;
+      margin-top: 1px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
+      font-size: clamp(18px, 5.6vw, 23px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--slot-hero-text);
+      word-break: keep-all;
+    }
+
+    .slot-pop-banner .slot-pop-time small {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 0.6em;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-left: 5px;
+      color: var(--text-muted);
+    }
+
+    .pill-btn.slot-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .pill-btn.slot-pill-btn .pill-main {
+      display: block;
+      min-width: 0;
+    }
+
+    .pill-btn.slot-pill-btn .pill-title {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--slot-hero-text);
+      white-space: nowrap;
+    }
+
+    .pill-btn.slot-pill-btn .pill-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-muted);
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .pill-btn.slot-pill-btn .slot-pill-go {
+      flex: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 360px) {
+      .pill-btn.slot-pill-btn {
+        padding: 9px 11px;
+      }
+      .pill-btn.slot-pill-btn .pill-title {
+        font-size: 18px;
+      }
+      .pill-btn.slot-pill-btn .pill-sub {
+        font-size: 11.5px;
+      }
+      .slot-pop-banner .slot-pop-name {
+        font-size: 16px;
+      }
+    }
+
     /* Bold, high-contrast Time Slot Grid for 등원 · 하원 */
     .slot-grid {
       display: grid;
@@ -948,7 +1088,7 @@
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       body { display: flex !important; flex-direction: column !important; background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
-      .header, .reminder-strip, .holiday-alert-banner, #holiday-alert-banner, .fav-shuttle-card, #fav-shuttle-card, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, .v-modal-top, .gmap-panel {
+      .header, .reminder-strip, .holiday-alert-banner, #holiday-alert-banner, .fav-shuttle-card, #fav-shuttle-card, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, .v-modal-top, .gmap-panel, .slot-pop-banner {
         display: none !important;
       }
 
@@ -2044,20 +2184,34 @@
       const timeText = format12h(slot.timeRange || slot.startTime || '', isSat);
       const vehicles = slot.vehicles || [];
 
-      document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · ${slot.label} (${timeText})`;
+      // 팝업 위쪽 배너: 등원/하원 · 수업 구분 · 큰 시간
+      const gradeMatch = String(slot.timeRange || '').match(/^(초등|중등|토요일)/);
+      const grade = gradeMatch ? gradeMatch[1] : '';
+      const timeCore = String(timeText).replace(/^(초등|중등|토요일)\s*/, '').trim();
+      const hasOnTime = /정각\s*출발$/.test(timeCore);
+      const timeMain = hasOnTime ? timeCore.replace(/\s*정각\s*출발$/, '').trim() : timeCore;
+      const timeSuffix = hasOnTime ? '정각출발' : '';
+
+      document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 차량(호차) 선택`;
       const pills = vehicles.map((v, i) => `
-        <button type="button" class="pill-btn" style="width:100%;justify-content:space-between;" onclick="selectVehicle(${i})">
+        <button type="button" class="pill-btn slot-pill-btn" onclick="selectVehicle(${i})">
           <span class="pill-main">
             <span class="pill-title">${esc(v.name)}</span>
-            <span class="pill-sub">${esc(v.route || '')}</span>
+            <span class="pill-sub">${esc(v.route || '노선 안내')}</span>
           </span>
-          <span style="font-size:12px;font-weight:800;color:var(--red);white-space:nowrap;">노선 보기 ›</span>
+          <span class="slot-pill-go">노선 보기 ›</span>
         </button>
       `).join('');
 
       document.getElementById('v-modal-body').innerHTML = `
-        <p class="section-label" style="margin-top:0;">차량(호차)을 선택해 주세요 (총 ${vehicles.length}대)</p>
-        <div class="pill-row" style="flex-direction:column;">${pills || '<div class="empty-msg">운행 차량이 없습니다.</div>'}</div>
+        <div class="slot-pop-banner${dirKey === '하원' ? ' dir-alighting' : ''}">
+          <span class="slot-pop-dir">${esc(dirKey)}</span>
+          <span class="slot-pop-name">${esc(slot.label)}</span>
+          ${grade && !(slot.label || '').includes(grade) ? `<span class="slot-pop-grade">${esc(grade)}</span>` : ''}
+          <strong class="slot-pop-time">${esc(timeMain)}${timeSuffix ? `<small>${esc(timeSuffix)}</small>` : ''}</strong>
+        </div>
+        <p class="section-label" style="margin-top:0;">총 ${vehicles.length}대 운행 · 차량을 누르면 노선표가 열립니다</p>
+        <div class="pill-row" style="flex-direction:column;margin-bottom:0;">${pills || '<div class="empty-msg">운행 차량이 없습니다.</div>'}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
