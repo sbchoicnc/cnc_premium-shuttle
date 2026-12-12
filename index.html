@@ -375,13 +375,6 @@
       vertical-align: 1px;
     }
 
-    .notice-link {
-      color: var(--red);
-      font-weight: 800;
-      text-decoration: underline;
-      word-break: break-all;
-    }
-
     .notice-head {
       width: 100%;
       background: none;
@@ -2190,15 +2183,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 공지 본문의 주소(https://...)를 눌러서 열 수 있게 만든다.
-    function linkify(str) {
-      return esc(str).replace(/https?:\/\/[^\s<]+/g, function (url) {
-        const clean = url.replace(/[),.;]+$/, '');
-        const tail = url.slice(clean.length);
-        return '<a class="notice-link" href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + tail;
-      });
-    }
-
     function to12hSingle(hhmm, showPeriod = false) {
       const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
       if (!m) return hhmm || '';
@@ -2309,7 +2293,7 @@
             <span class="notice-title-text">${n.important ? '<span class="notice-badge">중요</span> ' : ''}📢 ${esc(n.title)}</span>
             <span class="notice-more no-print">보기 ›</span>
           </button>
-          <div class="notice-body">${linkify(n.message)}</div>
+          <div class="notice-body">${esc(n.message)}</div>
         </div>
       `).join('');
     }
@@ -2477,7 +2461,7 @@
       document.getElementById('v-modal-title').textContent = '📢 공지사항';
       document.getElementById('v-modal-body').innerHTML = `
         <div style="font-size:16px;font-weight:800;margin-bottom:10px;color:var(--text);">📢 ${esc(n.title)}</div>
-        <div style="white-space:pre-line;font-size:14px;line-height:1.65;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;">${linkify(n.message)}</div>
+        <div style="white-space:pre-line;font-size:14px;line-height:1.65;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;">${esc(n.message)}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
