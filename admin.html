@@ -1379,6 +1379,7 @@
       </div>
       <button type="button" class="btn-ledger" id="ledger-add-btn" onclick="addLedgerRow()">📊 엑셀 대장에 한 줄 추가</button>
       <p class="led-msg" id="ledger-msg"></p>
+      <p class="led-hint">※ 한 줄을 추가할 때마다 <b>저장 완료</b>와 함께 <b>엑셀(CSV) 파일이 자동으로 내려받아집니다.</b></p>
     </section>
 
     <section class="card" id="ledger-card">
@@ -1988,10 +1989,12 @@
       renderLedger();
       if (msg) {
         msg.className = 'led-msg';
-        msg.textContent = `✅ ${LEDGER.length}번째 줄로 저장했습니다 — ${row.date}${row.dow ? '(' + row.dow + ')' : ''} ${row.name}`;
+        msg.textContent = `✅ ${LEDGER.length}번째 줄 저장 완료 — ${row.date}${row.dow ? '(' + row.dow + ')' : ''} ${row.name} · 엑셀(CSV) 파일도 함께 내려받습니다.`;
       }
       // 저장한 줄로 바로 아래 📩 담당기사 문자 전송 폼을 채우고 부드럽게 안내한다.
       selectLedgerForDriver(row.id, { note: 'add' });
+      // 한 줄을 추가할 때마다 엑셀(CSV) 파일도 자동으로 내려받는다. (#6903)
+      downloadLedgerCsv(true);
     }
 
     function deleteLedgerRow(id) {
@@ -2094,7 +2097,9 @@
     }
 
     // 엑셀(CSV): UTF-8 BOM 을 붙여 한국어 엑셀에서 바로 열린다.
-    function downloadLedgerCsv() {
+    //  isAuto 가 true 면 대장에 줄을 추가하면서 자동으로 내려받는 경우라,
+    //  저장 완료 안내 글이 지워지지 않게 메시지를 덮어쓰지 않는다.
+    function downloadLedgerCsv(isAuto) {
       if (!LEDGER.length) { noLedgerMessage(); return; }
       const msg = ledEl('ledger-msg');
       const csv = '\uFEFF' + ledgerMatrix().map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
@@ -2112,9 +2117,12 @@
           try { document.body.removeChild(a); } catch (e) {}
           try { URL.revokeObjectURL(url); } catch (e) {}
         }, 60000);
-        if (msg) { msg.className = 'led-msg'; msg.textContent = `📥 ${name} 내려받기 시작 — 엑셀에서 바로 열립니다.`; }
+        if (msg && !isAuto) { msg.className = 'led-msg'; msg.textContent = `📥 ${name} 내려받기 시작 — 엑셀에서 바로 열립니다.`; }
       } catch (e) {
-        if (msg) { msg.className = 'led-msg err'; msg.textContent = 'CSV 저장을 시작하지 못했습니다. 붙여넣기용 복사를 이용해 주세요.'; }
+        if (msg) {
+          msg.className = 'led-msg err';
+          msg.textContent = (msg.textContent ? msg.textContent + ' ' : '') + '⚠️ 엑셀(CSV) 파일을 내려받지 못했습니다 — 붙여넣기용 복사를 이용해 주십시오.';
+        }
       }
     }
 
