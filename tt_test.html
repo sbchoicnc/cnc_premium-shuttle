@@ -297,10 +297,11 @@
         const ref = va || vb;
         if (!ref) return null;
         // 승무원 표기: 팀장님 수정본처럼 한 사람씩 한 줄로 적는다.
-        // 두 시간대에 서로 다른 차량이면(예: K호·K-1호) 각 줄에 어느 수업인지 붙인다.
-        const twoVehicles = !!(va && vb && va.name !== vb.name);
-        const tagA = twoVehicles ? `(${slotHourLabel(slotA.startTime)}수업)` : '';
-        const tagB = twoVehicles ? `(${slotHourLabel(slotB.startTime)}수업)` : '';
+        // 두 시간대에 담당 기사님이 다를 때만(예: K호·K-1호) 각 줄에 어느 수업인지 붙인다.
+        const digitsOf = (v) => ((v && v.driver && v.driver.phoneDigits) || '').replace(/[^0-9]/g, '');
+        const twoDrivers = !!(va && vb && digitsOf(va) !== digitsOf(vb));
+        const tagA = twoDrivers ? `(${slotHourLabel(slotA.startTime)}수업)` : '';
+        const tagB = twoDrivers ? `(${slotHourLabel(slotB.startTime)}수업)` : '';
         const crews = [];
         const addCrew = (person, tag) => {
           if (!person || !person.name) return;
@@ -309,8 +310,10 @@
         };
         addCrew(va && va.driver, tagA);
         addCrew(va && va.safetyTeacher, tagA);
-        addCrew(vb && vb.driver, tagB);
-        addCrew(vb && vb.safetyTeacher, tagB);
+        if (twoDrivers) {
+          addCrew(vb.driver, tagB);
+          addCrew(vb.safetyTeacher, tagB);
+        }
         const stopsA = (va ? va.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const stopsB = (vb ? vb.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const arrA = ((va ? va.stops : []).find(s => s.stopName.includes('학원도착')) || {}).time || (va ? va.lastTime : '');
