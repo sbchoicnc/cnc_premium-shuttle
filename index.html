@@ -95,7 +95,7 @@
     .header {
       background: linear-gradient(135deg, #c81e2b 0%, #98131e 100%);
       color: #fff;
-      padding: 8px 12px 9px;
+      padding: 5px 10px 6px;
       position: relative;
       overflow: hidden;
     }
@@ -121,7 +121,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
 
     .header-brand {
@@ -129,7 +129,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex: 1;
+      flex: 0 0 auto;
     }
 
     .logo-badge {
@@ -137,14 +137,14 @@
       align-items: center;
       background: #fff;
       border-radius: 6px;
-      padding: 3px 6px;
+      padding: 2px 5px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
     }
 
     .logo-badge img {
       display: block;
-      height: 20px;
+      height: 18px;
       width: auto;
     }
 
@@ -191,11 +191,13 @@
     }
 
     .header-title {
-      font-size: clamp(16px, 4.6vw, 21px);
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: clamp(13px, 3.6vw, 20px);
       font-weight: 900;
-      margin: 6px 0 0;
-      letter-spacing: -0.035em;
-      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.045em;
+      line-height: 1.12;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -208,10 +210,10 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 4px 9px;
-      border-radius: 9px;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
@@ -246,7 +248,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) auto;
       gap: 5px;
-      margin-top: 6px;
+      margin-top: 4px;
       width: 100%;
     }
 
@@ -3318,6 +3320,7 @@
     @media (max-width: 430px) {
       .header-top { gap: 6px; }
       .manual-badge { padding: 4px 7px; }
+      .mb-long { display: none; }
       .qr-badge img { width: 32px; }
     }
 
@@ -4164,12 +4167,12 @@
             <img src="cnc-logo.png" alt="특목 입시 전문가 집단 씨앤씨" />
           </div>
         </div>
+        <h1 class="header-title">프리미엄관 셔틀·강의실 위치 안내</h1>
         <button type="button" class="manual-badge" onclick="openManualModal()" title="프리미엄관 셔틀·강의실 위치 안내 매뉴얼 보기" aria-label="이용 매뉴얼 보기">📖 <span class="mb-long">이용 </span>매뉴얼</button>
         <button type="button" class="qr-badge" onclick="openQrModal()" title="QR 코드 크게 보기">
           <img src="qr-code.png" alt="프리미엄관 셔틀·강의실 위치 안내 QR 코드" />
         </button>
       </div>
-      <h1 class="header-title">프리미엄관 셔틀·강의실 위치 안내</h1>
       <div class="quick-bar">
         <a class="quick-link" href="tel:0226472025">📞 본관 02-2647-2025</a>
         <a class="quick-link" href="tel:01067422025">🚐 차량팀장 010-6742-2025</a>
@@ -4752,7 +4755,7 @@
     // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
     // 상단 제목이 어떤 화면 폭에서도 한 줄로 잘리지 않게 글씨 크기를 맞춘다.
     function fitHeaderTitle() {
-      try { fitOneLine(document.querySelector('.header-title'), 21, 12); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+      try { fitOneLine(document.querySelector('.header-title'), 21, 9.5); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
     // 건물 카드 안내 띠의 문구를 화면 폭에 맞춰 '딱 1줄'로 맞춘다.
