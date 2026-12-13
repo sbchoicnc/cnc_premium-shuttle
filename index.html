@@ -2406,7 +2406,7 @@
     }
     .campus-map-badge img {
       flex: 0 0 auto;
-      height: clamp(16px, 4.6vw, 20px);
+      height: clamp(18px, 5.4vw, 22px);
       width: auto;
       display: block;
     }
@@ -2468,13 +2468,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: clamp(15px, 4.2vw, 17px);
-      height: clamp(15px, 4.2vw, 17px);
+      width: clamp(16px, 4.6vw, 18px);
+      height: clamp(16px, 4.6vw, 18px);
       border-radius: 50%;
       background: var(--red);
       color: #fff;
-      font-size: clamp(9.5px, 2.6vw, 10.5px);
+      font-size: clamp(10.5px, 3vw, 12px);
       font-weight: 900;
+      line-height: 1;
+      padding-bottom: 1px;
     }
     .campus-kakao-chip .kk-sub {
       font-size: clamp(10px, 2.8vw, 11px);
@@ -4976,7 +4978,7 @@
       `).join('');
       const kakaoChips = CAMPUS_BUILDINGS.map((b, i) => `
         <a class="campus-kakao-chip" href="${b.kakao}" target="_blank" rel="noopener">
-          <span class="kk-name"><span class="kk-num">${i + 1}</span>${esc(b.name)}</span>
+          <span class="kk-name"><span class="kk-num">${'abcd'[i]}</span>${esc(b.name)}</span>
           <span class="kk-sub">${esc(b.addr.replace('서울 양천구 ', ''))}</span>
         </a>
       `).join('');
@@ -5062,7 +5064,7 @@
             <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
               <rect class="pin-box" x="24" y="22" width="136" height="66" rx="11" fill="var(--surface)" stroke="var(--gold)" stroke-width="2" />
               <text class="pin-title" x="92" y="43" font-size="12.5" font-weight="800" fill="var(--text)" text-anchor="middle">우성어펠타운</text>
-              <text class="pin-sub" x="92" y="61" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">4관(9F) · 5관(6F) · 6관(2F)</text>
+              <text class="pin-sub" x="92" y="61" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle" textLength="126" lengthAdjust="spacing">4관(9층) · 5관(6층) · 6관(2층)</text>
               <text class="pin-addr" x="92" y="77" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">목동서로 67</text>
               <circle class="pin-dot" cx="92" cy="106" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2" />
             </g>
@@ -5114,7 +5116,7 @@
               <span>씨앤씨프리미엄관 위치 <b>(카카오맵)</b></span>
             </div>
           </div>
-          <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">번호를 누르면 카카오맵이 열립니다</span></div>
+          <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">알파벳(a·b·c·d)을 누르면 카카오맵이 열립니다</span></div>
           <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
 
