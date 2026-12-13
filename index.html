@@ -1523,14 +1523,14 @@
         align-items: center;
         justify-content: space-between;
         border-bottom: 2px solid #222;
-        padding-bottom: 5px;
-        margin-bottom: 9px;
+        padding-bottom: 4px;
+        margin-bottom: 7px;
       }
       body.printing-campus .campus-print-header strong { font-size: 18px !important; }
       body.printing-campus .svg-map-wrap {
         border: 1px solid #777 !important;
         border-radius: 8px !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 5px !important;
         max-height: 134mm !important;
       }
       body.printing-campus .svg-map-wrap svg {
@@ -1544,7 +1544,7 @@
         display: none !important;
       }
       body.printing-campus .map-legend {
-        margin: 5px 0 7px !important;
+        margin: 3px 0 5px !important;
         font-size: 11px !important;
         gap: 14px !important;
       }
@@ -1554,22 +1554,22 @@
       body.printing-campus .campus-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 6px !important;
-        margin-top: 6px !important;
+        gap: 5px !important;
+        margin-top: 5px !important;
       }
       body.printing-campus .campus-card {
-        padding: 9px 12px !important;
+        padding: 7px 12px !important;
         border: 1px solid #999 !important;
         border-radius: 6px !important;
         background: #fff !important;
       }
       body.printing-campus .campus-card h3 {
         font-size: 15.5px !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 3px !important;
       }
       body.printing-campus .campus-floors {
         font-size: 12.5px !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 3px !important;
       }
       body.printing-campus .campus-addr {
         font-size: 11px !important;
@@ -1590,7 +1590,7 @@
         display: grid !important;
         grid-template-columns: 1.58fr 1fr !important;
         gap: 6px !important;
-        margin: 8px 0 0 !important;
+        margin: 6px 0 0 !important;
         /* 좌·우 두 열의 상단과 하단을 정확히 같은 높이로 맞춘다 */
         align-items: stretch !important;
         break-inside: avoid !important;
@@ -1747,11 +1747,41 @@
         display: flex !important;
         align-items: center;
         justify-content: space-between;
-        margin-top: 8px;
-        padding-top: 6px;
+        margin-top: 6px;
+        padding-top: 5px;
         border-top: 1px solid #ccc;
         font-size: 10px;
         color: #333;
+      }
+      /* 인쇄 전용: 4개 건물 카드 아래 · 하단 안내줄 위의 셔틀버스 공지 박스 */
+      body.printing-campus .campus-print-notice {
+        display: block !important;
+        margin: 6px 0 0 !important;
+        padding: 4px 9px 5px !important;
+        border: 1.5px solid #222 !important;
+        border-radius: 6px !important;
+        background: #fff !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-campus .campus-print-notice .cpn-head {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        font-weight: 800 !important;
+        color: #111 !important;
+        padding-bottom: 3px !important;
+        margin-bottom: 2px !important;
+        border-bottom: 1px solid #999 !important;
+      }
+      body.printing-campus .campus-print-notice .cpn-line {
+        font-size: 8.2px !important;
+        line-height: 1.36 !important;
+        color: #222 !important;
+        word-break: keep-all !important;
+        overflow-wrap: break-word !important;
       }
       .v-modal-dialog {
         box-shadow: none !important;
@@ -2608,6 +2638,8 @@
     .campus-print-zones { display: none; }
     /* A4 인쇄 전용(카카오맵 + 1·2구역) 묶음은 화면에서는 숨긴다 */
     .campus-print-maps { display: none; }
+    /* A4 인쇄 전용 셔틀버스 공지 박스도 화면에서는 숨긴다 */
+    .campus-print-notice { display: none; }
 
     .map-zone-attach {
       display: none;
@@ -5085,6 +5117,17 @@
 
     function renderCampusTab() {
       const printZonesHtml = campusPrintZonesHtml();
+      // 인쇄 하단 공지 박스: data.json 의 공지 중 printNotice 표시가 있는 공지(없으면 첫 공지)를 그대로 쓴다
+      const campusNotice = (DATA && DATA.notices && (DATA.notices.find(n => n.printNotice) || DATA.notices[0])) || null;
+      const campusNoticeLines = campusNotice
+        ? String(campusNotice.message || '').split('\n').map(s => s.trim()).filter(Boolean)
+        : [];
+      const campusNoticeHtml = (campusNotice && campusNoticeLines.length) ? `
+        <div class="campus-print-notice" style="display:none;">
+          <div class="cpn-head">${esc(campusNotice.title)}</div>
+          <div class="cpn-body">${campusNoticeLines.map(l => `<div class="cpn-line">${esc(l)}</div>`).join('')}</div>
+        </div>
+      ` : '';
       const cards = CAMPUS_BUILDINGS.map(b => `
         <div class="campus-card${b.id === selectedCampusId ? ' active' : ''}" id="c-card-${b.id}" onclick="selectCampusBuilding('${b.id}')" style="cursor:pointer;">
           <h3>${esc(b.name)}</h3>
@@ -5258,6 +5301,8 @@
 
         <p class="campus-hint">건물 카드를 누르면 그 건물의 강사 배치도가 큰 글씨 팝업으로 열립니다.</p>
         <div class="campus-grid">${cards}</div>
+
+        ${campusNoticeHtml}
 
         <div class="campus-print-footer" style="display:none;">
           <span>※ 등하원 시 도로 정체로 인해 3분 전까지 승하차 구역에 도착해 주시기 바랍니다.</span>
