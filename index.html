@@ -1506,7 +1506,9 @@
       body.printing-campus {
         display: flex !important;
         flex-direction: column !important;
-        justify-content: center !important;
+        /* 세로 가운데: 아래 main.container의 위·아래 auto 여백이 남는 공간을 똑같이 나눈다.
+           (내용이 페이지보다 커지는 경우 auto 여백이 0이 되어 위가 잘리지 않고 다음 장으로 흐른다) */
+        justify-content: flex-start !important;
         align-items: center !important;
         min-height: 100vh !important;
         width: 100% !important;
@@ -1521,7 +1523,8 @@
       }
       body.printing-campus main.container {
         display: block !important;
-        margin: 0 !important;
+        /* 위·아래 auto 여백 = 남는 공간 반씩 → 상단 여백 = 하단 여백 */
+        margin: auto 0 !important;
         padding: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
