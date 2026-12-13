@@ -1095,11 +1095,11 @@
         </div>
         <div class="field">
           <label for="stu-phone">학부모 번호</label>
-          <input id="stu-phone" type="tel" placeholder="예: 010-6742-2025" oninput="updateSmsHref()" />
+          <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
         </div>
         <div class="field">
           <label for="stu-phone2">학생 번호</label>
-          <input id="stu-phone2" type="tel" placeholder="예: 010-6742-2025" oninput="updateSmsHref()" />
+          <input id="stu-phone2" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
         </div>
         <div class="field span-2 led-phone-note">📞 차량팀장 문의: <b>010-6742-2025</b></div>
         <div class="field">
@@ -1259,9 +1259,6 @@
       '브리사': '7관401호', '루나': '7관402호', '미키': '7관403호', '브라이언c': '7관404호', '폴': '7관405호',
       '마크': '7관406호', '케이시': '7관407호', '라일라': '7관408호', '셸': '7관409호', '잭키': '7관410호',
     };
-
-    // 차량팀장 문의 번호 (문자 끝 안내문·번호 입력칸 아래 안내와 같은 값)
-    const TEAM_LEAD_PHONE = '010-6742-2025';
 
     // 날짜 앞 구분(첫수업 / 이동일, 기본값 첫수업)과 요일 복수 선택 상태
     let LED_DATE_KIND = '첫수업';
@@ -2340,9 +2337,6 @@ ${headerMsg}
 • 출발시간: ${depTime}
 • 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
-
-      // 문자 끝에 차량팀장 문의 번호를 항상 붙인다(팀장님 지시 2026-12-14).
-      full += `\n※ 문의: 차량팀장 ${TEAM_LEAD_PHONE}`;
 
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
