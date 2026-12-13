@@ -2102,15 +2102,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 1.85em;
-      height: 1.85em;
+      width: 1.75em;
+      height: 1.75em;
       border-radius: 50%;
       overflow: hidden;
       background: #ffffff;
       border: 1px solid var(--border);
-      font-size: 0.62em;
       font-weight: 800;
       color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .inst-row .inst-avatar .avatar-initial {
+      font-size: 0.55em;
       line-height: 1;
     }
 
@@ -4755,7 +4759,7 @@
       }
       const initial = name.replace(/[\s\/]/g, '').charAt(0) || '·';
       return `<div class="inst-row">` +
-        `<span class="inst-avatar empty" aria-hidden="true">${esc(initial)}</span>` +
+        `<span class="inst-avatar empty" aria-hidden="true"><span class="avatar-initial">${esc(initial)}</span></span>` +
         `<span class="inst-name">${esc(name)}</span>` +
         `<span class="inst-room">${esc(room)}</span></div>`;
     }
@@ -4800,7 +4804,7 @@
           </div>
         </div>
         ${chipsHtml}
-        <p class="inst-hint">📷 사진과 이름을 누르면 그 선생님의 소개(블로그)가 새 창에서 열립니다. 사진이 없는 선생님은 학원 홈페이지에 아직 소개가 없습니다.</p>
+        <p class="inst-hint">📷 사진·이름을 누르면 선생님 블로그가 열립니다.</p>
         ${groupsHtml}
       `;
     }
