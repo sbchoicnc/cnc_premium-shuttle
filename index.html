@@ -1504,6 +1504,9 @@
         display: block !important;
         background: #fff !important;
         padding: 0 !important;
+        /* 안드로이드 크롬은 '배경 그래픽'이 꺼져 있으면 색 박스를 흰색으로 찍는다 */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       body.printing-campus .v-modal-backdrop {
         display: none !important;
@@ -1543,10 +1546,10 @@
       body.printing-campus .campus-hint {
         display: none !important;
       }
+      /* 인쇄에서는 범례를 뺀다: 지도 안에 1구역·2구역 이름과 건물 이름이 이미 적혀 있고,
+         인쇄 여유(안드로이드 기본 여백)를 확보하기 위해서다. */
       body.printing-campus .map-legend {
-        margin: 2px 0 4px !important;
-        font-size: 11px !important;
-        gap: 14px !important;
+        display: none !important;
       }
       body.printing-campus .campus-teachers {
         display: none !important;
@@ -1554,22 +1557,22 @@
       body.printing-campus .campus-grid {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 5px !important;
-        margin-top: 4px !important;
+        gap: 4px !important;
+        margin-top: 3px !important;
       }
       body.printing-campus .campus-card {
-        padding: 6px 12px !important;
+        padding: 5px 12px !important;
         border: 1px solid #999 !important;
         border-radius: 6px !important;
         background: #fff !important;
       }
       body.printing-campus .campus-card h3 {
         font-size: 15.5px !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 2px !important;
       }
       body.printing-campus .campus-floors {
         font-size: 12.5px !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 2px !important;
       }
       body.printing-campus .campus-addr {
         font-size: 11px !important;
@@ -1588,13 +1591,15 @@
       /* 인쇄 전용: 카카오맵(왼쪽) + 1구역·2구역 차량 목록(오른쪽)을 나란히 인쇄 */
       body.printing-campus .campus-print-maps {
         display: grid !important;
-        grid-template-columns: 1.58fr 1fr !important;
+        grid-template-columns: 1.42fr 1fr !important;
         gap: 6px !important;
-        margin: 5px 0 0 !important;
+        margin: 4px 0 0 !important;
         /* 좌·우 두 열의 상단과 하단을 정확히 같은 높이로 맞춘다 */
         align-items: stretch !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        /* 이 묶음은 120mm가 넘는다. 인쇄 엔진의 여백이 조금만 커져도 통째로 다음 장으로
+           넘어가 '지도만 나오는' 일이 생기므로 강제로 피하지 않고 흐르게 둔다. */
+        break-inside: auto !important;
+        page-break-inside: auto !important;
       }
       body.printing-campus .campus-print-maps .cpm-kakao { min-width: 0 !important; }
       body.printing-campus .campus-print-maps .cpm-title {
@@ -1747,8 +1752,8 @@
         display: flex !important;
         align-items: center;
         justify-content: space-between;
-        margin-top: 5px;
-        padding-top: 4px;
+        margin-top: 4px;
+        padding-top: 3px;
         border-top: 1px solid #ccc;
         font-size: 10px;
         color: #333;
@@ -1758,8 +1763,8 @@
       /* 인쇄 전용: 4개 건물 카드 아래 · 하단 안내줄 위의 셔틀버스 공지 박스 */
       body.printing-campus .campus-print-notice {
         display: block !important;
-        margin: 5px 0 0 !important;
-        padding: 3px 9px 4px !important;
+        margin: 4px 0 0 !important;
+        padding: 2px 9px 3px !important;
         border: 1.5px solid #222 !important;
         border-radius: 6px !important;
         background: #fff !important;
@@ -1774,7 +1779,7 @@
         line-height: 1.2 !important;
         font-weight: 800 !important;
         color: #111 !important;
-        padding-bottom: 3px !important;
+        padding-bottom: 2px !important;
         margin-bottom: 2px !important;
         border-bottom: 1px solid #999 !important;
       }
@@ -4249,6 +4254,8 @@
 
     function setMode(mode) {
       currentMode = mode;
+      // 캠퍼스 A4 인쇄가 끝난 뒤 남겨 둔 인쇄용 클래스는 탭을 옮길 때 정리한다
+      document.body.classList.remove('printing-campus');
       document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
@@ -5316,10 +5323,12 @@
     function printCampusMap() {
       document.body.classList.remove('printing-manual', 'printing-route');
       document.body.classList.add('printing-campus');
+      // 안드로이드 크롬은 인쇄 창을 띄운 뒤에도 화면을 다시 그려 PDF를 만든다.
+      // 예전처럼 1초 뒤에 인쇄용 클래스를 지우면 그 시점에 A4 레이아웃이 풀려
+      // (휴대폰 화면 배치로 되돌아가) 지도 사진만 찍힌 PDF가 나온다.
+      // 그래서 클래스는 여기서 지우지 않고, 다른 인쇄를 하거나 탭을 옮길 때(setMode) 지운다.
+      // body.printing-campus 규칙은 모두 @media print 안에 있어 화면 모습은 그대로다.
       window.print();
-      setTimeout(() => {
-        document.body.classList.remove('printing-campus');
-      }, 1000);
     }
 
     function renderVehicleDetail(v, mode, slot) {
