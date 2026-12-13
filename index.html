@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>씨앤씨프리미엄관 셔틀버스 안내</title>
+  <title>프리미엄관 셔틀·강의실 위치 안내</title>
   <meta name="description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sbchoicnc.github.io/cnc_premium-shuttle/" />
-  <meta property="og:title" content="씨앤씨프리미엄관 셔틀버스 안내" />
+  <meta property="og:title" content="프리미엄관 셔틀·강의실 위치 안내" />
   <meta property="og:description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
   <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="씨앤씨프리미엄관 셔틀버스 안내" />
+  <meta name="twitter:title" content="프리미엄관 셔틀·강의실 위치 안내" />
   <meta name="twitter:description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
   <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg" />
   <link rel="icon" href="og-image.jpg" />
@@ -135,7 +135,7 @@
 
     .logo-badge img {
       display: block;
-      height: 16px;
+      height: 20px;
       width: auto;
     }
 
@@ -182,13 +182,55 @@
     }
 
     .header-title {
-      font-size: clamp(15px, 4vw, 20px);
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.02em;
+      font-size: clamp(16px, 4.6vw, 21px);
+      font-weight: 900;
+      margin: 6px 0 0;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ── 상단 배너 · 프리미엄관 업무시간 띠 ── */
+    .hours-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: clamp(9px, 2.5vw, 11.5px);
+      font-weight: 700;
+      line-height: 1.34;
+      letter-spacing: -0.03em;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
+    }
+
+    .hours-bar .hb-label {
+      flex: 0 0 auto;
+      font-weight: 900;
+      color: #ffe9a8;
+    }
+
+    .hours-bar .hb-times {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .hours-bar .hb-times b { font-weight: 900; }
+    .hours-bar .hb-sep { display: none; }
+
+    @media (min-width: 560px) {
+      .hours-bar .hb-times { flex-direction: row; align-items: center; gap: 7px; }
+      .hours-bar .hb-sep { display: inline; }
     }
 
     .quick-bar {
@@ -2397,10 +2439,26 @@
 
     .inst-hint {
       margin: 0 0 8px;
+      padding: 6px 9px 6px 10px;
       font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text-muted);
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.03em;
+      color: #b91c1c;
+      background: rgba(185, 28, 28, 0.10);
+      border-left: 3px solid #b91c1c;
+      border-radius: 0 8px 8px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .inst-hint {
+        color: #fca5a5;
+        background: rgba(252, 165, 165, 0.16);
+        border-left-color: #fca5a5;
+      }
     }
 
     .inst-row .inst-name {
@@ -3247,13 +3305,11 @@
     @media (max-width: 400px) {
       .header { padding-left: 10px; padding-right: 10px; }
       .header-top { gap: 4px; }
-      .header-title { font-size: 14px; }
       .manual-badge { padding: 3px 6px; gap: 2px; }
       .qr-badge img { width: 30px; }
     }
 
     @media (max-width: 344px) {
-      .header-title { font-size: 12px; }
       .mb-long { display: none; }
       /* 아주 작은 화면: 정류장 한 줄이 잘리지 않도록 여백을 더 줄인다 */
       .v-modal-backdrop { padding: 4px; }
@@ -3330,6 +3386,8 @@
       letter-spacing: -0.03em;
       margin: 4px 40px 5px 0;
       line-height: 1.3;
+      word-break: keep-all;
+      text-wrap: balance;
     }
 
     .manual-head p {
@@ -3986,17 +4044,21 @@
           <div class="logo-badge">
             <img src="cnc-logo.png" alt="특목 입시 전문가 집단 씨앤씨" />
           </div>
-          <h1 class="header-title">씨앤씨프리미엄관 셔틀버스</h1>
         </div>
-        <button type="button" class="manual-badge" onclick="openManualModal()" title="셔틀 안내 페이지 이용 매뉴얼 보기" aria-label="이용 매뉴얼 보기">📖 <span class="mb-long">이용 </span>매뉴얼</button>
+        <button type="button" class="manual-badge" onclick="openManualModal()" title="프리미엄관 셔틀·강의실 위치 안내 매뉴얼 보기" aria-label="이용 매뉴얼 보기">📖 <span class="mb-long">이용 </span>매뉴얼</button>
         <button type="button" class="qr-badge" onclick="openQrModal()" title="QR 코드 크게 보기">
-          <img src="qr-code.png" alt="씨앤씨프리미엄관 셔틀버스 안내 QR 코드" />
+          <img src="qr-code.png" alt="프리미엄관 셔틀·강의실 위치 안내 QR 코드" />
         </button>
       </div>
+      <h1 class="header-title">프리미엄관 셔틀·강의실 위치 안내</h1>
       <div class="quick-bar">
         <a class="quick-link" href="tel:0226472025">📞 본관 02-2647-2025</a>
         <a class="quick-link" href="tel:01067422025">🚐 차량팀장 010-6742-2025</a>
         <button type="button" class="quick-link map" onclick="toggleGoogleMap()" style="border:0;cursor:pointer;">🗺️ 구글지도</button>
+      </div>
+      <div class="hours-bar" role="note" aria-label="프리미엄관 업무시간">
+        <span class="hb-label">🕒 업무시간</span>
+        <span class="hb-times"><b>평일 오후 12:30~밤 10:00</b><span class="hb-sep">·</span><b>토요일 오전 9:30~오후 4:00</b></span>
       </div>
     </div>
   </header>
@@ -4014,7 +4076,7 @@
         </div>
       </div>
       <div class="gmap-embed-wrap">
-        <iframe id="gmap-mymaps-frame" src="" title="씨앤씨프리미엄관 셔틀버스 코스별 구글 지도" loading="lazy"></iframe>
+        <iframe id="gmap-mymaps-frame" src="" title="프리미엄관 셔틀·강의실 위치 안내 코스별 구글 지도" loading="lazy"></iframe>
       </div>
     </section>
     <div class="reminder-strip">
@@ -4119,10 +4181,10 @@
     <div class="manual-sheet" role="document">
       <div class="manual-head">
         <div class="manual-head-top">
-          <div class="manual-kicker">씨앤씨프리미엄관 셔틀 안내</div>
+          <div class="manual-kicker">프리미엄관 셔틀·강의실 위치 안내</div>
           <button type="button" class="manual-print" onclick="printManualA4()" title="매뉴얼을 A4 1장으로 인쇄" aria-label="매뉴얼 A4 1장 인쇄">🖨️ A4<span class="mp-long"> 1장</span> 인쇄</button>
         </div>
-        <h2 id="manual-title">📖 셔틀 안내 페이지 이용 매뉴얼</h2>
+        <h2 id="manual-title">📖 프리미엄관 셔틀·강의실 위치 안내 이용 매뉴얼</h2>
         <p>처음 이용하시는 학부모님도 3분이면 학생 셔틀을 찾습니다. 화면 순서대로 따라 해 보세요.</p>
         <button type="button" class="manual-close" onclick="closeManualModal()" aria-label="매뉴얼 닫기">✕</button>
       </div>
@@ -4290,8 +4352,8 @@
         <div class="a4-brand">
           <img class="a4-logo" src="cnc-logo.png" alt="씨앤씨프리미엄관" />
           <div>
-            <div class="a4-kicker">학부모님 이용 안내</div>
-            <h1>씨앤씨프리미엄관 셔틀버스 이용 매뉴얼</h1>
+            <div class="a4-kicker">학부모님 이용 매뉴얼</div>
+            <h1>프리미엄관 셔틀·강의실 위치 안내</h1>
             <p class="a4-tagline">검색 → 등원·하원 → 호차 → 노선표 → 위치 → 휴무일, 여섯 단계면 충분합니다.</p>
           </div>
         </div>
@@ -4527,6 +4589,11 @@
     }
 
     // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
+    // 상단 제목이 어떤 화면 폭에서도 한 줄로 잘리지 않게 글씨 크기를 맞춘다.
+    function fitHeaderTitle() {
+      try { fitOneLine(document.querySelector('.header-title'), 21, 12); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
     // 건물 카드 안내 띠의 문구를 화면 폭에 맞춰 '딱 1줄'로 맞춘다.
     //  CSS가 nowrap이라 줄은 절대 갈라지지 않고, 남는 폭에 꽉 차도록 글씨 크기만 조절한다.
     function fitCampusHint() {
@@ -5680,6 +5747,8 @@
     // 팝업이 열린 뒤(레이아웃이 잡힌 뒤)에만 측정되므로, 렌더 직후에 호출한다.
     function fitInstRows() {
       try {
+        const hint = document.querySelector('#v-modal-body .inst-hint');
+        if (hint) fitOneLine(hint, 12.5, 8.5);
         const rows = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .inst-row'));
         if (!rows.length) return;
         const cells = rows.map(row => ({
@@ -6363,6 +6432,8 @@
 
     recordVisit();
     init();
+    fitHeaderTitle();
+    window.addEventListener('load', fitHeaderTitle);
 
     // 화면 폭이 바뀌면(회전·창 크기 변경) 강사 한 줄 칸·수업시간 한 줄 글씨 크기를 다시 맞춘다.
     if (typeof window.addEventListener === 'function') {
@@ -6372,6 +6443,7 @@
         if (modal && modal.classList.contains('open')) fitClassLines();
         if (modal && modal.classList.contains('open')) fitStopNames();
         if (currentMode === 'campus') fitCampusHint();
+        fitHeaderTitle();
       });
     }
   </script>
