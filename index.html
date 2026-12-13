@@ -1211,10 +1211,205 @@
       cursor: pointer;
     }
 
-    @media print {
+    /* ── 💬 문자 작성 팝업 (문구 선택 콤보) ── */
+    .sms-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.66);
+      backdrop-filter: blur(3px);
+      z-index: 130;
+      padding: 12px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .sms-modal-backdrop.open {
+      display: flex;
+    }
+
+    .sms-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      width: 100%;
+      max-width: 460px;
+      margin: auto 0;
+      padding: 16px;
+      animation: modalPop 0.16s ease-out;
+    }
+
+    .sms-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sms-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sms-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .sms-to {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--red-soft);
+    }
+
+    .sms-to-main {
+      min-width: 0;
+    }
+
+    .sms-to-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sms-to-meta {
+      display: block;
+      margin-top: 1px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sms-to-call {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .sms-field {
+      margin-top: 11px;
+    }
+
+    .sms-field > label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .sms-field > label em {
+      font-style: normal;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+
+    .sms-field select,
+    .sms-field input,
+    .sms-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .sms-field input::placeholder,
+    .sms-field textarea::placeholder {
+      color: var(--text-muted);
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .sms-field textarea {
+      min-height: 116px;
+      line-height: 1.55;
+      font-weight: 600;
+      resize: vertical;
+    }
+
+    .sms-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .sms-btn {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 11px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sms-btn.send {
+      flex: 1.2 1 0;
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .sms-hint {
+      margin: 9px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 400px) {
+      .sms-modal-backdrop { padding: 6px; }
+      .sms-dialog { padding: 12px; border-radius: 15px; }
+      .sms-title { font-size: 15.5px; }
+      .sms-field textarea { min-height: 104px; }
+      .sms-btn { font-size: 12.5px; padding: 10px 6px; }
+    }
+
+    @media print { 
       @page { size: A4 portrait; margin: 8mm; }
       body { display: flex !important; flex-direction: column !important; background: #fff !important; color: #000 !important; padding: 0 !important; font-size: 11px !important; }
-      .header, .reminder-strip, .holiday-alert-banner, #holiday-alert-banner, .fav-shuttle-card, #fav-shuttle-card, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, .v-modal-top, .gmap-panel, .slot-pop-banner {
+      .header, .reminder-strip, .holiday-alert-banner, #holiday-alert-banner, .fav-shuttle-card, #fav-shuttle-card, .mode-tabs, .section-label, .slot-grid, .pill-row, .no-print, .stop-map-link, .crew-actions, #search-input, .clear-btn, #search-results, .v-modal-top, .gmap-panel, .slot-pop-banner, .sms-modal-backdrop {
         display: none !important;
       }
 
@@ -2617,6 +2812,53 @@
     </div>
   </div>
 
+  <!-- 💬 문자 작성 팝업 (문구 선택 콤보) -->
+  <div class="sms-modal-backdrop" id="sms-modal" onclick="onSmsBackdropClick(event)" role="dialog" aria-modal="true" aria-labelledby="sms-title">
+    <div class="sms-dialog">
+      <div class="sms-head">
+        <div>
+          <h2 class="sms-title" id="sms-title">💬 문자 보내기</h2>
+          <div class="sms-sub" id="sms-sub"></div>
+        </div>
+        <button type="button" class="v-modal-close" onclick="closeSmsModal()" aria-label="문자 팝업 닫기">✕</button>
+      </div>
+
+      <div class="sms-to">
+        <div class="sms-to-main">
+          <span class="sms-to-name" id="sms-to-name"></span>
+          <span class="sms-to-meta" id="sms-to-meta"></span>
+        </div>
+        <a class="sms-to-call" id="sms-to-call" href="#">📞 전화</a>
+      </div>
+
+      <div class="sms-field">
+        <label for="sms-template">문자 유형</label>
+        <select id="sms-template" onchange="onSmsTemplateChange()"></select>
+      </div>
+
+      <div class="sms-field">
+        <label for="sms-stop">정류장 <em>(우리 아이 정류장)</em></label>
+        <select id="sms-stop" onchange="onSmsFieldInput()"></select>
+      </div>
+
+      <div class="sms-field">
+        <label for="sms-student">학생명 <em>(선택 — 한 번 넣으면 기억합니다)</em></label>
+        <input id="sms-student" type="text" inputmode="text" autocomplete="off" placeholder="예: 김하늘" oninput="onSmsFieldInput()" />
+      </div>
+
+      <div class="sms-field">
+        <label for="sms-text">보낼 내용 <em>(직접 고쳐도 됩니다)</em></label>
+        <textarea id="sms-text" rows="5" oninput="onSmsTextInput()"></textarea>
+      </div>
+
+      <div class="sms-actions">
+        <button type="button" class="sms-btn" id="sms-copy" onclick="copySmsText()">📋 문구 복사</button>
+        <a class="sms-btn send" id="sms-send" href="#" onclick="onSmsSendClick()">📩 문자 앱으로 보내기</a>
+      </div>
+      <p class="sms-hint">문자 앱이 열리면 받는 분과 내용을 한 번 더 확인하고 보내 주세요.</p>
+    </div>
+  </div>
+
   <!-- 📖 이용 매뉴얼 -->
   <div class="manual-modal" id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-title" onclick="onManualBackdropClick(event)">
     <div class="manual-sheet" role="document">
@@ -2718,6 +2960,7 @@
           <ul class="ms-points">
             <li>번호 순서대로 정류장과 시간이 나옵니다. '구글지도'를 누르면 그 자리를 지도로 보여 줍니다.</li>
             <li><strong>📞 전화 · 💬 문자</strong>를 누르면 호차·등하원·정류장이 자동으로 채워집니다.</li>
+            <li><strong>💬 문자</strong>를 누르면 '오늘 셔틀 안 탑니다', '오늘 결석' 등 자주 쓰는 문구를 골라 바로 보낼 수 있습니다.</li>
             <li><span class="ms-key">🖨️ 인쇄</span>는 A4 1장, <span class="ms-key">📥 엑셀 다운</span>은 컴퓨터에서 열 수 있는 파일로 저장됩니다.</li>
           </ul>
           <div class="manual-tip">☎️ 처음 타는 날이나 시간이 바뀐 날은 기사님께 전화로 한 번 더 확인해 주세요.</div>
@@ -2783,6 +3026,11 @@
     let currentMode = 'boarding';
     let selectedSlotIdx = { boarding: 1, alighting: 1 };
     let selectedVehicleIdx = { boarding: 0, alighting: 0 };
+    // 💬 문자 작성 팝업 상태
+    let smsCtx = null;
+    let smsRole = 'driver';
+    let smsDirty = false;
+    let smsCopyTimer = null;
 
     function esc(str) {
       return String(str ?? '')
@@ -3203,6 +3451,192 @@
       document.body.style.overflow = '';
     }
 
+    // ── 💬 문자 작성 팝업 ──
+    const SMS_BLANK = '○○○';
+    const SMS_STUDENT_KEY = 'cnc_sms_student';
+    const SMS_TEMPLATES = [
+      {
+        id: 'noRide',
+        label: '오늘 셔틀 안 탑니다',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 오늘 셔틀 안 탑니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'absent',
+        label: '오늘 결석입니다',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 오늘 학원 결석으로 셔틀 탑승하지 않습니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'onTheWay',
+        label: '✨ [추천] 정류장으로 이동 중입니다 (잠시 대기 요청)',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 지금 정류장으로 이동 중입니다. 1~2분만 대기 부탁드립니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'boardSkip',
+        label: '✨ [추천] 오늘 등원만 안 타고 하원은 탑니다',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle}] 오늘 등원 셔틀은 안 타고, 하원 셔틀만 탑승합니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'alightSkip',
+        label: '✨ [추천] 오늘 하원만 안 타고 등원은 탑니다',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle}] 오늘 등원 셔틀은 탑승하고, 하원 셔틀은 안 탑니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'otherStop',
+        label: '✨ [추천] 다른 정류장에서 탑승합니다',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 오늘만 다른 정류장에서 탑승하겠습니다. (학생: ${c.student}, 변경 정류장: ${c.stop})`
+      },
+      {
+        id: 'askEta',
+        label: '✨ [추천] 차량 도착 위치 · 시간 문의',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 차량 현재 위치(도착 예정 시간) 여쭙습니다. (학생: ${c.student}, 정류장: ${c.stop})`
+      },
+      {
+        id: 'free',
+        label: '✍️ 직접 입력하기',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 안녕하세요, 학부모입니다.`
+      }
+    ];
+
+    function getSavedSmsStudent() {
+      try {
+        return localStorage.getItem(SMS_STUDENT_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveSmsStudent() {
+      const input = document.getElementById('sms-student');
+      if (!input) return;
+      try {
+        const name = (input.value || '').trim();
+        if (name) localStorage.setItem(SMS_STUDENT_KEY, name);
+        else localStorage.removeItem(SMS_STUDENT_KEY);
+      } catch (e) {}
+    }
+
+    function smsCrewOf(role) {
+      if (!smsCtx) return null;
+      return role === 'safety' ? smsCtx.safety : smsCtx.driver;
+    }
+
+    function openSmsModal(role) {
+      if (!smsCtx) return;
+      smsRole = role === 'safety' ? 'safety' : 'driver';
+      const crew = smsCrewOf(smsRole);
+      if (!crew || !crew.digits) return;
+
+      document.getElementById('sms-sub').textContent = `${smsCtx.vehicleName} · ${smsCtx.dirLabel}`;
+      document.getElementById('sms-to-name').textContent = crew.name;
+      document.getElementById('sms-to-meta').textContent = `${crew.roleLabel} · ${crew.phone || crew.digits}`;
+      document.getElementById('sms-to-call').href = `tel:${crew.digits}`;
+
+      const tplSel = document.getElementById('sms-template');
+      tplSel.innerHTML = SMS_TEMPLATES
+        .map(t => `<option value="${t.id}">${esc(t.label)}</option>`)
+        .join('');
+      tplSel.value = 'noRide';
+
+      const stopSel = document.getElementById('sms-stop');
+      stopSel.innerHTML = ['<option value="">정류장을 선택하세요</option>']
+        .concat((smsCtx.stops || []).map(n => `<option value="${esc(n)}">${esc(n)}</option>`))
+        .join('');
+      stopSel.value = '';
+
+      document.getElementById('sms-student').value = getSavedSmsStudent();
+
+      smsDirty = false;
+      refreshSmsText();
+
+      document.getElementById('sms-modal').classList.add('open');
+    }
+
+    function closeSmsModal() {
+      const modal = document.getElementById('sms-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function onSmsBackdropClick(e) {
+      if (e.target && e.target.id === 'sms-modal') closeSmsModal();
+    }
+
+    function onSmsTemplateChange() {
+      smsDirty = false;
+      refreshSmsText();
+    }
+
+    function onSmsFieldInput() {
+      saveSmsStudent();
+      if (!smsDirty) refreshSmsText();
+    }
+
+    function onSmsTextInput() {
+      smsDirty = true;
+      refreshSmsSendLink();
+    }
+
+    function onSmsSendClick() {
+      saveSmsStudent();
+      // href의 sms: 링크로 문자 앱이 열린다.
+      return true;
+    }
+
+    function refreshSmsText() {
+      const ta = document.getElementById('sms-text');
+      const tplSel = document.getElementById('sms-template');
+      if (!ta || !tplSel || !smsCtx) return;
+      const tpl = SMS_TEMPLATES.find(t => t.id === tplSel.value) || SMS_TEMPLATES[0];
+      const studentInput = document.getElementById('sms-student');
+      const stopSel = document.getElementById('sms-stop');
+      const values = {
+        vehicle: smsCtx.vehicleName,
+        dir: smsCtx.dirLabel,
+        student: ((studentInput && studentInput.value) || '').trim() || SMS_BLANK,
+        stop: ((stopSel && stopSel.value) || '').trim() || SMS_BLANK
+      };
+      ta.value = tpl.build(values);
+      smsDirty = false;
+      refreshSmsSendLink();
+    }
+
+    function refreshSmsSendLink() {
+      const crew = smsCrewOf(smsRole);
+      const digits = crew ? crew.digits : '';
+      const ta = document.getElementById('sms-text');
+      const link = document.getElementById('sms-send');
+      if (!link) return;
+      const text = ta ? ta.value : '';
+      link.href = digits ? `sms:${digits}?body=${encodeURIComponent(text)}` : '#';
+    }
+
+    async function copySmsText() {
+      const ta = document.getElementById('sms-text');
+      const btn = document.getElementById('sms-copy');
+      if (!ta || !btn) return;
+      const text = ta.value;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok) {
+        try {
+          ta.focus();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+      }
+      btn.textContent = ok ? '✅ 복사되었습니다' : '❌ 복사 실패';
+      clearTimeout(smsCopyTimer);
+      smsCopyTimer = setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 1800);
+    }
+
     // ── 📖 이용 매뉴얼 ──
     function openManualModal() {
       const modal = document.getElementById('manual-modal');
@@ -3277,6 +3711,11 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        const sms = document.getElementById('sms-modal');
+        if (sms && sms.classList.contains('open')) {
+          closeSmsModal();
+          return;
+        }
         const manual = document.getElementById('manual-modal');
         if (manual && manual.classList.contains('open')) {
           closeManualModal();
@@ -3774,9 +4213,9 @@
       const dDigits = (driver.phoneDigits || '').replace(/[^0-9]/g, '');
       const sDigits = (safety.phoneDigits || '').replace(/[^0-9]/g, '');
 
-      const smsBody = encodeURIComponent(`[씨앤씨프리미엄관 ${v.name}] (${mode === 'boarding' ? '등원' : '하원'}) 탑승 문의드립니다.\n학생명: \n정류장: `);
+      const smsBtn = (role) => `<button type="button" class="act-btn" onclick="openSmsModal('${role}')">💬 문자</button>`;
       const driverActions = dDigits
-        ? `<a class="act-btn call" href="tel:${dDigits}">📞 전화</a><a class="act-btn" href="sms:${dDigits}?body=${smsBody}">💬 문자</a>`
+        ? `<a class="act-btn call" href="tel:${dDigits}">📞 전화</a>${smsBtn('driver')}`
         : `<span style="font-size:12px;color:var(--text-muted);font-weight:700;">배정 예정</span>`;
 
       const safetyRoleLabel = (/기사|부팀장|팀장|대표/.test(safety.name || '') && !/Tr\.?/i.test(safety.name || ''))
@@ -3791,12 +4230,36 @@
             ${safety.phone ? `<div class="print-only-phone">${esc(safety.phone)}</div>` : ''}
           </div>
           <div class="crew-actions">
-            ${sDigits ? `<a class="act-btn call" href="tel:${sDigits}">📞 전화</a><a class="act-btn" href="sms:${sDigits}?body=${smsBody}">💬 문자</a>` : ''}
+            ${sDigits ? `<a class="act-btn call" href="tel:${sDigits}">📞 전화</a>${smsBtn('safety')}` : ''}
           </div>
         </div>
       ` : '';
 
       const NON_STOP_RE = /학원출발|학원도착|전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
+
+      // 💬 문자 팝업에 쓸 현재 차량 정보(승무원·방향·정류장)를 담아 둔다.
+      const smsStops = [...new Set((v.stops || [])
+        .map(st => String(st.stopName || '').trim())
+        .filter(n => n && !NON_STOP_RE.test(n)))];
+      smsCtx = {
+        mode,
+        vehicleName: v.name || '',
+        dirLabel: mode === 'boarding' ? '등원' : '하원',
+        slotLabel: (slot && slot.label) || '',
+        stops: smsStops,
+        driver: {
+          name: driver.name || '담당 기사님',
+          roleLabel: '담당 기사님',
+          phone: driver.phone || '',
+          digits: dDigits
+        },
+        safety: {
+          name: safety.name || '담당 선생님',
+          roleLabel: safetyRoleLabel,
+          phone: safety.phone || '',
+          digits: sDigits
+        }
+      };
       const OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
 
       const stops = (v.stops || []).map((st, idx) => {
