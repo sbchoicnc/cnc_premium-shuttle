@@ -466,7 +466,7 @@
       URL.revokeObjectURL(url);
     }
 
-    fetch('./data.json').then(r => r.json()).then(d => {
+    fetch('./data.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
       DATA = d;
       renderPage();
     });
