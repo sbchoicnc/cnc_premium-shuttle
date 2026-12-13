@@ -2749,8 +2749,7 @@
 
         <div class="manual-foot">
           이 매뉴얼은 언제든 위쪽 배너의 <strong>📖 이용 매뉴얼</strong> 버튼으로 다시 열 수 있습니다.<br />
-          궁금한 점은 <strong>본관 02-2647-2025</strong> · <strong>차량팀장 010-6742-2025</strong>로 연락 주세요.
-          <div>
+          궁금한 점은 <strong>본관 02-2647-2025</strong> · <strong>차량팀장 010-6742-2025</strong>로 연락 주세요.          <div>
             <button type="button" class="manual-top-btn" onclick="manualScrollTop()">↑ 맨 위로</button>
           </div>
         </div>
@@ -3208,7 +3207,7 @@
       const body = document.getElementById('manual-body');
       const target = document.getElementById(id);
       if (!body || !target) return;
-      const top = target.offsetTop - body.offsetTop;
+      const top = target.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
       body.scrollTo({ top: Math.max(0, top - 4), behavior: 'smooth' });
       document.querySelectorAll('.manual-toc a').forEach(function (a) {
         a.classList.toggle('on', a.getAttribute('href') === '#' + id);
@@ -3226,9 +3225,10 @@
         window.requestAnimationFrame(function () {
           lock = false;
           const steps = Array.prototype.slice.call(body.querySelectorAll('.manual-step'));
+          const bodyTop = body.getBoundingClientRect().top;
           let current = steps[0];
           steps.forEach(function (s) {
-            if (s.offsetTop - body.offsetTop - 40 <= body.scrollTop) current = s;
+            if (s.getBoundingClientRect().top - bodyTop <= 44) current = s;
           });
           if (!current) return;
           document.querySelectorAll('.manual-toc a').forEach(function (a) {
