@@ -2117,23 +2117,30 @@
       border-color: rgba(200, 30, 43, 0.28);
     }
 
-    /* 건물 카드 안내: 크림 배경 위에서도 한눈에 띄도록 진홍색 굵은 글씨 + 연한 붉은 띠 */
+    /* 건물 카드 안내: 크림 배경 위에서도 한눈에 띄도록 진홍색 굵은 글씨 + 연한 붉은 띠.
+       모바일에서도 딱 1줄로만 나오게 하고(줄바꿈 금지), 글씨 크기는 fitCampusHint()가
+       남는 폭에 꽉 차도록 화면마다 정한다. */
     .campus-hint {
       margin: 10px 0 10px;
-      padding: 9px 12px;
+      padding: 6px 9px;
       border-left: 4px solid var(--red);
       border-radius: 4px 12px 12px 4px;
       background: linear-gradient(92deg, rgba(200, 30, 43, 0.14), rgba(200, 30, 43, 0.03));
-      font-size: 14px;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.2;
       letter-spacing: -0.02em;
       color: #b91c1c;
-      word-break: keep-all;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
-    /* '강사 배치도가'·'큰 글씨 팝업으로'는 중간에서 줄이 갈라지지 않게 묶는다 */
-    .campus-hint .nb { white-space: nowrap; }
+    /* 안내 문구 한 줄: nowrap으로 줄을 잡고, fitCampusHint()가 폭에 맞춰 글씨 크기만 조절한다 */
+    .campus-hint .campus-hint-text {
+      display: block;
+      white-space: nowrap;
+      font-size: 14px;
+      line-height: 1.2;
+    }
 
     @media (prefers-color-scheme: dark) {
       .campus-hint {
@@ -4110,6 +4117,16 @@
     }
 
     // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
+    // 건물 카드 안내 띠의 문구를 화면 폭에 맞춰 '딱 1줄'로 맞춘다.
+    //  CSS가 nowrap이라 줄은 절대 갈라지지 않고, 남는 폭에 꽉 차도록 글씨 크기만 조절한다.
+    function fitCampusHint() {
+      try {
+        const el = document.querySelector('.campus-hint .campus-hint-text');
+        if (!el) return;
+        fitOneLine(el, 22, 7);
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
     function fitClassLines() {
       try {
         const vw = (typeof window !== 'undefined' && window.innerWidth) || 0;
@@ -4839,6 +4856,11 @@
       if (currentMode === 'campus') {
         panel.innerHTML = renderCampusTab();
         updateCampusHighlight();
+        fitCampusHint();
+        // 글꼴이 늦게 준비되어 글자 폭이 달라지면 다시 맞춘다.
+        try {
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCampusHint);
+        } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
         return;
       }
 
@@ -5389,7 +5411,7 @@
           <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
 
-        <p class="campus-hint">건물 카드를 누르면 그 건물의 <span class="nb">강사 배치도가</span> <span class="nb">큰 글씨 팝업으로</span> 열립니다.</p>
+        <p class="campus-hint"><span class="campus-hint-text">건물 카드를 누르면 그 건물의 강사 배치도가 큰 글씨 팝업으로 열립니다.</span></p>
         <div class="campus-grid">${cards}</div>
 
         ${campusNoticeHtml}
@@ -5762,6 +5784,7 @@
         if (modal && modal.classList.contains('open') && campusModalId) fitInstRows();
         if (modal && modal.classList.contains('open')) fitClassLines();
         if (modal && modal.classList.contains('open')) fitStopNames();
+        if (currentMode === 'campus') fitCampusHint();
       });
     }
   </script>
