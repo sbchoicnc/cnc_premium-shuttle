@@ -981,7 +981,7 @@
       let sti = A.stopIdx;
       if (sti >= stops.length || sti < 0) sti = 0;
       const stop = stops[sti] || null;
-      return { dir, slots, slot, slotIdx: si, vehs, veh, vehIdx: vi, crew, stops, stop, name: crew.vehName };
+      return { dir, slots, slot, slotIdx: si, vehs, veh, vehIdx: vi, crew, stops, stop, name: crew.vehName, linked: A.linked };
     }
 
     async function init() {
@@ -1251,13 +1251,13 @@
           });
         }
       });
-      const linkedName = a.linked ? (a.name || '') : '';
+      const linkedName = A.linked ? (a.name || '') : '';
       const sameAsBoarding = linkedName && b.name && linkedName === b.name;
 
       el.innerHTML = `
         <div class="link-head">
           <p class="sec-label" style="margin:0;">↳ 연결 하원 차량 <span class="link-hint">등원·하원 차량이 달라도 됩니다</span></p>
-          <button type="button" class="link-clear-btn${(!a.linked && a.cleared) ? ' active' : ''}" onclick="clearAlightingLink()">✕ 초기화 · 하원 연결 안 함</button>
+          <button type="button" class="link-clear-btn${(!A.linked && A.cleared) ? ' active' : ''}" onclick="clearAlightingLink()">✕ 초기화 · 하원 연결 안 함</button>
         </div>
         <div class="field link-slot-field">
           <label for="al-slot-select">하원 시간대 (바꿔서 연결할 수 있습니다)</label>
@@ -1272,10 +1272,10 @@
               <span>${esc(c.route)}</span>
             </button>`).join('')}
         </div>
-        <div class="link-summary${a.linked ? ' on' : ''}">
-          ${a.linked
+        <div class="link-summary${A.linked ? ' on' : ''}">
+          ${A.linked
             ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 차량</span>'}`
-            : (a.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 차량을 누르면 문자 하원란에 바로 들어갑니다.')}
+            : (A.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 차량을 누르면 문자 하원란에 바로 들어갑니다.')}
         </div>`;
     }
 
