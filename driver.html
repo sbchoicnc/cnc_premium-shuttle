@@ -1067,7 +1067,7 @@
       const idx = mappedAlightingIdx(b.slot);
       A.slotIdx = idx >= 0 ? idx : 0;
       const slot = slots[A.slotIdx];
-      const hit = b.touched && b.name ? findVehicleByName(slot, b.name) : null;
+      const hit = B.touched && b.name ? findVehicleByName(slot, b.name) : null;
       if (hit) {
         A.vehIdx = hit.vehIdx;
         A.crewIdx = hit.crewIdx;
@@ -1212,7 +1212,7 @@
 
       if (mode === 'alighting') {
         const b = bInfo();
-        const hasB = b.touched && b.name;
+        const hasB = B.touched && b.name;
         el.innerHTML = `
           <div class="link-head">
             <p class="sec-label" style="margin:0;">↳ 등원 정보 유지</p>
