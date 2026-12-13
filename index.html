@@ -25,6 +25,11 @@
       --border: #e3ded4;
       --red: #c81e2b;
       --red-soft: rgba(200, 30, 43, 0.10);
+      /* 강사 선택 강조: 사람 이름에는 빨강 대신 진한 남색(로열 블루) 계열을 쓴다 */
+      --inst-ink: #1e3a8a;
+      --inst-line: #2563eb;
+      --inst-soft: #eef4ff;
+      --inst-chip: #dbeafe;
       --gold: #d98200;
       --gold-soft: rgba(217, 130, 0, 0.14);
       /* 오늘 표시: 휴무(빨강)·토요일(파랑)과 헷갈리지 않는 청록 */
@@ -56,6 +61,10 @@
         --border: #2e323b;
         --red: #ef4444;
         --red-soft: rgba(239, 68, 68, 0.16);
+        --inst-ink: #bfdbfe;
+        --inst-line: #3b82f6;
+        --inst-soft: rgba(59, 130, 246, 0.14);
+        --inst-chip: rgba(59, 130, 246, 0.24);
         --gold: #f59e0b;
         --gold-soft: rgba(245, 158, 11, 0.18);
         --today: #2dd4bf;
@@ -2415,15 +2424,16 @@
 
     a.inst-row:hover,
     a.inst-row:focus-visible {
-      background: var(--surface-2);
-      border-color: var(--gold);
+      background: var(--inst-soft);
+      border-color: var(--inst-line);
       outline: none;
     }
 
     a.inst-row:hover .inst-name,
     a.inst-row:focus-visible .inst-name {
-      color: var(--red);
+      color: var(--inst-ink);
       text-decoration: underline;
+      text-decoration-color: var(--inst-line);
       text-underline-offset: 2px;
     }
 
@@ -2438,21 +2448,13 @@
       font-weight: 900;
       line-height: 1.4;
       letter-spacing: -0.03em;
-      color: #b91c1c;
-      background: rgba(185, 28, 28, 0.10);
-      border-left: 3px solid #b91c1c;
+      color: var(--inst-ink);
+      background: var(--inst-soft);
+      border-left: 3px solid var(--inst-line);
       border-radius: 0 8px 8px 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .inst-hint {
-        color: #fca5a5;
-        background: rgba(252, 165, 165, 0.16);
-        border-left-color: #fca5a5;
-      }
     }
 
     .inst-row .inst-name {
@@ -2472,8 +2474,8 @@
       flex: none;
       font-size: 0.9em;
       font-weight: 800;
-      color: var(--red);
-      background: var(--red-soft);
+      color: var(--inst-ink);
+      background: var(--inst-chip);
       border-radius: 5px;
       padding: 0.11em 0.34em;
       font-variant-numeric: tabular-nums;
