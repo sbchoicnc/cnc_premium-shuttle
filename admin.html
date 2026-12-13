@@ -675,6 +675,254 @@
       border-radius: 6px;
       padding: 1px 5px;
     }
+
+    /* ══════════ 📊 엑셀 누적 대장 ══════════ */
+    .field.span-2 { grid-column: 1 / -1; }
+
+    /* 자동으로 함께 기록되는 값 안내 */
+    .auto-strip {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .auto-strip b { color: var(--text); font-weight: 900; }
+
+    /* 4번 카드 아래 — 대장에 한 줄 추가 */
+    .btn-ledger {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 12px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-ledger:active { transform: translateY(1px); }
+
+    .led-msg {
+      margin: 7px 0 0;
+      min-height: 15px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal);
+      word-break: keep-all;
+    }
+
+    .led-msg.err { color: var(--red); }
+
+    .led-count {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.14);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .led-clear-btn {
+      border: 1.5px solid #fca5a5;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 전체 삭제는 화면 안 2단계 확인 */
+    .led-confirm {
+      display: none;
+      margin-bottom: 9px;
+      padding: 10px;
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      background: #fef2f2;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b91c1c;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .led-confirm.on { display: block; }
+
+    .led-confirm-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .led-confirm-actions button {
+      flex: 1;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+
+    .led-confirm-actions .yes { background: #b91c1c; color: #ffffff; }
+    .led-confirm-actions .no { background: #ffffff; color: #374151; border-color: #d1d5db; }
+
+    /* 대장 표 — 좁은 화면에서는 가로로 넘겨 본다 */
+    .led-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    table.led-table {
+      border-collapse: collapse;
+      width: max-content;
+      min-width: 100%;
+      font-size: 11.5px;
+    }
+
+    .led-table th,
+    .led-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .led-table thead th {
+      background: #e5edf7;
+      color: #1e3a8a;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .led-table tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.10); }
+    .led-table tbody td { color: var(--text); font-weight: 700; }
+
+    .led-table .c-no {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #eef2f6;
+      color: #1d4ed8;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .led-table thead .c-no { background: #dbe7f7; }
+
+    /* 삭제 버튼은 표를 오른쪽으로 넘기지 않아도 보이게 오른쪽에 고정한다 */
+    .led-table .c-del {
+      position: sticky;
+      right: 0;
+      z-index: 1;
+      text-align: center;
+      background: var(--surface-2);
+    }
+
+    .led-table thead .c-del { z-index: 3; background: #e5edf7; }
+    .led-table tbody tr:nth-child(even) .c-del { background: #f1f4f8; }
+
+    .led-del-btn {
+      border: 1px solid #fca5a5;
+      background: #ffffff;
+      color: #b91c1c;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.2;
+      padding: 3px 7px;
+      cursor: pointer;
+    }
+
+    .led-empty {
+      margin: 0;
+      padding: 14px 4px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .led-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .led-actions .btn-secondary {
+      font-size: 12.5px;
+      padding: 11px 6px;
+      word-break: keep-all;
+    }
+
+    .led-export-text {
+      display: none;
+      width: 100%;
+      min-height: 90px;
+      margin-top: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      line-height: 1.5;
+      padding: 8px;
+      resize: vertical;
+    }
+
+    .led-export-text.on { display: block; }
+
+    .led-hint {
+      margin: 7px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .led-table thead th { background: #2b3444; color: #93c5fd; }
+      .led-table .c-no { background: #232a36; color: #93c5fd; }
+      .led-table thead .c-no { background: #2b3444; }
+      .led-table .c-del { background: #232a36; }
+      .led-table thead .c-del { background: #2b3444; }
+      .led-table tbody tr:nth-child(even) .c-del { background: #262e3a; }
+      .led-del-btn { background: #2a1f22; }
+      .led-count { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
+      .led-clear-btn { background: #2a1f22; }
+      .led-confirm { background: #2a1f22; }
+      .led-confirm-actions .no { background: #252a35; color: #f3f4f6; border-color: #323946; }
+    }
   </style>
 </head>
 <body>
@@ -700,24 +948,67 @@
       </div>
       <div class="input-grid">
         <div class="field">
+          <label for="led-date">첫수업일 · 이동일</label>
+          <input id="led-date" type="date" onchange="onLedgerDateChange()" />
+        </div>
+        <div class="field">
+          <label for="led-dow">요일</label>
+          <select id="led-dow">
+            <option value="">-</option>
+            <option value="월">월</option>
+            <option value="화">화</option>
+            <option value="수">수</option>
+            <option value="목">목</option>
+            <option value="금">금</option>
+            <option value="토">토</option>
+            <option value="일">일</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="stu-name">학생 이름</label>
           <input id="stu-name" type="text" placeholder="예: 김민준" oninput="buildSmsText()" />
         </div>
         <div class="field">
-          <label for="stu-phone">받는 번호 (선택)</label>
+          <label for="stu-school">학교명</label>
+          <input id="stu-school" type="text" placeholder="예: 목동초" />
+        </div>
+        <div class="field">
+          <label for="stu-grade">학년</label>
+          <input id="stu-grade" type="text" placeholder="예: 3학년" />
+        </div>
+        <div class="field">
+          <label for="led-class">수업시간 (자동)</label>
+          <input id="led-class" type="text" placeholder="수업 시간대를 고르면 자동 입력" oninput="LED_MANUAL.classTime = true" />
+        </div>
+        <div class="field">
+          <label for="stu-phone">학부모 번호</label>
           <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
         </div>
         <div class="field">
-          <label for="boarding-veh">등원 차량 (직접 입력/선택)</label>
+          <label for="stu-phone2">학생 번호</label>
+          <input id="stu-phone2" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+        </div>
+        <div class="field">
+          <label for="teacher-name">강사명</label>
+          <input id="teacher-name" type="text" list="teacher-list" placeholder="강사 선택/직접 입력" oninput="onTeacherInput(this)" />
+          <datalist id="teacher-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="teacher-room">강의실</label>
+          <input id="teacher-room" type="text" placeholder="예: 3관401호" oninput="LED_ROOM_AUTO = false" />
+        </div>
+        <div class="field">
+          <label for="boarding-veh">등원 차량</label>
           <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="onBoardingVehInput(this)" />
           <datalist id="boarding-veh-list"></datalist>
         </div>
         <div class="field">
-          <label for="alighting-veh">하원 차량 (직접 입력/선택)</label>
+          <label for="alighting-veh">하원 차량</label>
           <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
       </div>
+      <div class="auto-strip" id="ledger-auto-strip">🚏 노선과 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 자동으로 대장에 기록됩니다.</div>
     </section>
 
     <section class="card">
@@ -759,8 +1050,38 @@
         <a class="btn-primary" id="sms-send-link" href="sms:">💬 문자 앱 열기</a>
       </div>
       <div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">
-        ※ 받는 번호를 비워두고 '문자 앱 열기'를 누르셔도 문구는 채워진 상태로 열리며, 연락처에서 바로 선택해 보내실 수 있습니다.
+        ※ 학부모 번호를 비워두고 '문자 앱 열기'를 누르셔도 문구는 채워진 상태로 열리며, 연락처에서 바로 선택해 보내실 수 있습니다.
       </div>
+      <button type="button" class="btn-ledger" id="ledger-add-btn" onclick="addLedgerRow()">📊 엑셀 대장에 한 줄 추가</button>
+      <p class="led-msg" id="ledger-msg"></p>
+    </section>
+
+    <section class="card" id="ledger-card">
+      <div class="sec-header-flex">
+        <p class="sec-label" style="margin:0;"><span class="step-badge">5</span> 엑셀 보관 대장 <span class="led-count" id="ledger-count">0줄</span></p>
+        <button type="button" class="led-clear-btn" id="ledger-clear-btn" onclick="askLedgerClear()">🗑️ 전체 삭제</button>
+      </div>
+      <div class="led-confirm" id="ledger-confirm">
+        저장된 대장 줄을 <b>모두</b> 지웁나까? 되돌릴 수 없습니다.
+        <div class="led-confirm-actions">
+          <button type="button" class="yes" onclick="clearLedger()">예, 모두 삭제</button>
+          <button type="button" class="no" onclick="cancelLedgerClear()">취소</button>
+        </div>
+      </div>
+      <p class="led-empty" id="ledger-empty">아직 저장된 줄이 없습니다.<br />위 <b>📊 엑셀 대장에 한 줄 추가</b>를 누르면 여기에 15개 필드 순서대로 한 줄씩 쌓입니다.</p>
+      <div class="led-scroll" id="ledger-scroll" style="display:none;">
+        <table class="led-table">
+          <thead><tr id="ledger-head-row"></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+      <p class="led-hint" id="ledger-scroll-hint" style="display:none;">← 표를 옆으로 넘기면 15개 항목이 모두 보입니다. (맨 오른쪽 ✕ 는 그 줄을 지우는 단추입니다)</p>
+      <div class="led-actions">
+        <button type="button" class="btn-secondary" id="ledger-csv-btn" onclick="downloadLedgerCsv()">📥 엑셀(CSV) 저장</button>
+        <button type="button" class="btn-secondary" id="ledger-copy-btn" onclick="copyLedgerTsv()">📋 붙여넣기용 복사</button>
+      </div>
+      <textarea class="led-export-text" id="ledger-export-text" readonly onclick="this.select()"></textarea>
+      <p class="led-hint">※ 엑셀(CSV)은 한글 깨짐 없이 바로 열리고, 붙여넣기용 복사는 PC 엑셀에서 셀을 고르고 Ctrl+V로 붙여 넣으시면 됩니다.</p>
     </section>
   </main>
 
@@ -780,6 +1101,55 @@
 
     // 등원 수업 시작 시각 → 수업이 끝나고 나가는 하원 시간대(자동 추천)
     const BOARDING_TO_ALIGHTING = { '10:00': '14:40', '16:00': '18:25', '17:30': '19:55', '18:15': '20:40', '19:45': '22:10' };
+
+    // ══════════ 📊 엑셀 누적 대장 ══════════
+    //  저장 순서는 팀장님이 정해 주신 15개 필드 그대로다.
+    //  No. | 첫수업일 또는 이동일 | 요일 | 수업시간 | 학생명 | 학교명 | 학년 | 탑승장소 | 출발시간
+    //      | 등원차 | 하원차 | 학부모폰 | 학생폰 | 강사명 | 강의실
+    const LEDGER_COLS = [
+      { key: 'no', label: 'No.' },
+      { key: 'date', label: '첫수업일 또는 이동일' },
+      { key: 'dow', label: '요일' },
+      { key: 'classTime', label: '수업시간' },
+      { key: 'name', label: '학생명' },
+      { key: 'school', label: '학교명' },
+      { key: 'grade', label: '학년' },
+      { key: 'stop', label: '탑승장소' },
+      { key: 'depart', label: '출발시간' },
+      { key: 'bVeh', label: '등원차' },
+      { key: 'aVeh', label: '하원차' },
+      { key: 'parentPhone', label: '학부모폰' },
+      { key: 'stuPhone', label: '학생폰' },
+      { key: 'teacher', label: '강사명' },
+      { key: 'room', label: '강의실' },
+    ];
+
+    // 대장은 이 기기의 localStorage에만 쌓인다(다음에 열어도 그대로).
+    const LEDGER_KEY = 'cncShuttleLedgerV1';
+    const DOW_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+
+    // 강사별 강의실 (2026-12-12 '강사별 강의실' 엑셀 68명 — index.html 의 CAMPUS_INSTRUCTORS 와 같은 값)
+    const TEACHER_ROOMS = {
+      '미나c': '1관801호', '멜로디': '1관802호', '유진': '1관803호', '쥬빌리': '1관804호', '엘레나b': '1관805호',
+      '카렌b': '1관806호', '데이지d': '1관807호', '민경': '1관808호', '캐머런': '1관809호', '그레이스정': '1관810호',
+      '파피': '2관301호', '제이린': '2관302호', '루시아': '2관303호', '아일라': '2관303호', '솜이': '2관304호',
+      '키아라': '2관306호', '이나b': '2관307호', '썬b': '2관308호', '클로이d': '2관308호', '크리스티나b': '2관309호',
+      '엘제이': '3관401호', '사바나': '3관402호', '미아': '3관403호', '클라라a': '3관403호', '제이콥b': '3관404호',
+      '기드온': '3관405호', '희지': '3관408호',
+      '잭슨': '4관902호', '에이블': '4관903호', '레이첼a': '4관904호', '지아나': '4관905호',
+      '스테판': '5관601호', '아이리스b': '5관601호', '지노': '5관602호', '루시언': '5관603호', '헨리': '5관604호',
+      '이안b': '5관605호', '대니얼': '5관606호', '엘리차': '5관608호', '마이클c': '5관609호', '스탠리': '5관610호',
+      '서원': '5관611호', '노아': '5관612호', '제이니': '5관613호', '아이비b': '5관614호', '어거스트': '5관615호', '엘b': '5관616호',
+      '김미나b': '6관201호', '정주창': '6관202호', '이은진': '6관203호', '박헌/코난': '6관204호', '제시카최': '6관205호',
+      '김세훈': '6관206호', '프림로즈': '6관209호', '네베아': '6관210호', '미니': '6관211호', '지니어스': '6관212호', '황민지': '6관214호',
+      '브리사': '7관401호', '루나': '7관402호', '미키': '7관403호', '브라이언c': '7관404호', '폴': '7관405호',
+      '마크': '7관406호', '케이시': '7관407호', '라일라': '7관408호', '셸': '7관409호', '잭키': '7관410호',
+    };
+
+    // 사용자가 직접 고친 칸은 자동값으로 덮어쓰지 않는다.
+    const LED_MANUAL = { classTime: false };
+    let LED_ROOM_AUTO = false;
+    let LEDGER = [];
 
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -985,7 +1355,356 @@
       return { dir, slots, slot, slotIdx: si, vehs, veh, vehIdx: vi, crew, stops, stop, name, linked: A.linked };
     }
 
+    // ══════════ 📊 엑셀 누적 대장 — 화면과 저장 ══════════
+    function ledEl(id) {
+      return document.getElementById(id);
+    }
+
+    function ledVal(id) {
+      const el = ledEl(id);
+      return el ? String(el.value || '').trim() : '';
+    }
+
+    function loadLedger() {
+      LEDGER = [];
+      try {
+        const raw = localStorage.getItem(LEDGER_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr)) LEDGER = arr.filter(r => r && typeof r === 'object');
+      } catch (e) {
+        LEDGER = [];
+      }
+    }
+
+    function saveLedger() {
+      try {
+        localStorage.setItem(LEDGER_KEY, JSON.stringify(LEDGER));
+      } catch (e) {}
+    }
+
+    // 첫수업일은 오늘로 미리 잡아 두고 요일을 채운다.
+    function seedLedgerDate() {
+      const el = ledEl('led-date');
+      if (!el || el.value) return;
+      const d = new Date();
+      el.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      syncLedgerDow();
+    }
+
+    function dowOfDate(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return DOW_NAMES[d.getDay()] || '';
+    }
+
+    // 날짜를 고르면 요일을 자동으로 채운다(요일 칸에서 직접 바꿀 수도 있다).
+    function syncLedgerDow() {
+      const dateEl = ledEl('led-date');
+      const dowEl = ledEl('led-dow');
+      if (!dateEl || !dowEl) return;
+      const dow = dowOfDate(dateEl.value);
+      if (dow && dowEl.value !== dow) dowEl.value = dow;
+    }
+
+    function onLedgerDateChange() {
+      syncLedgerDow();
+    }
+
+    function populateTeacherList() {
+      const dl = ledEl('teacher-list');
+      if (!dl) return;
+      dl.innerHTML = Object.keys(TEACHER_ROOMS).map(n => `<option value="${esc(n)}"></option>`).join('');
+    }
+
+    // 강사명을 고르면 그 강사의 강의실을 채운다(목록에 없는 이름은 직접 입력한 강의실을 지키다).
+    function onTeacherInput(el) {
+      const name = String((el && el.value) || '').trim();
+      const roomEl = ledEl('teacher-room');
+      if (!roomEl) return;
+      const room = TEACHER_ROOMS[name];
+      if (room) {
+        if (roomEl.value !== room) {
+          roomEl.value = room;
+          LED_ROOM_AUTO = true;
+        }
+      } else if (LED_ROOM_AUTO) {
+        roomEl.value = '';
+        LED_ROOM_AUTO = false;
+      }
+    }
+
+    // 현재 고른 시간대의 수업시간이 적힌 시간대(하원을 골라도 등원 시간대의 수업시간을 찾는다)
+    function classSlotForLedger() {
+      if (mode === 'boarding') return bInfo().slot;
+      const a = aInfo();
+      const target = slotStart(a.slot);
+      const slots = (dirOf('등원') || {}).timeSlots || [];
+      if (target) {
+        const hit = slots.find(s => BOARDING_TO_ALIGHTING[slotStart(s)] === target);
+        if (hit) return hit;
+      }
+      return bInfo().slot;
+    }
+
+    // 지금 화면에서 자동으로 읽히는 값(수업시간·탑승장소·출발시간)을 채운다.
+    function syncLedgerAutoFields() {
+      if (!DATA) return;
+      const b = bInfo();
+      const a = aInfo();
+      const bActive = B.touched || B.manualSet;
+
+      const classEl = ledEl('led-class');
+      if (classEl && !LED_MANUAL.classTime) {
+        const slot = classSlotForLedger();
+        const txt = slot ? slotClassLine(slot, 'boarding') : '';
+        if (txt && classEl.value !== txt) classEl.value = txt;
+      }
+
+      const stop = bActive ? b.stop : (a.stop || null);
+      const stopName = stop ? String(stop.stopName || '') : '';
+      const anyTouched = bActive || A.touched || !!A.manualName;
+      let depart = '';
+      if (bActive && b.stop && b.stop.time) depart = format12h(b.stop.time, hasSat(b.slot));
+      else if (anyTouched && a.slot) depart = format12h(slotStart(a.slot), hasSat(a.slot));
+
+      const strip = ledEl('ledger-auto-strip');
+      if (strip) {
+        strip.innerHTML = (stopName || depart)
+          ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(stopName || '-')}</b> · 출발시간 <b>${esc(depart || '-')}</b>`
+          : '🚏 노선과 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 자동으로 대장에 기록됩니다.';
+      }
+    }
+
+    // 15개 필드를 지금 화면 상태에서 그대로 모은다.
+    function currentLedgerRow() {
+      const b = bInfo();
+      const a = aInfo();
+      const bActive = B.touched || B.manualSet;
+      const stop = bActive ? b.stop : (a.stop || null);
+      const anyTouched = bActive || A.touched || !!A.manualName;
+      let depart = '';
+      if (bActive && b.stop && b.stop.time) depart = format12h(b.stop.time, hasSat(b.slot));
+      else if (anyTouched && a.slot) depart = format12h(slotStart(a.slot), hasSat(a.slot));
+      const linked = A.linked && !!a.name;
+      return {
+        date: ledVal('led-date'),
+        dow: ledVal('led-dow'),
+        classTime: ledVal('led-class'),
+        name: ledVal('stu-name'),
+        school: ledVal('stu-school'),
+        grade: ledVal('stu-grade'),
+        stop: stop ? String(stop.stopName || '') : '',
+        depart,
+        bVeh: bActive && b.name ? b.name : '',
+        aVeh: linked ? a.name : (A.manualName || ''),
+        parentPhone: ledVal('stu-phone'),
+        stuPhone: ledVal('stu-phone2'),
+        teacher: ledVal('teacher-name'),
+        room: ledVal('teacher-room'),
+      };
+    }
+
+    function addLedgerRow() {
+      const msg = ledEl('ledger-msg');
+      const row = currentLedgerRow();
+      if (!row.name) {
+        if (msg) { msg.className = 'led-msg err'; msg.textContent = '학생 이름을 먼저 입력해 주세요.'; }
+        const el = ledEl('stu-name');
+        if (el) el.focus();
+        return;
+      }
+      if (!row.date) {
+        if (msg) { msg.className = 'led-msg err'; msg.textContent = '첫수업일(또는 이동일)을 골라 주세요.'; }
+        const el = ledEl('led-date');
+        if (el) el.focus();
+        return;
+      }
+      row.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      row.at = new Date().toISOString();
+      LEDGER.push(row);
+      saveLedger();
+      renderLedger();
+      if (msg) {
+        msg.className = 'led-msg';
+        msg.textContent = `✅ ${LEDGER.length}번째 줄로 저장했습니다 — ${row.date}${row.dow ? '(' + row.dow + ')' : ''} ${row.name}`;
+      }
+      const card = ledEl('ledger-card');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function deleteLedgerRow(id) {
+      LEDGER = LEDGER.filter(r => String(r.id || '') !== String(id));
+      saveLedger();
+      renderLedger();
+      const msg = ledEl('ledger-msg');
+      if (msg) { msg.className = 'led-msg'; msg.textContent = '한 줄을 지웠습니다.'; }
+    }
+
+    function renderLedger() {
+      const head = ledEl('ledger-head-row');
+      const body = ledEl('ledger-body');
+      if (!head || !body) return;
+      head.innerHTML = LEDGER_COLS
+        .map(c => `<th class="${c.key === 'no' ? 'c-no' : ''}">${esc(c.label)}</th>`)
+        .join('') + '<th class="c-del">삭제</th>';
+      body.innerHTML = LEDGER.map((r, i) => {
+        const cells = LEDGER_COLS.map(c => {
+          if (c.key === 'no') return `<td class="c-no">${i + 1}</td>`;
+          const v = r[c.key] == null ? '' : String(r[c.key]);
+          return `<td>${esc(v)}</td>`;
+        }).join('');
+        return `<tr>${cells}<td class="c-del"><button type="button" class="led-del-btn" title="이 줄 삭제" onclick="deleteLedgerRow('${esc(r.id || '')}')">✕</button></td></tr>`;
+      }).join('');
+
+      const empty = ledEl('ledger-empty');
+      const scroll = ledEl('ledger-scroll');
+      const count = ledEl('ledger-count');
+      const hint = ledEl('ledger-scroll-hint');
+      if (empty) empty.style.display = LEDGER.length ? 'none' : 'block';
+      if (scroll) scroll.style.display = LEDGER.length ? 'block' : 'none';
+      if (count) count.textContent = LEDGER.length + '줄';
+      if (hint) hint.style.display = LEDGER.length ? 'block' : 'none';
+    }
+
+    // 전체 삭제는 alert/confirm 대신 화면 안 2단계 확인으로 한다(미니앱에서는 confirm 이 동작하지 않는다).
+    function askLedgerClear() {
+      const msg = ledEl('ledger-msg');
+      if (!LEDGER.length) {
+        if (msg) { msg.className = 'led-msg'; msg.textContent = '지울 줄이 없습니다.'; }
+        return;
+      }
+      const box = ledEl('ledger-confirm');
+      const btn = ledEl('ledger-clear-btn');
+      if (box) box.classList.add('on');
+      if (btn) btn.style.display = 'none';
+    }
+
+    function cancelLedgerClear() {
+      const box = ledEl('ledger-confirm');
+      const btn = ledEl('ledger-clear-btn');
+      if (box) box.classList.remove('on');
+      if (btn) btn.style.display = '';
+    }
+
+    function clearLedger() {
+      LEDGER = [];
+      saveLedger();
+      renderLedger();
+      cancelLedgerClear();
+      const msg = ledEl('ledger-msg');
+      if (msg) { msg.className = 'led-msg'; msg.textContent = '대장을 모두 비웠습니다.'; }
+    }
+
+    // No. 는 지금 순서대로 1, 2, 3… 로 다시 매긴다(중간 줄을 지우면 번호가 이어진다).
+    function ledgerMatrix() {
+      const header = LEDGER_COLS.map(c => c.label);
+      const rows = LEDGER.map((r, i) => LEDGER_COLS.map(c => (c.key === 'no' ? String(i + 1) : (r[c.key] == null ? '' : String(r[c.key])))));
+      return [header].concat(rows);
+    }
+
+    function csvCell(v) {
+      const s = String(v == null ? '' : v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function dateStamp() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function noLedgerMessage() {
+      const msg = ledEl('ledger-msg');
+      if (msg) { msg.className = 'led-msg err'; msg.textContent = '먼저 엑셀 대장에 한 줄을 추가해 주세요.'; }
+    }
+
+    // 엑셀(CSV): UTF-8 BOM 을 붙여 한국어 엑셀에서 바로 열린다.
+    function downloadLedgerCsv() {
+      if (!LEDGER.length) { noLedgerMessage(); return; }
+      const msg = ledEl('ledger-msg');
+      const csv = '\uFEFF' + ledgerMatrix().map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+      const name = `씨앤씨_셔틀_안내대장_${dateStamp()}.csv`;
+      try {
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          try { document.body.removeChild(a); } catch (e) {}
+          try { URL.revokeObjectURL(url); } catch (e) {}
+        }, 60000);
+        if (msg) { msg.className = 'led-msg'; msg.textContent = `📥 ${name} 내려받기 시작 — 엑셀에서 바로 열립니다.`; }
+      } catch (e) {
+        if (msg) { msg.className = 'led-msg err'; msg.textContent = 'CSV 저장을 시작하지 못했습니다. 붙여넣기용 복사를 이용해 주세요.'; }
+      }
+    }
+
+    // 엑셀 붙여넣기용(TSV): PC 엑셀에서 Ctrl+V 로 붙여 넣으면 칸이 나뉜다.
+    function copyLedgerTsv() {
+      if (!LEDGER.length) { noLedgerMessage(); return; }
+      const msg = ledEl('ledger-msg');
+      const btn = ledEl('ledger-copy-btn');
+      const box = ledEl('ledger-export-text');
+      const tsv = ledgerMatrix()
+        .map(r => r.map(v => String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, ' ')).join('\t'))
+        .join('\n');
+      if (box) {
+        box.value = tsv;
+        box.classList.remove('on');
+      }
+
+      const done = (ok) => {
+        if (ok) {
+          if (btn) btn.textContent = '✅ 복사됨!';
+          if (msg) { msg.className = 'led-msg'; msg.textContent = '탭 구분으로 복사했습니다. PC 엑셀 셀에서 Ctrl+V로 붙여 넣으세요.'; }
+          setTimeout(() => { if (btn) btn.textContent = '📋 붙여넣기용 복사'; }, 2200);
+        } else if (box) {
+          box.classList.add('on');
+          try { box.focus(); box.select(); } catch (e) {}
+          if (msg) { msg.className = 'led-msg err'; msg.textContent = '아래 복사용 칸을 길게 눌러 전체 복사해 주세요.'; }
+        }
+      };
+
+      const viaExec = () => {
+        let ok = false;
+        const tmp = document.createElement('textarea');
+        tmp.value = tsv;
+        tmp.setAttribute('readonly', 'readonly');
+        tmp.style.position = 'fixed';
+        tmp.style.top = '0';
+        tmp.style.left = '-9999px';
+        document.body.appendChild(tmp);
+        try {
+          tmp.select();
+          tmp.setSelectionRange(0, 99999);
+          ok = document.execCommand('copy');
+        } catch (e) { ok = false; }
+        try { document.body.removeChild(tmp); } catch (e) {}
+        done(ok);
+      };
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(() => done(true)).catch(viaExec);
+          return;
+        }
+      } catch (e) {}
+      viaExec();
+    }
+
+    function initLedgerUi() {
+      loadLedger();
+      populateTeacherList();
+      seedLedgerDate();
+      renderLedger();
+    }
+
     async function init() {
+      initLedgerUi();
       try {
         const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         DATA = await res.json();
@@ -995,6 +1714,7 @@
       } catch (e) {
         document.getElementById('stop-list').innerHTML = '<div style="color:#c81e2b;font-weight:700;">노선 데이터를 불러오지 못했습니다.</div>';
       }
+      syncLedgerAutoFields();
     }
 
     function populateVehicleLists() {
@@ -1466,10 +2186,15 @@ ${headerMsg}
 
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
+      syncLedgerAutoFields();
     }
 
     function updateSmsHref() {
-      const phone = (document.getElementById('stu-phone').value || '').replace(/[^0-9]/g, '');
+      // 학부모 번호가 비어 있고 학생 번호만 있으면 학생 번호로 문자를 연다.
+      const parentPhone = (document.getElementById('stu-phone').value || '').trim();
+      const stuPhoneEl = document.getElementById('stu-phone2');
+      const stuPhone = stuPhoneEl ? (stuPhoneEl.value || '').trim() : '';
+      const phone = (parentPhone || stuPhone).replace(/[^0-9]/g, '');
       const body = encodeURIComponent(document.getElementById('sms-preview').value || '');
       const href = phone ? `sms:${phone}?body=${body}` : `sms:?body=${body}`;
       document.getElementById('sms-send-link').href = href;
