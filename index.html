@@ -1753,6 +1753,8 @@
         font-size: 10px;
         color: #333;
       }
+      /* 인쇄 바탕은 흰색으로: html 배경(var(--surface-2))이 페이지 아래에 베이지 띄로 남지 않게 한다 */
+      html:has(body.printing-campus) { background: #fff !important; }
       /* 인쇄 전용: 4개 건물 카드 아래 · 하단 안내줄 위의 셔틀버스 공지 박스 */
       body.printing-campus .campus-print-notice {
         display: block !important;
