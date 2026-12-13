@@ -3332,18 +3332,35 @@
       padding: 13px 14px;
     }
 
+    .notice-doc .nt-intro {
+      margin: 0 0 6px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* 1·2·3·4번 영역: 엷은 파스텔 카드 + 좌측 포인트 선 */
+    .notice-doc .nt-block {
+      margin: 11px 0 0;
+      padding: 9px 11px 10px 12px;
+      border-radius: 4px 10px 10px 4px;
+      border-left: 4px solid var(--tint-line);
+      background: var(--tint-bg);
+    }
+
+    .notice-doc .nt-block:first-child { margin-top: 0; }
+
+    .notice-doc .nt-block.tint-1 { --tint-bg: #fdf1f1; --tint-line: #c81e2b; --tint-title: #a3121f; --tint-badge: #c81e2b; --tint-badge-text: #ffffff; }
+    .notice-doc .nt-block.tint-2 { --tint-bg: #edf3fd; --tint-line: #1d4ed8; --tint-title: #1e40af; --tint-badge: #1d4ed8; --tint-badge-text: #ffffff; }
+    .notice-doc .nt-block.tint-3 { --tint-bg: #fdf6e7; --tint-line: #b45309; --tint-title: #92400e; --tint-badge: #b45309; --tint-badge-text: #ffffff; }
+    .notice-doc .nt-block.tint-4 { --tint-bg: #eaf7f0; --tint-line: #0f766e; --tint-title: #115e59; --tint-badge: #0f766e; --tint-badge-text: #ffffff; }
+
     .notice-doc .nt-sec {
       display: flex;
       align-items: center;
       gap: 7px;
-      margin: 13px 0 7px;
-      padding: 5px 9px;
-      border-radius: 8px;
-      background: var(--red-soft);
-      border-left: 3px solid var(--red);
+      margin: 0 0 7px;
+      line-height: 1.35;
     }
-
-    .notice-doc .nt-sec:first-child { margin-top: 0; }
 
     .notice-doc .nt-sec .nt-num {
       flex: 0 0 auto;
@@ -3353,8 +3370,8 @@
       width: 19px;
       height: 19px;
       border-radius: 50%;
-      background: var(--red);
-      color: #fff;
+      background: var(--tint-badge);
+      color: var(--tint-badge-text);
       font-size: 11.5px;
       font-weight: 900;
       line-height: 1;
@@ -3363,9 +3380,8 @@
     .notice-doc .nt-sec b {
       font-size: 14px;
       font-weight: 900;
-      color: var(--red);
+      color: var(--tint-title);
       letter-spacing: -0.03em;
-      line-height: 1.35;
     }
 
     .notice-doc .nt-item {
@@ -3398,9 +3414,10 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      .notice-doc .nt-sec { background: rgba(252, 165, 165, 0.14); border-left-color: #fca5a5; }
-      .notice-doc .nt-sec .nt-num { background: #fca5a5; color: #1b1d22; }
-      .notice-doc .nt-sec b { color: #fca5a5; }
+      .notice-doc .nt-block.tint-1 { --tint-bg: rgba(252, 165, 165, 0.12); --tint-line: #fca5a5; --tint-title: #fca5a5; --tint-badge: #fca5a5; --tint-badge-text: #14161b; }
+      .notice-doc .nt-block.tint-2 { --tint-bg: rgba(147, 197, 253, 0.13); --tint-line: #93c5fd; --tint-title: #bfdbfe; --tint-badge: #93c5fd; --tint-badge-text: #14161b; }
+      .notice-doc .nt-block.tint-3 { --tint-bg: rgba(252, 211, 77, 0.13); --tint-line: #fcd34d; --tint-title: #fde68a; --tint-badge: #fcd34d; --tint-badge-text: #14161b; }
+      .notice-doc .nt-block.tint-4 { --tint-bg: rgba(45, 212, 191, 0.13); --tint-line: #2dd4bf; --tint-title: #99f6e4; --tint-badge: #2dd4bf; --tint-badge-text: #14161b; }
       .notice-doc .nt-key { background: rgba(252, 165, 165, 0.18); color: #fca5a5; }
     }
 
@@ -4611,21 +4628,28 @@
     function renderNoticeDoc(msg) {
       const lines = String(msg || '').split('\n');
       let out = '';
+      let inBlock = false;
       lines.forEach(function (raw) {
         const line = raw.trim();
         if (!line) return;
         const sec = line.match(/^(\d+)\.\s*(.+)$/);
         if (sec) {
-          out += '<div class="nt-sec"><span class="nt-num">' + sec[1] + '</span><b>' + noticeHi(sec[2]) + '</b></div>';
+          if (inBlock) { out += '</section>'; inBlock = false; }
+          const n = parseInt(sec[1], 10);
+          const tint = ((n - 1) % 4) + 1;
+          out += '<section class="nt-block tint-' + tint + '">' +
+            '<div class="nt-sec"><span class="nt-num">' + sec[1] + '</span><b>' + noticeHi(sec[2]) + '</b></div>';
+          inBlock = true;
           return;
         }
         const item = line.match(/^([^:：]{2,24})[:：]\s*(.+)$/);
-        if (item) {
-          out += '<p class="nt-item"><b class="nt-label">' + noticeHi(item[1]) + '</b>' + noticeHi(item[2]) + '</p>';
-          return;
-        }
-        out += '<p class="nt-item nt-plain">' + noticeHi(line) + '</p>';
+        const html = item
+          ? '<p class="nt-item"><b class="nt-label">' + noticeHi(item[1]) + '</b>' + noticeHi(item[2]) + '</p>'
+          : '<p class="nt-item nt-plain">' + noticeHi(line) + '</p>';
+        if (inBlock) out += html;
+        else out += html.replace('class="nt-item nt-plain"', 'class="nt-item nt-intro"');
       });
+      if (inBlock) out += '</section>';
       return out;
     }
 
