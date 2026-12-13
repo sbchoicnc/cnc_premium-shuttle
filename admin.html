@@ -9,13 +9,18 @@
   <meta property="og:title" content="씨앤씨프리미엄관 관리자용 차량팀 문자 발송" />
   <meta property="og:description" content="등원·하원 연결 차량 선택 및 공식 차량팀 안내 문자 자동 작성" />
   <meta property="og:url" content="https://sbchoicnc.github.io/cnc_premium-shuttle/admin.html" />
-  <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/admin-og.jpg" />
+  <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/admin-icon.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="씨앤씨프리미엄관 관리자용 셔틀 아이콘" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="씨앤씨프리미엄관 관리자용 차량팀 문자 발송" />
   <meta name="twitter:description" content="등원·하원 연결 차량 선택 및 공식 차량팀 안내 문자 자동 작성" />
-  <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/admin-og.jpg" />
-  <link rel="icon" type="image/jpeg" href="admin-og.jpg" />
-  <link rel="apple-touch-icon" href="admin-og.jpg" />
+  <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/admin-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icons/admin-icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/admin-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/admin-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/admin-icon-192.png" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -102,6 +107,16 @@
       height: 16px;
       width: auto;
       display: block;
+    }
+
+    /* 머리글 전용 관리자 아이콘 */
+    .role-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .header h1 {
@@ -542,6 +557,124 @@
       font-weight: 800;
       cursor: pointer;
     }
+
+    /* ↳ 연결 하원 선택 영역 */
+    .link-area {
+      margin-top: 12px;
+      padding: 11px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.09), rgba(59, 130, 246, 0.02));
+    }
+
+    .link-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .link-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .link-clear-btn {
+      border: 1.5px solid #fca5a5;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .link-clear-btn.active {
+      background: #b91c1c;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+
+    .link-toggle-btn {
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .link-slot-field {
+      margin-bottom: 9px;
+    }
+
+    #linked-alighting-row {
+      margin-bottom: 8px;
+    }
+
+    .veh-btn.link-veh {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+
+    .veh-btn.link-veh.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .veh-btn.link-veh.active span {
+      color: #ccfbf1;
+    }
+
+    .link-summary {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      word-break: keep-all;
+    }
+
+    .link-summary.on {
+      color: var(--text);
+      border-style: solid;
+      border-color: #5eead4;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .keep-tag {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ccfbf1;
+      border-radius: 6px;
+      padding: 1px 5px;
+    }
+
+    .diff-tag {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #b45309;
+      background: #fef3c7;
+      border-radius: 6px;
+      padding: 1px 5px;
+    }
   </style>
 </head>
 <body>
@@ -549,6 +682,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="logo-pill"><img src="cnc-logo.png" alt="씨앤씨" /></div>
+        <img class="role-icon" src="icons/admin-icon.svg" alt="관리자용 아이콘" />
         <h1>관리자용 차량팀 문자 발송</h1>
       </div>
       <span class="badge-staff">관리자 전용</span>
@@ -575,12 +709,12 @@
         </div>
         <div class="field">
           <label for="boarding-veh">등원 차량 (직접 입력/선택)</label>
-          <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="this.dataset.manual='1'; buildSmsText()" />
+          <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="onBoardingVehInput(this)" />
           <datalist id="boarding-veh-list"></datalist>
         </div>
         <div class="field">
           <label for="alighting-veh">하원 차량 (직접 입력/선택)</label>
-          <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="this.dataset.manual='1'; buildSmsText()" />
+          <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
       </div>
@@ -601,13 +735,7 @@
           <select id="sub-veh-select" onchange="onSubVehChange()"></select>
         </div>
       </div>
-      <div id="linked-alighting-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
-          <p class="sec-label" id="linked-alighting-title" style="margin:0;">↳ 연결 하원 차량 선택</p>
-          <span style="font-size:11px;color:var(--text-muted);font-weight:700;">누르면 문자 하원란에 자동 반영</span>
-        </div>
-        <div class="veh-row" id="linked-alighting-row"></div>
-      </div>
+      <div id="link-area" class="link-area"></div>
     </section>
 
     <section class="card">
@@ -643,11 +771,15 @@
   <script>
     let DATA = null;
     let mode = 'boarding';
-    let slotIdx = 0;
-    let vehIdx = 0;
-    let stopIdx = 0;
     let tplType = 'normal';
-    let subCrewIdx = 0;
+
+    // 등원(B)·하원(A) 선택 상태를 각각 따로 보존한다.
+    //  - 탭을 바꾸거나 하원을 연결해도 서로의 값을 지우지 않는다.
+    const B = { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false };
+    const A = { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false };
+
+    // 등원 수업 시작 시각 → 수업이 끝나고 나가는 하원 시간대(자동 추천)
+    const BOARDING_TO_ALIGHTING = { '10:00': '14:40', '16:00': '18:25', '17:30': '19:55', '18:15': '20:40', '19:45': '22:10' };
 
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -704,76 +836,56 @@
       return label ? `${label} (${shown})` : shown;
     }
 
-    async function init() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        DATA = await res.json();
-        populateAlightingVehicles();
-        renderAll();
-      } catch (e) {
-        document.getElementById('stop-list').innerHTML = '<div style="color:#c81e2b;font-weight:700;">노선 데이터를 불러오지 못했습니다.</div>';
-      }
+    function dirOf(key) {
+      if (!DATA) return null;
+      const found = DATA.directions.find(d => d.key === key || d.label === key);
+      if (found) return found;
+      return key === '등원' ? DATA.directions[0] : DATA.directions[1];
     }
 
-    function populateAlightingVehicles() {
-      if (!DATA || !DATA.directions) return;
-      const bDir = DATA.directions.find(d => d.key === '등원' || d.label === '등원') || DATA.directions[0];
-      const bNames = new Set();
-      (bDir ? bDir.timeSlots || [] : []).forEach(sl => {
-        (sl.vehicles || []).forEach(v => {
-          const opts = getCrewOptions(v);
-          if (opts.length > 1) opts.forEach(o => bNames.add(o.vehName));
-          else if (v.name) bNames.add(v.name);
-        });
-      });
-      const bdl = document.getElementById('boarding-veh-list');
-      if (bdl) bdl.innerHTML = Array.from(bNames).map(n => `<option value="${esc(n)}"></option>`).join('');
-
-      const alDir = DATA.directions.find(d => d.key === '하원' || d.label === '하원') || DATA.directions[1];
-      const names = new Set();
-      (alDir ? alDir.timeSlots || [] : []).forEach(sl => {
-        (sl.vehicles || []).forEach(v => {
-          const opts = getCrewOptions(v);
-          if (opts.length > 1) opts.forEach(o => names.add(o.vehName));
-          else if (v.name) names.add(v.name);
-        });
-      });
-      const dl = document.getElementById('alighting-veh-list');
-      if (dl) {
-        dl.innerHTML = Array.from(names).map(n => `<option value="${esc(n)}"></option>`).join('');
-      }
+    function slotStart(slot) {
+      if (!slot) return '';
+      return String(slot.startTime || (slot.timeRange || '').split('~')[0] || '').trim();
     }
 
-    function getDir() {
-      const key = mode === 'boarding' ? '등원' : '하원';
-      return DATA.directions.find(d => d.key === key || d.label === key) || DATA.directions[0];
+    function hasSat(slot) {
+      return String((slot && slot.label) || '').includes('토요일');
     }
 
-    function setMode(m) {
-      mode = m;
-      slotIdx = 0;
-      vehIdx = 0;
-      stopIdx = 0;
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-      renderAll();
+    function slotTitle(slot) {
+      if (!slot) return '';
+      return `${slot.label || '시간대'} ${format12h(slot.timeRange || slot.startTime || '', hasSat(slot))}`.trim();
     }
 
-    function selectSlot(i) {
-      slotIdx = i;
-      vehIdx = 0;
-      stopIdx = 0;
-      renderAll();
+    // 등원 시작 시각 → "5시30분수업" / 하원 시작 시각 → "7시55분 출발"
+    function startHourTextOf(slot, dirType) {
+      const raw = slotStart(slot);
+      const m = raw.match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return slot ? (slot.label || '') : '';
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (h > 12) h -= 12;
+      if (dirType === 'alighting') return min === 0 ? `${h}시 출발` : `${h}시${min}분 출발`;
+      return min === 0 ? `${h}시수업` : `${h}시${min}분수업`;
     }
 
-    function selectVeh(i) {
-      vehIdx = i;
-      stopIdx = 0;
-      subCrewIdx = 0;
-      const bInput = document.getElementById('boarding-veh');
-      if (bInput) bInput.dataset.manual = '0';
-      const aInput = document.getElementById('alighting-veh');
-      if (aInput) aInput.dataset.manual = '0';
-      renderAll();
+    // 하원 시간대 → "7시55분학원에서 출발"
+    function alightingDepartText(slot) {
+      const raw = slotStart(slot);
+      const m = raw.match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return raw ? `${raw} 학원에서 출발` : '시간 확인';
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (h > 12) h -= 12;
+      return min === 0 ? `${h}시학원에서 출발` : `${h}시${min}분학원에서 출발`;
+    }
+
+    // "학원출발(부영2차,수협,나폴레옹제과점 앞)" → "부영2차,수협,나폴레옹제과점 앞"
+    function gateShort(stop) {
+      if (!stop) return '학원 출발';
+      let s = String(stop.stopName || '');
+      s = s.replace(/^학원\s*출발\s*[\(\（]?/, '').replace(/[\)\）]\s*$/, '').trim();
+      return s || String(stop.stopName || '학원 출발');
     }
 
     function getCrewOptions(veh) {
@@ -796,36 +908,293 @@
       return opts;
     }
 
-    function onSubVehChange() {
-      const sel = document.getElementById('sub-veh-select');
-      subCrewIdx = sel ? (parseInt(sel.value, 10) || 0) : 0;
-      const bInput = document.getElementById('boarding-veh');
-      if (bInput) bInput.dataset.manual = '0';
-      buildSmsText();
-    }
-
-    function renderSubVehCombo(veh) {
-      const wrap = document.getElementById('sub-veh-wrap');
-      const sel = document.getElementById('sub-veh-select');
-      if (!wrap || !sel) return;
+    // 차량 1대(합승 포함)의 실제 문자용 차량명·기사님
+    function crewInfo(veh, crewIdx) {
+      if (!veh) return { vehName: '', driverName: '담당기사님', driverPhone: '' };
       const opts = getCrewOptions(veh);
       if (opts.length > 1) {
-        if (subCrewIdx >= opts.length) subCrewIdx = 0;
-        sel.innerHTML = opts.map((o, idx) =>
-          `<option value="${idx}"${idx === subCrewIdx ? ' selected' : ''}>${esc(o.vehName)} — ${esc(o.driverName)}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
-        ).join('');
-        wrap.style.display = 'block';
-      } else {
-        subCrewIdx = 0;
-        wrap.style.display = 'none';
+        const c = opts[Math.min(Math.max(crewIdx, 0), opts.length - 1)];
+        return { vehName: c.vehName, driverName: c.driverName, driverPhone: c.driverPhone };
+      }
+      const d = veh.driver || {};
+      return { vehName: veh.name, driverName: d.name || '담당기사님', driverPhone: d.phone || '' };
+    }
+
+    function findVehicleByName(slot, name) {
+      const vehs = (slot && slot.vehicles) || [];
+      if (!name) return null;
+      for (let i = 0; i < vehs.length; i++) {
+        const opts = getCrewOptions(vehs[i]);
+        if (opts.length > 1) {
+          const ci = opts.findIndex(o => o.vehName === name);
+          if (ci >= 0) return { vehIdx: i, crewIdx: ci };
+        } else if (vehs[i].name === name) {
+          return { vehIdx: i, crewIdx: 0 };
+        }
+      }
+      return null;
+    }
+
+    function mappedAlightingIdx(slot) {
+      const dir = dirOf('하원');
+      const slots = (dir && dir.timeSlots) || [];
+      if (!slots.length) return -1;
+      const target = BOARDING_TO_ALIGHTING[slotStart(slot)];
+      if (!target) return 0;
+      let idx = slots.findIndex(s => slotStart(s) === target);
+      if (idx < 0) idx = slots.findIndex(s => String(s.timeRange || '').includes(target));
+      return idx >= 0 ? idx : 0;
+    }
+
+    function bInfo() {
+      const dir = dirOf('등원');
+      const slots = (dir && dir.timeSlots) || [];
+      if (B.slotIdx >= slots.length || B.slotIdx < 0) B.slotIdx = 0;
+      const slot = slots[B.slotIdx] || null;
+      const vehs = (slot && slot.vehicles) || [];
+      if (B.vehIdx >= vehs.length || B.vehIdx < 0) B.vehIdx = 0;
+      const veh = vehs[B.vehIdx] || null;
+      const crew = crewInfo(veh, B.crewIdx);
+      const stops = (veh && veh.stops) || [];
+      if (B.stopIdx >= stops.length || B.stopIdx < 0) B.stopIdx = 0;
+      const stop = stops[B.stopIdx] || null;
+      const name = B.manualSet ? B.manualName : crew.vehName;
+      return { dir, slots, slot, vehs, veh, crew, stops, stop, name };
+    }
+
+    function aInfo() {
+      const dir = dirOf('하원');
+      const slots = (dir && dir.timeSlots) || [];
+      let si = A.slotIdx;
+      if (si == null || si < 0 || si >= slots.length) si = slots.length ? 0 : null;
+      const slot = si == null ? null : slots[si];
+      const vehs = (slot && slot.vehicles) || [];
+      let vi = A.vehIdx;
+      if (vi == null || vi < 0 || vi >= vehs.length) vi = null;
+      const veh = vi == null ? null : vehs[vi];
+      const crew = crewInfo(veh, A.crewIdx);
+      const stops = (veh && veh.stops) || [];
+      let sti = A.stopIdx;
+      if (sti >= stops.length || sti < 0) sti = 0;
+      const stop = stops[sti] || null;
+      const name = A.manualSet ? A.manualName : crew.vehName;
+      return { dir, slots, slot, slotIdx: si, vehs, veh, vehIdx: vi, crew, stops, stop, name };
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        DATA = await res.json();
+        populateVehicleLists();
+        ensureAlightingLink(true);
+        renderAll();
+      } catch (e) {
+        document.getElementById('stop-list').innerHTML = '<div style="color:#c81e2b;font-weight:700;">노선 데이터를 불러오지 못했습니다.</div>';
       }
     }
 
-    function selectStop(i) {
-      stopIdx = i;
-      renderStops();
-      buildSmsText();
+    function populateVehicleLists() {
+      if (!DATA || !DATA.directions) return;
+      const bDir = dirOf('등원');
+      const bNames = new Set();
+      ((bDir && bDir.timeSlots) || []).forEach(sl => {
+        (sl.vehicles || []).forEach(v => {
+          const opts = getCrewOptions(v);
+          if (opts.length > 1) opts.forEach(o => bNames.add(o.vehName));
+          else if (v.name) bNames.add(v.name);
+        });
+      });
+      const bdl = document.getElementById('boarding-veh-list');
+      if (bdl) bdl.innerHTML = Array.from(bNames).map(n => `<option value="${esc(n)}"></option>`).join('');
+
+      const alDir = dirOf('하원');
+      const names = new Set();
+      ((alDir && alDir.timeSlots) || []).forEach(sl => {
+        (sl.vehicles || []).forEach(v => {
+          const opts = getCrewOptions(v);
+          if (opts.length > 1) opts.forEach(o => names.add(o.vehName));
+          else if (v.name) names.add(v.name);
+        });
+      });
+      const dl = document.getElementById('alighting-veh-list');
+      if (dl) dl.innerHTML = Array.from(names).map(n => `<option value="${esc(n)}"></option>`).join('');
+    }
+
+    // 등원 선택이 바뀌면 하원 시간대·차량을 자동으로 맞춰 연결한다.
+    //  (사용자가 하원을 직접 고른 뒤에는 덮어쓰지 않는다: A.auto === false)
+    function ensureAlightingLink(force) {
+      if (!A.auto && !force) return;
+      const b = bInfo();
+      const dir = dirOf('하원');
+      const slots = (dir && dir.timeSlots) || [];
+      if (!slots.length) { A.slotIdx = null; A.vehIdx = null; A.linked = false; return; }
+      const idx = mappedAlightingIdx(b.slot);
+      A.slotIdx = idx >= 0 ? idx : 0;
+      const slot = slots[A.slotIdx];
+      const hit = b.touched && b.name ? findVehicleByName(slot, b.name) : null;
+      if (hit) {
+        A.vehIdx = hit.vehIdx;
+        A.crewIdx = hit.crewIdx;
+        A.stopIdx = 0;
+        A.linked = true;
+        A.cleared = false;
+      } else {
+        A.vehIdx = null;
+        A.crewIdx = 0;
+        A.stopIdx = 0;
+        A.linked = A.manualSet && !!A.manualName;
+      }
+    }
+
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      renderAll();
+    }
+
+    function switchToBoarding() {
+      setMode('boarding');
+    }
+
+    function selectBoardSlot(i) {
+      B.slotIdx = i;
+      B.vehIdx = 0;
+      B.stopIdx = 0;
+      B.crewIdx = 0;
+      B.touched = true;
+      B.manualSet = false;
+      B.manualName = '';
+      ensureAlightingLink(false);
+      renderAll();
+    }
+
+    function selectBoardVeh(i) {
+      B.vehIdx = i;
+      B.stopIdx = 0;
+      B.crewIdx = 0;
+      B.touched = true;
+      B.manualSet = false;
+      B.manualName = '';
+      ensureAlightingLink(false);
+      renderAll();
+    }
+
+    function selectBoardStop(i) {
+      B.stopIdx = i;
+      B.touched = true;
+      ensureAlightingLink(false);
+      renderAll();
       document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectAlightSlot(i) {
+      A.auto = false;
+      A.slotIdx = i;
+      A.vehIdx = null;
+      A.crewIdx = 0;
+      A.stopIdx = 0;
+      A.cleared = false;
+      A.touched = true;
+      const slot = (aInfo().slots || [])[i];
+      const hit = B.touched ? findVehicleByName(slot, bInfo().name) : null;
+      if (hit) {
+        A.vehIdx = hit.vehIdx;
+        A.crewIdx = hit.crewIdx;
+        A.linked = true;
+        A.manualSet = false;
+        A.manualName = '';
+      } else {
+        A.linked = A.manualSet && !!A.manualName;
+      }
+      renderAll();
+    }
+
+    function onAlSlotSelect(val) {
+      selectAlightSlot(parseInt(val, 10) || 0);
+    }
+
+    function selectAlightVeh(i) {
+      A.auto = false;
+      A.vehIdx = i;
+      A.crewIdx = 0;
+      A.stopIdx = 0;
+      A.linked = true;
+      A.cleared = false;
+      A.touched = true;
+      A.manualSet = false;
+      A.manualName = '';
+      renderAll();
+    }
+
+    // ↳ 연결 하원 차량 버튼 (등원과 다른 차량이어도 바로 연결)
+    function pickLinkedAlighting(vi, ci) {
+      A.auto = false;
+      A.vehIdx = vi;
+      A.crewIdx = ci || 0;
+      A.stopIdx = 0;
+      A.linked = true;
+      A.cleared = false;
+      A.touched = true;
+      A.manualSet = false;
+      A.manualName = '';
+      renderAll();
+    }
+
+    function clearAlightingLink() {
+      A.auto = false;
+      A.linked = false;
+      A.vehIdx = null;
+      A.crewIdx = 0;
+      A.stopIdx = 0;
+      A.manualSet = false;
+      A.manualName = '';
+      A.cleared = true;
+      renderAll();
+    }
+
+    function selectAlightStop(i) {
+      A.stopIdx = i;
+      A.touched = true;
+      renderAll();
+      document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function onSubVehChange() {
+      const sel = document.getElementById('sub-veh-select');
+      const v = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      if (mode === 'boarding') {
+        B.crewIdx = v;
+        B.manualSet = false;
+        B.manualName = '';
+        ensureAlightingLink(false);
+        renderAll();
+      } else {
+        A.crewIdx = v;
+        A.linked = true;
+        A.cleared = false;
+        A.manualSet = false;
+        A.manualName = '';
+        renderAll();
+      }
+    }
+
+    function onBoardingVehInput(el) {
+      B.manualSet = true;
+      B.manualName = el.value.trim();
+      B.touched = true;
+      buildSmsText();
+      renderLinkArea();
+    }
+
+    function onAlightingVehInput(el) {
+      A.manualSet = true;
+      A.manualName = el.value.trim();
+      A.linked = !!A.manualName;
+      A.cleared = false;
+      A.touched = true;
+      buildSmsText();
+      renderLinkArea();
     }
 
     function setTpl(t) {
@@ -834,139 +1203,127 @@
       buildSmsText();
     }
 
-    function renderAll() {
-      if (!DATA) return;
-      const dir = getDir();
-      const slots = dir.timeSlots || [];
-      if (slotIdx >= slots.length) slotIdx = 0;
-
+    function renderSlotGrid(slots, cur, handler) {
       document.getElementById('slot-grid').innerHTML = slots.map((s, i) => {
-        const isSat = (s.label || '').includes('토요일');
+        const isSat = hasSat(s);
         return `
-          <button type="button" class="slot-btn${isSat ? ' slot-sat-wide' : ''}${i === slotIdx ? ' active' : ''}" onclick="selectSlot(${i})">
+          <button type="button" class="slot-btn${isSat ? ' slot-sat-wide' : ''}${i === cur ? ' active' : ''}" onclick="${handler}(${i})">
             <span class="s-lbl">${esc(s.label)}</span>
             <span class="s-time">${esc(format12h(s.timeRange || s.startTime || '', isSat))}</span>
           </button>
         `;
       }).join('');
+    }
 
-      const slot = slots[slotIdx];
-      const vehs = slot ? (slot.vehicles || []) : [];
-      if (vehIdx >= vehs.length) vehIdx = 0;
-
+    function renderVehicleGrid(slot, cur, handler) {
+      const vehs = (slot && slot.vehicles) || [];
       document.getElementById('veh-row').innerHTML = vehs.map((v, i) => `
-        <button type="button" class="veh-btn${i === vehIdx ? ' active' : ''}" onclick="selectVeh(${i})">
+        <button type="button" class="veh-btn${i === cur ? ' active' : ''}" onclick="${handler}(${i})">
           <strong>${esc(v.name)}</strong>
           <span>${esc(v.route || '')}</span>
         </button>
-      `).join('');
-
-      renderSubVehCombo(vehs[vehIdx]);
-      renderLinkedAlighting(slot, vehs[vehIdx]);
-      renderStops();
-      buildSmsText();
+      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 차량이 없습니다.</div>';
     }
 
-    const BOARDING_TO_ALIGHTING_START = {
-      '10:00': '14:40',
-      '16:00': '18:25',
-      '17:30': '19:55',
-      '18:15': '20:40',
-      '19:45': '22:10'
-    };
-
-    function renderLinkedAlighting(boardingSlot, boardingVeh) {
-      const wrap = document.getElementById('linked-alighting-wrap');
-      const row = document.getElementById('linked-alighting-row');
-      const titleEl = document.getElementById('linked-alighting-title');
-      if (!wrap || !row || !DATA) return;
-
-      if (mode !== 'boarding' || !boardingSlot) {
+    function renderSubVehCombo() {
+      const wrap = document.getElementById('sub-veh-wrap');
+      const sel = document.getElementById('sub-veh-select');
+      if (!wrap || !sel) return;
+      const info = mode === 'boarding' ? bInfo() : aInfo();
+      const opts = getCrewOptions(info.veh);
+      const cur = mode === 'boarding' ? B.crewIdx : A.crewIdx;
+      if (opts.length > 1) {
+        const c = Math.min(Math.max(cur, 0), opts.length - 1);
+        sel.innerHTML = opts.map((o, idx) =>
+          `<option value="${idx}"${idx === c ? ' selected' : ''}>${esc(o.vehName)} — ${esc(o.driverName)}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
+        ).join('');
+        wrap.style.display = 'block';
+      } else {
         wrap.style.display = 'none';
+      }
+    }
+
+    // 하단 연결 영역: 등원 탭에서는 '연결 하원 선택', 하원 탭에서는 '등원 정보 유지' 안내
+    function renderLinkArea() {
+      const el = document.getElementById('link-area');
+      if (!el || !DATA) return;
+
+      if (mode === 'alighting') {
+        const b = bInfo();
+        const hasB = (b.touched || B.manualSet) && b.name;
+        el.innerHTML = `
+          <div class="link-head">
+            <p class="sec-label" style="margin:0;">↳ 등원 정보 유지</p>
+            <button type="button" class="link-toggle-btn" onclick="switchToBoarding()">🚌 등원 탭으로</button>
+          </div>
+          <div class="link-summary${hasB ? ' on' : ''}">
+            ${hasB
+              ? `🚌 <strong>${esc(b.name)}</strong> · ${esc(slotClassLine(b.slot, 'boarding'))} · ${esc(b.stop ? b.stop.stopName : '정류장 미선택')} <span class="keep-tag">유지 중</span>`
+              : '등원을 먼저 고르고 하원을 연결하면, 하원 탭으로 옮겨도 등원 정보가 그대로 남아 두 줄이 함께 발송됩니다.'}
+          </div>`;
         return;
       }
 
-      const bStart = (boardingSlot.startTime || (boardingSlot.timeRange || '').split('~')[0] || '').trim();
-      const targetAlStart = BOARDING_TO_ALIGHTING_START[bStart];
-      const alDir = DATA.directions.find(d => d.key === '하원' || d.label === '하원') || DATA.directions[1];
-      const alSlot = (alDir && alDir.timeSlots || []).find(s =>
-        (s.startTime || '').trim() === targetAlStart || (s.timeRange || '').includes(targetAlStart)
-      );
-
-      if (!alSlot || !(alSlot.vehicles || []).length) {
-        wrap.style.display = 'none';
-        return;
-      }
-
-      const alInput = document.getElementById('alighting-veh');
-      const currentVal = alInput ? alInput.value.trim() : '';
-
-      // Auto-suggest matching vehicle when user hasn't manually typed one or just switched boarding vehicle
-      const alVehs = alSlot.vehicles || [];
-      const bVehName = boardingVeh ? boardingVeh.name : '';
-      const exactMatch = alVehs.find(v => v.name === bVehName);
-      if (alInput && (!currentVal || alInput.dataset.autoFilled === '1')) {
-        if (exactMatch) {
-          alInput.value = exactMatch.name;
-          alInput.dataset.autoFilled = '1';
-        }
-      }
-
-      const activeAlVal = alInput ? alInput.value.trim() : '';
-      titleEl.textContent = `↳ 연결 하원 차량 선택 (${alSlot.label} · ${format12h(alSlot.startTime || targetAlStart, String(alSlot.label || '').includes('토요일'))})`;
-
-      // Expand shared vehicles like R호,(수)D호 or D/R호 into selectable options too
+      const a = aInfo();
+      const b = bInfo();
+      const slots = a.slots || [];
+      if (!slots.length) { el.innerHTML = ''; return; }
+      const curIdx = a.slotIdx == null ? 0 : a.slotIdx;
+      const slot = slots[curIdx];
+      const vehs = (slot && slot.vehicles) || [];
       const chips = [];
-      alVehs.forEach(v => {
+      vehs.forEach((v, vi) => {
         const opts = getCrewOptions(v);
-        if (opts.length > 1) {
-          opts.forEach(o => {
-            chips.push({ name: o.vehName, route: v.route || o.driverName });
-          });
-        } else {
-          chips.push({ name: v.name, route: v.route || '' });
-        }
+        if (opts.length > 1) opts.forEach((o, ci) => chips.push({ vi, ci, name: o.vehName, route: v.route || o.driverName }));
+        else chips.push({ vi, ci: 0, name: v.name, route: v.route || '' });
       });
+      const linkedName = a.linked ? (a.name || '') : '';
+      const sameAsBoarding = linkedName && b.name && linkedName === b.name;
 
-      row.innerHTML = chips.map(c => `
-        <button type="button" class="veh-btn${activeAlVal === c.name ? ' active' : ''}" onclick="pickLinkedAlighting('${esc(c.name)}')">
-          <strong>${esc(c.name)}</strong>
-          <span>${esc(c.route)}</span>
-        </button>
-      `).join('');
-      wrap.style.display = 'block';
-    }
-
-    function pickLinkedAlighting(name) {
-      const alInput = document.getElementById('alighting-veh');
-      if (alInput) {
-        alInput.value = name;
-        alInput.dataset.autoFilled = '0';
-        alInput.dataset.manual = '1';
-      }
-      const dir = getDir();
-      const slot = (dir.timeSlots || [])[slotIdx];
-      const veh = slot ? (slot.vehicles || [])[vehIdx] : null;
-      renderLinkedAlighting(slot, veh);
-      buildSmsText();
+      el.innerHTML = `
+        <div class="link-head">
+          <p class="sec-label" style="margin:0;">↳ 연결 하원 차량 <span class="link-hint">등원·하원 차량이 달라도 됩니다</span></p>
+          <button type="button" class="link-clear-btn${(!a.linked && a.cleared) ? ' active' : ''}" onclick="clearAlightingLink()">✕ 초기화 · 하원 연결 안 함</button>
+        </div>
+        <div class="field link-slot-field">
+          <label for="al-slot-select">하원 시간대 (바꿔서 연결할 수 있습니다)</label>
+          <select id="al-slot-select" onchange="onAlSlotSelect(this.value)">
+            ${slots.map((s, i) => `<option value="${i}"${i === curIdx ? ' selected' : ''}>${esc(slotTitle(s))}</option>`).join('')}
+          </select>
+        </div>
+        <div class="veh-row" id="linked-alighting-row">
+          ${chips.map(c => `
+            <button type="button" class="veh-btn link-veh${linkedName === c.name ? ' active' : ''}${linkedName === c.name && sameAsBoarding ? ' same' : ''}" onclick="pickLinkedAlighting(${c.vi},${c.ci})">
+              <strong>${esc(c.name)}${linkedName === c.name ? ' ✓' : ''}</strong>
+              <span>${esc(c.route)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="link-summary${a.linked ? ' on' : ''}">
+          ${a.linked
+            ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 차량</span>'}`
+            : (a.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 차량을 누르면 문자 하원란에 바로 들어갑니다.')}
+        </div>`;
     }
 
     function renderStops() {
-      const dir = getDir();
-      const slot = (dir.timeSlots || [])[slotIdx];
-      const veh = slot ? (slot.vehicles || [])[vehIdx] : null;
-      const stops = veh ? (veh.stops || []) : [];
-      const isSat = ((slot && slot.label) || '').includes('토요일');
-      if (stopIdx >= stops.length) stopIdx = 0;
+      const info = mode === 'boarding' ? bInfo() : aInfo();
+      const stops = info.stops || [];
+      const isSat = hasSat(info.slot);
+      if ((mode === 'boarding' ? B.stopIdx : A.stopIdx) >= stops.length) {
+        if (mode === 'boarding') B.stopIdx = 0; else A.stopIdx = 0;
+      }
+      const cur = mode === 'boarding' ? B.stopIdx : A.stopIdx;
 
-      document.getElementById('stops-title').innerHTML = veh
-        ? `<span class="step-badge">3</span> [${esc(veh.name)}] 정류장 선택 (누르면 문자 자동 입력)`
+      const vehName = info.veh ? info.veh.name : '';
+      document.getElementById('stops-title').innerHTML = info.veh
+        ? `<span class="step-badge">3</span> [${esc(vehName)}] 정류장 선택 (누르면 문자 자동 입력)`
         : '<span class="step-badge">3</span> 정류장 선택';
 
       document.getElementById('stop-list').innerHTML = stops.map((st, i) => {
         const tm = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
+        const handler = mode === 'boarding' ? 'selectBoardStop' : 'selectAlightStop';
         return `
-          <button type="button" class="stop-btn${i === stopIdx ? ' active' : ''}" onclick="selectStop(${i})">
+          <button type="button" class="stop-btn${i === cur ? ' active' : ''}" onclick="${handler}(${i})">
             <div class="stop-left">
               <span class="stop-num">${i + 1}</span>
               <span class="stop-name">${esc(st.stopName)}</span>
@@ -980,116 +1337,115 @@
       }).join('') || '<div style="font-size:13px;color:var(--text-muted);">등록된 정류장이 없습니다.</div>';
     }
 
+    function syncInputs() {
+      const b = bInfo();
+      const a = aInfo();
+      const bEl = document.getElementById('boarding-veh');
+      if (bEl && !B.manualSet) bEl.value = (mode === 'boarding' || B.touched) ? (b.name || '') : '';
+      const aEl = document.getElementById('alighting-veh');
+      if (aEl && !A.manualSet) aEl.value = A.linked ? (a.name || '') : '';
+    }
+
+    function driverText(info) {
+      if (!info || !info.veh) return '담당기사님';
+      const d = info.crew.driverPhone ? `${info.crew.driverName} ${info.crew.driverPhone}` : info.crew.driverName;
+      return d;
+    }
+
+    function renderAll() {
+      if (!DATA) return;
+      const b = bInfo();
+      const a = aInfo();
+      if (mode === 'boarding') {
+        renderSlotGrid(b.slots, B.slotIdx, 'selectBoardSlot');
+        renderVehicleGrid(b.slot, b.vehIdx, 'selectBoardVeh');
+      } else {
+        renderSlotGrid(a.slots, a.slotIdx == null ? 0 : a.slotIdx, 'selectAlightSlot');
+        renderVehicleGrid(a.slot, a.vehIdx, 'selectAlightVeh');
+      }
+      renderSubVehCombo();
+      renderLinkArea();
+      renderStops();
+      syncInputs();
+      buildSmsText();
+    }
+
     function buildSmsText() {
       if (!DATA) return;
-      const dir = getDir();
-      const slot = (dir.timeSlots || [])[slotIdx];
-      const veh = slot ? (slot.vehicles || [])[vehIdx] : null;
-      if (!veh) return;
-      const isSat = ((slot && slot.label) || '').includes('토요일');
-      const stops = veh.stops || [];
-      const st = stops[stopIdx] || { stopName: '(탑승장소)', time: '' };
-
+      const b = bInfo();
+      const a = aInfo();
       const stuName = (document.getElementById('stu-name').value || '').trim();
       const stuLine = stuName ? `${stuName} 학생` : '(학생이름) 학생';
-      const classTime = slotClassLine(slot, mode);
-      const stopName = st.stopName || '(탑승장소)';
-      const depTime = st.time
-        ? format12h(st.time, isSat)
-        : (mode === 'alighting'
-            ? `학원 출발 ${format12h(veh.firstTime || slot.startTime || '', isSat)} (도착: 교통상황 변동)`
-            : '시간 확인');
 
-      const dirText = mode === 'boarding' ? '등원' : '하원';
-      const startHourText = (() => {
-        const raw = (slot.startTime || (slot.timeRange || '').split('~')[0] || '').trim();
-        const m = raw.match(/^(\d{1,2}):(\d{2})$/);
-        if (!m) return slot.label || '';
-        let h = parseInt(m[1], 10);
-        const min = parseInt(m[2], 10);
-        if (h > 12) h -= 12;
-        if (mode === 'alighting') return min === 0 ? `${h}시 출발` : `${h}시${min}분 출발`;
-        return min === 0 ? `${h}시수업` : `${h}시${min}분수업`;
-      })();
+      const boardingActive = mode === 'boarding' || B.touched || B.manualSet;
+      const boardingVeh = boardingActive && b.name ? b.name : '(등원차량 입력)';
+      const boardingTime = boardingActive && b.slot ? startHourTextOf(b.slot, 'boarding') : '등원 노선 참고';
+      const boardingDetail = boardingActive && b.stop
+        ? `(출발시간:${format12h(b.stop.time, hasSat(b.slot))} / ${b.stop.stopName})`
+        : '(출발시간:-)';
 
-      // Match corresponding alighting departure time for boarding class
-      const alightingMap = {
-        '10:00': '2시40분학원에서 출발',
-        '16:00': '6시25분학원에서 출발',
-        '17:30': '7시55분학원에서 출발',
-        '18:15': '8시40분학원에서 출발',
-        '19:45': '10시10분학원에서 출발'
-      };
-      const slotStart24 = (slot.startTime || (slot.timeRange || '').split('~')[0] || '').trim();
-      const alightingTimeText = mode === 'alighting'
-        ? (() => {
-            const raw = (veh.firstTime || slotStart24 || '').trim();
-            const m = raw.match(/^(\d{1,2}):(\d{2})$/);
-            if (!m) return `${raw} 학원에서 출발`;
-            let h = parseInt(m[1], 10);
-            const min = parseInt(m[2], 10);
-            if (h > 12) h -= 12;
-            return min === 0 ? `${h}시학원에서 출발` : `${h}시${min}분학원에서 출발`;
-          })()
-        : (alightingMap[slotStart24] || '수업 종료 10분 후 학원에서 출발');
+      const linked = A.linked && !!a.name;
+      const alightingVeh = linked ? a.name : (A.manualName || '(하원차량 입력)');
+      let alightingTime;
+      if (A.cleared && !linked) alightingTime = '(하원 연결 안 함)';
+      else if (a.slot) alightingTime = alightingDepartText(a.slot);
+      else alightingTime = '수업 종료 후 학원에서 출발';
+      const alightingDetail = linked && a.stop ? ` / (${gateShort(a.stop)} / 도착: 교통상황 변동)` : '';
 
-      const crewOpts = getCrewOptions(veh);
-      const pickedCrew = crewOpts[subCrewIdx] || null;
-      const activeVehName = pickedCrew ? pickedCrew.vehName : veh.name;
-      const dName = pickedCrew ? pickedCrew.driverName : ((veh.driver && veh.driver.name) ? veh.driver.name : '담당기사님');
-      const dPhone = pickedCrew ? pickedCrew.driverPhone : ((veh.driver && veh.driver.phone) ? veh.driver.phone : '');
-      const driverInfo = dPhone ? `${dName} ${dPhone}` : dName;
+      const headTime = mode === 'boarding' ? boardingTime : startHourTextOf(a.slot, 'alighting');
+      const headVeh = mode === 'boarding' ? boardingVeh : alightingVeh;
+      const classTime = mode === 'boarding' ? slotClassLine(b.slot, 'boarding') : slotClassLine(a.slot, 'alighting');
+      const stopName = mode === 'boarding'
+        ? (b.stop ? b.stop.stopName : '(탑승장소)')
+        : (a.stop ? a.stop.stopName : '(학원 출발)');
+      const depTime = mode === 'boarding'
+        ? (b.stop && b.stop.time ? format12h(b.stop.time, hasSat(b.slot)) : '시간 확인')
+        : (a.slot ? format12h(slotStart(a.slot), hasSat(a.slot)) : '시간 확인');
 
-      const bVehEl = document.getElementById('boarding-veh');
-      if (bVehEl && mode === 'boarding' && bVehEl.dataset.manual !== '1') {
-        bVehEl.value = activeVehName;
+      let driverLine;
+      if (linked && b.name && a.name !== b.name && boardingActive) {
+        driverLine = `${boardingVeh} (${driverText(b)}) / ${a.name} (${driverText(a)})`;
+      } else {
+        driverLine = `${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
-      const bVehInput = bVehEl ? bVehEl.value.trim() : '';
-      const bVehText = mode === 'boarding' ? (bVehInput || activeVehName) : (bVehInput || '(등원차량 입력)');
 
-      const alVehEl = document.getElementById('alighting-veh');
-      if (alVehEl && mode === 'alighting' && alVehEl.dataset.manual !== '1') {
-        alVehEl.value = activeVehName;
-      }
-      const alVehInput = alVehEl ? alVehEl.value.trim() : '';
-      const alVehText = mode === 'alighting' ? (alVehInput || activeVehName) : (alVehInput || '(하원차량 입력)');
-
+      // 배지 (등원/하원 차량 상태)
       const bBadge = document.getElementById('badge-boarding-veh');
       const aBadge = document.getElementById('badge-alighting-veh');
-      if (bBadge) bBadge.textContent = `🚌 등원차량: ${bVehInput || (mode === 'boarding' ? activeVehName : '미선택')}`;
-      if (aBadge) aBadge.textContent = `🏠 하원차량: ${alVehInput || (mode === 'alighting' ? activeVehName : '미선택')}`;
+      if (bBadge) bBadge.textContent = `🚌 등원차량: ${boardingActive && b.name ? b.name : '미선택'}`;
+      if (aBadge) aBadge.textContent = `🏠 하원차량: ${linked ? a.name : (A.manualName || '미선택')}`;
 
-      const headVehName = mode === 'boarding' ? bVehText : alVehText;
       let full = '';
       if (tplType === 'normal') {
         const stuPrefix = stuName ? `[${stuName} 학생] ` : '';
-        full = `${stuPrefix}차량안내(${startHourText}) ${headVehName}
+        full = `${stuPrefix}차량안내(${headTime}) ${headVeh}
 (차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀버스 출발시간 및 탑승장소를 다음과 같이 안내드립니다.
 [셔틀시간표]
-●등원${bVehText}:${mode === 'boarding' ? startHourText : '등원 노선 참고'} / ${mode === 'boarding' ? `(출발시간:${depTime} / ${stopName})` : '(출발시간:-)'}
-●하원${alVehText}:${alightingTimeText}
-●운행차량 ${headVehName} (${driverInfo})
+●등원${boardingVeh}:${boardingTime} / ${boardingDetail}
+●하원${alightingVeh}:${alightingTime}${alightingDetail}
+●운행차량 ${driverLine}
 [셔틀 이용 시 유의사항]
 ※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다.
 ※ 신규,시간이동,결석학생은 기사님께 미리 문자로 알려주세요.
 ※ 자녀분의 안전한 등.하원을 위해 최선을 다하겠습니다. 감사합니다.`;
       } else {
         let headerMsg = '';
+        const dirText = mode === 'boarding' ? '등원' : '하원';
         if (tplType === 'soon') {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${activeVehName}) 곧 정류장에 도착 예정입니다. 탑승 준비 부탁드립니다.`;
+          headerMsg = `${stuLine} ${dirText} 셔틀(${headVeh}) 곧 정류장에 도착 예정입니다. 탑승 준비 부탁드립니다.`;
         } else if (tplType === 'delay') {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${activeVehName})이 도로 정체로 다소 지연되고 있습니다. 조금만 기다려 주세요.`;
+          headerMsg = `${stuLine} ${dirText} 셔틀(${headVeh})이 도로 정체로 다소 지연되고 있습니다. 조금만 기다려 주세요.`;
         } else {
-          headerMsg = `${stuLine} ${dirText} 셔틀(${activeVehName}) 안전하게 출발/하차 완료했습니다.`;
+          headerMsg = `${stuLine} ${dirText} 셔틀(${headVeh}) 안전하게 출발/하차 완료했습니다.`;
         }
-        full = `[씨앤씨프리미엄관 ${activeVehName}]
+        full = `[씨앤씨프리미엄관 ${headVeh}]
 ${headerMsg}
 
 • 학생이름: ${stuName || '(입력)'}
 • ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
 • 탑승장소: ${stopName}
 • 출발시간: ${depTime}
-• 운행차량: ${activeVehName} (${driverInfo})`;
+• 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
       document.getElementById('sms-preview').value = full;
