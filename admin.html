@@ -1644,6 +1644,7 @@
     }
 
     // 엑셀 붙여넣기용(TSV): PC 엑셀에서 Ctrl+V 로 붙여 넣으면 칸이 나뉜다.
+    //  복사는 예전 방식(document.execCommand)만 쓴다 — 미니앱 화면에는 최신 복사 API 가 없다.
     function copyLedgerTsv() {
       if (!LEDGER.length) { noLedgerMessage(); return; }
       const msg = ledEl('ledger-msg');
@@ -1657,43 +1658,30 @@
         box.classList.remove('on');
       }
 
-      const done = (ok) => {
-        if (ok) {
-          if (btn) btn.textContent = '✅ 복사됨!';
-          if (msg) { msg.className = 'led-msg'; msg.textContent = '탭 구분으로 복사했습니다. PC 엑셀 셀에서 Ctrl+V로 붙여 넣으세요.'; }
-          setTimeout(() => { if (btn) btn.textContent = '📋 붙여넣기용 복사'; }, 2200);
-        } else if (box) {
-          box.classList.add('on');
-          try { box.focus(); box.select(); } catch (e) {}
-          if (msg) { msg.className = 'led-msg err'; msg.textContent = '아래 복사용 칸을 길게 눌러 전체 복사해 주세요.'; }
-        }
-      };
-
-      const viaExec = () => {
-        let ok = false;
-        const tmp = document.createElement('textarea');
-        tmp.value = tsv;
-        tmp.setAttribute('readonly', 'readonly');
-        tmp.style.position = 'fixed';
-        tmp.style.top = '0';
-        tmp.style.left = '-9999px';
-        document.body.appendChild(tmp);
-        try {
-          tmp.select();
-          tmp.setSelectionRange(0, 99999);
-          ok = document.execCommand('copy');
-        } catch (e) { ok = false; }
-        try { document.body.removeChild(tmp); } catch (e) {}
-        done(ok);
-      };
-
+      let ok = false;
+      const tmp = document.createElement('textarea');
+      tmp.value = tsv;
+      tmp.setAttribute('readonly', 'readonly');
+      tmp.style.position = 'fixed';
+      tmp.style.top = '0';
+      tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(tsv).then(() => done(true)).catch(viaExec);
-          return;
-        }
-      } catch (e) {}
-      viaExec();
+        tmp.select();
+        tmp.setSelectionRange(0, 99999);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      try { document.body.removeChild(tmp); } catch (e) {}
+
+      if (ok) {
+        if (btn) btn.textContent = '✅ 복사됨!';
+        if (msg) { msg.className = 'led-msg'; msg.textContent = '탭 구분으로 복사했습니다. PC 엑셀 셀에서 Ctrl+V로 붙여 넣으세요.'; }
+        setTimeout(() => { if (btn) btn.textContent = '📋 붙여넣기용 복사'; }, 2200);
+      } else if (box) {
+        box.classList.add('on');
+        try { box.focus(); box.select(); } catch (e) {}
+        if (msg) { msg.className = 'led-msg err'; msg.textContent = '아래 복사용 칸을 길게 눌러 전체 복사해 주세요.'; }
+      }
     }
 
     function initLedgerUi() {
