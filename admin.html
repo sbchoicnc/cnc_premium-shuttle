@@ -2173,9 +2173,17 @@
       return String(v == null ? '' : v).replace(/\s+/g, '').replace(/\(수\)/g, '');
     }
 
-    // "방규찬기사님(C호)" → "방규찬기사님"
+    // "방규찬기사님(C호)" → "방규찬기사님", "이근식(부팀장)F호" → "이근식(부팀장)"
+    //  차량 호수는 차량 칸에만 한 번 나오게 하고, 기사님 이름에서는 꺠끗이 지운다.
     function cleanDriverName(v) {
-      return String(v == null ? '' : v).replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+      let s = String(v == null ? '' : v);
+      const isDeputy = s.indexOf('부팀장') !== -1;
+      s = s.replace(/\([^)]*\)/g, ' ');                       // (C호)·(부팀장) 같은 괄호 설명 제거
+      s = s.replace(/[A-Z]{1,2}(?:[-/][A-Z0-9]+)?(?:#\d+)?\s*호\s*$/i, '');  // 뒤에 붙은 차량 호수 제거
+      s = s.replace(/\s+/g, ' ').trim();
+      s = s.replace(/([가-힣])부팀장$/, '$1(부팀장)');
+      if (isDeputy && s.indexOf('부팀장') === -1) s += '(부팀장)';
+      return s;
     }
 
     // 한 방향(등원/하원)에서 차량 이름으로 담당 기사님을 찾는다 (합승 노선의 두 번째 기사님 포함)
@@ -2764,7 +2772,7 @@
       if (opts.length > 1) {
         const c = Math.min(Math.max(cur, 0), opts.length - 1);
         sel.innerHTML = opts.map((o, idx) =>
-          `<option value="${idx}"${idx === c ? ' selected' : ''}>${esc(o.vehName)} — ${esc(o.driverName)}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
+          `<option value="${idx}"${idx === c ? ' selected' : ''}>${esc(o.vehName)} — ${esc(cleanDriverName(o.driverName))}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
         ).join('');
         wrap.style.display = 'block';
       } else {
@@ -2814,7 +2822,7 @@
           opts.forEach((o, ci) => {
             if (!o.vehName || seen[o.vehName]) return;
             seen[o.vehName] = true;
-            chips.push({ vi, ci, name: o.vehName, route: v.route || o.driverName });
+            chips.push({ vi, ci, name: o.vehName, route: v.route || cleanDriverName(o.driverName) });
           });
         }
       });
@@ -2889,8 +2897,9 @@
 
     function driverText(info) {
       if (!info || !info.veh) return '담당기사님';
-      const d = info.crew.driverPhone ? `${info.crew.driverName} ${info.crew.driverPhone}` : info.crew.driverName;
-      return d;
+      // 차량 호수는 차량 칸에만 한 번 나온다 — 기사님 이름의 "(C호)"는 지운다.
+      const name = cleanDriverName(info.crew.driverName) || '담당기사님';
+      return info.crew.driverPhone ? `${name} ${info.crew.driverPhone}` : name;
     }
 
     function renderAll() {
