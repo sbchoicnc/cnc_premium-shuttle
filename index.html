@@ -3321,6 +3321,89 @@
       .stop-map-link { font-size: 10.5px; padding: 3px 5px; }
     }
 
+    /* ── 공지사항 팝업 본문 서식 ── */
+    .notice-doc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .notice-doc .nt-sec {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 13px 0 7px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      border-left: 3px solid var(--red);
+    }
+
+    .notice-doc .nt-sec:first-child { margin-top: 0; }
+
+    .notice-doc .nt-sec .nt-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .notice-doc .nt-sec b {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+    }
+
+    .notice-doc .nt-item {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      letter-spacing: -0.02em;
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    .notice-doc .nt-item:last-child { margin-bottom: 0; }
+
+    .notice-doc .nt-label {
+      font-weight: 900;
+      color: var(--text);
+      margin-right: 3px;
+    }
+
+    .notice-doc .nt-plain { color: var(--text); }
+
+    .notice-doc .nt-key {
+      background: var(--red-soft);
+      color: var(--red-strong, #b91c1c);
+      font-weight: 900;
+      padding: 0 3px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .notice-doc .nt-sec { background: rgba(252, 165, 165, 0.14); border-left-color: #fca5a5; }
+      .notice-doc .nt-sec .nt-num { background: #fca5a5; color: #1b1d22; }
+      .notice-doc .nt-sec b { color: #fca5a5; }
+      .notice-doc .nt-key { background: rgba(252, 165, 165, 0.18); color: #fca5a5; }
+    }
+
     /* ── 이용 매뉴얼 팝업 ── */
     .manual-modal {
       display: none;
@@ -4512,6 +4595,41 @@
         .replace(/'/g, '&#39;');
     }
 
+    // 공지 본문: 소제목·항목·핵심 문구를 살려 읽기 쉽게 그린다(모두 이스케이프 후 처리).
+    const NOTICE_KEYS = ['3분 전', '방학특강', '공휴일', '보강', '미운행', '02-2647-2025', '010-6742-2025'];
+
+    function noticeHi(text) {
+      let html = esc(text);
+      NOTICE_KEYS.forEach(function (k) {
+        const e = esc(k);
+        if (html.indexOf(e) === -1) return;
+        html = html.split(e).join('<mark class="nt-key">' + e + '</mark>');
+      });
+      return html;
+    }
+
+    function renderNoticeDoc(msg) {
+      const lines = String(msg || '').split('\n');
+      let out = '';
+      lines.forEach(function (raw) {
+        const line = raw.trim();
+        if (!line) return;
+        const sec = line.match(/^(\d+)\.\s*(.+)$/);
+        if (sec) {
+          out += '<div class="nt-sec"><span class="nt-num">' + sec[1] + '</span><b>' + noticeHi(sec[2]) + '</b></div>';
+          return;
+        }
+        const item = line.match(/^([^:：]{2,24})[:：]\s*(.+)$/);
+        if (item) {
+          out += '<p class="nt-item"><b class="nt-label">' + noticeHi(item[1]) + '</b>' + noticeHi(item[2]) + '</p>';
+          return;
+        }
+        out += '<p class="nt-item nt-plain">' + noticeHi(line) + '</p>';
+      });
+      return out;
+    }
+
+
     function to12hSingle(hhmm, showPeriod = false) {
       const m = String(hhmm || '').trim().match(/^(\d{1,2}):(\d{2})$/);
       if (!m) return hhmm || '';
@@ -4820,8 +4938,8 @@
       const n = DATA.notices[idx];
       document.getElementById('v-modal-title').textContent = '📢 공지사항';
       document.getElementById('v-modal-body').innerHTML = `
-        <div style="font-size:16px;font-weight:800;margin-bottom:10px;color:var(--text);">📢 ${esc(n.title)}</div>
-        <div style="white-space:pre-line;font-size:14px;line-height:1.65;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;">${esc(n.message)}</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:10px;color:var(--text);line-height:1.35;">📢 ${esc(n.title)}</div>
+        <div class="notice-doc">${renderNoticeDoc(n.message)}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
