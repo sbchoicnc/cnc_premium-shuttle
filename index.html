@@ -3544,6 +3544,7 @@
       stopSel.value = '';
 
       document.getElementById('sms-student').value = getSavedSmsStudent();
+      document.getElementById('sms-copy').textContent = smsCopySupported() ? '📋 문구 복사' : '✍️ 본문 선택하기';
 
       smsDirty = false;
       refreshSmsText();
@@ -3609,32 +3610,48 @@
       link.href = digits ? `sms:${digits}?body=${encodeURIComponent(text)}` : '#';
     }
 
+    // 휴대폰 안 앱 화면(미니앱)에서는 navigator.clipboard가 없어 복사 버튼이 동작하지 않는다.
+    // 그때는 본문을 통째로 선택해 주어 길게 눌러 복사할 수 있게 한다.
+    function smsCopySupported() {
+      return !!(navigator.clipboard && window.isSecureContext);
+    }
+
+    function smsSelectAllText() {
+      const ta = document.getElementById('sms-text');
+      if (!ta) return;
+      try {
+        ta.focus();
+        ta.setSelectionRange(0, ta.value.length);
+      } catch (e) { /* 선택은 화면을 막지 않는다 */ }
+    }
+
     async function copySmsText() {
       const ta = document.getElementById('sms-text');
       const btn = document.getElementById('sms-copy');
       if (!ta || !btn) return;
-      const text = ta.value;
       let ok = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
+      if (smsCopySupported()) {
+        try {
+          await navigator.clipboard.writeText(ta.value);
           ok = true;
+        } catch (e) {
+          ok = false;
         }
-      } catch (e) {
-        ok = false;
       }
       if (!ok) {
         try {
-          ta.focus();
-          ta.setSelectionRange(0, text.length);
+          smsSelectAllText();
           ok = document.execCommand('copy');
         } catch (e) {
           ok = false;
         }
       }
-      btn.textContent = ok ? '✅ 복사되었습니다' : '❌ 복사 실패';
+      if (!ok) smsSelectAllText();
+      btn.textContent = ok ? '✅ 복사되었습니다' : '✍️ 본문을 길게 눌러 복사';
       clearTimeout(smsCopyTimer);
-      smsCopyTimer = setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 1800);
+      smsCopyTimer = setTimeout(() => {
+        btn.textContent = smsCopySupported() ? '📋 문구 복사' : '✍️ 본문 선택하기';
+      }, 2200);
     }
 
     // ── 📖 이용 매뉴얼 ──
