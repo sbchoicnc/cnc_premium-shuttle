@@ -326,6 +326,12 @@
       font-weight: 900;
       color: #1d4ed8;
       margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* 토요일 시간대는 글자가 길어 한 줄을 다 쓰게 한다 (index와 같은 배치) */
+    .slot-btn.slot-sat-wide {
+      grid-column: 1 / -1;
     }
 
     .slot-btn.active .s-lbl {
@@ -837,7 +843,7 @@
       document.getElementById('slot-grid').innerHTML = slots.map((s, i) => {
         const isSat = (s.label || '').includes('토요일');
         return `
-          <button type="button" class="slot-btn${i === slotIdx ? ' active' : ''}" onclick="selectSlot(${i})">
+          <button type="button" class="slot-btn${isSat ? ' slot-sat-wide' : ''}${i === slotIdx ? ' active' : ''}" onclick="selectSlot(${i})">
             <span class="s-lbl">${esc(s.label)}</span>
             <span class="s-time">${esc(format12h(s.timeRange || s.startTime || '', isSat))}</span>
           </button>
