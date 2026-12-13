@@ -3123,19 +3123,32 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
     }
+    /* a·b·c·d 건물별 엷은 파스텔 틴트 — a 장미 · b 하늘 · c 살구 · d 민트 (다크모드 포함) */
     .campus-kakao-chip {
+      --chip-bg: var(--surface);
+      --chip-line: var(--border);
+      --chip-line-hot: var(--red);
+      --chip-bg-hot: var(--surface);
+      --chip-num-bg: var(--red);
+      --chip-num-text: #ffffff;
+      --chip-name: var(--text);
+      --chip-sub: var(--text-muted);
       display: flex;
       flex-direction: column;
       gap: 1px;
       min-width: 0;
       padding: 7px 9px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--chip-line);
+      background: var(--chip-bg);
+      color: var(--chip-name);
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
+    .campus-kakao-chip.kk-a { --chip-bg: #fdf2f5; --chip-line: #f1ccd8; --chip-line-hot: #c8546a; --chip-bg-hot: #fbe6ee; --chip-num-bg: #c74e64; --chip-name: #8b2033; --chip-sub: #8f5566; }
+    .campus-kakao-chip.kk-b { --chip-bg: #eef5fe; --chip-line: #c8ddf9; --chip-line-hot: #3d7cc9; --chip-bg-hot: #e2eefd; --chip-num-bg: #3d7cc9; --chip-name: #17427e; --chip-sub: #52698a; }
+    .campus-kakao-chip.kk-c { --chip-bg: #fdf5ea; --chip-line: #f2dcb9; --chip-line-hot: #b47b16; --chip-bg-hot: #fbecd8; --chip-num-bg: #a76f08; --chip-name: #82490c; --chip-sub: #82613a; }
+    .campus-kakao-chip.kk-d { --chip-bg: #edf9f2; --chip-line: #c3e6d5; --chip-line-hot: #2b9070; --chip-bg-hot: #e0f4ea; --chip-num-bg: #1f8563; --chip-name: #10573f; --chip-sub: #416b5b; }
     .campus-kakao-chip .kk-name {
       display: flex;
       align-items: center;
@@ -3154,8 +3167,8 @@
       width: clamp(16px, 4.6vw, 18px);
       height: clamp(16px, 4.6vw, 18px);
       border-radius: 50%;
-      background: var(--red);
-      color: #fff;
+      background: var(--chip-num-bg);
+      color: var(--chip-num-text);
       font-size: clamp(10.5px, 3vw, 12px);
       font-weight: 900;
       line-height: 1;
@@ -3164,15 +3177,22 @@
     .campus-kakao-chip .kk-sub {
       font-size: clamp(10px, 2.8vw, 11px);
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--chip-sub);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       padding-left: clamp(20px, 5.6vw, 22px);
     }
     .campus-kakao-chip:active, .campus-kakao-chip:hover {
-      border-color: var(--red);
-      background: #fff;
+      border-color: var(--chip-line-hot);
+      background: var(--chip-bg-hot);
+    }
+    @media (prefers-color-scheme: dark) {
+      .campus-kakao-chip { --chip-sub: var(--text-muted); }
+      .campus-kakao-chip.kk-a { --chip-bg: rgba(244, 114, 140, 0.13); --chip-line: rgba(244, 114, 140, 0.38); --chip-line-hot: #f9a8b8; --chip-bg-hot: rgba(244, 114, 140, 0.20); --chip-num-bg: #f9a8b8; --chip-num-text: #14161b; --chip-name: #fdc7d1; }
+      .campus-kakao-chip.kk-b { --chip-bg: rgba(96, 165, 250, 0.13); --chip-line: rgba(96, 165, 250, 0.38); --chip-line-hot: #93c5fd; --chip-bg-hot: rgba(96, 165, 250, 0.20); --chip-num-bg: #93c5fd; --chip-num-text: #14161b; --chip-name: #c6dcff; }
+      .campus-kakao-chip.kk-c { --chip-bg: rgba(251, 191, 36, 0.12); --chip-line: rgba(251, 191, 36, 0.36); --chip-line-hot: #fcd34d; --chip-bg-hot: rgba(251, 191, 36, 0.19); --chip-num-bg: #fcd34d; --chip-num-text: #14161b; --chip-name: #fde3a4; }
+      .campus-kakao-chip.kk-d { --chip-bg: rgba(52, 211, 153, 0.12); --chip-line: rgba(52, 211, 153, 0.36); --chip-line-hot: #6ee7b7; --chip-bg-hot: rgba(52, 211, 153, 0.19); --chip-num-bg: #6ee7b7; --chip-num-text: #14161b; --chip-name: #b5f5da; }
     }
     @media (min-width: 560px) {
       .campus-kakao-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -6030,7 +6050,7 @@
         </div>
       `).join('');
       const kakaoChips = CAMPUS_BUILDINGS.map((b, i) => `
-        <a class="campus-kakao-chip" href="${b.kakao}" target="_blank" rel="noopener">
+        <a class="campus-kakao-chip kk-${'abcd'[i]}" href="${b.kakao}" target="_blank" rel="noopener">
           <span class="kk-name"><span class="kk-num">${'abcd'[i]}</span>${esc(b.name)}</span>
           <span class="kk-sub">${esc(b.addr.replace('서울 양천구 ', ''))}</span>
         </a>
