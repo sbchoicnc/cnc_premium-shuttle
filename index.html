@@ -2504,6 +2504,51 @@
       font-size: 13px;
     }
 
+    .year-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 2px 0 10px;
+      padding: 8px 10px 8px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .year-picker .yp-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .year-select {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--red);
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c81e2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 8px;
+      border: 1.5px solid rgba(200, 30, 43, 0.55);
+      border-radius: 10px;
+      padding: 8px 30px 8px 12px;
+      line-height: 1.25;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(200, 30, 43, 0.10);
+    }
+
+    .year-select:focus {
+      outline: 2px solid rgba(200, 30, 43, 0.35);
+      outline-offset: 1px;
+    }
+
     .month-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3844,7 +3889,7 @@
             <span class="ms-num">6</span>
             <div>
               <h3>휴무일·방학 일정</h3>
-              <p>월을 누르면 그 달에 셔틀이 쉬는 날이 팝업으로 열립니다.</p>
+              <p>연도를 고르고 월을 누르면 그 달에 셔틀이 쉬는 날이 팝업으로 열립니다.</p>
             </div>
           </div>
           <figure class="ms-shot">
@@ -3856,6 +3901,7 @@
             <figcaption>날짜와 휴무 이름이 함께 나옵니다.</figcaption>
           </figure>
           <ul class="ms-points">
+            <li>위쪽 <strong>휴무일 연도</strong> 상자에서 2026년·2027년을 골라 볼 수 있습니다. (기본은 올해)</li>
             <li>궁금한 달을 누르면 그 달의 휴무·방학 일정이 팝업으로 열립니다.</li>
             <li>휴무 <strong>3일 전부터</strong> 화면 위쪽에 알림 배너가 나타납니다.</li>
             <li>방학특강·공휴일에는 셔틀이 운행되지 않고, 보강 수업은 개별 등·하원입니다.</li>
@@ -4430,14 +4476,45 @@
     }
 
     let selectedHolidayMonth = 0;
+    let selectedHolidayYear = 0;
 
-    // 제목의 연도는 휴무일 데이터에 들어 있는 날짜에서 뽑는다. (예: 2026년 / 2026·2027년)
-    function holidayYearLabelOf(list) {
-      const years = [...new Set((list || [])
+    // 휴무일 데이터에 들어 있는 연도를 오름차순으로 뽑는다. (예: [2026, 2027])
+    function holidayYears() {
+      const years = [...new Set(((DATA && DATA.holidays) || [])
         .map(h => String((h && h.date) || '').slice(0, 4))
         .filter(y => /^[0-9]{4}$/.test(y)))]
-        .sort();
-      return years.length ? years.join('·') + '년' : new Date().getFullYear() + '년';
+        .map(Number)
+        .sort((a, b) => a - b);
+      const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return years.length ? years : [kst.getUTCFullYear()];
+    }
+
+    // 기본 연도는 오늘(한국 시간) 기준이다. 2026년에는 2026년, 2027년 1월 1일부터는 2027년.
+    function defaultHolidayYear() {
+      const years = holidayYears();
+      const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      const nowYear = kst.getUTCFullYear();
+      if (years.indexOf(nowYear) !== -1) return nowYear;
+      const past = years.filter(y => y <= nowYear);
+      return past.length ? past[past.length - 1] : years[0];
+    }
+
+    // 지금 보고 있는 연도 (연도 버튼으로 고른 연도)
+    function currentHolidayYear() {
+      const years = holidayYears();
+      return years.indexOf(selectedHolidayYear) !== -1 ? selectedHolidayYear : defaultHolidayYear();
+    }
+
+    // 그 연도의 휴무·방학 일정만 (2026년과 2027년을 섞지 않는다)
+    function holidaysOfYear(year) {
+      const y = String(year);
+      return ((DATA && DATA.holidays) || []).filter(h => String((h && h.date) || '').slice(0, 4) === y);
+    }
+
+    function selectHolidayYear(year) {
+      selectedHolidayYear = Number(year);
+      selectedHolidayMonth = 0;
+      renderMain();
     }
 
     function openHolidayMonthModal(monthNum) {
@@ -4446,19 +4523,18 @@
       document.querySelectorAll('.month-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.month) === monthNum);
       });
+      const year = currentHolidayYear();
       const mm = String(monthNum).padStart(2, '0');
-      const items = (DATA.holidays || []).filter(h => String(h.date || '').slice(5, 7) === mm);
-      // 그 달에 등록된 휴무일의 연도를 쓰고, 없으면 전체 휴무일 기준 연도를 쓴다.
-      const modalYearLabel = holidayYearLabelOf(items.length ? items : (DATA.holidays || []));
+      const items = holidaysOfYear(year).filter(h => String(h.date || '').slice(5, 7) === mm);
       const rows = items.map(h => `
         <div class="holiday-item">
           <strong>${esc(h.date)}</strong>
           <span>${esc(h.name)}</span>
         </div>
       `).join('');
-      document.getElementById('v-modal-title').textContent = `📅 ${modalYearLabel} ${monthNum}월 휴무 · 방학 일정`;
+      document.getElementById('v-modal-title').textContent = `📅 ${year}년 ${monthNum}월 휴무 · 방학 일정`;
       document.getElementById('v-modal-body').innerHTML = `
-        <div class="holiday-list">${rows || `<div class="empty-msg">${monthNum}월에는 등록된 휴무일이 없습니다.</div>`}</div>
+        <div class="holiday-list">${rows || `<div class="empty-msg">${year}년 ${monthNum}월에는 등록된 휴무일이 없습니다.</div>`}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -4865,8 +4941,19 @@
       }
 
       if (currentMode === 'holidays') {
-        const holidays = DATA.holidays || [];
-        const holidayYearLabel = holidayYearLabelOf(holidays);
+        const years = holidayYears();
+        const year = currentHolidayYear();
+        const holidays = holidaysOfYear(year);
+        // 연도는 콤보 박스로 고른다. 기본값은 올해(2026년), 2027년은 골라서 본다.
+        const yearOptions = years.map(y => {
+          const n = holidaysOfYear(y).length;
+          return `<option value="${y}"${y === year ? ' selected' : ''}>${y}년 (${n}건)</option>`;
+        }).join('');
+        const yearPicker = years.length > 1 ? `
+          <div class="year-picker">
+            <label class="yp-title" for="holiday-year-select">📅 휴무일 연도</label>
+            <select id="holiday-year-select" class="year-select" onchange="selectHolidayYear(this.value)" aria-label="휴무일 연도 선택">${yearOptions}</select>
+          </div>` : '';
         let btns = '';
         for (let m = 1; m <= 12; m++) {
           const mm = String(m).padStart(2, '0');
@@ -4879,7 +4966,8 @@
           `;
         }
         panel.innerHTML = `
-          <p class="section-label">📅 ${holidayYearLabel} 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
+          ${yearPicker}
+          <p class="section-label">${year}년 월별 휴무 · 방학 일정 <span style="font-weight:500;">(월을 누르면 팝업으로 열립니다)</span></p>
           <div class="month-grid">${btns}</div>
         `;
       }
