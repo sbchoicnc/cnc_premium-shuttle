@@ -3607,7 +3607,19 @@
       const link = document.getElementById('sms-send');
       if (!link) return;
       const text = ta ? ta.value : '';
-      link.href = digits ? `sms:${digits}?body=${encodeURIComponent(text)}` : '#';
+      // 안드로이드는 ?body=, 아이폰은 &body= 형식으로 문자 앱에 본문을 넘긴다.
+      const sep = smsIsIOS() ? '&' : '?';
+      link.href = digits ? `sms:${digits}${sep}body=${encodeURIComponent(text)}` : '#';
+    }
+
+    function smsIsIOS() {
+      try {
+        const ua = navigator.userAgent || '';
+        if (/iPad|iPhone|iPod/.test(ua)) return true;
+        return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      } catch (e) {
+        return false;
+      }
     }
 
     // 휴대폰 안 앱 화면(미니앱)에서는 navigator.clipboard가 없어 복사 버튼이 동작하지 않는다.
