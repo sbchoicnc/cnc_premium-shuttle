@@ -1610,6 +1610,7 @@
         font-size: 14px !important;
         font-weight: 800 !important;
         margin-bottom: 3px !important;
+        word-break: keep-all !important;
       }
       body.printing-campus .campus-print-zones .pz.z1 .pz-title { color: #0f766e !important; }
       body.printing-campus .campus-print-zones .pz.z2 .pz-title { color: #b45309 !important; }
@@ -1617,6 +1618,7 @@
         font-size: 11px !important;
         color: #333 !important;
         margin-bottom: 5px !important;
+        word-break: keep-all !important;
       }
       body.printing-campus .campus-print-zones .pz-pills {
         display: flex !important;
@@ -4729,12 +4731,12 @@
     const CAMPUS_ZONES = {
       z1: {
         title: '차량 등하원 1구역 (서쪽 사잇길)',
-        desc: '양지빌딩·현대파크빌과 홈플러스 익스프레스·부영그린2차 사이 도로입니다.',
+        desc: '현대파크빌 앞 · 광장3차·부영 1·2⁠차 사이 횡단보도(중간) 도로입니다.',
         list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호']
       },
       z2: {
         title: '차량 등하원 2구역 (동쪽 사잇길)',
-        desc: '부영그린2차와 맥캠퍼스·부영그린3차·목5동주민센터 사이 도로입니다.',
+        desc: '부영3차·목5동주민센터·나폴레옹제과점·수협(부영2차) 부근 도로입니다.',
         list: ['B호', 'D호', 'H호', 'K호', 'M호', 'R호', 'Q호', '7호', '10호', 'K-1호', 'H-1호', 'P호']
       }
     };
@@ -5045,8 +5047,9 @@
               <text x="334" y="167" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">C호·F호·G호</text>
               <text x="334" y="182" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">AA호·C-1호</text>
               <text x="334" y="197" font-size="10.5" font-weight="700" fill="var(--teal)" text-anchor="middle">M-2호·D-1호</text>
-              <text x="334" y="220" font-size="10.5" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
-              <text x="334" y="235" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">현대파크빌 앞</text>
+              <text x="334" y="214" font-size="10" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
+              <text x="334" y="228" font-size="9.2" fill="var(--text-muted)" text-anchor="middle">현대파크빌 앞</text>
+              <text x="334" y="242" font-size="9.2" fill="var(--text-muted)" text-anchor="middle">횡단보도(중간)</text>
             </g>
 
             <g class="map-node" id="c-svg-zone2" onclick="selectCampusZone('z2')">
@@ -5057,8 +5060,9 @@
               <text x="516" y="172" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">M호·R호·Q호·P호</text>
               <text x="516" y="187" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">7호 · 10호</text>
               <text x="516" y="202" font-size="10" font-weight="700" fill="var(--orange)" text-anchor="middle">K-1호 · H-1호</text>
-              <text x="516" y="224" font-size="10.5" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
-              <text x="516" y="238" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">부영3차·주민센터</text>
+              <text x="516" y="214" font-size="10" font-weight="800" fill="var(--text)" text-anchor="middle">차량 등하원</text>
+              <text x="516" y="228" font-size="9.2" fill="var(--text-muted)" text-anchor="middle">부영3차·주민센터</text>
+              <text x="516" y="242" font-size="9.2" fill="var(--text-muted)" text-anchor="middle">나폴레옹·수협 앞</text>
             </g>
 
             <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
@@ -5110,13 +5114,13 @@
 
         <div class="campus-kakao-bar no-print">
           <div class="campus-map-shot">
-            <img class="campus-map-img" src="kakaomap-cnc.jpg" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스)" width="1280" height="720" loading="lazy" decoding="async" />
+            <img class="campus-map-img" src="kakaomap-cnc.jpg" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
             <div class="campus-map-badge">
               <img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" />
               <span>씨앤씨프리미엄관 위치 <b>(카카오맵)</b></span>
             </div>
           </div>
-          <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">알파벳(a·b·c·d)을 누르면 카카오맵이 열립니다</span></div>
+          <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">알파벳(a·b·c·d)을 누르면 카카오맵이 열립니다 · 노란 차량 1구역·2구역 = 등하원 위치</span></div>
           <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
 
