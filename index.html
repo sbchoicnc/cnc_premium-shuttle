@@ -1871,7 +1871,7 @@
       }
       /* 인쇄 바탕은 흰색으로: html 배경(var(--surface-2))이 페이지 아래에 베이지 띄로 남지 않게 한다 */
       html:has(body.printing-campus) { background: #fff !important; }
-      /* 인쇄 전용: 4개 건물 카드 아래 · 하단 안내줄 위의 셔틀버스 공지 박스 */
+      /* 인쇄 전용: 4개 건물 카드 아래 · 하단 안내줄 위의 셔틀 공지 박스 */
       body.printing-campus .campus-print-notice {
         display: block !important;
         margin: 3px 0 0 !important;
@@ -3218,7 +3218,7 @@
     .campus-print-zones { display: none; }
     /* A4 인쇄 전용(카카오맵 + 1·2구역) 묶음은 화면에서는 숨긴다 */
     .campus-print-maps { display: none; }
-    /* A4 인쇄 전용 셔틀버스 공지 박스도 화면에서는 숨긴다 */
+    /* A4 인쇄 전용 셔틀 공지 박스도 화면에서는 숨긴다 */
     .campus-print-notice { display: none; }
 
     .map-zone-attach {
@@ -4119,7 +4119,7 @@
 </head>
 <body>
   <header class="header">
-    <!-- 상단 배너 전체에 은은하게 깔리는 45인승 노란 셔틀버스 -->
+    <!-- 상단 배너 전체에 은은하게 깔리는 45인승 노란 셔틀 이미지 -->
     <svg class="header-bus-bg" viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <!-- 도로 라인 -->
       <rect x="0" y="156" width="800" height="4" fill="#fde047" opacity="0.35" />
@@ -4199,7 +4199,7 @@
       </div>
     </section>
     <div class="reminder-strip">
-      ※ 셔틀버스 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다. &lt;보강:개별 등하원. 셔틀이용 불가&gt;
+      ※ 셔틀 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다. &lt;보강:개별 등하원. 셔틀이용 불가&gt;
     </div>
 
     <section class="holiday-alert-banner" id="holiday-alert-banner"></section>
@@ -4853,7 +4853,7 @@
       const dateFormatted = `${parseInt(dateParts[1], 10)}월 ${parseInt(dateParts[2], 10)}일`;
       let msg = '';
       if (target.diffDays === 0) {
-        msg = `🚨 [오늘 셔틀 운행 없음] 오늘은 <strong>${esc(target.name)}</strong>입니다. 셔틀버스가 운행되지 않습니다.`;
+        msg = `🚨 [오늘 셔틀 운행 없음] 오늘은 <strong>${esc(target.name)}</strong>입니다. 셔틀이 운행되지 않습니다.`;
       } else if (target.diffDays === 1) {
         msg = `📢 [휴무 안내] 내일(${dateFormatted})은 <strong>${esc(target.name)}</strong>입니다. 셔틀 운행이 없습니다. (D-1)`;
       } else {
