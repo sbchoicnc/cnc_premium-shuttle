@@ -1554,7 +1554,8 @@
           const v = r[c.key] == null ? '' : String(r[c.key]);
           return `<td>${esc(v)}</td>`;
         }).join('');
-        return `<tr>${cells}<td class="c-del"><button type="button" class="led-del-btn" title="이 줄 삭제" onclick="deleteLedgerRow('${esc(r.id || '')}')">✕</button></td></tr>`;
+        const rid = String(r.id || '').replace(/[^A-Za-z0-9]/g, '');
+        return `<tr>${cells}<td class="c-del"><button type="button" class="led-del-btn" title="이 줄 삭제" onclick="deleteLedgerRow('${rid}')">✕</button></td></tr>`;
       }).join('');
 
       const empty = ledEl('ledger-empty');
