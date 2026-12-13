@@ -1585,17 +1585,105 @@
       body.printing-campus .map-zone-attach {
         display: none !important;
       }
-      /* 인쇄 전용: 1구역·2구역 차량 목록을 항상 두 칸으로 함께 인쇄 */
-      body.printing-campus .campus-print-zones {
+      /* 인쇄 전용: 카카오맵(왼쪽) + 1구역·2구역 차량 목록(오른쪽)을 나란히 인쇄 */
+      body.printing-campus .campus-print-maps {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 7px !important;
-        margin: 7px 0 0 !important;
+        grid-template-columns: 1.58fr 1fr !important;
+        gap: 6px !important;
+        margin: 8px 0 0 !important;
+        align-items: start !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-kakao { min-width: 0 !important; }
+      body.printing-campus .campus-print-maps .cpm-title {
+        display: flex !important;
+        align-items: baseline !important;
+        flex-wrap: wrap !important;
+        gap: 2px 7px !important;
+        margin: 0 0 3px !important;
+        font-size: 12.5px !important;
+        font-weight: 800 !important;
+        color: #111 !important;
+        line-height: 1.25 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-hint {
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        color: #444 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-shot {
+        position: relative !important;
+        border: 1.5px solid #222 !important;
+        border-radius: 6px !important;
+        overflow: hidden !important;
+        background: #fff !important;
+        line-height: 0 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-img {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-badge {
+        position: absolute !important;
+        left: 4px !important;
+        top: 4px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        padding: 2px 7px 2px 3px !important;
+        border-radius: 7px !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+        line-height: 1.2 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-badge img {
+        display: block !important;
+        height: 13px !important;
+        width: auto !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-badge span {
+        font-size: 10px !important;
+        font-weight: 800 !important;
+        color: #111 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-abcd {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 2px 9px !important;
+        margin: 4px 1px 0 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #222 !important;
+        line-height: 1.35 !important;
+      }
+      body.printing-campus .campus-print-maps .cpm-abcd span { display: inline-flex !important; align-items: center !important; }
+      body.printing-campus .campus-print-maps .cpm-abcd b {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 13px !important;
+        height: 13px !important;
+        border-radius: 50% !important;
+        margin-right: 3px !important;
+        background: #c81e2b !important;
+        color: #fff !important;
+        font-size: 9.5px !important;
+        font-weight: 900 !important;
+      }
+      /* 1구역·2구역 상자는 카카오맵 오른쪽에 위아래로 쌓는다 */
+      body.printing-campus .campus-print-maps .campus-print-zones {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 5px !important;
+        margin: 0 !important;
+        align-content: start !important;
       }
       body.printing-campus .campus-print-zones .pz {
         border: 1.5px solid #222 !important;
         border-radius: 6px !important;
-        padding: 7px 10px 8px !important;
+        padding: 6px 8px 7px !important;
         break-inside: avoid !important;
       }
       body.printing-campus .campus-print-zones .pz.z1 {
@@ -1607,7 +1695,7 @@
         background: var(--orange-soft) !important;
       }
       body.printing-campus .campus-print-zones .pz-title {
-        font-size: 14px !important;
+        font-size: 12.5px !important;
         font-weight: 800 !important;
         margin-bottom: 3px !important;
         word-break: keep-all !important;
@@ -1615,9 +1703,9 @@
       body.printing-campus .campus-print-zones .pz.z1 .pz-title { color: #0f766e !important; }
       body.printing-campus .campus-print-zones .pz.z2 .pz-title { color: #b45309 !important; }
       body.printing-campus .campus-print-zones .pz-desc {
-        font-size: 11px !important;
+        font-size: 10.5px !important;
         color: #333 !important;
-        margin-bottom: 5px !important;
+        margin-bottom: 4px !important;
         word-break: keep-all !important;
       }
       body.printing-campus .campus-print-zones .pz-pills {
@@ -1627,14 +1715,18 @@
       }
       body.printing-campus .campus-print-zones .pz-pill {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-        font-size: 12px !important;
+        font-size: 11px !important;
         font-weight: 700 !important;
-        padding: 3px 8px !important;
+        padding: 2px 7px !important;
         border-radius: 5px !important;
         background: #fff !important;
         border: 1px solid #888 !important;
         color: #111 !important;
         line-height: 1.25 !important;
+      }
+      /* 미니앱 하단 안내 footer는 인쇄용 footer와 겹치므로 campus 인쇄에서는 감춘다 */
+      body.printing-campus .app-info-footer {
+        display: none !important;
       }
       body.printing-campus .campus-print-footer {
         display: flex !important;
@@ -2499,6 +2591,8 @@
 
     /* 인쇄 전용 1·2구역 블록: 화면에서는 보이지 않는다 */
     .campus-print-zones { display: none; }
+    /* A4 인쇄 전용(카카오맵 + 1·2구역) 묶음은 화면에서는 숨긴다 */
+    .campus-print-maps { display: none; }
 
     .map-zone-attach {
       display: none;
@@ -5106,7 +5200,19 @@
           <span class="legend-item"><span class="dot" style="background:var(--orange)"></span> 등하원 2구역</span>
         </div>
 
-        <div class="campus-print-zones">${printZonesHtml}</div>
+        <div class="campus-print-maps">
+          <div class="cpm-kakao">
+            <div class="cpm-title">🧭 실제 위치 (카카오맵) <span class="cpm-hint">노란 차량 아이콘 = 1·2구역 등하원 위치</span></div>
+            <div class="cpm-shot">
+              <img class="cpm-img" src="kakaomap-cnc.jpg" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원차량 1구역·2구역 등하원 위치" />
+              <div class="cpm-badge"><img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" /><span>씨앤씨프리미엄관</span></div>
+            </div>
+            <div class="cpm-abcd">
+              <span><b>a</b>양지빌딩(본관)</span><span><b>b</b>광장빌딩3차</span><span><b>c</b>우성어펠타운</span><span><b>d</b>맥캠퍼스</span>
+            </div>
+          </div>
+          <div class="campus-print-zones">${printZonesHtml}</div>
+        </div>
 
         <div class="map-zone-attach" id="campus-zone-attach"></div>
 
