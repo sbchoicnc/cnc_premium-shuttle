@@ -763,27 +763,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 번호 입력칸 바로 아래 — 차량팀장 문의 번호 */
-    .led-phone-note {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 10px;
-      border: 1px dashed var(--border);
-      border-radius: 9px;
-      background: var(--surface-2);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-muted);
-      word-break: keep-all;
-    }
-
-    .led-phone-note b {
-      color: var(--text);
-      font-weight: 900;
-      letter-spacing: 0.2px;
-    }
-
     /* 자동으로 함께 기록되는 값 안내 */
     .auto-strip {
       margin-top: 9px;
@@ -1095,13 +1074,12 @@
         </div>
         <div class="field">
           <label for="stu-phone">학부모 번호</label>
-          <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+          <input id="stu-phone" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
         <div class="field">
           <label for="stu-phone2">학생 번호</label>
-          <input id="stu-phone2" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+          <input id="stu-phone2" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
-        <div class="field span-2 led-phone-note">📞 차량팀장 문의: <b>010-6742-2025</b></div>
         <div class="field">
           <label for="teacher-name">강사명</label>
           <input id="teacher-name" type="text" list="teacher-list" placeholder="강사 선택/직접 입력" oninput="onTeacherInput(this)" />
@@ -1484,6 +1462,79 @@
       return el ? String(el.value || '').trim() : '';
     }
 
+    // ══════════ 📱 전화번호 자동 하이픈 (010-0000-0000 형태) ══════════
+    //  숫자만 입력해도 바로 하이픈이 붙는다.
+    //   11자리 → 3-4-4 (010-6742-2025)
+    //   10자리 → 3-3-4 (031-123-4567)
+    //   02로 시작 → 2-4-4 (02-2647-2025) / 9자리는 2-3-4 (02-123-4567)
+    function phonePattern(digits) {
+      const d = String(digits || '');
+      if (!d) return [3, 4, 4];
+      if (d.slice(0, 2) === '02') return d.length >= 10 ? [2, 4, 4] : [2, 3, 4];
+      if (/^01[016789]/.test(d)) return [3, 4, 4];   // 휴대폰
+      if (/^0\d\d/.test(d)) return d.length >= 11 ? [3, 4, 4] : [3, 3, 4];   // 지역번호(031 등)
+      return [3, 4, 4];
+    }
+
+    function formatPhoneDigits(digits) {
+      const d = String(digits || '').replace(/[^0-9]/g, '');
+      if (!d) return '';
+      const pat = phonePattern(d);
+      const max = pat[0] === 2 ? 10 : 11;
+      const cut = d.slice(0, max);
+      let out = '';
+      let i = 0;
+      for (let g = 0; g < pat.length && i < cut.length; g++) {
+        if (g > 0) out += '-';
+        out += cut.slice(i, i + pat[g]);
+        i += pat[g];
+      }
+      return out;
+    }
+
+    // 입력 중에는 커서를 '숫자 개수'로 기억했다가 같은 자리로 돌려준다.
+    function formatPhoneInput(el, caretDigits) {
+      if (!el) return;
+      const before = String(el.value || '');
+      const sel = typeof el.selectionStart === 'number' ? el.selectionStart : before.length;
+      if (caretDigits == null) caretDigits = before.slice(0, sel).replace(/[^0-9]/g, '').length;
+      const next = formatPhoneDigits(before);
+      if (next === before) return;
+      el.value = next;
+      let pos = 0;
+      let seen = 0;
+      while (pos < next.length && seen < caretDigits) {
+        if (/[0-9]/.test(next.charAt(pos))) seen++;
+        pos++;
+      }
+      if (pos > 0 && next.charAt(pos - 1) === '-') pos++;
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+
+    function phoneChanged() {
+      if (typeof updateSmsHref === 'function') updateSmsHref();
+    }
+
+    function onPhoneInput(el) {
+      formatPhoneInput(el);
+      phoneChanged();
+    }
+
+    // 하이픈만 지우면 다시 붙어 제자리라, 하이픈 앞 숫자를 함께 지운다.
+    function onPhoneKeydown(e) {
+      if (!e || e.key !== 'Backspace') return;
+      const el = e.target;
+      const s = el.selectionStart;
+      const en = el.selectionEnd;
+      if (s == null || s !== en || s === 0) return;
+      if (el.value.charAt(s - 1) !== '-') return;
+      e.preventDefault();
+      const keep = el.value.slice(0, s - 2);
+      el.value = keep + el.value.slice(s);
+      formatPhoneInput(el, keep.replace(/[^0-9]/g, '').length);
+      phoneChanged();
+    }
+
     function loadLedger() {
       LEDGER = [];
       try {
@@ -1661,8 +1712,8 @@
         depart,
         bVeh: bActive && b.name ? b.name : '',
         aVeh: linked ? a.name : (A.manualName || ''),
-        parentPhone: ledVal('stu-phone'),
-        stuPhone: ledVal('stu-phone2'),
+        parentPhone: formatPhoneDigits(ledVal('stu-phone')),
+        stuPhone: formatPhoneDigits(ledVal('stu-phone2')),
         teacher: ledVal('teacher-name'),
         room: ledVal('teacher-room'),
       };
@@ -2282,8 +2333,11 @@
       else alightingTime = '수업 종료 후 학원에서 출발';
       const alightingDetail = linked && a.stop ? ` / (${gateShort(a.stop)} / 도착: 교통상황 변동)` : '';
 
-      const headTime = mode === 'boarding' ? boardingTime : startHourTextOf(a.slot, 'alighting');
       const headVeh = mode === 'boarding' ? boardingVeh : alightingVeh;
+      // ‘차량안내(수업시간) ○호’ 맨 윗줄은 탭과 무관하게 언제나 ‘등원차량’만 쓴다.
+      //  (하원 탭에 있거나 하원차량을 연결해도 맨 윗줄 차량·수업시간은 등원 기준 그대로)
+      const headBoardVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '(등원차량 입력)');
+      const headBoardTime = b.slot ? startHourTextOf(b.slot, 'boarding') : boardingTime;
       const classTime = mode === 'boarding' ? slotClassLine(b.slot, 'boarding') : slotClassLine(a.slot, 'alighting');
       const stopName = mode === 'boarding'
         ? (b.stop ? b.stop.stopName : '(탑승장소)')
@@ -2308,7 +2362,7 @@
       let full = '';
       if (tplType === 'normal') {
         const stuPrefix = stuName ? `[${stuName} 학생] ` : '';
-        full = `${stuPrefix}차량안내(${headTime}) ${headVeh}
+        full = `${stuPrefix}차량안내(${headBoardTime}) ${headBoardVeh}
 (차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀 출발시간 및 탑승장소를 다음과 같이 안내드립니다.
 [셔틀시간표]
 ●등원${boardingVeh}:${boardingTime} / ${boardingDetail}

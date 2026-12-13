@@ -721,7 +721,7 @@
         </div>
         <div class="field">
           <label for="stu-phone">받는 번호 (선택)</label>
-          <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+          <input id="stu-phone" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
       </div>
     </section>
@@ -1374,6 +1374,75 @@ ${headerMsg}
 ※ 원활한 운행을 위해 3분 전까지 나와 주시기 바랍니다.`;
 
       document.getElementById('sms-preview').value = full;
+      updateSmsHref();
+    }
+
+    // ══════════ 📱 전화번호 자동 하이픈 (010-0000-0000 형태) ══════════
+    //  숫자만 입력해도 바로 하이픈이 붙는다.
+    //   11자리 → 3-4-4 (010-6742-2025)
+    //   10자리 → 3-3-4 (031-123-4567)
+    //   02로 시작 → 2-4-4 (02-2647-2025) / 9자리는 2-3-4 (02-123-4567)
+    function phonePattern(digits) {
+      const d = String(digits || '');
+      if (!d) return [3, 4, 4];
+      if (d.slice(0, 2) === '02') return d.length >= 10 ? [2, 4, 4] : [2, 3, 4];
+      if (/^01[016789]/.test(d)) return [3, 4, 4];   // 휴대폰
+      if (/^0\d\d/.test(d)) return d.length >= 11 ? [3, 4, 4] : [3, 3, 4];   // 지역번호(031 등)
+      return [3, 4, 4];
+    }
+
+    function formatPhoneDigits(digits) {
+      const d = String(digits || '').replace(/[^0-9]/g, '');
+      if (!d) return '';
+      const pat = phonePattern(d);
+      const max = pat[0] === 2 ? 10 : 11;
+      const cut = d.slice(0, max);
+      let out = '';
+      let i = 0;
+      for (let g = 0; g < pat.length && i < cut.length; g++) {
+        if (g > 0) out += '-';
+        out += cut.slice(i, i + pat[g]);
+        i += pat[g];
+      }
+      return out;
+    }
+
+    // 입력 중에는 커서를 '숫자 개수'로 기억했다가 같은 자리로 돌려준다.
+    function formatPhoneInput(el, caretDigits) {
+      if (!el) return;
+      const before = String(el.value || '');
+      const sel = typeof el.selectionStart === 'number' ? el.selectionStart : before.length;
+      if (caretDigits == null) caretDigits = before.slice(0, sel).replace(/[^0-9]/g, '').length;
+      const next = formatPhoneDigits(before);
+      if (next === before) return;
+      el.value = next;
+      let pos = 0;
+      let seen = 0;
+      while (pos < next.length && seen < caretDigits) {
+        if (/[0-9]/.test(next.charAt(pos))) seen++;
+        pos++;
+      }
+      if (pos > 0 && next.charAt(pos - 1) === '-') pos++;
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+
+    function onPhoneInput(el) {
+      formatPhoneInput(el);
+      updateSmsHref();
+    }
+
+    // 하이픈만 지우면 다시 붙어 제자리라, 하이픈 앞 숫자를 함께 지운다.
+    function onPhoneKeydown(e) {
+      if (!e || e.key !== 'Backspace') return;
+      const el = e.target;
+      const s = el.selectionStart;
+      const en = el.selectionEnd;
+      if (s == null || s !== en || s === 0) return;
+      if (el.value.charAt(s - 1) !== '-') return;
+      e.preventDefault();
+      const keep = el.value.slice(0, s - 2);
+      el.value = keep + el.value.slice(s);
+      formatPhoneInput(el, keep.replace(/[^0-9]/g, '').length);
       updateSmsHref();
     }
 
