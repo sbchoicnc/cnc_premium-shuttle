@@ -1682,9 +1682,6 @@
         line-height: 1.3 !important;
         margin-bottom: 0 !important;
       }
-      body.printing-campus .campus-card .act-btn {
-        display: none !important;
-      }
       body.printing-campus .campus-kakao-bar {
         display: none !important;
       }
@@ -2137,26 +2134,12 @@
       margin-top: 2px;
     }
 
-    .campus-card .act-btn {
-      margin-top: 8px;
-      width: 100%;
-      font-size: clamp(10.5px, 3vw, 12px);
-      font-weight: 700;
-      padding: 6px 8px;
-      color: var(--text-muted);
-      background: transparent;
-    }
-
-    .campus-card .act-btn.call,
+    /* 건물 카드 안에는 카카오맵 버튼을 두지 않는다(2026-12-14 삭제).
+       카카오맵은 카드 위 지도와 '건물별 카카오맵 바로 보기' 칩에서 열린다. */
     .ci-modal-side .act-btn.call {
       background: transparent;
       color: var(--text-muted);
       border-color: var(--border);
-    }
-
-    .campus-card.active .act-btn.call {
-      color: var(--red);
-      border-color: rgba(200, 30, 43, 0.28);
     }
 
     /* 건물 카드 안내: 크림 배경 위에서도 한눈에 띄도록 진홍색 굵은 글씨 + 연한 붉은 띠.
@@ -6044,7 +6027,6 @@
           <div class="campus-floors">${esc(b.floors)}</div>
           <div class="campus-addr">${esc(b.addr)}</div>
           <div class="campus-teachers">👩‍🏫 강사 ${campusTeacherCount(b.id)}명</div>
-          <a class="act-btn call" href="${b.kakao}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 카카오맵 보기</a>
         </div>
       `).join('');
       const kakaoChips = CAMPUS_BUILDINGS.map((b, i) => `
