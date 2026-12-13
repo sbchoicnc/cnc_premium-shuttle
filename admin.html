@@ -679,6 +679,111 @@
     /* ══════════ 📊 엑셀 누적 대장 ══════════ */
     .field.span-2 { grid-column: 1 / -1; }
 
+    /* 날짜 구분(첫수업 / 이동일) + 요일 복수 선택 */
+    .led-date-head,
+    .led-dow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      min-width: 0;
+    }
+
+    .led-date-head label,
+    .led-dow-head label {
+      margin-bottom: 0;
+    }
+
+    .dk-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .dk-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dk-chip.active[data-kind="첫수업"] {
+      background: var(--red);
+      border-color: #9b141f;
+      color: #fde047;
+    }
+
+    .dk-chip.active[data-kind="이동일"] {
+      background: var(--blue);
+      border-color: #1e40af;
+      color: #fde047;
+    }
+
+    .dow-chips {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .dow-chip {
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 8px 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .dow-chip.active {
+      background: #0f766e;
+      border-color: #115e59;
+      color: #fde047;
+    }
+
+    .led-dow-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 번호 입력칸 바로 아래 — 차량팀장 문의 번호 */
+    .led-phone-note {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .led-phone-note b {
+      color: var(--text);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
     /* 자동으로 함께 기록되는 값 안내 */
     .auto-strip {
       margin-top: 9px;
@@ -947,22 +1052,30 @@
         </div>
       </div>
       <div class="input-grid">
-        <div class="field">
-          <label for="led-date">첫수업일 · 이동일</label>
+        <div class="field span-2">
+          <div class="led-date-head">
+            <label for="led-date">날짜</label>
+            <div class="dk-chips" role="group" aria-label="날짜 구분">
+              <button type="button" class="dk-chip active" data-kind="첫수업" aria-pressed="true" onclick="setDateKind('첫수업')">첫수업</button>
+              <button type="button" class="dk-chip" data-kind="이동일" aria-pressed="false" onclick="setDateKind('이동일')">이동일</button>
+            </div>
+          </div>
           <input id="led-date" type="date" onchange="onLedgerDateChange()" />
         </div>
-        <div class="field">
-          <label for="led-dow">요일</label>
-          <select id="led-dow">
-            <option value="">-</option>
-            <option value="월">월</option>
-            <option value="화">화</option>
-            <option value="수">수</option>
-            <option value="목">목</option>
-            <option value="금">금</option>
-            <option value="토">토</option>
-            <option value="일">일</option>
-          </select>
+        <div class="field span-2">
+          <div class="led-dow-head">
+            <label>요일 <span class="led-dow-hint">(복수 선택)</span></label>
+            <span class="led-dow-hint" id="led-dow-state">선택 없음</span>
+          </div>
+          <div class="dow-chips" id="led-dow-chips" role="group" aria-label="요일 복수 선택">
+            <button type="button" class="dow-chip" data-dow="월" aria-pressed="false" onclick="toggleDow('월')">월</button>
+            <button type="button" class="dow-chip" data-dow="화" aria-pressed="false" onclick="toggleDow('화')">화</button>
+            <button type="button" class="dow-chip" data-dow="수" aria-pressed="false" onclick="toggleDow('수')">수</button>
+            <button type="button" class="dow-chip" data-dow="목" aria-pressed="false" onclick="toggleDow('목')">목</button>
+            <button type="button" class="dow-chip" data-dow="금" aria-pressed="false" onclick="toggleDow('금')">금</button>
+            <button type="button" class="dow-chip" data-dow="토" aria-pressed="false" onclick="toggleDow('토')">토</button>
+            <button type="button" class="dow-chip" data-dow="일" aria-pressed="false" onclick="toggleDow('일')">일</button>
+          </div>
         </div>
         <div class="field">
           <label for="stu-name">학생 이름</label>
@@ -982,12 +1095,13 @@
         </div>
         <div class="field">
           <label for="stu-phone">학부모 번호</label>
-          <input id="stu-phone" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+          <input id="stu-phone" type="tel" placeholder="예: 010-6742-2025" oninput="updateSmsHref()" />
         </div>
         <div class="field">
           <label for="stu-phone2">학생 번호</label>
-          <input id="stu-phone2" type="tel" placeholder="예: 010-1234-5678" oninput="updateSmsHref()" />
+          <input id="stu-phone2" type="tel" placeholder="예: 010-6742-2025" oninput="updateSmsHref()" />
         </div>
+        <div class="field span-2 led-phone-note">📞 차량팀장 문의: <b>010-6742-2025</b></div>
         <div class="field">
           <label for="teacher-name">강사명</label>
           <input id="teacher-name" type="text" list="teacher-list" placeholder="강사 선택/직접 입력" oninput="onTeacherInput(this)" />
@@ -1145,6 +1259,14 @@
       '브리사': '7관401호', '루나': '7관402호', '미키': '7관403호', '브라이언c': '7관404호', '폴': '7관405호',
       '마크': '7관406호', '케이시': '7관407호', '라일라': '7관408호', '셸': '7관409호', '잭키': '7관410호',
     };
+
+    // 차량팀장 문의 번호 (문자 끝 안내문·번호 입력칸 아래 안내와 같은 값)
+    const TEAM_LEAD_PHONE = '010-6742-2025';
+
+    // 날짜 앞 구분(첫수업 / 이동일, 기본값 첫수업)과 요일 복수 선택 상태
+    let LED_DATE_KIND = '첫수업';
+    const LED_DOW = new Set();
+    let LED_DOW_AUTO = '';
 
     // 사용자가 직접 고친 칸은 자동값으로 덮어쓰지 않는다.
     const LED_MANUAL = { classTime: false };
@@ -1398,13 +1520,56 @@
       return DOW_NAMES[d.getDay()] || '';
     }
 
-    // 날짜를 고르면 요일을 자동으로 채운다(요일 칸에서 직접 바꿀 수도 있다).
+    // ── 날짜 구분(첫수업 / 이동일) ──
+    function setDateKind(kind) {
+      LED_DATE_KIND = (kind === '이동일') ? '이동일' : '첫수업';
+      document.querySelectorAll('.dk-chip').forEach(b => {
+        const on = b.dataset.kind === LED_DATE_KIND;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    // ── 요일 복수 선택 (월·수·금 처럼 여러 개를 한꺼번에) ──
+    function orderedDows() {
+      return DOW_NAMES.slice(1).concat(DOW_NAMES[0]).filter(d => LED_DOW.has(d));
+    }
+
+    function dowText() {
+      return orderedDows().join('·');
+    }
+
+    function renderDowChips() {
+      document.querySelectorAll('.dow-chip').forEach(b => {
+        const on = LED_DOW.has(b.dataset.dow);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const state = ledEl('led-dow-state');
+      if (state) state.textContent = dowText() || '선택 없음';
+    }
+
+    function toggleDow(dow) {
+      if (!dow) return;
+      if (LED_DOW.has(dow)) {
+        LED_DOW.delete(dow);
+        if (LED_DOW_AUTO === dow) LED_DOW_AUTO = '';
+      } else {
+        LED_DOW.add(dow);
+      }
+      renderDowChips();
+    }
+
+    // 날짜를 고르면 그날 요일을 자동으로 켜고, 앞서 자동으로 켠 요일은 끈다.
+    //  (팀장님이 직접 더 켜 둔 요일은 그대로 둔다 → 월·수·금 동시 선택)
     function syncLedgerDow() {
       const dateEl = ledEl('led-date');
-      const dowEl = ledEl('led-dow');
-      if (!dateEl || !dowEl) return;
-      const dow = dowOfDate(dateEl.value);
-      if (dow && dowEl.value !== dow) dowEl.value = dow;
+      if (!dateEl) return;
+      const auto = dowOfDate(dateEl.value);
+      if (LED_DOW_AUTO && LED_DOW_AUTO !== auto) LED_DOW.delete(LED_DOW_AUTO);
+      if (auto) LED_DOW.add(auto);
+      LED_DOW_AUTO = auto;
+      renderDowChips();
     }
 
     function onLedgerDateChange() {
@@ -1487,9 +1652,10 @@
       if (bActive && b.stop && b.stop.time) depart = format12h(b.stop.time, hasSat(b.slot));
       else if (anyTouched && a.slot) depart = format12h(slotStart(a.slot), hasSat(a.slot));
       const linked = A.linked && !!a.name;
+      const dateVal = ledVal('led-date');
       return {
-        date: ledVal('led-date'),
-        dow: ledVal('led-dow'),
+        date: dateVal ? `[${LED_DATE_KIND}] ${dateVal}` : '',
+        dow: dowText(),
         classTime: ledVal('led-class'),
         name: ledVal('stu-name'),
         school: ledVal('stu-school'),
@@ -1688,6 +1854,8 @@
     function initLedgerUi() {
       loadLedger();
       populateTeacherList();
+      setDateKind(LED_DATE_KIND);
+      renderDowChips();
       seedLedgerDate();
       renderLedger();
     }
@@ -2172,6 +2340,9 @@ ${headerMsg}
 • 출발시간: ${depTime}
 • 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
+
+      // 문자 끝에 차량팀장 문의 번호를 항상 붙인다(팀장님 지시 2026-12-14).
+      full += `\n※ 문의: 차량팀장 ${TEAM_LEAD_PHONE}`;
 
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
