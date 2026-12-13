@@ -27,6 +27,11 @@
       --red-soft: rgba(200, 30, 43, 0.10);
       --gold: #d98200;
       --gold-soft: rgba(217, 130, 0, 0.14);
+      /* 오늘 표시: 휴무(빨강)·토요일(파랑)과 헷갈리지 않는 청록 */
+      --today: #0d9488;
+      --today-soft: #ecfdf5;
+      --today-ring: rgba(13, 148, 136, 0.22);
+      --today-ink: #ffffff;
       --teal: #0f766e;
       --teal-soft: rgba(15, 118, 110, 0.12);
       --orange: #c2410c;
@@ -53,6 +58,10 @@
         --red-soft: rgba(239, 68, 68, 0.16);
         --gold: #f59e0b;
         --gold-soft: rgba(245, 158, 11, 0.18);
+        --today: #2dd4bf;
+        --today-soft: rgba(45, 212, 191, 0.16);
+        --today-ring: rgba(45, 212, 191, 0.34);
+        --today-ink: #04211d;
         --teal: #2dd4bf;
         --teal-soft: rgba(45, 212, 191, 0.14);
         --orange: #fb923c;
@@ -2873,25 +2882,31 @@
       color: var(--red);
     }
 
-    /* 오늘 날짜: 은은한 테두리와 금색 날짜 */
+    /* 오늘 날짜: 휴무(빨강)·토요일(파랑)·일요일(빨강)과 겹치지 않는 청록 테두리와 청록 날짜 배지 */
     .hm-cell.today {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      box-shadow: 0 0 0 2px rgba(217, 130, 0, 0.12);
+      border-width: 2px;
+      border-color: var(--today);
+      background: var(--today-soft);
+      box-shadow: 0 0 0 2px var(--today-ring);
     }
 
     .hm-cell.today .hm-day {
-      background: var(--gold);
-      color: #ffffff;
+      background: var(--today);
+      color: var(--today-ink);
       font-weight: 900;
     }
 
     .hm-cell.today:not(.off) .hm-tag {
-      color: var(--gold);
+      color: var(--today);
+      font-weight: 900;
     }
 
+    /* 오늘 + 휴무일: 칸 테두리·바탕은 휴무(빨강)를 그대로 두고, 바깥 청록 고리와 날짜 배지로 오늘을 알린다 */
     .hm-cell.today.off {
-      background: linear-gradient(180deg, rgba(200, 30, 43, 0.16) 0%, rgba(217, 130, 0, 0.16) 100%);
+      border-width: 1.5px;
+      border-color: rgba(200, 30, 43, 0.42);
+      background: linear-gradient(180deg, rgba(200, 30, 43, 0.16) 0%, rgba(200, 30, 43, 0.05) 100%);
+      box-shadow: 0 0 0 2.5px var(--today-ring);
     }
 
     .hm-detail {
@@ -3016,7 +3031,8 @@
         background: linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(239, 68, 68, 0.07) 100%);
       }
       .hm-cell.today.off {
-        background: linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(245, 158, 11, 0.18) 100%);
+        border-color: rgba(239, 68, 68, 0.5);
+        background: linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(239, 68, 68, 0.07) 100%);
       }
     }
 
