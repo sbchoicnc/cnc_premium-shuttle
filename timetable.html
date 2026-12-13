@@ -279,6 +279,15 @@
       renderPage();
     }
 
+    // 팀장님 수정본처럼 '4시수업 / 6시15수업' 표기에 쓰는 시간 이름
+    function slotHourLabel(t) {
+      const m = String(t || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return '';
+      let h = parseInt(m[1], 10);
+      if (h > 12) h -= 12;
+      return m[2] === '00' ? `${h}시` : `${h}시${m[2]}`;
+    }
+
     function buildPairedBlocks(slotA, slotB, pairs) {
       const mapA = Object.fromEntries((slotA.vehicles || []).map(v => [v.name, v]));
       const mapB = Object.fromEntries((slotB.vehicles || []).map(v => [v.name, v]));
@@ -287,10 +296,24 @@
         const vb = nb ? mapB[nb] : null;
         const ref = va || vb;
         if (!ref) return null;
-        const dr = ref.driver || {};
-        const st = ref.safetyTeacher || {};
-        const dLine = `${dr.name || ''} ${dr.phone || ''}`.trim();
-        const sLine = st.name ? `${st.name} ${st.phone || ''}`.trim() : '';
+        // 승무원 표기: 팀장님 수정본처럼 한 사람씩 한 줄로 적는다.
+        // 두 시간대에 담당 기사님이 다를 때만(예: K호·K-1호) 각 줄에 어느 수업인지 붙인다.
+        const digitsOf = (v) => ((v && v.driver && v.driver.phoneDigits) || '').replace(/[^0-9]/g, '');
+        const twoDrivers = !!(va && vb && digitsOf(va) !== digitsOf(vb));
+        const tagA = twoDrivers ? `(${slotHourLabel(slotA.startTime)}수업)` : '';
+        const tagB = twoDrivers ? `(${slotHourLabel(slotB.startTime)}수업)` : '';
+        const crews = [];
+        const addCrew = (person, tag) => {
+          if (!person || !person.name) return;
+          const line = `${person.name} ${person.phone || ''}`.trim() + (tag ? ` ${tag}` : '');
+          if (crews.indexOf(line) === -1) crews.push(line);
+        };
+        addCrew(va && va.driver, tagA);
+        addCrew(va && va.safetyTeacher, tagA);
+        if (twoDrivers) {
+          addCrew(vb.driver, tagB);
+          addCrew(vb.safetyTeacher, tagB);
+        }
         const stopsA = (va ? va.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const stopsB = (vb ? vb.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const arrA = ((va ? va.stops : []).find(s => s.stopName.includes('학원도착')) || {}).time || (va ? va.lastTime : '');
@@ -312,8 +335,10 @@
         }
         return {
           title: titleOvr || ref.name,
-          sub: sLine ? `${dLine} / ${sLine}` : dLine,
+          crews,
           rows,
+          hasA: rows.some(r => r[1]),
+          hasB: rows.some(r => r[2]),
           arrA: to12h(arrA),
           arrB: to12h(arrB),
           clsA: to12h(slotA.startTime),
@@ -333,10 +358,10 @@
         <div class="veh-box">
           <div class="veh-hdr">
             <strong>운행차량명: ${esc(b.title)}</strong>
-            <span>${esc(b.sub)}</span>
+            ${b.crews.map(c => `<span>${esc(c)}</span>`).join('')}
           </div>
           <table class="st-tbl">
-            <thead><tr><th>정류장</th><th>${esc(b.clsA)}</th><th>${esc(b.clsB)}</th></tr></thead>
+            <thead><tr><th>정류장</th><th>${b.hasA ? '시간' : ''}</th><th>${b.hasB ? '시간' : ''}</th></tr></thead>
             <tbody>
               ${trs}
               <tr class="sum-row"><td>도착시간</td><td>${esc(b.arrA)}</td><td>${esc(b.arrB)}</td></tr>
@@ -368,10 +393,10 @@
             ['C-1호#1', 'C-1호#1', null],
             ['C-1호#2', 'C-1호#2', null],
             ['H-1호', 'H-1호', 'H-1호'],
-            ['K호 / K-1호', 'K호', 'K-1호'],
-            ['M-2호', 'M-2호', 'M-2호'],
             ['D-1호', null, 'D-1호'],
-            ['G호', null, 'G호']
+            ['G호', null, 'G호'],
+            ['K호 / K-1호', 'K호', 'K-1호'],
+            ['M-2호', 'M-2호', 'M-2호']
           ]);
 
       const maxTop = Math.max(...blocks.slice(0, 4).map(b => b.rows.length), 8);
