@@ -870,7 +870,11 @@
 
     function slotTitle(slot) {
       if (!slot) return '';
-      return `${slot.label || '시간대'} ${format12h(slot.timeRange || slot.startTime || '', hasSat(slot))}`.trim();
+      const label = String(slot.label || '');
+      const shown = format12h(slot.timeRange || slot.startTime || '', hasSat(slot));
+      if (label.includes('토요일')) return `토요일 · ${shown}`.trim();
+      if (/^(초등|중등)\s*/.test(shown)) return shown;
+      return `${label || '시간대'} ${shown}`.trim();
     }
 
     function alightingDepartText(slot) {
@@ -1229,11 +1233,23 @@
       const curIdx = a.slotIdx == null ? 0 : a.slotIdx;
       const slot = slots[curIdx];
       const vehs = (slot && slot.vehicles) || [];
+      // 차량명 중복 없이 칩을 만든다 (합승 노선의 두 번째 기사 차량도 함께 선택 가능)
       const chips = [];
+      const seen = {};
+      vehs.forEach((v, vi) => {
+        if (!v.name || seen[v.name]) return;
+        seen[v.name] = true;
+        chips.push({ vi, ci: 0, name: v.name, route: v.route || '' });
+      });
       vehs.forEach((v, vi) => {
         const opts = getCrewOptions(v);
-        if (opts.length > 1) opts.forEach((o, ci) => chips.push({ vi, ci, name: o.vehName, route: v.route || o.driverName }));
-        else chips.push({ vi, ci: 0, name: v.name, route: v.route || '' });
+        if (opts.length > 1) {
+          opts.forEach((o, ci) => {
+            if (!o.vehName || seen[o.vehName]) return;
+            seen[o.vehName] = true;
+            chips.push({ vi, ci, name: o.vehName, route: v.route || o.driverName });
+          });
+        }
       });
       const linkedName = a.linked ? (a.name || '') : '';
       const sameAsBoarding = linkedName && b.name && linkedName === b.name;
