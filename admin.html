@@ -2281,12 +2281,13 @@
         lines.push(`• 등원: ${s}`);
       }
       if (row.aVeh) lines.push(`• 하원: ${row.aVeh}`);
-      const contacts = [];
-      if (row.parentPhone) contacts.push(`학부모 ${row.parentPhone}`);
-      if (row.stuPhone) contacts.push(`학생 ${row.stuPhone}`);
-      if (contacts.length) lines.push(`• 연락처: ${contacts.join(' / ')}`);
+      // 기사님이 모바일에서 번호를 한눈에 구분해 누르실 수 있도록 부모폰·학생폰을 따로 표기
+      if (row.parentPhone) lines.push(`• 부모폰: ${row.parentPhone}`);
+      if (row.stuPhone) lines.push(`• 학생폰: ${row.stuPhone}`);
       const tr = [row.teacher, row.room].filter(Boolean);
       if (tr.length) lines.push(`• 강사/강의실: ${tr.join(' / ')}`);
+      lines.push('');
+      lines.push('차량안내 부탁드립니다. 수고하세요.');
       return lines.join('\n');
     }
 
