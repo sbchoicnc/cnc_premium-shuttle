@@ -963,7 +963,7 @@
       const stops = (veh && veh.stops) || [];
       if (B.stopIdx >= stops.length || B.stopIdx < 0) B.stopIdx = 0;
       const stop = stops[B.stopIdx] || null;
-      return { dir, slots, slot, vehs, veh, crew, stops, stop, name: crew.vehName };
+      return { dir, slots, slot, slotIdx: B.slotIdx, vehs, veh, vehIdx: B.vehIdx, crew, stops, stop, name: crew.vehName };
     }
 
     function aInfo() {
