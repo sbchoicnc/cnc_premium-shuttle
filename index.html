@@ -2117,12 +2117,30 @@
       border-color: rgba(200, 30, 43, 0.28);
     }
 
+    /* 건물 카드 안내: 크림 배경 위에서도 한눈에 띄도록 진홍색 굵은 글씨 + 연한 붉은 띠 */
     .campus-hint {
-      margin: -2px 0 8px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-muted);
+      margin: 10px 0 10px;
+      padding: 9px 12px;
+      border-left: 4px solid var(--red);
+      border-radius: 4px 12px 12px 4px;
+      background: linear-gradient(92deg, rgba(200, 30, 43, 0.14), rgba(200, 30, 43, 0.03));
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: #b91c1c;
       word-break: keep-all;
+    }
+
+    /* '강사 배치도가'·'큰 글씨 팝업으로'는 중간에서 줄이 갈라지지 않게 묶는다 */
+    .campus-hint .nb { white-space: nowrap; }
+
+    @media (prefers-color-scheme: dark) {
+      .campus-hint {
+        color: #fca5a5;
+        border-left-color: #ef4444;
+        background: linear-gradient(92deg, rgba(239, 68, 68, 0.20), rgba(239, 68, 68, 0.03));
+      }
     }
 
     /* 강사배치도 팝업: 건물 카드·지도 핀을 누르면 큰 글씨로 열림 */
@@ -5371,7 +5389,7 @@
           <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
 
-        <p class="campus-hint">건물 카드를 누르면 그 건물의 강사 배치도가 큰 글씨 팝업으로 열립니다.</p>
+        <p class="campus-hint">건물 카드를 누르면 그 건물의 <span class="nb">강사 배치도가</span> <span class="nb">큰 글씨 팝업으로</span> 열립니다.</p>
         <div class="campus-grid">${cards}</div>
 
         ${campusNoticeHtml}
