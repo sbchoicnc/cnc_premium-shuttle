@@ -1036,72 +1036,85 @@
       gap: 8px;
     }
 
+    /* 정류장 한 줄: [번호] 정류장명(폭에 맞춰 글씨 자동) [시간] [구글지도]
+       모바일에서도 줄바꿈 없이 한 줄에 꽉 차게 */
     .stop-row {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 10px;
-      padding: 10px 12px;
+      gap: 5px;
+      padding: 8px 9px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      min-height: 40px;
+      min-width: 0;
     }
 
     .stop-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex: 1 1 160px;
+      gap: 5px;
+      flex: 1 1 auto;
       min-width: 0;
     }
 
     .stop-num {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       background: var(--red-soft);
       color: var(--red);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
 
     .stop-name {
       font-size: 14px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       word-break: keep-all;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .stop-right {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 4px;
+      flex: 0 0 auto;
       margin-left: auto;
     }
 
     .stop-time {
       font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--red);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex: 0 0 auto;
     }
 
     .stop-map-link {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-decoration: none;
-      padding: 4px 8px;
+      padding: 3px 6px;
       border-radius: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
     }
 
     .gmap-panel {
@@ -1864,8 +1877,8 @@
     }
 
     @media (max-width: 400px) {
-      .v-modal-backdrop { padding: 10px; }
-      .v-modal-dialog { padding: 12px; border-radius: 14px; }
+      .v-modal-backdrop { padding: 6px; }
+      .v-modal-dialog { padding: 10px; border-radius: 14px; }
       .ci-modal-head { padding: 10px 11px; }
       .inst-row { padding: 5px 6px; }
       .inst-list { padding: 5px; gap: 5px; }
@@ -2125,6 +2138,14 @@
     @media (max-width: 344px) {
       .header-title { font-size: 12px; }
       .mb-long { display: none; }
+      /* 아주 작은 화면: 정류장 한 줄이 잘리지 않도록 여백을 더 줄인다 */
+      .v-modal-backdrop { padding: 4px; }
+      .v-modal-dialog { padding: 8px; }
+      .stop-row { padding: 7px 8px; gap: 4px; }
+      .stop-left { gap: 4px; }
+      .stop-right { gap: 3px; }
+      .stop-num { width: 19px; height: 19px; font-size: 10.5px; }
+      .stop-map-link { font-size: 10.5px; padding: 3px 5px; }
     }
 
     /* ── 이용 매뉴얼 팝업 ── */
@@ -2695,7 +2716,7 @@
             <figcaption>위쪽 버튼으로 연락·저장·인쇄를, 아래쪽에서 정류장을 확인합니다.</figcaption>
           </figure>
           <ul class="ms-points">
-            <li>번호 순서대로 정류장과 시간이 나옵니다. '구글지도·카카오'를 누르면 그 자리를 지도로 보여 줍니다.</li>
+            <li>번호 순서대로 정류장과 시간이 나옵니다. '구글지도'를 누르면 그 자리를 지도로 보여 줍니다.</li>
             <li><strong>📞 전화 · 💬 문자</strong>를 누르면 호차·등하원·정류장이 자동으로 채워집니다.</li>
             <li><span class="ms-key">🖨️ 인쇄</span>는 A4 1장, <span class="ms-key">📥 엑셀 다운</span>은 컴퓨터에서 열 수 있는 파일로 저장됩니다.</li>
           </ul>
@@ -2855,6 +2876,15 @@
         const maxPx = vw >= 560 ? 30 : 26;
         const lines = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .slot-pop-line, #v-modal-body .vcb-line'));
         lines.forEach(function (el) { fitOneLine(el, maxPx, 11); });
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
+    // 정류장 행의 정류장명을 한 줄에 꽉 차게 맞춘다.
+    //  번호·시간·구글지도는 그대로 두고, 정류장명만 남는 폭에 맞춰 글씨를 줄인다.
+    function fitStopNames() {
+      try {
+        const names = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .stop-name'));
+        names.forEach(function (el) { fitOneLine(el, 14.5, 8.5); });
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
@@ -3130,6 +3160,7 @@
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
       fitClassLines();
+      fitStopNames();
     }
 
     let selectedHolidayMonth = 0;
@@ -3773,7 +3804,6 @@
         const isMetaRow = NON_STOP_RE.test(sName);
         const searchTerm = OUTSIDE_MOKDONG_RE.test(sName) ? sName : `${sName} 목동`;
         const q = encodeURIComponent(searchTerm);
-        const kakaoUrl = `https://map.kakao.com/?q=${q}`;
         const googleUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
         return `
           <div class="stop-row">
@@ -3783,7 +3813,7 @@
             </div>
             <div class="stop-right">
               <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
-              ${isMetaRow ? '' : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a><a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오</a>`}
+              ${isMetaRow ? '' : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>`}
             </div>
           </div>
         `;
@@ -4019,6 +4049,7 @@
         const modal = document.getElementById('v-modal');
         if (modal && modal.classList.contains('open') && campusModalId) fitInstRows();
         if (modal && modal.classList.contains('open')) fitClassLines();
+        if (modal && modal.classList.contains('open')) fitStopNames();
       });
     }
   </script>
