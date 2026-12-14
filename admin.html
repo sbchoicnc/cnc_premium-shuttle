@@ -3023,90 +3023,139 @@
       return { kind: '첫수업', date: s };
     }
 
-    // 기사님께 보낼 문자 — 기사님이 한눈에 보고 운행에 바로 반영하도록
-    function buildDriverSms(row) {
-      const d = parseRowDate(row.date);
-      const dateText = monthDayText(d.date);
-      const lines = [];
-      lines.push(`[씨앤씨 셔틀] ${d.kind} 학생 배차 안내`);
-      lines.push(`• 구분: [${d.kind}] ${dateText}${row.dow ? ' (' + row.dow + ')' : ''}`);
-      const stu = [row.className, row.school, row.grade].filter(Boolean).join(' / ');
-      lines.push(`• 학생: ${row.name || '(학생)'}${stu ? ' (' + stu + ')' : ''}`);
-      const classText = classTimeOnly(row.classTime);
-      if (classText) lines.push(`• 수업시간: ${classText}`);
-      if (row.bVeh || row.stop) {
-        let s = row.bVeh || '차량 미정';
-        if (row.stop) s += ` · ${row.stop}`;
-        if (row.depart) s += ` (출발 ${row.depart})`;
-        lines.push(`• 등원: ${s}`);
-      }
-      if (row.aVeh) lines.push(`• 하원: ${row.aVeh}`);
-      if (row.aVeh2) lines.push(`• 2차 하원: ${row.aVeh2}`);
-      // 기사님이 모바일에서 번호를 한눈에 구분해 누르실 수 있도록 부모폰·학생폰을 따로 표기
-      if (row.parentPhone) lines.push(`• 부모폰: ${row.parentPhone}`);
-      if (row.stuPhone) lines.push(`• 학생폰: ${row.stuPhone}`);
-      const tr = [row.teacher, row.room].filter(Boolean);
-      if (tr.length) lines.push(`• 강사/강의실: ${tr.join(' / ')}`);
-      lines.push('학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.');
-      return lines.join('\n');
+    // ── 기사님께 보낼 문자 (6번 카드) ──
+    //  팀장님이 주신 샘플(2026-12-15) 그대로 적는다.
+    //   [씨앤씨셔틀 배차]
+    //   • [1수업] 첫수업 12/18 (월·금)
+    //   • 학생: 한라원 (우리중 / 3)
+    //   • Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호
+    //   • 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
+    //   • 하원: K-1호
+    //   [2수업] 첫수업 12/17 (화·목)
+    //   • Trin5(화·목) 5:30~7:45 · 카렌b / 1관806호
+    //   • 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
+    //   • 하원: K-1호
+    //   • 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001
+    //   ¤학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.
+    const DRV_SMS_HEAD = '[씨앤씨셔틀 배차]';
+    const DRV_SMS_FOOT = '¤학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.';
+
+    // 대장의 날짜("12/18")에 요일을 안 적었으면 그 날의 요일("금")을 구해 준다.
+    //  연도는 오늘에서 가장 가까운 해를 쓴다(12월에 고른 1/5는 다음 해 1/5).
+    function dowFromDateText(v) {
+      const m = monthDayText(parseRowDate(v).date).match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return '';
+      const mon = Number(m[1]);
+      const day = Number(m[2]);
+      if (mon < 1 || mon > 12 || day < 1 || day > 31) return '';
+      const today = new Date();
+      let best = null;
+      [today.getFullYear() - 1, today.getFullYear(), today.getFullYear() + 1].forEach(y => {
+        const dt = new Date(y, mon - 1, day);
+        if (dt.getMonth() !== mon - 1) return;   // 2/30 처럼 없는 날은 건너뛴다
+        const gap = Math.abs(dt.getTime() - today.getTime());
+        if (!best || gap < best.gap) best = { gap: gap, dow: DOW_NAMES[dt.getDay()] };
+      });
+      return best ? best.dow : '';
     }
 
-    // 등원 한 줄 표기 — "B호 · 목동역 (출발 5:14)"
-    function boardingLineText(row) {
-      if (!row || (!row.bVeh && !row.stop)) return '';
-      let s = row.bVeh || '차량 미정';
-      if (row.stop) s += ` · ${row.stop}`;
-      if (row.depart) s += ` (출발 ${row.depart})`;
+    // 수업 줄에 붙는 요일 — 대장에 고른 요일이 있으면 그것("월·금"), 없으면 날짜의 요일("금")
+    function drvDowText(row) {
+      return String((row && row.dow) || '').trim() || dowFromDateText(row && row.date);
+    }
+
+    // "첫수업 12/18 (월·금)"
+    function drvDateLine(row) {
+      const p = parseRowDate(row && row.date);
+      const date = monthDayText(p.date);
+      const dow = drvDowText(row);
+      const head = [p.kind || '첫수업', date].filter(Boolean).join(' ');
+      return head + (dow ? ` (${dow})` : '');
+    }
+
+    // "• Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호" (반명이 없으면 요일·수업시간부터)
+    function drvClassLine(row) {
+      const dow = drvDowText(row);
+      const className = String((row && row.className) || '').trim();
+      const head = [];
+      if (className) head.push(dow ? `${className}(${dow})` : className);
+      else if (dow) head.push(dow);
+      const time = classTimeOnly(row && row.classTime);
+      if (time) head.push(time);
+      const teacherRoom = [row.teacher, row.room].filter(Boolean).join(' / ');
+      let s = head.join(' ');
+      if (teacherRoom) s += (s ? ' · ' : '') + teacherRoom;
+      return s ? `• ${s}` : '';
+    }
+
+    // "• 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)"
+    function drvBoardingLine(row) {
+      if (!row || (!row.bVeh && !row.stop && !row.depart)) return '';
+      let s = `• 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
+      const stop = String(row.stop || '').trim();
+      if (stop) s += ` ·탑승장소: ${stop}`;
+      const depart = String(row.depart || '').trim();
+      if (depart) s += ` (출발 ${depart})`;
       return s;
     }
 
-    // 2수업(같은 groupId 로 묶인 1수업·2수업)은 기사님께 **1통**으로 보낸다.
-    //  1수업·2수업을 각 줄로 적고, 등원·하원 차량이 서로 다를 때만 수업별로 나뉘어 적는다.
+    // 1수업·2수업 모두 하원 줄을 빠뜨리지 않고 적는다(같은 차라도 생략하지 않는다 — 팀장님 지시 2026-12-15).
+    function drvAlightingLines(row) {
+      const out = [];
+      const a = String((row && row.aVeh) || '').trim();
+      if (a) out.push(`• 하원: ${a}`);
+      const a2 = String((row && row.aVeh2) || '').trim();   // 옛 대장 줄에만 남아 있는 2차 하원
+      if (a2) out.push(`• 2차 하원: ${a2}`);
+      return out;
+    }
+
+    // "• 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001" (둘 다 있으면 한 줄, 하나만 있으면 그것만)
+    function drvPhoneLine(row) {
+      const parts = [];
+      const p = String((row && row.parentPhone) || '').trim();
+      const s = String((row && row.stuPhone) || '').trim();
+      if (p) parts.push(`부모폰: ${p}`);
+      if (s) parts.push(`학생폰: ${s}`);
+      return parts.length ? `• ${parts.join(' · ')}` : '';
+    }
+
+    // "• 학생: 한라원 (우리중 / 3)" (있는 값만 괄호 안에 "/" 로)
+    function drvStudentLine(row) {
+      const sub = [row.school, row.grade].filter(Boolean).join(' / ');
+      return `• 학생: ${(row && row.name) || '(학생)'}${sub ? ` (${sub})` : ''}`;
+    }
+
+    function drvPush(lines, s) {
+      if (s) lines.push(s);
+    }
+
+    // 1수업만 있을 때 — 수업 줄에 [1수업] 을 붙이지 않고 그대로 적는다.
+    function buildDriverSms(row) {
+      const lines = [DRV_SMS_HEAD];
+      lines.push(`• ${drvDateLine(row)}`);
+      lines.push(drvStudentLine(row));
+      drvPush(lines, drvClassLine(row));
+      drvPush(lines, drvBoardingLine(row));
+      drvAlightingLines(row).forEach(s => lines.push(s));
+      drvPush(lines, drvPhoneLine(row));
+      lines.push(DRV_SMS_FOOT);
+      return lines.join('\n');
+    }
+
+    // 2수업(같은 groupId 로 묶인 1수업·2수업)은 기사님께 1통으로 보낸다.
+    //  1수업·2수업 블록마다 날짜·수업·등원·하원을 모두 적고, 학생·연락처는 한 번만 적는다.
     function buildGroupDriverSms(rows) {
       const first = rows[0];
-      const dates = rows.map(r => parseRowDate(r.date));
-      const dateTexts = dates.map(d => monthDayText(d.date));
-      // 1수업·2수업의 날짜(또는 구분)가 같으면 구분 한 줄, 다르면 수업별 날짜 줄로 적는다.
-      const sameDate = dates.every((d, i) => d.kind === dates[0].kind && dateTexts[i] === dateTexts[0]);
-      const lines = [];
-      lines.push(sameDate ? `[씨앤씨 셔틀] ${dates[0].kind} 학생 배차 안내` : '[씨앤씨 셔틀] 수업 배차 안내');
-      if (sameDate) {
-        lines.push(`• 구분: [${dates[0].kind}] ${dateTexts[0]}${first.dow ? ' (' + first.dow + ')' : ''}`);
-      } else {
-        rows.forEach((r, i) => {
-          lines.push(`• [${i + 1}수업] ${dates[i].kind} ${dateTexts[i]}${r.dow ? ' (' + r.dow + ')' : ''}`);
-        });
-      }
-      const stu = [first.school, first.grade].filter(Boolean).join(' / ');
-      lines.push(`• 학생: ${first.name || '(학생)'}${stu ? ' (' + stu + ')' : ''}`);
+      const lines = [DRV_SMS_HEAD];
       rows.forEach((r, i) => {
-        const teacherRoom = [r.teacher, r.room].filter(Boolean).join(' / ');
-        const parts = [r.className, r.dow, classTimeOnly(r.classTime), teacherRoom].filter(Boolean);
-        lines.push(`• [${i + 1}수업] ${parts.length ? parts.join(' · ') : '수업 정보 미입력'}`);
+        lines.push(i === 0 ? `• [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
+        if (i === 0) lines.push(drvStudentLine(first));
+        drvPush(lines, drvClassLine(r));
+        drvPush(lines, drvBoardingLine(r));
+        drvAlightingLines(r).forEach(s => lines.push(s));
       });
-      const bSigs = rows.map(r => [r.bVeh, r.stop, r.depart].join('|'));
-      const aSigs = rows.map(r => [r.aVeh || '', r.aVeh2 || ''].join('|'));
-      if (new Set(bSigs).size === 1) {
-        const s = boardingLineText(first);
-        if (s) lines.push(`• 등원: ${s}`);
-      } else {
-        rows.forEach((r, i) => {
-          const s = boardingLineText(r);
-          if (s) lines.push(`• 등원(${i + 1}수업): ${s}`);
-        });
-      }
-      if (new Set(aSigs).size === 1) {
-        if (first.aVeh) lines.push(`• 하원: ${first.aVeh}`);
-        if (first.aVeh2) lines.push(`• 2차 하원: ${first.aVeh2}`);
-      } else {
-        rows.forEach((r, i) => {
-          const s = [r.aVeh, r.aVeh2 ? `2차:${r.aVeh2}` : ''].filter(Boolean).join(' / ');
-          if (s) lines.push(`• 하원(${i + 1}수업): ${s}`);
-        });
-      }
-      if (first.parentPhone) lines.push(`• 부모폰: ${first.parentPhone}`);
-      if (first.stuPhone) lines.push(`• 학생폰: ${first.stuPhone}`);
-      lines.push('학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.');
+      drvPush(lines, drvPhoneLine(first));
+      lines.push(DRV_SMS_FOOT);
       return lines.join('\n');
     }
 
