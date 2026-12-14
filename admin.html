@@ -2223,8 +2223,10 @@
       btn.textContent = LESSON2_OPEN ? '📊 엑셀 대장에 2수업(2줄) 추가' : '📊 엑셀 대장에 한 줄 추가';
     }
 
+    // 2수업 칸에 무엇이든 적혔으면(차량·요일 포함) 2수업으로 함께 저장한다.
     function lesson2Filled() {
-      return !!(ledVal('stu-class2') || ledVal('teacher-name2') || ledVal('teacher-room2') || ledVal('led-class2'));
+      return !!(ledVal('stu-class2') || ledVal('teacher-name2') || ledVal('teacher-room2') ||
+        ledVal('led-class2') || ledVal('boarding-veh2') || ledVal('alighting-veh2') || dowText2());
     }
 
     function renderDow2Chips() {
