@@ -1,0 +1,17 @@
+{
+  "name": "강의실 및 차량안내도 — 목동 씨앤씨프리미엄관",
+  "short_name": "강의실 안내도",
+  "description": "건물별 강의실·강사 배치도와 차량 등하원 구역 안내",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./campus.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4ef",
+  "theme_color": "#c81e2b",
+  "icons": [
+    { "src": "icons/campus-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/campus-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
