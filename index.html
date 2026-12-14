@@ -4998,6 +4998,7 @@
       currentMode = mode;
       // 캠퍼스 A4 인쇄가 끝난 뒤 남겨 둔 인쇄용 클래스는 탭을 옮길 때 정리한다
       document.body.classList.remove('printing-campus');
+      cleanupManualPrint();
       document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
@@ -5500,9 +5501,31 @@
       });
     }
 
-    // 매뉴얼을 A4 1장으로 인쇄한다. 다른 인쇄 모드(printing-campus 등)와 섞이지 않게 관리한다.
-    function printManualA4() {
+    // A4 인쇄면의 캡처 그림이 모두 그려질 때까지 기다린다.
+    // 그림이 오기 전에 window.print() 를 부르면 안드로이드 크롬 PDF 에 빈칸이 남는다.
+    function waitA4Shots() {
       loadA4Shots();
+      const imgs = Array.prototype.slice.call(document.querySelectorAll('#a4-manual img'));
+      return Promise.all(imgs.map(function (img) {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise(function (res) {
+          img.addEventListener('load', res, { once: true });
+          img.addEventListener('error', res, { once: true });
+        });
+      }));
+    }
+
+    // 매뉴얼을 A4 1장으로 인쇄한다. 다른 인쇄 모드(printing-campus 등)와 섞이지 않게 관리한다.
+    // 안드로이드 크롬은 인쇄 미리보기·PDF 저장 중에도 화면을 다시 그린다.
+    // 예전처럼 2초 뒤에 printing-manual 을 지우면 그 시점에 A4 배치가 풀려
+    // (휴대폰 화면 배치로 되돌아가) 매뉴얼이 아닌 화면이 찍힌 PDF 가 나온다.
+    // 그래서 인쇄가 끝났다는 afterprint 가 올 때만 지우고, 인쇄 창이 막힌 경우에는
+    // 매뉴얼을 닫거나 탭을 옮길 때(cleanupManualPrint) 지운다.
+    function cleanupManualPrint() {
+      if (typeof window.__cncManualPrintCleanup === 'function') window.__cncManualPrintCleanup();
+    }
+
+    function printManualA4() {
       document.body.classList.remove('printing-campus', 'printing-route');
       document.body.classList.add('printing-manual');
       var done = false;
@@ -5511,10 +5534,23 @@
         done = true;
         document.body.classList.remove('printing-manual');
         window.removeEventListener('afterprint', cleanup);
+        // printing-campus 인쇄처럼 beforeprint 가 늦게 오는 경우까지 기다리지 않는다.
+        window.__cncManualPrintCleanup = null;
       };
+      window.__cncManualPrintCleanup = cleanup;
       window.addEventListener('afterprint', cleanup);
-      window.print();
-      setTimeout(cleanup, 2000);
+      // 캡처 그림이 다 들어온 뒤에 인쇄 창을 띄운다.
+      waitA4Shots().then(function () {
+        return new Promise(function (res) { setTimeout(res, 150); });
+      }).then(function () {
+        window.__cncPrinted = false;
+        window.print();
+        setTimeout(function () {
+          if (!window.__cncPrinted) {
+            showToast('🖨️ 인쇄 창이 뜨지 않으면 화면 위 ⋯ 메뉴에서 인쇄를 눌러 주세요');
+          }
+        }, 1200);
+      });
     }
 
     function openManualModal() {
@@ -5531,6 +5567,7 @@
     }
 
     function closeManualModal() {
+      cleanupManualPrint();
       const modal = document.getElementById('manual-modal');
       if (modal) modal.classList.remove('open');
       if (!document.getElementById('v-modal').classList.contains('open')) {
@@ -6245,18 +6282,25 @@
       `;
     }
 
-    // ?print=campus 로 열면(문자로 보낸 주소·링크) 캠퍼스 A4 인쇄를 바로 띄운다.
+    // ?print=campus · ?print=manual 로 열면(문자로 보낸 주소·링크·피클 미니앱의 🌐 웹에서 인쇄)
+    // 해당 A4 인쇄를 바로 띄운다.
     // 인쇄 창은 사용자가 손대지 않아도 뜨지만, 브라우저가 자동 인쇄를 막으면 안내만 남긴다.
     function autoPrintFromQuery() {
       let mode = '';
       try { mode = new URLSearchParams(location.search).get('print') || ''; } catch (e) { return; }
-      if (mode !== 'campus') return;
+      if (mode !== 'campus' && mode !== 'manual') return;
       // 주소에서 print 값을 지운다: 새로고침·뒤로 가기에서 인쇄 창이 다시 뜨지 않게.
       try {
         const u = new URL(location.href);
         u.searchParams.delete('print');
         history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
       } catch (e) { /* 주소를 못 바꿔도 인쇄는 한다 */ }
+      if (mode === 'manual') {
+        // 매뉴얼 인쇄는 그림 로드·인쇄 창 띄우기를 printManualA4() 가 스스로 기다린다.
+        openManualModal();
+        printManualA4();
+        return;
+      }
       setMode('campus');
       // 지도 그림·로고가 다 그려진 뒤에 인쇄해야 PDF에 빈칸이 남지 않는다.
       const imgs = Array.prototype.slice.call(document.querySelectorAll('#main-panel img'));
