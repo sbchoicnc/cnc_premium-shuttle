@@ -679,6 +679,9 @@
     /* ══════════ 📊 엑셀 누적 대장 ══════════ */
     .field.span-2 { grid-column: 1 / -1; }
 
+    /* 마지막 칸이 한 줄에 혼자 남으면 두 칸을 다 쓰게 해 여백이 비지 않게 한다 */
+    .input-grid > .field:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
     /* 날짜 구분(첫수업 / 이동일) + 요일 복수 선택 */
     .led-date-head,
     .led-dow-head {
@@ -908,17 +911,16 @@
     .led-table tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.10); }
     .led-table tbody td { color: var(--text); font-weight: 700; }
 
-    .led-table .c-no {
+    .led-table .c-first {
       position: sticky;
       left: 0;
       z-index: 1;
       background: #eef2f6;
       color: #1d4ed8;
       font-weight: 900;
-      text-align: center;
     }
 
-    .led-table thead .c-no { background: #dbe7f7; }
+    .led-table thead .c-first { background: #dbe7f7; }
 
     /* 삭제 버튼은 표를 오른쪽으로 넘기지 않아도 보이게 오른쪽에 고정한다 */
     .led-table .c-del {
@@ -996,8 +998,8 @@
 
     @media (prefers-color-scheme: dark) {
       .led-table thead th { background: #2b3444; color: #93c5fd; }
-      .led-table .c-no { background: #232a36; color: #93c5fd; }
-      .led-table thead .c-no { background: #2b3444; }
+      .led-table .c-first { background: #232a36; color: #93c5fd; }
+      .led-table thead .c-first { background: #2b3444; }
       .led-table .c-del { background: #232a36; }
       .led-table thead .c-del { background: #2b3444; }
       .led-table tbody tr:nth-child(even) .c-del { background: #262e3a; }
@@ -1224,7 +1226,7 @@
     }
 
     .led-table tbody tr.sel td { background: rgba(15, 118, 110, 0.10); }
-    .led-table tbody tr.sel .c-no { background: #d7f3ee; }
+    .led-table tbody tr.sel .c-first { background: #d7f3ee; }
     .led-table tbody tr.sel .c-del { background: #e2f7f3; }
 
     @media (prefers-color-scheme: dark) {
@@ -1237,7 +1239,7 @@
       .led-drv-btn { background: #10251f; border-color: #115e59; color: #5eead4; }
       .led-drv-btn.active { background: #14504a; border-color: #5eead4; }
       .led-table tbody tr.sel td { background: rgba(45, 212, 191, 0.12); }
-      .led-table tbody tr.sel .c-no { background: #1c3a36; }
+      .led-table tbody tr.sel .c-first { background: #1c3a36; }
       .led-table tbody tr.sel .c-del { background: #1e3a36; }
     }
   </style>
@@ -1288,6 +1290,10 @@
             <button type="button" class="dow-chip" data-dow="토" aria-pressed="false" onclick="toggleDow('토')">토</button>
             <button type="button" class="dow-chip" data-dow="일" aria-pressed="false" onclick="toggleDow('일')">일</button>
           </div>
+        </div>
+        <div class="field">
+          <label for="stu-class">반명</label>
+          <input id="stu-class" type="text" placeholder="예: M1 / 초등A" />
         </div>
         <div class="field">
           <label for="stu-name">학생 이름</label>
@@ -1404,10 +1410,10 @@
       <p class="led-hint" id="ledger-scroll-hint" style="display:none;">← 표를 옆으로 넘기면 15개 항목이 모두 보입니다. (맨 오른쪽 <b>📩</b> 는 그 학생의 기사님 문자, <b>✕</b> 는 그 줄 삭제)</p>
       <div class="led-actions">
         <button type="button" class="btn-secondary" id="ledger-csv-btn" onclick="downloadLedgerCsv()">📥 엑셀(CSV) 저장</button>
-        <button type="button" class="btn-secondary" id="ledger-copy-btn" onclick="copyLedgerTsv()">📋 붙여넣기용 복사</button>
+        <button type="button" class="btn-secondary" id="ledger-copy-btn" onclick="copyLedgerTsv()">📋 데이터만 복사</button>
       </div>
       <textarea class="led-export-text" id="ledger-export-text" readonly onclick="this.select()"></textarea>
-      <p class="led-hint">※ 엑셀(CSV)은 한글 깨짐 없이 바로 열리고, 붙여넣기용 복사는 PC 엑셀에서 셀을 고르고 Ctrl+V로 붙여 넣으시면 됩니다.</p>
+      <p class="led-hint">※ 엑셀(CSV)은 머리글까지 넣어 한글 깨짐 없이 바로 열리고, 데이터만 복사는 머리글 없이 값만 탭으로 나눠 복사해 기존 엑셀 시트 아래에 그대로 붙여 넣을 수 있습니다.</p>
     </section>
 
     <section class="card" id="driver-sms-card">
@@ -1443,24 +1449,24 @@
     const BOARDING_TO_ALIGHTING = { '10:00': '14:40', '16:00': '18:25', '17:30': '19:55', '18:15': '20:40', '19:45': '22:10' };
 
     // ══════════ 📊 엑셀 누적 대장 ══════════
-    //  저장 순서는 팀장님이 정해 주신 15개 필드 그대로다.
-    //  No. | 첫수업일 또는 이동일 | 요일 | 수업시간 | 학생명 | 학교명 | 학년 | 탑승장소 | 출발시간
-    //      | 등원차 | 하원차 | 학부모폰 | 학생폰 | 강사명 | 강의실
+    //  저장·표시 순서는 팀장님이 정해 주신 15개 필드 그대로다(No. 열 없음).
+    //  반명 | 학생명 | 학교 | 년 | 부모폰 | 학생폰 | 등원 | 하원 | 탑승장소
+    //      | 요일 | 수업시간 | 출발시간 | 첫수업(이동일) | 강사 | 강의실
     const LEDGER_COLS = [
-      { key: 'no', label: 'No.' },
-      { key: 'date', label: '첫수업일 또는 이동일' },
+      { key: 'className', label: '반명' },
+      { key: 'name', label: '학생명' },
+      { key: 'school', label: '학교' },
+      { key: 'grade', label: '년' },
+      { key: 'parentPhone', label: '부모폰' },
+      { key: 'stuPhone', label: '학생폰' },
+      { key: 'bVeh', label: '등원' },
+      { key: 'aVeh', label: '하원' },
+      { key: 'stop', label: '탑승장소' },
       { key: 'dow', label: '요일' },
       { key: 'classTime', label: '수업시간' },
-      { key: 'name', label: '학생명' },
-      { key: 'school', label: '학교명' },
-      { key: 'grade', label: '학년' },
-      { key: 'stop', label: '탑승장소' },
       { key: 'depart', label: '출발시간' },
-      { key: 'bVeh', label: '등원차' },
-      { key: 'aVeh', label: '하원차' },
-      { key: 'parentPhone', label: '학부모폰' },
-      { key: 'stuPhone', label: '학생폰' },
-      { key: 'teacher', label: '강사명' },
+      { key: 'date', label: '첫수업(이동일)' },
+      { key: 'teacher', label: '강사' },
       { key: 'room', label: '강의실' },
     ];
 
@@ -1950,7 +1956,8 @@
       const linked = A.linked && !!a.name;
       const dateVal = ledVal('led-date');
       return {
-        date: dateVal ? `[${LED_DATE_KIND}] ${dateVal}` : '',
+        className: ledVal('stu-class'),
+        date: dateVal ? `${LED_DATE_KIND} ${dateVal}` : '',
         dow: dowText(),
         classTime: ledVal('led-class'),
         name: ledVal('stu-name'),
@@ -2019,13 +2026,12 @@
       const body = ledEl('ledger-body');
       if (!head || !body) return;
       head.innerHTML = LEDGER_COLS
-        .map(c => `<th class="${c.key === 'no' ? 'c-no' : ''}">${esc(c.label)}</th>`)
+        .map((c, i) => `<th class="${i === 0 ? 'c-first' : ''}">${esc(c.label)}</th>`)
         .join('') + '<th class="c-del">문자·삭제</th>';
-      body.innerHTML = LEDGER.map((r, i) => {
-        const cells = LEDGER_COLS.map(c => {
-          if (c.key === 'no') return `<td class="c-no">${i + 1}</td>`;
+      body.innerHTML = LEDGER.map((r) => {
+        const cells = LEDGER_COLS.map((c, i) => {
           const v = r[c.key] == null ? '' : String(r[c.key]);
-          return `<td>${esc(v)}</td>`;
+          return `<td${i === 0 ? ' class="c-first"' : ''}>${esc(v)}</td>`;
         }).join('');
         const rid = String(r.id || '').replace(/[^A-Za-z0-9]/g, '');
         const sel = !!DRV_SELECTED_ID && String(r.id || '') === DRV_SELECTED_ID;
@@ -2074,11 +2080,12 @@
       if (msg) { msg.className = 'led-msg'; msg.textContent = '대장을 모두 비웠습니다.'; }
     }
 
-    // No. 는 지금 순서대로 1, 2, 3… 로 다시 매긴다(중간 줄을 지우면 번호가 이어진다).
-    function ledgerMatrix() {
-      const header = LEDGER_COLS.map(c => c.label);
-      const rows = LEDGER.map((r, i) => LEDGER_COLS.map(c => (c.key === 'no' ? String(i + 1) : (r[c.key] == null ? '' : String(r[c.key])))));
-      return [header].concat(rows);
+    // CSV(엑셀 저장)는 머리글 한 줄 + 데이터 줄, 데이터만 복사(TSV)는 머리글을 뺀 데이터 줄만 쓴다.
+    //  두 경우 모두 LEDGER_COLS 의 15개 순서 그대로다.
+    function ledgerMatrix(withHeader) {
+      const rows = LEDGER.map(r => LEDGER_COLS.map(c => (r[c.key] == null ? '' : String(r[c.key]))));
+      if (withHeader === false) return rows;
+      return [LEDGER_COLS.map(c => c.label)].concat(rows);
     }
 
     function csvCell(v) {
@@ -2126,14 +2133,15 @@
       }
     }
 
-    // 엑셀 붙여넣기용(TSV): PC 엑셀에서 Ctrl+V 로 붙여 넣으면 칸이 나뉜다.
-    //  복사는 예전 방식(document.execCommand)만 쓴다 — 미니앱 화면에는 최신 복사 API 가 없다.
+    // 엑셀 붙여넣기용(TSV): 머리글 없이 데이터 줄만 복사한다(기존 시트 아래에 이어 붙이는 용도).
+    //  PC 엑셀에서 Ctrl+V 로 붙여 넣으면 칸이 나뉜다.
+    //  복사는 예전 방식(document.execCommand)만 쓴다 — 미니앱 화면에는 최신 복사 API 가 없다
     function copyLedgerTsv() {
       if (!LEDGER.length) { noLedgerMessage(); return; }
       const msg = ledEl('ledger-msg');
       const btn = ledEl('ledger-copy-btn');
       const box = ledEl('ledger-export-text');
-      const tsv = ledgerMatrix()
+      const tsv = ledgerMatrix(false)
         .map(r => r.map(v => String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, ' ')).join('\t'))
         .join('\n');
       if (box) {
@@ -2158,8 +2166,8 @@
 
       if (ok) {
         if (btn) btn.textContent = '✅ 복사됨!';
-        if (msg) { msg.className = 'led-msg'; msg.textContent = '탭 구분으로 복사했습니다. PC 엑셀 셀에서 Ctrl+V로 붙여 넣으세요.'; }
-        setTimeout(() => { if (btn) btn.textContent = '📋 붙여넣기용 복사'; }, 2200);
+        if (msg) { msg.className = 'led-msg'; msg.textContent = `머리글 없이 데이터 ${LEDGER.length}줄을 복사했습니다. 기존 엑셀 시트의 이어 붙일 칸에서 Ctrl+V로 붙여 넣으세요.`; }
+        setTimeout(() => { if (btn) btn.textContent = '📋 데이터만 복사'; }, 2200);
       } else if (box) {
         box.classList.add('on');
         try { box.focus(); box.select(); } catch (e) {}
@@ -2262,6 +2270,8 @@
       const s = String(v || '').trim();
       const m = s.match(/^\[(.+?)\]\s*(.*)$/);
       if (m) return { kind: m[1].trim(), date: m[2].trim() };
+      const m2 = s.match(/^(첫수업|이동일)\s+(.*)$/);
+      if (m2) return { kind: m2[1], date: m2[2].trim() };
       return { kind: '첫수업', date: s };
     }
 
@@ -2271,7 +2281,7 @@
       const lines = [];
       lines.push(`[씨앤씨 셔틀] ${d.kind} 학생 배차 안내`);
       lines.push(`• 구분: [${d.kind}] ${d.date}${row.dow ? ' (' + row.dow + ')' : ''}`);
-      const stu = [row.school, row.grade].filter(Boolean).join(' / ');
+      const stu = [row.className, row.school, row.grade].filter(Boolean).join(' / ');
       lines.push(`• 학생: ${row.name || '(학생)'}${stu ? ' (' + stu + ')' : ''}`);
       if (row.classTime) lines.push(`• 수업시간: ${row.classTime}`);
       if (row.bVeh || row.stop) {
