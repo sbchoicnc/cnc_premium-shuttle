@@ -1596,7 +1596,7 @@
         </div>
         <div class="field">
           <label for="stu-class">반명</label>
-          <input id="stu-class" type="text" placeholder="예: M1 / 초등A" />
+          <input id="stu-class" type="text" placeholder="예: M1 / 초등A" oninput="buildSmsText()" />
         </div>
         <div class="field">
           <label for="stu-name">학생 이름</label>
@@ -4066,8 +4066,8 @@
       if (date) segs.push(dow ? `${p.kind || '첫수업'} ${date} (${dow})` : `${p.kind || '첫수업'} ${date}`);
       const cls = String((row && row.className) || '').trim();
       const time = classTimeOnly(row && row.classTime);
-      // 반명이 없으면 시간만(괄호 없이) 적는다.
-      if (cls || time) segs.push(cls ? (time ? `${cls} (${time})` : cls) : time);
+      // 반명이 없으면 시간만 괄호로 묶어 적는다. ("(5:30~7:45)") — 팀장님 지시 2026-12-15
+      if (cls || time) segs.push(cls ? (time ? `${cls} (${time})` : cls) : `(${time})`);
       const tr = [row && row.teacher, row && row.room].filter(Boolean).join(' / ');
       if (tr) segs.push(tr);
       const body = `${label ? label + ' ' : ''}${segs.join(' · ')}`.trim();
