@@ -214,6 +214,59 @@
       color: #0369a1;
     }
 
+    /* ══════════ 자동 채워지는 칸(등원·하원 차량, 수업시간) 1줄 요약 ══════════ */
+    .auto-summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 4px;
+      margin: 0 0 9px;
+      padding: 6px 9px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      background: #f5f9ff;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .auto-summary .as-item { white-space: nowrap; }
+    .auto-summary .as-item.board { color: #1d4ed8; }
+    .auto-summary .as-item.alight { color: #0369a1; }
+    .auto-summary .as-item.cls { color: #92400e; }
+    .auto-summary .as-dot { color: #cbd5e1; }
+
+    .auto-edit-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.5;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .auto-edit-btn.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+
+    /* ‘직접 수정’을 누를 때만 자동 입력칸 3개가 열린다(칸과 ID는 그대로 살아 있다). */
+    #auto-fields .auto-field,
+    #l2-auto-fields .auto-field { display: none; }
+    #auto-fields.show-auto .auto-field,
+    #l2-auto-fields.show-auto .auto-field { display: block; }
+
+    /* 2수업 쪽 요약 줄 — 2수업 색(보라)으로 구분 */
+    .auto-summary.l2 { border-color: #ddd6fe; background: #faf5ff; }
+    .auto-summary.l2 .as-item.board { color: #5b21b6; }
+    .auto-summary.l2 .as-item.alight { color: #4c1d95; }
+    .auto-summary.l2 .as-item.cls { color: #6d28d9; }
+    .auto-summary.l2 .auto-edit-btn.on { background: #f5f3ff; border-color: #c4b5fd; color: #5b21b6; }
+
     .step-badge {
       display: inline-flex;
       align-items: center;
@@ -886,7 +939,59 @@
     /* ══════════ 1번 카드 안 — 운행 구분 · 수업시간 · 차량 선택 ══════════ */
     /*  1수업 선택기는 1번 카드 안(＋ 수업 추가 앞), 2수업 선택기는 2수업 영역 안에 들어간다. */
     .pick-block {
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+
+    /* 접힌 상태에서는 요약 헤더(버튼)만 보이고, 누르면 아래 선택기가 열린다. */
+    .pick-toggle {
+      width: 100%;
+      display: block;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .pick-toggle .pt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pick-toggle .pt-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pick-toggle .pt-arrow { font-size: 11px; color: var(--text-muted); transition: transform .15s; }
+    .pick-toggle.open .pt-arrow { transform: rotate(180deg); }
+
+    .pick-toggle .pt-state {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .pick-toggle.open { border-color: #93c5fd; background: #eff6ff; }
+
+    .pick-body {
+      margin-top: 8px;
       padding: 10px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -931,9 +1036,13 @@
     /* 2수업 영역 안의 선택기 — 1수업과 같은 모양, 2수업 색(보라)으로 구분 */
     .pick-block.l2-pick {
       margin: 0 0 10px;
-      background: #faf5ff;
-      border-color: #c4b5fd;
     }
+
+    .pick-block.l2-pick .pick-toggle { background: #faf5ff; border-color: #c4b5fd; }
+    .pick-block.l2-pick .pick-toggle .pt-title { color: #6d28d9; }
+    .pick-block.l2-pick .pick-toggle .pt-state { color: #6d28d9; }
+    .pick-block.l2-pick .pick-toggle.open { background: #f5f3ff; border-color: #a78bfa; }
+    .pick-block.l2-pick .pick-body { background: #faf5ff; border-color: #c4b5fd; }
 
     .pick-block.l2-pick .sec-label { color: #6d28d9; }
 
@@ -944,8 +1053,20 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      .pick-block { background: #101a22; }
-      .pick-block.l2-pick { background: #1a1330; border-color: #6d28d9; }
+      .auto-summary { background: #0b1a26; border-color: #1e40af; }
+      .auto-summary .as-item.board { color: #93c5fd; }
+      .auto-summary .as-item.alight { color: #7dd3fc; }
+      .auto-summary .as-item.cls { color: #fcd34d; }
+      .auto-summary.l2 { background: #1a1330; border-color: #6d28d9; }
+      .auto-summary.l2 .as-item.board { color: #ddd6fe; }
+      .auto-summary.l2 .as-item.alight { color: #c4b5fd; }
+      .auto-summary.l2 .as-item.cls { color: #e9d5ff; }
+      .pick-toggle { background: #101a22; }
+      .pick-toggle.open { background: #0b2333; border-color: #0369a1; }
+      .pick-block.l2-pick .pick-toggle { background: #1a1330; border-color: #6d28d9; }
+      .pick-block.l2-pick .pick-toggle.open { background: #1f1745; border-color: #a78bfa; }
+      .pick-body { background: #101a22; }
+      .pick-block.l2-pick .pick-body { background: #1a1330; border-color: #6d28d9; }
       .pick-block.l2-pick .sec-label { color: #c4b5fd; }
       .pick-summary { background: #0b2333; border-color: #0369a1; color: #bae6fd; }
       .pick-block.l2-pick .pick-summary { background: #1f1745; border-color: #6d28d9; color: #ddd6fe; }
@@ -1438,12 +1559,16 @@
     <section class="card">
       <div class="sec-header-flex">
         <p class="sec-label"><span class="step-badge">1</span> 학생 · 차량 정보 입력 (선택)</p>
-        <div class="veh-status-pills">
-          <span class="veh-pill boarding" id="badge-boarding-veh">🚌 등원차량: -</span>
-          <span class="veh-pill alighting" id="badge-alighting-veh">🏠 하원차량: -</span>
-        </div>
+        <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
       </div>
-      <div class="input-grid">
+      <div class="auto-summary" id="auto-summary">
+        <span class="as-item board" id="badge-boarding-veh">🚌 등원: -</span>
+        <span class="as-dot">·</span>
+        <span class="as-item alight" id="badge-alighting-veh">🏠 하원: -</span>
+        <span class="as-dot">·</span>
+        <span class="as-item cls" id="badge-class-time">🕘 수업시간: -</span>
+      </div>
+      <div class="input-grid" id="auto-fields">
         <div class="field span-2">
           <div class="led-date-head">
             <label for="led-date">날짜</label>
@@ -1503,25 +1628,32 @@
           <label for="teacher-room">강의실</label>
           <input id="teacher-room" type="text" placeholder="예: 3관401호" oninput="LED_ROOM_AUTO = false" />
         </div>
-        <div class="field">
+        <div class="field auto-field">
           <label for="boarding-veh">등원 차량</label>
           <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="onBoardingVehInput(this)" />
           <datalist id="boarding-veh-list"></datalist>
         </div>
-        <div class="field">
+        <div class="field auto-field">
           <label for="alighting-veh">하원 차량</label>
           <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
-        <div class="field span-2">
+        <div class="field span-2 auto-field">
           <label for="led-class">수업시간 (자동)</label>
           <input id="led-class" type="text" placeholder="노선을 고르면 자동 입력" oninput="LED_MANUAL.classTime = true" />
         </div>
       </div>
       <div class="pick-block" id="pick-block-1">
-        <p class="sec-label"><span class="step-badge">2</span> 운행 구분 · 수업시간 · 차량 선택</p>
-        <p class="pick-sub">여기서 고르면 1수업의 <b>등원·하원 차량</b>·<b>수업시간</b>이 채워지고, 아래 정류장을 누르면 <b>탑승장소</b>·<b>출발시간</b>까지 대장에 기록됩니다.</p>
-        <div class="mode-row" id="l1-mode-row" role="group" aria-label="1수업 운행 구분">
+        <button type="button" class="pick-toggle" id="pick-toggle-1" aria-expanded="false" aria-controls="pick-body-1" onclick="togglePick('pick-body-1','pick-toggle-1')">
+          <span class="pt-top">
+            <span class="pt-title"><span class="step-badge">2</span> 차량 · 시간 선택</span>
+            <span class="pt-arrow">▼</span>
+          </span>
+          <span class="pt-state" id="pick-state-1">👇 눌러서 시간·차량을 고르십시오 (위는 기본값)</span>
+        </button>
+        <div class="pick-body" id="pick-body-1" hidden>
+          <p class="pick-sub">고르는 대로 바로 위 <b>요약</b>이 바뀝니다.</p>
+          <div class="mode-row" id="l1-mode-row" role="group" aria-label="1수업 운행 구분">
           <button type="button" class="mode-btn active" data-mode="boarding" aria-pressed="true" onclick="setMode('boarding')">🚌 등원</button>
           <button type="button" class="mode-btn" data-mode="alighting" aria-pressed="false" onclick="setMode('alighting')">🏠 하원</button>
         </div>
@@ -1535,7 +1667,8 @@
             <select id="sub-veh-select" onchange="onSubVehChange()"></select>
           </div>
         </div>
-        <div id="link-area" class="link-area"></div>
+          <div id="link-area" class="link-area"></div>
+        </div>
       </div>
       <div class="lesson2" id="lesson2">
         <button type="button" class="lesson2-toggle" id="lesson2-toggle" aria-expanded="false" aria-controls="lesson2-body" onclick="toggleLesson2()">
@@ -1546,10 +1679,17 @@
             <span class="lesson2-tag">2수업</span>
             <button type="button" class="lesson2-close" onclick="closeLesson2()">✕ 2수업 닫기</button>
           </div>
-          <p class="lesson2-sub">영어·수학처럼 두 수업을 다니면 함께 적습니다. 아래에서 2수업 운행 구분을 먼저 고르면 2수업 칸이 저절로 채워집니다.</p>
+          <p class="lesson2-sub">영어·수학처럼 두 수업을 다니면 함께 적습니다.</p>
           <div class="pick-block l2-pick" id="l2-pick-block">
-            <p class="sec-label" style="margin:0 0 5px;">2수업 운행 구분 · 수업시간 · 차량 선택</p>
-            <p class="pick-sub">🚌 등원 / 🏠 하원 → 수업시간 → 차량 순서로 누르면 아래 <b>2수업 등원·하원 차량</b>·<b>2수업 시간</b> 칸이 채워집니다. (1수업과 따로 움직입니다)</p>
+            <button type="button" class="pick-toggle" id="l2-pick-toggle" aria-expanded="false" aria-controls="l2-pick-body" onclick="togglePick('l2-pick-body','l2-pick-toggle')">
+              <span class="pt-top">
+                <span class="pt-title">2수업 차량 · 시간 선택</span>
+                <span class="pt-arrow">▼</span>
+              </span>
+              <span class="pt-state" id="l2-pick-state">👇 눌러서 2수업 시간·차량을 고르십시오</span>
+            </button>
+            <div class="pick-body" id="l2-pick-body" hidden>
+            <p class="pick-sub">등원/하원 → 시간 → 차량 순서로 누르면 아래 2수업 칸이 채워집니다.</p>
             <div class="mode-row" id="l2-mode-row" role="group" aria-label="2수업 운행 구분">
               <button type="button" class="mode-btn" data-mode="boarding" aria-pressed="false" onclick="setL2Mode('boarding')">🚌 등원</button>
               <button type="button" class="mode-btn" data-mode="alighting" aria-pressed="false" onclick="setL2Mode('alighting')">🏠 하원</button>
@@ -1565,8 +1705,17 @@
               </div>
             </div>
             <p class="pick-summary" id="l2-pick-summary">🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 시간대와 차량이 나옵니다.</p>
+            </div>
           </div>
-          <div class="input-grid">
+          <div class="auto-summary l2" id="l2-auto-summary">
+            <span class="as-item board" id="badge-boarding-veh2">🚌 2수업 등원: -</span>
+            <span class="as-dot">·</span>
+            <span class="as-item alight" id="badge-alighting-veh2">🏠 2수업 하원: -</span>
+            <span class="as-dot">·</span>
+            <span class="as-item cls" id="badge-class-time2">🕘 2수업 시간: -</span>
+            <button type="button" class="auto-edit-btn" id="l2-auto-edit-toggle" aria-expanded="false" aria-controls="l2-auto-fields" onclick="toggleAutoFields2()">✏️ 직접 수정</button>
+          </div>
+          <div class="input-grid" id="l2-auto-fields">
             <div class="field span-2">
               <div class="led-date-head">
                 <label for="led-date2">2수업 날짜</label>
@@ -1606,22 +1755,22 @@
               <label for="teacher-room2">강의실</label>
               <input id="teacher-room2" type="text" placeholder="예: 2관302호" oninput="LED_ROOM2_AUTO = false;buildSmsText()" />
             </div>
-            <div class="field">
+            <div class="field auto-field">
               <label for="boarding-veh2">2수업 등원 차량</label>
               <input id="boarding-veh2" type="text" list="boarding-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
             </div>
-            <div class="field">
+            <div class="field auto-field">
               <label for="alighting-veh2">2수업 하원 차량</label>
               <input id="alighting-veh2" type="text" list="alighting-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
             </div>
-            <div class="field">
+            <div class="field auto-field">
               <label for="led-class2">2수업 시간 (자동)</label>
               <input id="led-class2" type="text" placeholder="위에서 고르거나 직접 입력" oninput="onClassTime2Input()" />
             </div>
           </div>
         </div>
       </div>
-      <div class="auto-strip" id="ledger-auto-strip">🚏 노선과 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 자동으로 대장에 기록됩니다.</div>
+      <div class="auto-strip" id="ledger-auto-strip">🚏 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 대장에 기록됩니다.</div>
     </section>
 
     <section class="card">
@@ -2633,7 +2782,7 @@
       if (strip) {
         strip.innerHTML = (stopName || depart)
           ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(stopName || '-')}</b> · 출발시간 <b>${esc(depart || '-')}</b>`
-          : '🚏 노선과 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 자동으로 대장에 기록됩니다.';
+          : '🚏 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 대장에 기록됩니다.';
       }
     }
 
@@ -4009,6 +4158,85 @@
       return lines.join('\n');
     }
 
+    // ══════════ 자동 입력칸 요약 배지 · 선택기 접기/펴기 (2026-12-15 슬림화) ══════════
+    //  등원·하원 차량과 수업시간 칸은 DOM에 그대로 두고(대장·문자 로직 100% 호환),
+    //  화면에는 1줄 요약만 보여 준다. ‘직접 수정’을 누를 때만 칸 3개가 열린다.
+    function setTextById(id, txt) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    }
+
+    function togglePick(bodyId, btnId) {
+      const body = document.getElementById(bodyId);
+      const btn = document.getElementById(btnId);
+      if (!body || !btn) return;
+      const open = body.hasAttribute('hidden');
+      if (open) body.removeAttribute('hidden');
+      else body.setAttribute('hidden', '');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function toggleAutoFields() {
+      const grid = document.getElementById('auto-fields');
+      const btn = document.getElementById('auto-edit-toggle');
+      if (!grid || !btn) return;
+      const open = !grid.classList.contains('show-auto');
+      grid.classList.toggle('show-auto', open);
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '🔼 접기' : '✏️ 직접 수정';
+    }
+
+    function toggleAutoFields2() {
+      const grid = document.getElementById('l2-auto-fields');
+      const btn = document.getElementById('l2-auto-edit-toggle');
+      if (!grid || !btn) return;
+      const open = !grid.classList.contains('show-auto');
+      grid.classList.toggle('show-auto', open);
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '🔼 접기' : '✏️ 직접 수정';
+    }
+
+    // 상단 요약 줄과 선택기 헤더를 지금 화면 상태로 다시 그린다.
+    function updateAutoSummary(boardingActive, linked) {
+      const b = bInfo();
+      const a = aInfo();
+      const bVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '미선택');
+      const aVeh = (linked && a.name) ? a.name : (A.manualName || ledVal('alighting-veh') || '미선택');
+      const ct = ledVal('led-class') || '미선택';
+      setTextById('badge-boarding-veh', `🚌 등원: ${bVeh}`);
+      setTextById('badge-alighting-veh', `🏠 하원: ${aVeh}`);
+      setTextById('badge-class-time', `🕘 ${ct}`);
+
+      // 1수업 선택기 헤더 — 아직 고르지 않았으면 안내, 골랐으면 지금 선택을 한 줄로.
+      const picked = B.touched || B.manualSet || A.touched || !!A.manualName || !!A.linked;
+      if (!picked) {
+        setTextById('pick-state-1', '👇 눌러서 시간·차량을 고르십시오 (위는 기본값)');
+      } else {
+        const dirTxt = mode === 'boarding' ? '🚌 등원' : '🏠 하원';
+        const veh = mode === 'boarding'
+          ? ((B.touched || B.manualSet) && b.name ? b.name : (ledVal('boarding-veh') || '미선택'))
+          : ((linked && a.name) ? a.name : (A.manualName || '미선택'));
+        setTextById('pick-state-1', `${dirTxt} · ${veh}${ct !== '미선택' ? ' · 🕘 ' + ct : ''}`);
+      }
+
+      // 2수업 요약 — 비어 있으면 ‘1수업과 같음’(저장 동작 그대로).
+      const b2 = ledVal('boarding-veh2') || '1수업과 같음';
+      const a2 = ledVal('alighting-veh2') || '1수업과 같음';
+      const ct2 = ledVal('led-class2');
+      setTextById('badge-boarding-veh2', `🚌 2수업 등원: ${b2}`);
+      setTextById('badge-alighting-veh2', `🏠 2수업 하원: ${a2}`);
+      setTextById('badge-class-time2', `🕘 2수업 시간: ${ct2 || '미선택'}`);
+      if (!L2.mode) {
+        setTextById('l2-pick-state', '👇 눌러서 2수업 시간·차량을 고르십시오');
+      } else {
+        const dir2 = L2.mode === 'alighting' ? '🏠 하원' : '🚌 등원';
+        setTextById('l2-pick-state', `${dir2} · ${ct2 ? '🕘 ' + ct2 : '시간 미선택'}`);
+      }
+    }
+
     function buildSmsText() {
       if (!DATA) return;
       const b = bInfo();
@@ -4051,11 +4279,7 @@
         driverLine = `${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
-      // 배지 (등원/하원 차량 상태)
-      const bBadge = document.getElementById('badge-boarding-veh');
-      const aBadge = document.getElementById('badge-alighting-veh');
-      if (bBadge) bBadge.textContent = `🚌 등원차량: ${boardingActive && b.name ? b.name : '미선택'}`;
-      if (aBadge) aBadge.textContent = `🏠 하원차량: ${linked ? a.name : (A.manualName || '미선택')}`;
+      // 배지 (등원/하원 차량 · 수업시간 요약)은 buildSmsText 끝에서 그린다.
 
       let full = '';
       if (tplType === 'normal') {
@@ -4083,6 +4307,8 @@ ${headerMsg}
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
       syncLedgerAutoFields();
+      // 수업시간(led-class)은 위에서 자동으로 채워지므로, 요약 배지는 그 뒤에 다시 그린다.
+      updateAutoSummary(boardingActive, linked);
     }
 
     function updateSmsHref() {
