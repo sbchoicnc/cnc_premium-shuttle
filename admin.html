@@ -4273,6 +4273,8 @@
             const tm = b.stop.time ? format12h(b.stop.time, hasSat(b.slot)) : '';
             parts.push(tm ? `${nm}(${tm})` : nm);
           }
+        } else if (A.cleared && !linked) {
+          parts.push('하원 연결 안 함');
         } else if (a.slot) {
           parts.push(alightingDepartText(a.slot));
         }
