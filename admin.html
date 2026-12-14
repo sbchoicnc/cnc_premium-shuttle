@@ -1412,7 +1412,7 @@
         <div class="field span-2">
           <div class="led-date-head">
             <label for="led-date">날짜</label>
-            <div class="dk-chips" role="group" aria-label="날짜 구분">
+            <div class="dk-chips" id="dk-chips" role="group" aria-label="날짜 구분">
               <button type="button" class="dk-chip active" data-kind="첫수업" aria-pressed="true" onclick="setDateKind('첫수업')">첫수업</button>
               <button type="button" class="dk-chip" data-kind="이동일" aria-pressed="false" onclick="setDateKind('이동일')">이동일</button>
             </div>
@@ -1451,10 +1451,6 @@
           <input id="stu-grade" type="text" placeholder="예: 3학년" />
         </div>
         <div class="field">
-          <label for="led-class">수업시간 (자동)</label>
-          <input id="led-class" type="text" placeholder="수업 시간대를 고르면 자동 입력" oninput="LED_MANUAL.classTime = true" />
-        </div>
-        <div class="field">
           <label for="stu-phone">학부모 번호</label>
           <input id="stu-phone" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
@@ -1481,6 +1477,14 @@
           <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
+        <div class="field">
+          <label for="alighting-veh-next">2차 하원 차량</label>
+          <input id="alighting-veh-next" type="text" list="alighting-veh-list" placeholder="선택 · 예: K호" oninput="syncLedgerAutoFields()" />
+        </div>
+        <div class="field">
+          <label for="led-class">수업시간 (자동)</label>
+          <input id="led-class" type="text" placeholder="노선을 고르면 자동 입력" oninput="LED_MANUAL.classTime = true" />
+        </div>
       </div>
       <div class="lesson2" id="lesson2">
         <button type="button" class="lesson2-toggle" id="lesson2-toggle" aria-expanded="false" aria-controls="lesson2-body" onclick="toggleLesson2()">
@@ -1493,6 +1497,17 @@
           </div>
           <p class="lesson2-sub">영어·수학처럼 두 수업을 다니면 함께 적습니다</p>
           <div class="input-grid">
+            <div class="field span-2">
+              <div class="led-date-head">
+                <label for="led-date2">2수업 날짜</label>
+                <div class="dk-chips" id="dk2-chips" role="group" aria-label="2수업 날짜 구분">
+                  <button type="button" class="dk-chip active" data-kind="첫수업" aria-pressed="true" onclick="setDateKind2('첫수업')">첫수업</button>
+                  <button type="button" class="dk-chip" data-kind="이동일" aria-pressed="false" onclick="setDateKind2('이동일')">이동일</button>
+                </div>
+              </div>
+              <input id="led-date2" type="date" onchange="onLesson2DateChange()" />
+              <p class="lesson2-note" style="margin-top:5px;">비우면 1수업 날짜·구분(첫수업/이동일)과 같게 기록됩니다.</p>
+            </div>
             <div class="field span-2">
               <div class="led-dow-head">
                 <label>2수업 요일 <span class="led-dow-hint">(복수 선택)</span></label>
@@ -1507,17 +1522,6 @@
                 <button type="button" class="dow-chip" data-dow="토" aria-pressed="false" onclick="toggleDow2('토')">토</button>
                 <button type="button" class="dow-chip" data-dow="일" aria-pressed="false" onclick="toggleDow2('일')">일</button>
               </div>
-            </div>
-            <div class="field span-2">
-              <label for="led-class2">2수업 시간</label>
-              <div class="l2-time-chips" id="l2-time-chips" role="group" aria-label="2수업 시간 선택">
-                <button type="button" class="l2-time-chip" data-time="4:00~6:15" aria-pressed="false" onclick="pickClassTime2('4:00~6:15')">4:00~6:15</button>
-                <button type="button" class="l2-time-chip" data-time="6:15~8:30" aria-pressed="false" onclick="pickClassTime2('6:15~8:30')">6:15~8:30</button>
-                <button type="button" class="l2-time-chip" data-time="5:30~7:45" aria-pressed="false" onclick="pickClassTime2('5:30~7:45')">5:30~7:45</button>
-                <button type="button" class="l2-time-chip" data-time="7:45~10:00" aria-pressed="false" onclick="pickClassTime2('7:45~10:00')">7:45~10:00</button>
-                <button type="button" class="l2-time-chip wide" data-time="오전 10:00~오후 2:30" aria-pressed="false" onclick="pickClassTime2('오전 10:00~오후 2:30')">오전 10:00~오후 2:30</button>
-              </div>
-              <input id="led-class2" type="text" placeholder="위에서 고르거나 직접 입력 (예: 5:30~7:45)" oninput="onClassTime2Input()" />
             </div>
             <div class="field">
               <label for="stu-class2">반명</label>
@@ -1540,8 +1544,23 @@
               <label for="alighting-veh2">2수업 하원 차량</label>
               <input id="alighting-veh2" type="text" list="alighting-veh-list" placeholder="비우면 1수업과 같음" />
             </div>
+            <div class="field">
+              <label for="alighting-veh2-next">2수업 2차 하원 차량</label>
+              <input id="alighting-veh2-next" type="text" list="alighting-veh-list" placeholder="선택 · 예: K호" />
+            </div>
+            <div class="field span-2" style="margin-top:2px;">
+              <label for="led-class2">2수업 시간</label>
+              <div class="l2-time-chips" id="l2-time-chips" role="group" aria-label="2수업 시간 선택">
+                <button type="button" class="l2-time-chip" data-time="4:00~6:15" aria-pressed="false" onclick="pickClassTime2('4:00~6:15')">4:00~6:15</button>
+                <button type="button" class="l2-time-chip" data-time="6:15~8:30" aria-pressed="false" onclick="pickClassTime2('6:15~8:30')">6:15~8:30</button>
+                <button type="button" class="l2-time-chip" data-time="5:30~7:45" aria-pressed="false" onclick="pickClassTime2('5:30~7:45')">5:30~7:45</button>
+                <button type="button" class="l2-time-chip" data-time="7:45~10:00" aria-pressed="false" onclick="pickClassTime2('7:45~10:00')">7:45~10:00</button>
+                <button type="button" class="l2-time-chip wide" data-time="오전 10:00~오후 2:30" aria-pressed="false" onclick="pickClassTime2('오전 10:00~오후 2:30')">오전 10:00~오후 2:30</button>
+              </div>
+              <input id="led-class2" type="text" placeholder="위에서 고르거나 직접 입력 (예: 5:30~7:45)" oninput="onClassTime2Input()" />
+            </div>
             <div class="field span-2">
-              <p class="lesson2-note">등원·하원 차량을 비워 두면 1수업 차량과 같게 기록됩니다. 2수업이 끝난 뒤 하원 차량이 다르면 2수업 하원 차량만 적어 주십시오.</p>
+              <p class="lesson2-note">등원·하원 차량을 비워 두면 1수업 차량과 같게 기록됩니다. 2수업이 끝난 뒤 다른 차로 한 번 더 하원하면 <b>2수업 2차 하원 차량</b>에 그 차만 적어 주십시오.</p>
             </div>
           </div>
         </div>
@@ -1701,6 +1720,7 @@
 
     // 날짜 앞 구분(첫수업 / 이동일, 기본값 첫수업)과 요일 복수 선택 상태
     let LED_DATE_KIND = '첫수업';
+    let LED_DATE_KIND2 = '첫수업';
     const LED_DOW = new Set();
     let LED_DOW_AUTO = '';
 
@@ -1711,6 +1731,7 @@
 
     // ➕ 2수업 (1학생 2수업) — 2번째 수업의 요일·강의실·차량을 따로 기억한다.
     const LED_DOW2 = new Set();
+    let LED_DOW2_AUTO = '';
     let LED_ROOM2_AUTO = false;
     let LESSON2_OPEN = false;
 
@@ -1801,9 +1822,16 @@
     }
 
     // 표·CSV·TSV·기사님 문자에 쓰는 대장 값 (날짜는 월/일, 수업시간은 시간만 남긴다)
-    function ledgerCellText(key, v) {
+    //  2차 하원 차량이 있으면 「하원」 칸에 "H-1호 / 2차:K호" 로 함께 적는다.
+    function ledgerCellText(key, v, row) {
       if (key === 'date') return ledgerDateText(v);
       if (key === 'classTime') return classTimeOnly(v);
+      if (key === 'aVeh') {
+        const first = v == null ? '' : String(v).trim();
+        const second = row && row.aVeh2 ? String(row.aVeh2).trim() : '';
+        if (!second) return first;
+        return first ? `${first} / 2차:${second}` : `2차:${second}`;
+      }
       return v == null ? '' : String(v);
     }
 
@@ -2104,8 +2132,18 @@
     // ── 날짜 구분(첫수업 / 이동일) ──
     function setDateKind(kind) {
       LED_DATE_KIND = (kind === '이동일') ? '이동일' : '첫수업';
-      document.querySelectorAll('.dk-chip').forEach(b => {
+      document.querySelectorAll('#dk-chips .dk-chip').forEach(b => {
         const on = b.dataset.kind === LED_DATE_KIND;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    // ── 2수업 날짜 구분(첫수업 / 이동일) — 2수업 칸이 따로 날짜를 가진다 ──
+    function setDateKind2(kind) {
+      LED_DATE_KIND2 = (kind === '이동일') ? '이동일' : '첫수업';
+      document.querySelectorAll('#dk2-chips .dk-chip').forEach(b => {
+        const on = b.dataset.kind === LED_DATE_KIND2;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -2121,7 +2159,7 @@
     }
 
     function renderDowChips() {
-      document.querySelectorAll('.dow-chip').forEach(b => {
+      document.querySelectorAll('#led-dow-chips .dow-chip').forEach(b => {
         const on = LED_DOW.has(b.dataset.dow);
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -2155,6 +2193,22 @@
 
     function onLedgerDateChange() {
       syncLedgerDow();
+    }
+
+    // 2수업 날짜를 고르면 그날 요일을 자동으로 켜고, 앞서 자동으로 켠 요일만 끈다.
+    //  (직접 더 켜 둔 요일은 그대로 둔다 → 2수업은 화·목처럼 따로 고를 수 있다)
+    function syncLesson2Dow() {
+      const dateEl = ledEl('led-date2');
+      if (!dateEl) return;
+      const auto = dowOfDate(dateEl.value);
+      if (LED_DOW2_AUTO && LED_DOW2_AUTO !== auto) LED_DOW2.delete(LED_DOW2_AUTO);
+      if (auto) LED_DOW2.add(auto);
+      LED_DOW2_AUTO = auto;
+      renderDow2Chips();
+    }
+
+    function onLesson2DateChange() {
+      syncLesson2Dow();
     }
 
     function populateTeacherList() {
@@ -2226,7 +2280,8 @@
     // 2수업 칸에 무엇이든 적혔으면(차량·요일 포함) 2수업으로 함께 저장한다.
     function lesson2Filled() {
       return !!(ledVal('stu-class2') || ledVal('teacher-name2') || ledVal('teacher-room2') ||
-        ledVal('led-class2') || ledVal('boarding-veh2') || ledVal('alighting-veh2') || dowText2());
+        ledVal('led-class2') || ledVal('boarding-veh2') || ledVal('alighting-veh2') ||
+        ledVal('alighting-veh2-next') || dowText2());
     }
 
     function renderDow2Chips() {
@@ -2309,7 +2364,14 @@
       return hit;
     }
 
-    // 2수업 1줄 — 학생·날짜·연락처는 1수업과 같고, 반명·요일·수업시간·강사·강의실·차량만 2수업 값이다.
+    // 2수업 날짜 칸이 비어 있으면 1수업 날짜·구분을 그대로 쓴다.
+    function lesson2DateText(baseDate) {
+      const v = ledVal('led-date2');
+      if (!v) return baseDate;
+      return `${LED_DATE_KIND2} ${monthDayText(v)}`;
+    }
+
+    // 2수업 1줄 — 학생·연락처는 1수업과 같고, 날짜·반명·요일·수업시간·강사·강의실·차량만 2수업 값이다.
     function currentLedgerRow2(base) {
       const bVeh2 = ledVal('boarding-veh2');
       const aVeh2 = ledVal('alighting-veh2');
@@ -2318,10 +2380,13 @@
         const t = stopTimeInDir('등원', bVeh2, base.stop);
         depart2 = t ? format12h(t, false) : '';
       }
+      // 2수업 하원 차량을 비워 두면 1수업과 같으므로, 2차 하원도 그때만 1수업 값을 따른다.
+      const aVehNext2 = ledVal('alighting-veh2-next') || (aVeh2 ? '' : (base.aVeh2 || ''));
       return {
         className: ledVal('stu-class2'),
-        date: base.date,
-        dow: dowText2(),
+        date: lesson2DateText(base.date),
+        // 2수업 날짜를 비워 두면 1수업과 같은 날이므로, 2수업 요일을 안 적었을 때만 1수업 요일을 따른다.
+        dow: dowText2() || (ledVal('led-date2') ? '' : dowText()),
         classTime: ledVal('led-class2'),
         name: base.name,
         school: base.school,
@@ -2330,6 +2395,7 @@
         depart: depart2,
         bVeh: bVeh2 || base.bVeh,
         aVeh: aVeh2 || base.aVeh,
+        aVeh2: aVehNext2,
         parentPhone: base.parentPhone,
         stuPhone: base.stuPhone,
         teacher: ledVal('teacher-name2'),
@@ -2373,8 +2439,9 @@
 
       const strip = ledEl('ledger-auto-strip');
       if (strip) {
-        strip.innerHTML = (stopName || depart)
-          ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(stopName || '-')}</b> · 출발시간 <b>${esc(depart || '-')}</b>`
+        const aNext = ledVal('alighting-veh-next');
+        strip.innerHTML = (stopName || depart || aNext)
+          ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(stopName || '-')}</b> · 출발시간 <b>${esc(depart || '-')}</b>${aNext ? ` · 2차 하원 <b>${esc(aNext)}</b>` : ''}`
           : '🚏 노선과 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 자동으로 대장에 기록됩니다.';
       }
     }
@@ -2403,6 +2470,7 @@
         depart,
         bVeh: bActive && b.name ? b.name : '',
         aVeh: linked ? a.name : (A.manualName || ''),
+        aVeh2: ledVal('alighting-veh-next'),
         parentPhone: formatPhoneDigits(ledVal('stu-phone')),
         stuPhone: formatPhoneDigits(ledVal('stu-phone2')),
         teacher: ledVal('teacher-name'),
@@ -2489,7 +2557,7 @@
       const selGroup = selRow ? selRow.groupId : '';
       body.innerHTML = LEDGER.map((r) => {
         const cells = LEDGER_COLS.map((c, i) => {
-          const v = ledgerCellText(c.key, r[c.key]);
+          const v = ledgerCellText(c.key, r[c.key], r);
           const mark = (i === 0 && r.groupId)
             ? `<span class="grp-badge${Number(r.lessonNo) === 2 ? ' b2' : ''}">${Number(r.lessonNo) === 2 ? '2수업' : '1수업'}</span>`
             : '';
@@ -2548,7 +2616,7 @@
     // CSV(엑셀 저장)는 머리글 한 줄 + 데이터 줄, 데이터만 복사(TSV)는 머리글을 뺀 데이터 줄만 쓴다.
     //  두 경우 모두 LEDGER_COLS 의 15개 순서 그대로다.
     function ledgerMatrix(withHeader) {
-      const rows = LEDGER.map(r => LEDGER_COLS.map(c => ledgerCellText(c.key, r[c.key])));
+      const rows = LEDGER.map(r => LEDGER_COLS.map(c => ledgerCellText(c.key, r[c.key], r)));
       if (withHeader === false) return rows;
       return [LEDGER_COLS.map(c => c.label)].concat(rows);
     }
@@ -2743,7 +2811,7 @@
     //  같은 기사님이 등원·하원을 모두 맡으면 한 장으로 합치고, 차량이 둘이면 두 장으로 보여 준다.
     function crewsOfRows(rows) {
       const out = [];
-      const push = (dirKey, vehName, hint) => {
+      const push = (dirKey, vehName, hint, second) => {
         if (!vehName) return;
         const found = findCrewInDir(dirKey, vehName, hint) || { vehName: vehName, driverName: '', driverPhone: '' };
         const ph = digitsOf(found.driverPhone);
@@ -2755,6 +2823,7 @@
           return false;
         });
         if (dup) {
+          if (!second) dup.second = false;
           if (dup.dirKey !== dirKey) {
             dup.both = true;
             if (normVehName(dup.vehName) !== normVehName(found.vehName)) dup.vehName += '·' + found.vehName;
@@ -2766,13 +2835,16 @@
           vehName: found.vehName || vehName,
           driverName: found.driverName || '',
           driverPhone: found.driverPhone || '',
-          both: false
+          both: false,
+          second: !!second
         });
       };
       rows.forEach(r => {
         const hint = classTimeHint(r.classTime);
         push('등원', r.bVeh, hint);
         push('하원', r.aVeh, hint);
+        // 2차 하원 차량이 있으면 그 차 기사님도 별도 카드로 세운다.
+        push('하원', r.aVeh2, hint, true);
       });
       return out;
     }
@@ -2805,6 +2877,7 @@
         lines.push(`• 등원: ${s}`);
       }
       if (row.aVeh) lines.push(`• 하원: ${row.aVeh}`);
+      if (row.aVeh2) lines.push(`• 2차 하원: ${row.aVeh2}`);
       // 기사님이 모바일에서 번호를 한눈에 구분해 누르실 수 있도록 부모폰·학생폰을 따로 표기
       if (row.parentPhone) lines.push(`• 부모폰: ${row.parentPhone}`);
       if (row.stuPhone) lines.push(`• 학생폰: ${row.stuPhone}`);
@@ -2827,11 +2900,19 @@
     //  1수업·2수업을 각 줄로 적고, 등원·하원 차량이 서로 다를 때만 수업별로 나뉘어 적는다.
     function buildGroupDriverSms(rows) {
       const first = rows[0];
-      const d = parseRowDate(first.date);
-      const dateText = monthDayText(d.date);
+      const dates = rows.map(r => parseRowDate(r.date));
+      const dateTexts = dates.map(d => monthDayText(d.date));
+      // 1수업·2수업의 날짜(또는 구분)가 같으면 구분 한 줄, 다르면 수업별 날짜 줄로 적는다.
+      const sameDate = dates.every((d, i) => d.kind === dates[0].kind && dateTexts[i] === dateTexts[0]);
       const lines = [];
-      lines.push(`[씨앤씨 셔틀] ${d.kind} 학생 배차 안내`);
-      lines.push(`• 구분: [${d.kind}] ${dateText}${first.dow ? ' (' + first.dow + ')' : ''}`);
+      lines.push(sameDate ? `[씨앤씨 셔틀] ${dates[0].kind} 학생 배차 안내` : '[씨앤씨 셔틀] 수업 배차 안내');
+      if (sameDate) {
+        lines.push(`• 구분: [${dates[0].kind}] ${dateTexts[0]}${first.dow ? ' (' + first.dow + ')' : ''}`);
+      } else {
+        rows.forEach((r, i) => {
+          lines.push(`• [${i + 1}수업] ${dates[i].kind} ${dateTexts[i]}${r.dow ? ' (' + r.dow + ')' : ''}`);
+        });
+      }
       const stu = [first.school, first.grade].filter(Boolean).join(' / ');
       lines.push(`• 학생: ${first.name || '(학생)'}${stu ? ' (' + stu + ')' : ''}`);
       rows.forEach((r, i) => {
@@ -2840,7 +2921,7 @@
         lines.push(`• [${i + 1}수업] ${parts.length ? parts.join(' · ') : '수업 정보 미입력'}`);
       });
       const bSigs = rows.map(r => [r.bVeh, r.stop, r.depart].join('|'));
-      const aSigs = rows.map(r => String(r.aVeh || ''));
+      const aSigs = rows.map(r => [r.aVeh || '', r.aVeh2 || ''].join('|'));
       if (new Set(bSigs).size === 1) {
         const s = boardingLineText(first);
         if (s) lines.push(`• 등원: ${s}`);
@@ -2852,9 +2933,11 @@
       }
       if (new Set(aSigs).size === 1) {
         if (first.aVeh) lines.push(`• 하원: ${first.aVeh}`);
+        if (first.aVeh2) lines.push(`• 2차 하원: ${first.aVeh2}`);
       } else {
         rows.forEach((r, i) => {
-          if (r.aVeh) lines.push(`• 하원(${i + 1}수업): ${r.aVeh}`);
+          const s = [r.aVeh, r.aVeh2 ? `2차:${r.aVeh2}` : ''].filter(Boolean).join(' / ');
+          if (s) lines.push(`• 하원(${i + 1}수업): ${s}`);
         });
       }
       if (first.parentPhone) lines.push(`• 부모폰: ${first.parentPhone}`);
@@ -2886,7 +2969,7 @@
 
     function crewTag(crew) {
       if (crew && crew.both) return '🚌🏠 등원·하원 담당';
-      if (crew && crew.dirKey === '하원') return '🏠 하원 담당';
+      if (crew && crew.dirKey === '하원') return crew.second ? '🏠 2차 하원 담당' : '🏠 하원 담당';
       return '🚌 등원 담당';
     }
 
@@ -3098,6 +3181,7 @@
       loadLedger();
       populateTeacherList();
       setDateKind(LED_DATE_KIND);
+      setDateKind2(LED_DATE_KIND2);
       renderDowChips();
       renderDow2Chips();
       renderClassTime2Chips();
