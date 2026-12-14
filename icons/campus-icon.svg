@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="씨앤씨프리미엄관 강의실 및 차량안내도">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8202E"/>
+      <stop offset=".55" stop-color="#C81E2B"/>
+      <stop offset="1" stop-color="#8E1119"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBE1A6"/>
+      <stop offset="1" stop-color="#DFA22B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".26" cy=".14" r=".92">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <g fill="#FFFFFF">
+    <polygon points="175.2,300 336.8,300 256,404"/>
+    <circle cx="256" cy="214" r="118"/>
+  </g>
+  <circle cx="256" cy="206" r="46" fill="url(#gold)"/>
+</svg>
