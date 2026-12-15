@@ -589,77 +589,6 @@
       white-space: nowrap;
     }
 
-    /* ══════════ 2026-12-16 1수업 호차 칸 삭제 — 정류장 줄의 호차 배지 ══════════ */
-    /*  차량(호차) 선택 칸 대신 정류장 줄마다 호차 배지를 붙인다(한 줄: [호차] 정류장 … 출발시간). */
-    #stop-list .stop-btn {
-      padding: 8px 11px;
-      gap: 8px;
-    }
-
-    #stop-list .stop-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .stop-veh {
-      flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-      padding: 1px 6px;
-      border-radius: 7px;
-      color: var(--blue);
-      background: rgba(29, 78, 216, 0.12);
-      border: 1px solid rgba(29, 78, 216, 0.35);
-      white-space: nowrap;
-      line-height: 1.6;
-    }
-
-    #stop-list .stop-name {
-      display: block;
-      min-width: 0;
-      flex: 1;
-    }
-
-    #stop-list .stop-time {
-      flex-shrink: 0;
-      font-size: 12.5px;
-    }
-
-    .stop-meta {
-      display: block;
-      margin-top: 1px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* 지원 차량(고정 코스 없음) 줄 — 점선 테두리와 다른 색 배지로 구분 */
-    .stop-btn.stop-support {
-      border-style: dashed;
-      border-color: rgba(15, 118, 110, 0.55);
-    }
-
-    .stop-btn.stop-support .stop-veh {
-      color: var(--teal);
-      background: rgba(15, 118, 110, 0.12);
-      border-color: rgba(15, 118, 110, 0.4);
-    }
-
-    .stop-btn.stop-support .stop-support-tag {
-      color: var(--teal);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .stop-veh { color: #93c5fd; border-color: rgba(147, 197, 253, 0.45); }
-      .stop-btn.stop-support .stop-veh { color: #5eead4; border-color: rgba(94, 234, 212, 0.45); background: rgba(94, 234, 212, 0.12); }
-    }
-
     .msg-preview {
       width: 100%;
       min-height: 135px;
@@ -1825,6 +1754,8 @@
         </div>
         <p class="sec-label" style="margin:0 0 5px;">🕘 수업시간</p>
         <div class="slot-grid" id="slot-grid"></div>
+        <p class="sec-label" style="margin:0 0 5px;">🚏 차량(호차) 선택</p>
+        <div class="veh-row" id="veh-row"></div>
         <div id="sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
           <div class="field">
             <label for="sub-veh-select">합승 노선 · 문자 발송 차량 선택 (콤보)</label>
@@ -1835,7 +1766,7 @@
           <div class="stop-area" id="stop-area">
             <div class="stop-head">
               <p class="sec-label" style="margin:0;"><span id="stop-title-1">📍 정류장 선택</span></p>
-              <span class="stop-hint">(호차 배지 · 누르면 문자·대장 자동 입력)</span>
+              <span class="stop-hint">(누르면 문자·대장 자동 입력)</span>
             </div>
             <div class="stop-list" id="stop-list">
               <div style="font-size:13px;color:var(--text-muted);padding:12px 0;">노선 정보를 불러오는 중입니다...</div>
@@ -3921,27 +3852,23 @@
       renderAll();
     }
 
-    // 2026-12-16 팀장님 지시 — 1수업 '차량(호차) 선택' 칸을 없애고, 정류장 한 줄에 호차와 정류장을
-    //  함께 담았다. 한 번 누르면 차량·정류장이 같이 세팅된다(예전 selectBoardVeh + selectBoardStop 몫).
-    function pickBoardRow(vi, si) {
-      const b0 = bInfo();
-      const vehs = (b0.slot && b0.slot.vehicles) || [];
-      if (vi < 0 || vi >= vehs.length) return;
-      B.vehIdx = vi;
+    function selectBoardVeh(i) {
+      B.vehIdx = i;
+      B.stopIdx = 0;
       B.crewIdx = 0;
-      B.stopIdx = si || 0;
       B.touched = true;
       B.manualSet = false;
       B.manualName = '';
       ensureAlightingLink(false);
       renderAll();
-      const card = document.getElementById('sms-compose-card');
-      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // 예전 호출 이름 유지 — 정류장 번호만 받으면 지금 차량 기준으로 같은 처리한다.
     function selectBoardStop(i) {
-      pickBoardRow(B.vehIdx, i);
+      B.stopIdx = i;
+      B.touched = true;
+      ensureAlightingLink(false);
+      renderAll();
+      document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function selectAlightSlot(i) {
@@ -3970,23 +3897,17 @@
       selectAlightSlot(parseInt(val, 10) || 0);
     }
 
-    // 하원 탭 — 정류장(또는 지원 차량) 한 줄을 누르면 그 차량의 하원이 연결된다.
-    function pickAlightRow(vi, si) {
-      const a0 = aInfo();
-      const vehs = (a0.slot && a0.slot.vehicles) || [];
-      if (vi < 0 || vi >= vehs.length) return;
+    function selectAlightVeh(i) {
       A.auto = false;
-      A.vehIdx = vi;
+      A.vehIdx = i;
       A.crewIdx = 0;
-      A.stopIdx = si || 0;
+      A.stopIdx = 0;
       A.linked = true;
       A.cleared = false;
       A.touched = true;
       A.manualSet = false;
       A.manualName = '';
       renderAll();
-      const card = document.getElementById('sms-compose-card');
-      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // ↳ 연결 하원 차량 버튼 (등원과 다른 차량이어도 바로 연결)
@@ -4015,9 +3936,11 @@
       renderAll();
     }
 
-    // 예전 호출 이름 유지 — 정류장 번호만 받으면 지금 차량 기준으로 같은 처리한다.
     function selectAlightStop(i) {
-      pickAlightRow(A.vehIdx == null ? 0 : A.vehIdx, i);
+      A.stopIdx = i;
+      A.touched = true;
+      renderAll();
+      document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function onSubVehChange() {
@@ -4075,8 +3998,15 @@
       }).join('');
     }
 
-    // 2026-12-16 — 1수업 '차량(호차) 선택' 칸 삭제로 화면에서 차량 그리드를 그리지 않는다.
-    //  (2수업은 #l2-veh-row 를 그대로 쓴다 — renderL2 안에 따로 있다)
+    function renderVehicleGrid(slot, cur, handler) {
+      const vehs = (slot && slot.vehicles) || [];
+      document.getElementById('veh-row').innerHTML = vehs.map((v, i) => `
+        <button type="button" class="veh-btn${i === cur ? ' active' : ''}" onclick="${handler}(${i})">
+          <strong>${esc(v.name)}</strong>
+          <span>${esc(v.route || '')}</span>
+        </button>
+      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 차량이 없습니다.</div>';
+    }
 
     function renderSubVehCombo() {
       const wrap = document.getElementById('sub-veh-wrap');
@@ -4170,62 +4100,43 @@
         </div>`;
     }
 
-    // ══════════ 1수업 정류장 선택 — 호차 배지 · 한 줄에 호차+정류장 ══════════
-    //  2026-12-16 팀장님 지시: '🚏 차량(호차) 선택' 칸을 빼고, 수업시간을 고르면 그 시간대
-    //  전체 차량의 정류장이 호차 배지와 함께 한 목록으로 바로 나온다.
-    //  → 한 번 누르면 차량·정류장·출발시간·합승 콤보·연결 하원·문자·대장이 모두 세팅된다.
-    //  → stops 가 없는 지원 차량(고정 코스 없음)도 같은 목록에 선택 항목으로 들어간다.
-    function stopRowsHtml(slot, curVehIdx, curStopIdx, active) {
-      const vehs = (slot && slot.vehicles) || [];
-      const isSat = hasSat(slot);
-      const handler = mode === 'boarding' ? 'pickBoardRow' : 'pickAlightRow';
-      const rows = [];
-      vehs.forEach((v, vi) => {
-        const opts = getCrewOptions(v);
-        const names = opts.length > 1 ? opts.map(o => o.vehName) : [v.name];
-        const badge = names.filter(Boolean).join('/');
-        const stops = v.stops || [];
-        const onVeh = active && vi === curVehIdx;
-        if (!stops.length) {
-          // 지원 차량 — 고정 코스가 없어 정류장 대신 차량 자체를 고른다.
-          const crew = crewInfo(v, 0);
-          const who = [cleanDriverName(crew.driverName), crew.driverPhone].filter(Boolean).join(' · ');
-          rows.push(`
-            <button type="button" class="stop-btn stop-support${onVeh ? ' active' : ''}" onclick="${handler}(${vi},0)">
-              <span class="stop-left">
-                <span class="stop-veh">${esc(badge)}</span>
-                <span class="stop-name">지원 차량 · 고정 코스 없음${who ? `<span class="stop-meta">${esc(who)}</span>` : ''}</span>
-              </span>
-              <span class="stop-time stop-support-tag">지원</span>
-            </button>`);
-          return;
-        }
-        stops.forEach((st, si) => {
-          const tm = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
-          rows.push(`
-            <button type="button" class="stop-btn${onVeh && si === curStopIdx ? ' active' : ''}" onclick="${handler}(${vi},${si})">
-              <span class="stop-left">
-                <span class="stop-veh">${esc(badge)}</span>
-                <span class="stop-name">${esc(st.stopName)}</span>
-              </span>
-              <span class="stop-time">${esc(tm)}</span>
-            </button>`);
-        });
-      });
-      return rows.join('');
-    }
-
     function renderStops() {
       const info = mode === 'boarding' ? bInfo() : aInfo();
-      const curVeh = mode === 'boarding' ? B.vehIdx : (A.vehIdx == null ? -1 : A.vehIdx);
-      const curStop = mode === 'boarding' ? B.stopIdx : A.stopIdx;
-      const active = mode === 'boarding' ? !!(B.touched || B.manualSet) : !!A.touched;
+      const stops = info.stops || [];
+      const isSat = hasSat(info.slot);
+      if ((mode === 'boarding' ? B.stopIdx : A.stopIdx) >= stops.length) {
+        if (mode === 'boarding') B.stopIdx = 0; else A.stopIdx = 0;
+      }
+      const cur = mode === 'boarding' ? B.stopIdx : A.stopIdx;
 
+      const vehName = info.veh ? info.veh.name : '';
       const stopTitleEl = document.getElementById('stop-title-1');
-      if (stopTitleEl) stopTitleEl.textContent = '📍 정류장 선택';
+      if (stopTitleEl) {
+        stopTitleEl.textContent = info.veh ? `📍 [${vehName}] 정류장 선택` : '📍 정류장 선택';
+      }
 
-      document.getElementById('stop-list').innerHTML = stopRowsHtml(info.slot, curVeh, curStop, active)
-        || `<div style="font-size:12.5px;color:var(--text-muted);padding:10px 0;">${info.slot ? '이 시간대에 등록된 정류장이 없습니다.' : '노선 데이터를 불러오는 중입니다...'}</div>`;
+      const supportNote = stops.length ? '' : `
+        <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:12px 13px;background:var(--surface-2);line-height:1.6;">
+          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
+          <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 담당 기사님(${esc(driverText(info))})께 문의하십시오.</span>
+        </div>`;
+
+      document.getElementById('stop-list').innerHTML = stops.map((st, i) => {
+        const tm = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
+        const handler = mode === 'boarding' ? 'selectBoardStop' : 'selectAlightStop';
+        return `
+          <button type="button" class="stop-btn${i === cur ? ' active' : ''}" onclick="${handler}(${i})">
+            <div class="stop-left">
+              <span class="stop-num">${i + 1}</span>
+              <span class="stop-name">${esc(st.stopName)}</span>
+            </div>
+            <div class="stop-right">
+              <span class="stop-time">${esc(tm)}</span>
+              <span class="stop-send-tag">문자 채우기</span>
+            </div>
+          </button>
+        `;
+      }).join('') || supportNote;
     }
 
     function syncInputs() {
@@ -4250,8 +4161,10 @@
       const a = aInfo();
       if (mode === 'boarding') {
         renderSlotGrid(b.slots, B.slotIdx, 'selectBoardSlot');
+        renderVehicleGrid(b.slot, b.vehIdx, 'selectBoardVeh');
       } else {
         renderSlotGrid(a.slots, a.slotIdx == null ? 0 : a.slotIdx, 'selectAlightSlot');
+        renderVehicleGrid(a.slot, a.vehIdx, 'selectAlightVeh');
       }
       renderSubVehCombo();
       renderLinkArea();
