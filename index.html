@@ -3276,6 +3276,146 @@
     .map-node.sel .pin-addr { fill: rgba(255, 255, 255, 0.9); }
     .map-node.sel .pin-dot { fill: url(#cvDotRed); }
 
+    /* ── 강사 · 강의실 검색 (배치도 위) ────────────────────────────
+       이름(마크)·관(2관)·호실(305호, 2관305호)·층(4층)·건물(맥캠퍼스) 어느 것으로도 찾는다.
+       줄을 누르면 배치도에서 그 건물을 강조하고 그 층만 보이는 강사 배치도 팝업을 연다. */
+    .inst-search {
+      margin: 0 0 10px;
+      padding: 8px 9px 7px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(200, 30, 43, 0.28);
+      background: linear-gradient(180deg, #fff7f7 0%, var(--surface) 100%);
+    }
+    .inst-search-bar { display: flex; align-items: center; gap: 6px; }
+    .inst-search-ico { font-size: 13px; line-height: 1; flex-shrink: 0; }
+    .inst-search-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.25;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .inst-search-input:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(200, 30, 43, 0.12); }
+    .inst-search-input::placeholder { color: #9a9187; font-size: 11.5px; }
+    /* 브라우저 기본 지우기(✕) 버튼은 숨기고 오른쪽 지우기 버튼 하나만 쓴다 */
+    .inst-search-input::-webkit-search-cancel-button,
+    .inst-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+    .inst-search-clear {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .inst-search-sum { margin: 6px 2px 0; font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+    .inst-search-sum strong { color: var(--red); }
+    .inst-search-list { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .isr {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 5px 7px 5px 5px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .isr:active { background: #f3f5fb; }
+    .isr-avatar {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .isr-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .isr-avatar .avatar-initial { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+    .isr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .isr-top, .isr-bottom { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .isr-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2b2118;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .isr-meta {
+      flex: 1;
+      min-width: 0;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .isr-room {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #8b0f1b;
+      background: #fff0f1;
+      border: 1px solid rgba(200, 30, 43, 0.22);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .isr-blog {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eef3ff;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .inst-search-empty { padding: 7px 2px 2px; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
+    /* 검색으로 찾아 연 강사 줄: 이름에 빨강을 쓰지 않는다(사람 이름은 남색 강조) */
+    .inst-row.found { background: #eef3ff; border-color: rgba(37, 99, 235, 0.45); }
+    @media (prefers-color-scheme: dark) {
+      .inst-search {
+        border-color: rgba(239, 68, 68, 0.35);
+        background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, var(--surface) 100%);
+      }
+      .inst-search-input, .isr { background: var(--surface-2); }
+      .isr-name { color: var(--text); }
+      .inst-search-input::placeholder { color: #9aa0aa; }
+      .isr-room { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+      .isr-blog { background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border-color: rgba(59, 130, 246, 0.4); }
+      .isr:active { background: rgba(59, 130, 246, 0.12); }
+      .inst-row.found { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.45); }
+    }
+
     /* 배경 글씨는 구역 상자 위에 걸쳐도 읽히도록 배경색 테두리를 두른다 */
     .map-label { paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round; }
 
@@ -6105,6 +6245,183 @@
       fitInstRows();
     }
 
+
+    /* ── 강사 · 강의실 검색 ─────────────────────────────────────────
+       배치도 위 검색창에 이름(마크)·관(2관)·호실(305호, 2관305호)·층(4층)을 넣으면
+       강사 사진·이름·건물(층)·호실을 바로 보여 준다. 줄을 누르면 배치도에서 그 건물을
+       강조하고 그 층만 보이는 강사 배치도 팝업을 연다. 블로그는 정적 <a> 를 늘리지 않도록
+       window.open 으로 연다(미니앱 링크 100개 한도). */
+    let INST_INDEX = null;
+
+    function instEsc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function instNorm(s) {
+      return String(s == null ? '' : s).toLowerCase().replace(/[\s()·・._\-]/g, '');
+    }
+
+    function instScore(r, q) {
+      if (!q) return 0;
+      const name = instNorm(r.name);
+      const bare = name.replace(/[a-d]$/, '');
+      const room = instNorm(r.room);
+      const gwan = instNorm(r.gwan);
+      const floor = instNorm(r.floor);
+      const bld = instNorm(r.bName);
+      if (name === q) return 100;
+      if (bare && bare === q) return 97;
+      if (name.indexOf(q) === 0) return 92;
+      if (bare && bare.indexOf(q) === 0) return 88;
+      if (name.indexOf(q) > -1) return 84;
+      if (room === q) return 80;
+      if (room === q + '호') return 79;
+      if (room.indexOf(q) > -1) return 74;
+      if (gwan === q || gwan === q + '관') return 64;
+      if (floor === q) return 58;
+      if (bld.indexOf(q) > -1) return 52;
+      return 0;
+    }
+
+    function instResultHtml(r) {
+      const initial = String(r.name).replace(/[\s\/]/g, '').charAt(0) || '·';
+      const avatar = r.img
+        ? '<span class="isr-avatar"><img src="' + instEsc(r.img) + '" alt="" width="120" height="120" loading="lazy" decoding="async" /></span>'
+        : '<span class="isr-avatar" aria-hidden="true"><span class="avatar-initial">' + instEsc(initial) + '</span></span>';
+      const blog = r.blog
+        ? '<button type="button" class="isr-blog" onclick="event.stopPropagation();openInstBlog(\'' + instEsc(r.blog) + '\')">블로그 ›</button>'
+        : '';
+      const label = instEsc(r.bName) + ' · ' + instEsc(r.floor);
+      return '<div class="isr" role="button" tabindex="0" onclick="pickInstResult(\'' + instEsc(r.bId) + '\',\'' + instEsc(r.name) + '\')"'
+        + ' onkeydown="if(event.key===\'Enter\'){pickInstResult(\'' + instEsc(r.bId) + '\',\'' + instEsc(r.name) + '\')}">'
+        + avatar
+        + '<span class="isr-main">'
+        + '<span class="isr-top"><span class="isr-name">' + instEsc(r.name) + '</span><span class="isr-room">' + instEsc(r.room) + '</span></span>'
+        + '<span class="isr-bottom"><span class="isr-meta">' + label + '</span>' + blog + '</span>'
+        + '</span></div>';
+    }
+
+    function runInstSearch(raw) {
+      const listEl = document.getElementById('inst-search-list');
+      const sumEl = document.getElementById('inst-search-sum');
+      const clrEl = document.getElementById('inst-search-clear');
+      if (!listEl) return;
+      const text = String(raw == null ? '' : raw).trim();
+      if (clrEl) clrEl.hidden = !text;
+      const q = instNorm(text);
+      if (!q) {
+        listEl.innerHTML = '';
+        if (sumEl) { sumEl.hidden = true; sumEl.innerHTML = ''; }
+        return;
+      }
+      const all = instIndex();
+      const hits = [];
+      all.forEach(function (r, i) {
+        const s = instScore(r, q);
+        if (s > 0) hits.push({ r: r, s: s, i: i });
+      });
+      hits.sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
+      if (!hits.length) {
+        if (sumEl) { sumEl.hidden = true; sumEl.innerHTML = ''; }
+        listEl.innerHTML = '<div class="inst-search-empty">‘' + instEsc(text) + '’ 에 해당하는 강사·강의실이 없습니다. 이름이나 관·호실(예: 2관305호, 405호)로 넣어 보세요.</div>';
+        return;
+      }
+      const MAX = 8;
+      if (sumEl) {
+        sumEl.hidden = false;
+        sumEl.innerHTML = '<strong>' + hits.length + '명</strong> 찾았습니다' + (hits.length > MAX ? ' · 위쪽 ' + MAX + '명만 보입니다' : '');
+      }
+      listEl.innerHTML = hits.slice(0, MAX).map(function (h) { return instResultHtml(h.r); }).join('');
+    }
+
+    function clearInstSearch() {
+      const input = document.getElementById('inst-search-input');
+      if (input) { input.value = ''; if (input.focus) input.focus(); }
+      runInstSearch('');
+    }
+
+    function openInstBlog(url) {
+      if (!url) return;
+      try {
+        const w = window.open(url, '_blank', 'noopener');
+        if (!w) throw new Error('blocked');
+      } catch (e) {
+        // 창이 막히는 화면(미니앱 웹뷰 등)에서는 강사 배치도 팝업의 사진·이름으로 연다.
+        try { if (typeof showToast === 'function') showToast('🔗 블로그는 배치도 팝업의 선생님 사진·이름을 눌러 여세요'); } catch (_) { /* 안내만 못 띄운다 */ }
+      }
+    }
+
+    function highlightInstRow(name) {
+      const scope = document.querySelector('#v-modal-body .inst-row.found, .inst-pop.open .inst-row.found');
+      if (scope) scope.classList.remove('found');
+      const rows = document.querySelectorAll('#v-modal-body .inst-row, .inst-pop.open .inst-row');
+      let first = null;
+      Array.prototype.forEach.call(rows, function (row) {
+        const nm = row.querySelector('.inst-name');
+        const hit = !!nm && nm.textContent.trim() === name;
+        row.classList.toggle('found', hit);
+        if (hit && !first) first = row;
+      });
+      if (first && first.scrollIntoView) {
+        try { first.scrollIntoView({ block: 'center' }); } catch (e) { /* 스크롤만 못 한다 */ }
+      }
+    }
+
+    function instBuildingLabel(id, fallback) {
+      const map = { yangji: '양지빌딩 (본관)', gwangjang: '광장빌딩3차', woosung: '우성어펠타운', mac: '맥캠퍼스' };
+      return map[id] || fallback || '';
+    }
+
+    function instIndex() {
+      if (INST_INDEX) return INST_INDEX;
+      const rows = [];
+      CAMPUS_BUILDINGS.forEach(function (b) {
+        const info = CAMPUS_INSTRUCTORS[b.id];
+        if (!info) return;
+        info.groups.forEach(function (g) {
+          g.teachers.forEach(function (t) {
+            const p = INST_PROFILES[t[0]] || null;
+            rows.push({
+              name: t[0], room: t[1], gwan: g.gwan, floor: g.floor,
+              bId: b.id, bName: instBuildingLabel(b.id, b.name),
+              img: (p && p.img) || '', blog: (p && p.blog) || ''
+            });
+          });
+        });
+      });
+      INST_INDEX = rows;
+      return rows;
+    }
+
+    // 검색 결과 줄 → 배치도에서 그 건물을 강조하고, 그 층만 보이는 강사 배치도 팝업을 연다.
+    function pickInstResult(bId, name) {
+      const r = instIndex().filter(function (x) { return x.bId === bId && x.name === name; })[0];
+      const groups = (CAMPUS_INSTRUCTORS[bId] || { groups: [] }).groups;
+      const hasFloor = !!r && groups.some(function (g) { return g.floor === r.floor; });
+      const floor = hasFloor ? r.floor : 'all';
+      const wrap = document.querySelector('#main-panel .svg-map-wrap');
+      if (wrap && wrap.scrollIntoView) {
+        try { wrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* 스크롤만 못 한다 */ }
+      }
+      selectedCampusId = bId;
+      updateCampusHighlight();
+      const b = CAMPUS_BUILDINGS.filter(function (x) { return x.id === bId; })[0];
+      if (!b || !CAMPUS_INSTRUCTORS[bId]) return;
+      campusModalId = bId;
+      campusFloorFocus = floor;
+      const titleEl = document.getElementById('v-modal-title');
+      if (titleEl) titleEl.textContent = '🏢 ' + b.name + ' · 강사 배치도';
+      const bodyEl = document.getElementById('v-modal-body');
+      if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(bId);
+      const modal = document.getElementById('v-modal');
+      if (modal) modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      fitInstRows();
+      highlightInstRow(name);
+    }
+
     function selectCampusZone(zId) {
       selectedZoneId = zId;
       const attach = document.getElementById('campus-zone-attach');
@@ -6320,6 +6637,16 @@
       `).join('');
 
       return `
+        <div class="inst-search no-print" id="inst-search">
+          <div class="inst-search-bar">
+            <span class="inst-search-ico" aria-hidden="true">🔍</span>
+            <input id="inst-search-input" class="inst-search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="강사·강의실 검색 (예: 마크, 2관305호, 7관)" aria-label="강사·강의실 검색" oninput="runInstSearch(this.value)" />
+            <button type="button" class="inst-search-clear" id="inst-search-clear" onclick="clearInstSearch()" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="inst-search-sum" id="inst-search-sum" hidden></div>
+          <div class="inst-search-list" id="inst-search-list"></div>
+        </div>
+
         <div class="campus-print-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
           <p class="section-label" style="margin:0;">🗺️ 한눈에 보는 캠퍼스 · 차량 등하원 배치도</p>
           <button type="button" class="act-btn call" onclick="printCampusMap()" style="font-size:12px;padding:6px 12px;cursor:pointer;border:0;background:#c81e2b;color:#fff;border-radius:8px;font-weight:800;">🖨️ A4 1장 인쇄하기</button>
