@@ -1888,10 +1888,10 @@
       <textarea id="sms-preview" class="msg-preview" oninput="updateSmsHref()"></textarea>
       <div class="action-bar">
         <button type="button" class="btn-secondary" id="copy-btn" onclick="copySms()">📋 문구 복사</button>
-        <a class="btn-primary" id="sms-send-link" href="sms:">💬 문자 앱 열기</a>
+        <a class="btn-primary" id="sms-send-link" href="sms:" onclick="onSmsSendClick(event)">💬 문자 보내기</a>
       </div>
       <div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">
-        ※ 학부모 번호를 비워두고 '문자 앱 열기'를 누르셔도 문구는 채워진 상태로 열리며, 연락처에서 바로 선택해 보내실 수 있습니다.
+        ※ <b>💬 문자 보내기</b>를 누르면 <b>학부모 번호</b>(비어 있으면 학생 번호)와 지금 문구가 채워진 문자 앱이 바로 열립니다. 번호가 비어 있으면 문자 앱에서 연락처를 골라 보내실 수 있습니다.
       </div>
       <div class="ledger-add-row">
         <button type="button" class="btn-ledger" id="ledger-add-btn" onclick="addLedgerRow()">📊 엑셀 대장에 한 줄 추가</button>
@@ -2366,6 +2366,8 @@
     function onPhoneInput(el) {
       formatPhoneInput(el);
       phoneChanged();
+      // 번호를 고치면 '문자 보내기' 주소도 그 자리에서 새 번호로 바꾼다.
+      if (typeof updateSmsHref === 'function') updateSmsHref();
     }
 
     // 하이픈만 지우면 다시 붙어 제자리라, 하이픈 앞 숫자를 함께 지운다.
@@ -3516,18 +3518,22 @@
       return buildGroupDriverSms(rows);
     }
 
-    // 기사님 문자 앱 열기 단추 — 미니앱 빌드에서는 이 함수가 빈 문자열을 돌려준다.
+    // 기사님 문자 보내기 단추 — 미니앱 빌드에서는 이 함수가 복사 안내 단추를 돌려준다.
     function drvSendBtnHtml(role) {
-      return `<a class="drv-btn drv-send" id="drv-send-${role}" href="sms:">💬 문자 앱 열기</a>`;
+      return `<a class="drv-btn drv-send" id="drv-send-${role}" href="sms:">💬 문자 보내기</a>`;
     }
 
     function updateDriverSmsHref() {
-      const body = encodeURIComponent(DRV.text || '');
-      DRV.crews.forEach((c, i) => {
-        const link = ledEl('drv-send-c' + i);
+      // 카드마다 그 카드의 '기사님 번호' 칸 값을 먼저 쓰고, 비어 있으면 배정된 기사님 번호를 쓴다.
+      const roles = DRV.crews.length
+        ? DRV.crews.map((c, i) => ({ role: 'c' + i, phone: (c && c.driverPhone) || '' }))
+        : [{ role: 'c0', phone: '' }];
+      roles.forEach(({ role, phone }) => {
+        const link = ledEl('drv-send-' + role);
         if (!link) return;
-        const digits = digitsOf(c && c.driverPhone);
-        link.href = digits ? `sms:${digits}?body=${body}` : `sms:?body=${body}`;
+        const phoneEl = ledEl('drv-phone-' + role);
+        const p = ((phoneEl && phoneEl.value) || '').trim() || phone;
+        link.href = smsHrefOf(p, DRV.text || '');
       });
     }
 
@@ -4521,15 +4527,42 @@ ${teacherBlock ? teacherBlock + '\n' : ''}》 탑승장소: ${stopName}
       updateAutoSummary(boardingActive, linked);
     }
 
+    // 아이폰은 sms:번호&body=, 안드로이드는 sms:번호?body= 형식으로 본문을 넘긴다.
+    function smsIsIOS() {
+      try {
+        const ua = navigator.userAgent || '';
+        if (/iPad|iPhone|iPod/.test(ua)) return true;
+        return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      } catch (e) { return false; }
+    }
+
+    function smsHrefOf(phone, text) {
+      const digits = String(phone || '').replace(/[^0-9]/g, '');
+      const body = encodeURIComponent(text || '');
+      if (!digits) return `sms:?body=${body}`;
+      return `sms:${digits}${smsIsIOS() ? '&' : '?'}body=${body}`;
+    }
+
     function updateSmsHref() {
       // 학부모 번호가 비어 있고 학생 번호만 있으면 학생 번호로 문자를 연다.
-      const parentPhone = (document.getElementById('stu-phone').value || '').trim();
+      const parentEl = document.getElementById('stu-phone');
       const stuPhoneEl = document.getElementById('stu-phone2');
-      const stuPhone = stuPhoneEl ? (stuPhoneEl.value || '').trim() : '';
-      const phone = (parentPhone || stuPhone).replace(/[^0-9]/g, '');
-      const body = encodeURIComponent(document.getElementById('sms-preview').value || '');
-      const href = phone ? `sms:${phone}?body=${body}` : `sms:?body=${body}`;
-      document.getElementById('sms-send-link').href = href;
+      const parentPhone = ((parentEl && parentEl.value) || '').trim();
+      const stuPhone = ((stuPhoneEl && stuPhoneEl.value) || '').trim();
+      const link = document.getElementById('sms-send-link');
+      if (!link) return;
+      const ta = document.getElementById('sms-preview');
+      link.href = smsHrefOf(parentPhone || stuPhone, ta ? ta.value : '');
+    }
+
+    // 💬 문자 보내기 — 누르는 순간의 번호·본문으로 주소를 한 번 더 맞춘 뒤 문자 앱을 연다.
+    function onSmsSendClick(ev) {
+      updateSmsHref();
+      const link = document.getElementById('sms-send-link');
+      if (!link || !link.getAttribute('href') || link.getAttribute('href') === 'sms:') {
+        if (ev) ev.preventDefault();
+        copySms();
+      }
     }
 
     function copySms() {
