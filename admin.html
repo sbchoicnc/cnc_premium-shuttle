@@ -4219,15 +4219,16 @@
     }
 
     // 하차장소 — 실제 정류장 이름은 그대로, ‘학원출발(광장3차/부영1,2차사이 …)’처럼
-    //  출발 지점을 괄호로 적은 정류장은 괄호 안 첫 지점만 쓴다. ("부영2차 등")
+    //  출발 지점을 괄호로 적은 정류장은 괄호 안 장소명을 **전부** 쓴다.
+    //  (2026-12-15 팀장님 지시: "부영2차 등"처럼 첫 지점만 줄이지 말고 풀로 — "부영3차,수협,나폴레옹제과점")
     function smsGateText(stop) {
       if (!stop) return '';
       const t = String(stop.stopName || '').trim();
       if (!t) return '';
       const m = t.match(/^학원\s*출발\s*[(（](.+)[)）]\s*$/);
       if (!m) return t;
-      const first = m[1].split(/[/,]/)[0].trim();
-      return first ? `${first} 등` : '';
+      const full = m[1].trim();
+      return full || t;
     }
 
     // "- 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호"
