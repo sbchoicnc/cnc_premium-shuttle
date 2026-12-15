@@ -254,6 +254,63 @@
 
     .auto-edit-btn.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
 
+    /* 1번 카드 제목 줄 — 🧹 다음 학생 입력 + ✏️ 직접 수정 단추를 오른쪽에 나란히 */
+    .head-btns {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    /* 🧹 다음 학생 입력 — 학생별 입력칸만 비운다(대장은 그대로). */
+    .next-student-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.5;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .next-student-btn:active { transform: translateY(1px); }
+
+    /* 대장 추가 단추 바로 옆에 붙는 큰 🧹 단추 */
+    .ledger-add-row {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-add-row .btn-ledger {
+      margin-top: 0;
+      width: auto;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 12px 8px;
+      font-size: clamp(11.5px, 3.3vw, 13.5px);
+    }
+
+    .ledger-add-row .next-student-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      padding: 0 9px;
+      border-radius: 11px;
+      font-size: clamp(10.5px, 3vw, 12.5px);
+    }
+
     /* ‘직접 수정’을 누를 때만 자동 입력칸 3개가 열린다(칸과 ID는 그대로 살아 있다). */
     #auto-fields .auto-field,
     #l2-auto-fields .auto-field { display: none; }
@@ -1594,7 +1651,10 @@
     <section class="card">
       <div class="sec-header-flex">
         <p class="sec-label"><span class="step-badge">1</span> 학생 · 차량 정보 입력 (선택)</p>
-        <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
+        <div class="head-btns">
+          <button type="button" class="next-student-btn" id="next-student-btn" onclick="resetStudentForm()" title="학생별 입력칸을 비우고 다음 학생을 받습니다 (대장은 그대로)">🧹 다음 학생 입력</button>
+          <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
+        </div>
       </div>
       <div class="auto-summary" id="auto-summary">
         <span class="as-item board" id="badge-boarding-veh">🚌 등원: -</span>
@@ -1833,9 +1893,12 @@
       <div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">
         ※ 학부모 번호를 비워두고 '문자 앱 열기'를 누르셔도 문구는 채워진 상태로 열리며, 연락처에서 바로 선택해 보내실 수 있습니다.
       </div>
-      <button type="button" class="btn-ledger" id="ledger-add-btn" onclick="addLedgerRow()">📊 엑셀 대장에 한 줄 추가</button>
+      <div class="ledger-add-row">
+        <button type="button" class="btn-ledger" id="ledger-add-btn" onclick="addLedgerRow()">📊 엑셀 대장에 한 줄 추가</button>
+        <button type="button" class="next-student-btn" id="next-student-btn-2" onclick="resetStudentForm()" title="학생별 입력칸을 비우고 다음 학생을 받습니다 (대장은 그대로)">🧹 다음 학생 입력</button>
+      </div>
       <p class="led-msg" id="ledger-msg"></p>
-      <p class="led-hint">※ 한 줄을 추가할 때마다 <b>저장 완료</b>와 함께 <b>엑셀(CSV) 파일이 자동으로 내려받아집니다.</b></p>
+      <p class="led-hint">※ 한 줄을 추가할 때마다 <b>저장 완료</b>와 함께 <b>엑셀(CSV) 파일이 자동으로 내려받아집니다.</b> 저장한 문자를 복사·전송하신 뒤 <b>🧹 다음 학생 입력</b>을 누르시면 입력칸만 깨끗이 비워집니다. (대장은 그대로 남습니다.)</p>
     </section>
 
     <section class="card" id="ledger-card">
@@ -2908,6 +2971,64 @@
       downloadLedgerCsv(true);
     }
 
+    // ══════════ 🧹 다음 학생 입력 — 학생별 입력칸만 비운다 ══════════
+    //  팀장님 지시(2026-12-15): 대장에 저장한 직후에 강제로 지우면 방금 만든 학부모 문자를 복사·전송하지 못하므로,
+    //  저장할 때는 그대로 두고 이 단추를 누를 때 학생별 칸을 한 번에 비운다. (대장 LEDGER 는 절대 건드리지 않는다.)
+    function resetStudentForm() {
+      // 1수업 — 직접 적는 칸
+      ['stu-class', 'stu-name', 'stu-phone', 'stu-phone2', 'stu-school', 'stu-grade',
+        'teacher-name', 'teacher-room', 'led-class'].forEach(id => {
+        const el = ledEl(id);
+        if (el) el.value = '';
+      });
+
+      // 자동으로 채워지던 등원·하원 차량 칸과, 그 바탕이 된 선택 상태(정류장·출발시간 포함)를 되돌린다.
+      ['boarding-veh', 'alighting-veh'].forEach(id => {
+        const el = ledEl(id);
+        if (el) el.value = '';
+      });
+      LED_MANUAL.classTime = false;
+      LED_ROOM_AUTO = false;
+      mode = 'boarding';
+      document.querySelectorAll('#l1-mode-row .mode-btn').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      Object.assign(B, { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false });
+      Object.assign(A, { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false });
+
+      // 2수업 — 칸을 비우고 토글도 기본(닫힘)으로 되돌린다.
+      ['stu-class2', 'teacher-name2', 'teacher-room2', 'boarding-veh2', 'alighting-veh2', 'led-class2', 'led-date2'].forEach(id => {
+        const el = ledEl(id);
+        if (el) el.value = '';
+      });
+      LED_DOW2.clear();
+      LED_DOW2_AUTO = '';
+      LED_ROOM2_AUTO = false;
+      LED_DATE_KIND2 = '첫수업';
+      document.querySelectorAll('#dk2-chips .dk-chip').forEach(b => {
+        const on = b.dataset.kind === LED_DATE_KIND2;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderDow2Chips();
+      L2.mode = '';
+      L2.b = { slotIdx: null, vehIdx: null, crewIdx: 0 };
+      L2.a = { slotIdx: null, vehIdx: null, crewIdx: 0 };
+      if (LESSON2_OPEN) closeLesson2();
+      else syncLesson2Button();
+      renderL2();
+
+      // 고른 차량·정류장이 없어진 상태로 화면(선택기·정류장·요약 배지·문자)을 다시 그린다.
+      ensureAlightingLink(true);
+      renderAll();
+
+      // 다음 학생은 반명 칸부터 바로 적으시도록 그 칸에 포커스를 준다.
+      const first = ledEl('stu-class');
+      if (first) first.focus();
+    }
+
     function deleteLedgerRow(id) {
       const del = LEDGER.find(r => String(r.id || '') === String(id));
       const selRow = LEDGER.find(r => String(r.id || '') === DRV_SELECTED_ID);
@@ -3246,19 +3367,21 @@
     // ── 기사님께 보낼 문자 (5번 카드) ──
     //  팀장님이 주신 샘플(2026-12-15) 그대로 적는다.
     //   [씨앤씨셔틀 배차]
-    //   • [1수업] 첫수업 12/18 (월·금)
-    //   • 학생: 한라원 (우리중 / 3)
-    //   • Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호
-    //   • 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
-    //   • 하원: K-1호
+    //   - [1수업] 첫수업 12/18 (월·금)
+    //   - 학생: 한라원 (우리중 / 3)
+    //   - Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호
+    //   - 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
+    //   - 하원: K-1호
     //   [2수업] 첫수업 12/17 (화·목)
-    //   • Trin5(화·목) 5:30~7:45 · 카렌b / 1관806호
-    //   • 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
-    //   • 하원: K-1호
-    //   • 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001   ← 팀장님 지시(2026-12-15)로 ‘• 학생:’ 바로 아래로 옮겼다
-    //   ¤학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.
+    //   - Trin5(화·목) 5:30~7:45 · 카렌b / 1관806호
+    //   - 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
+    //   - 하원: K-1호
+    //   - 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001   ← 팀장님 지시(2026-12-15)로 ‘- 학생:’ 바로 아래로 옮겼다
+    //   * 학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.
     const DRV_SMS_HEAD = '[씨앤씨셔틀 배차]';
-    const DRV_SMS_FOOT = '¤학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.';
+    //  ⚠ 문자(SMS)는 EUC-KR 로 나가므로 글머리 기호는 ASCII 하이픈 '-' 만 쓴다.
+    //   '•'(U+2022)와 '¤'(U+00A4)는 문자앱에 복사·붙여넣기 할 때 '?' 로 깨졌다(팀장님 확인 2026-12-15).
+    const DRV_SMS_FOOT = '* 학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.';
 
     // 대장의 날짜("12/18")에 요일을 안 적었으면 그 날의 요일("금")을 구해 준다.
     //  연도는 오늘에서 가장 가까운 해를 쓴다(12월에 고른 1/5는 다음 해 1/5).
@@ -3293,7 +3416,7 @@
       return head + (dow ? ` (${dow})` : '');
     }
 
-    // "• Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호" (반명이 없으면 요일·수업시간부터)
+    // "- Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호" (반명이 없으면 요일·수업시간부터)
     function drvClassLine(row) {
       const dow = drvDowText(row);
       const className = String((row && row.className) || '').trim();
@@ -3305,13 +3428,13 @@
       const teacherRoom = [row.teacher, row.room].filter(Boolean).join(' / ');
       let s = head.join(' ');
       if (teacherRoom) s += (s ? ' · ' : '') + teacherRoom;
-      return s ? `• ${s}` : '';
+      return s ? `- ${s}` : '';
     }
 
-    // "• 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)"
+    // "- 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)"
     function drvBoardingLine(row) {
       if (!row || (!row.bVeh && !row.stop && !row.depart)) return '';
-      let s = `• 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
+      let s = `- 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
       const stop = String(row.stop || '').trim();
       if (stop) s += ` ·탑승장소: ${stop}`;
       const depart = String(row.depart || '').trim();
@@ -3323,26 +3446,26 @@
     function drvAlightingLines(row) {
       const out = [];
       const a = String((row && row.aVeh) || '').trim();
-      if (a) out.push(`• 하원: ${a}`);
+      if (a) out.push(`- 하원: ${a}`);
       const a2 = String((row && row.aVeh2) || '').trim();   // 옛 대장 줄에만 남아 있는 2차 하원
-      if (a2) out.push(`• 2차 하원: ${a2}`);
+      if (a2) out.push(`- 2차 하원: ${a2}`);
       return out;
     }
 
-    // "• 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001" (둘 다 있으면 한 줄, 하나만 있으면 그것만)
+    // "- 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001" (둘 다 있으면 한 줄, 하나만 있으면 그것만)
     function drvPhoneLine(row) {
       const parts = [];
       const p = String((row && row.parentPhone) || '').trim();
       const s = String((row && row.stuPhone) || '').trim();
       if (p) parts.push(`부모폰: ${p}`);
       if (s) parts.push(`학생폰: ${s}`);
-      return parts.length ? `• ${parts.join(' · ')}` : '';
+      return parts.length ? `- ${parts.join(' · ')}` : '';
     }
 
-    // "• 학생: 한라원 (우리중 / 3)" (있는 값만 괄호 안에 "/" 로)
+    // "- 학생: 한라원 (우리중 / 3)" (있는 값만 괄호 안에 "/" 로)
     function drvStudentLine(row) {
       const sub = [row.school, row.grade].filter(Boolean).join(' / ');
-      return `• 학생: ${(row && row.name) || '(학생)'}${sub ? ` (${sub})` : ''}`;
+      return `- 학생: ${(row && row.name) || '(학생)'}${sub ? ` (${sub})` : ''}`;
     }
 
     function drvPush(lines, s) {
@@ -3350,10 +3473,10 @@
     }
 
     // 1수업만 있을 때 — 수업 줄에 [1수업] 을 붙이지 않고 그대로 적는다.
-    //  팀장님 지시(2026-12-15): 부모폰·학생폰 줄은 맨 아래가 아니라 ‘• 학생:’ 바로 아래에 둔다.
+    //  팀장님 지시(2026-12-15): 부모폰·학생폰 줄은 맨 아래가 아니라 ‘- 학생:’ 바로 아래에 둔다.
     function buildDriverSms(row) {
       const lines = [DRV_SMS_HEAD];
-      lines.push(`• ${drvDateLine(row)}`);
+      lines.push(`- ${drvDateLine(row)}`);
       lines.push(drvStudentLine(row));
       drvPush(lines, drvPhoneLine(row));
       drvPush(lines, drvClassLine(row));
@@ -3369,7 +3492,7 @@
       const first = rows[0];
       const lines = [DRV_SMS_HEAD];
       rows.forEach((r, i) => {
-        lines.push(i === 0 ? `• [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
+        lines.push(i === 0 ? `- [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
         if (i === 0) {
           lines.push(drvStudentLine(first));
           drvPush(lines, drvPhoneLine(first));   // 학생 줄 바로 아래(팀장님 지시 2026-12-15)
@@ -4052,14 +4175,15 @@
     //   [한라원 학생] 차량안내(5:30) B호
     //   (차량팀)안녕하세요. … 안내드립니다.
     //   [셔틀시간표]
-    //   • 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호
-    //   • 등원: B호 (유민성기사님 010-3667-2325) · 탑승장소: 상암7단지(GS편의점) (출발 4:53)
-    //   • 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)
+    //   - 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호
+    //   - 등원: B호 (유민성기사님 010-3667-2325) · 탑승장소: 상암7단지(GS편의점) (출발 4:53)
+    //   - 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)
     //   [2수업] 첫수업 12/17 (화·목) · Trin5 (5:30~7:45) · 카렌b / 1관806호
-    //   • 등원: … · 탑승장소: … (출발 …)
-    //   • 하원: … (기사님 연락처) · …학원에서 출발
+    //   - 등원: … · 탑승장소: … (출발 …)
+    //   - 하원: … (기사님 연락처) · …학원에서 출발
     //   [셔틀 이용 시 유의사항]  (기존 3줄 그대로)
     //  2수업이 열려 있고 값이 있으면 1수업 첫 줄에 [1수업] 을 붙이고 아래에 [2수업] 안내를 잇는다.
+    //  글머리 기호는 기사님 문자와 같은 이유로 ASCII 하이픈 '-' 만 쓴다('•' → 문자앱에서 '?' 로 깨짐).
     const PARENT_SMS_GREET = '(차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀 출발시간 및 탑승장소를 다음과 같이 안내드립니다.';
     const PARENT_SMS_NOTICE = [
       '[셔틀 이용 시 유의사항]',
@@ -4101,8 +4225,8 @@
       return first ? `${first} 등` : '';
     }
 
-    // "• 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호"
-    //  label 을 주면 불릿 뒤에 붙는다("• [1수업] 첫수업 …"). noBullet 이면 불릿 없이([2수업] 머리글 줄).
+    // "- 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호"
+    //  label 을 주면 불릿 뒤에 붙는다("- [1수업] 첫수업 …"). noBullet 이면 불릿 없이([2수업] 머리글 줄).
     function smsScheduleLine(row, label, noBullet) {
       const p = parseRowDate(row && row.date);
       const date = monthDayText(p.date);
@@ -4117,27 +4241,27 @@
       if (tr) segs.push(tr);
       const body = `${label ? label + ' ' : ''}${segs.join(' · ')}`.trim();
       if (!body) return '';
-      return noBullet ? body : `• ${body}`;
+      return noBullet ? body : `- ${body}`;
     }
 
-    // "• 등원: B호 (유민성기사님 010-3667-2325) · 탑승장소: 상암7단지(GS편의점) (출발 4:53)"
+    // "- 등원: B호 (유민성기사님 010-3667-2325) · 탑승장소: 상암7단지(GS편의점) (출발 4:53)"
     function smsBoardingLine(row, stopName, depart) {
       const veh = String((row && row.bVeh) || '').trim();
       const stop = String(stopName || '').trim();
       const dep = String(depart || '').trim();
       if (!veh && !stop && !dep) return '';
       const hint = classTimeHint(row && row.classTime);
-      let s = `• 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원차량 입력)'}`;
+      let s = `- 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원차량 입력)'}`;
       if (stop) s += ` · 탑승장소: ${stop}`;
       if (dep) s += ` (출발 ${dep})`;
       return s;
     }
 
-    // "• 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)"
+    // "- 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)"
     function smsAlightingLine(vehName, departText, gateText, cleared, crew, hint) {
       const v = String(vehName || '').trim();
-      if (!v) return cleared ? '• 하원: (하원 연결 안 함)' : '• 하원: (하원차량 입력)';
-      let s = `• 하원: ${smsVehWithDriver('하원', v, hint, crew)}`;
+      if (!v) return cleared ? '- 하원: (하원 연결 안 함)' : '- 하원: (하원차량 입력)';
+      let s = `- 하원: ${smsVehWithDriver('하원', v, hint, crew)}`;
       const dep = String(departText || '').trim();
       if (dep) s += ` · ${dep}`;
       const gate = String(gateText || '').trim();
@@ -4356,11 +4480,11 @@
         full = `[씨앤씨프리미엄관 ${headVeh}]
 ${headerMsg}
 
-• 학생이름: ${stuName || '(입력)'}
-• ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
-• 탑승장소: ${stopName}
-• 출발시간: ${depTime}
-• 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
+- 학생이름: ${stuName || '(입력)'}
+- ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
+- 탑승장소: ${stopName}
+- 출발시간: ${depTime}
+- 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
       document.getElementById('sms-preview').value = full;
