@@ -3383,9 +3383,10 @@
     //   - 부모폰: 010-2700-0841 · 학생폰: 010-9901-1001   ← 팀장님 지시(2026-12-15)로 ‘- 학생:’ 바로 아래로 옮겼다
     //   * 학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.
     const DRV_SMS_HEAD = '[씨앤씨셔틀 배차]';
-    //  ⚠ 문자(SMS)는 EUC-KR 로 나가므로 글머리 기호는 '●'(U+25CF)만 쓴다.
+    //  ⚠ 문자(SMS)는 EUC-KR 로 나가므로 글머리 기호는 '》'(U+300B)만 쓴다.
     //   '•'(U+2022)와 '¤'(U+00A4)는 문자앱에 복사·붙여넣기 할 때 '?' 로 깨졌고,
-    //   '●'(U+25CF)는 KS X 1001 / EUC-KR 0xA1DC 에 들어 있어 깨지지 않는다(팀장님 지시 2026-12-15).
+    //   '》'(U+300B)는 KS X 1001 / EUC-KR 0xA1B7 에 들어 있어 깨지지 않는다.
+    //   (2026-12-15 팀장님 지시로 '●'(U+25CF)에서 '》' 로 교체 — 두 글자 모두 EUC-KR 에 있으나 '》' 로 통일)
     const DRV_SMS_FOOT = '* 학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.';
 
     // 대장의 날짜("12/18")에 요일을 안 적었으면 그 날의 요일("금")을 구해 준다.
@@ -3433,13 +3434,13 @@
       const teacherRoom = [row.teacher, row.room].filter(Boolean).join(' / ');
       let s = head.join(' ');
       if (teacherRoom) s += (s ? ' · ' : '') + teacherRoom;
-      return s ? `● ${s}` : '';
+      return s ? `》 ${s}` : '';
     }
 
     // "- 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)"
     function drvBoardingLine(row) {
       if (!row || (!row.bVeh && !row.stop && !row.depart)) return '';
-      let s = `● 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
+      let s = `》 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
       const stop = String(row.stop || '').trim();
       if (stop) s += ` ·탑승장소: ${stop}`;
       const depart = String(row.depart || '').trim();
@@ -3451,9 +3452,9 @@
     function drvAlightingLines(row) {
       const out = [];
       const a = String((row && row.aVeh) || '').trim();
-      if (a) out.push(`● 하원: ${a}`);
+      if (a) out.push(`》 하원: ${a}`);
       const a2 = String((row && row.aVeh2) || '').trim();   // 옛 대장 줄에만 남아 있는 2차 하원
-      if (a2) out.push(`● 2차 하원: ${a2}`);
+      if (a2) out.push(`》 2차 하원: ${a2}`);
       return out;
     }
 
@@ -3464,13 +3465,13 @@
       const s = String((row && row.stuPhone) || '').trim();
       if (p) parts.push(`부모폰: ${p}`);
       if (s) parts.push(`학생폰: ${s}`);
-      return parts.length ? `● ${parts.join(' · ')}` : '';
+      return parts.length ? `》 ${parts.join(' · ')}` : '';
     }
 
     // "- 학생: 한라원 (우리중 / 3)" (있는 값만 괄호 안에 "/" 로)
     function drvStudentLine(row) {
       const sub = [row.school, row.grade].filter(Boolean).join(' / ');
-      return `● 학생: ${(row && row.name) || '(학생)'}${sub ? ` (${sub})` : ''}`;
+      return `》 학생: ${(row && row.name) || '(학생)'}${sub ? ` (${sub})` : ''}`;
     }
 
     function drvPush(lines, s) {
@@ -3481,7 +3482,7 @@
     //  팀장님 지시(2026-12-15): 부모폰·학생폰 줄은 맨 아래가 아니라 ‘- 학생:’ 바로 아래에 둔다.
     function buildDriverSms(row) {
       const lines = [DRV_SMS_HEAD];
-      lines.push(`● ${drvDateLine(row)}`);
+      lines.push(`》 ${drvDateLine(row)}`);
       lines.push(drvStudentLine(row));
       drvPush(lines, drvPhoneLine(row));
       drvPush(lines, drvClassLine(row));
@@ -3497,7 +3498,7 @@
       const first = rows[0];
       const lines = [DRV_SMS_HEAD];
       rows.forEach((r, i) => {
-        lines.push(i === 0 ? `● [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
+        lines.push(i === 0 ? `》 [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
         if (i === 0) {
           lines.push(drvStudentLine(first));
           drvPush(lines, drvPhoneLine(first));   // 학생 줄 바로 아래(팀장님 지시 2026-12-15)
@@ -4188,7 +4189,7 @@
     //   - 하원: … (기사님 연락처) · …학원에서 출발
     //   [셔틀 이용 시 유의사항]  (기존 3줄 그대로)
     //  2수업이 열려 있고 값이 있으면 1수업 첫 줄에 [1수업] 을 붙이고 아래에 [2수업] 안내를 잇는다.
-    //  글머리 기호는 기사님 문자와 같은 이유로 '●'(U+25CF)만 쓴다('•' → 문자앱에서 '?' 로 깨짐).
+    //  글머리 기호는 기사님 문자와 같은 이유로 '》'(U+300B)만 쓴다('•'·'●' → 문자앱에서 '?' 로 깨짐, 2026-12-15 '》' 로 통일).
     const PARENT_SMS_GREET = '(차량팀)안녕하세요. 자녀분의 안전하고 편안한 등.하원을 위한 셔틀 출발시간 및 탑승장소를 다음과 같이 안내드립니다.';
     const PARENT_SMS_NOTICE = [
       '[셔틀 이용 시 유의사항]',
@@ -4247,7 +4248,7 @@
       if (tr) segs.push(tr);
       const body = `${label ? label + ' ' : ''}${segs.join(' · ')}`.trim();
       if (!body) return '';
-      return noBullet ? body : `● ${body}`;
+      return noBullet ? body : `》 ${body}`;
     }
 
     // "- 등원: B호 (유민성기사님 010-3667-2325) · 탑승장소: 상암7단지(GS편의점) (출발 4:53)"
@@ -4257,7 +4258,7 @@
       const dep = String(depart || '').trim();
       if (!veh && !stop && !dep) return '';
       const hint = classTimeHint(row && row.classTime);
-      let s = `● 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원차량 입력)'}`;
+      let s = `》 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원차량 입력)'}`;
       if (stop) s += ` · 탑승장소: ${stop}`;
       if (dep) s += ` (출발 ${dep})`;
       return s;
@@ -4266,8 +4267,8 @@
     // "- 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)"
     function smsAlightingLine(vehName, departText, gateText, cleared, crew, hint) {
       const v = String(vehName || '').trim();
-      if (!v) return cleared ? '● 하원: (하원 연결 안 함)' : '● 하원: (하원차량 입력)';
-      let s = `● 하원: ${smsVehWithDriver('하원', v, hint, crew)}`;
+      if (!v) return cleared ? '》 하원: (하원 연결 안 함)' : '》 하원: (하원차량 입력)';
+      let s = `》 하원: ${smsVehWithDriver('하원', v, hint, crew)}`;
       const dep = String(departText || '').trim();
       if (dep) s += ` · ${dep}`;
       const gate = String(gateText || '').trim();
@@ -4431,10 +4432,10 @@
     function smsTeacherLines() {
       const out = [];
       const one = [ledVal('teacher-name'), ledVal('teacher-room')].filter(Boolean).join(' / ');
-      if (one) out.push(`● 강사/강의실: ${one}`);
+      if (one) out.push(`》 강사/강의실: ${one}`);
       if (LESSON2_OPEN && lesson2Filled()) {
         const two = [ledVal('teacher-name2'), ledVal('teacher-room2')].filter(Boolean).join(' / ');
-        if (two) out.push(`● 2수업 강사/강의실: ${two}`);
+        if (two) out.push(`》 2수업 강사/강의실: ${two}`);
       }
       return out.join('\n');
     }
@@ -4501,11 +4502,11 @@
         full = `[씨앤씨프리미엄관 ${headVeh}]
 ${headerMsg}
 
-● 학생이름: ${stuName || '(입력)'}
-● ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
-${teacherBlock ? teacherBlock + '\n' : ''}● 탑승장소: ${stopName}
-● 출발시간: ${depTime}
-● 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
+》 학생이름: ${stuName || '(입력)'}
+》 ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
+${teacherBlock ? teacherBlock + '\n' : ''}》 탑승장소: ${stopName}
+》 출발시간: ${depTime}
+》 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
       document.getElementById('sms-preview').value = full;
