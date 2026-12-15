@@ -2701,6 +2701,44 @@
       font-size: 13.5px;
     }
 
+    /* 🚐 지원 차량(고정 코스 없음) — 정류장 목록 자리에 들어가는 안내 상자 */
+    .support-vehicle {
+      border: 1px dashed var(--inst-line);
+      border-radius: 14px;
+      background: var(--inst-soft);
+      padding: 16px 14px 14px;
+      text-align: center;
+    }
+
+    .support-vehicle .sv-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: var(--inst-ink);
+      background: var(--inst-chip);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .support-vehicle .sv-desc {
+      margin: 10px auto 0;
+      max-width: 310px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.62;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .support-vehicle .sv-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
     /* ── 🗓️ 휴무일 월 달력 팝업 ── */
     .hm-head {
       display: flex;
@@ -6441,6 +6479,16 @@
         timeSummary = `출발 ${format12h(v.firstTime, isSat)}`;
       }
 
+      // 🚐 지원 차량 — 고정 코스가 없어 stops 가 비어 있는 차량은 정류장 목록 자리에 안내 상자를 둔다.
+      const stopCount = (v.stops || []).length;
+      const supportBox = `
+        <div class="support-vehicle">
+          <span class="sv-badge">🚐 지원 차량 · 고정 코스 없음</span>
+          <p class="sv-desc">지원 차량으로 고정 코스가 없습니다.<br>탑승·하차 위치는 담당 기사님께 문의해 주세요.</p>
+          <div class="sv-actions">${driverActions}</div>
+        </div>
+      `;
+
       return `
         <div class="vehicle-detail">
           <div class="vehicle-class-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
@@ -6476,8 +6524,8 @@
             ${safetyCard}
           </div>
 
-          <p class="section-label">📍 ${mode === 'boarding' ? '탑승 정류장 및 출발 시간' : '하차 노선 안내'} (${(v.stops || []).length}곳)</p>
-          <div class="timeline">${stops || '<div class="empty-msg">등록된 정류장 정보가 없습니다.</div>'}</div>
+          <p class="section-label">📍 ${mode === 'boarding' ? '탑승 정류장 및 출발 시간' : '하차 노선 안내'}${stopCount ? ` (${stopCount}곳)` : ''}</p>
+          <div class="timeline">${stops || supportBox}</div>
         </div>
       `;
     }

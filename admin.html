@@ -4115,6 +4115,12 @@
         stopTitleEl.textContent = info.veh ? `📍 [${vehName}] 정류장 선택` : '📍 정류장 선택';
       }
 
+      const supportNote = stops.length ? '' : `
+        <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:12px 13px;background:var(--surface-2);line-height:1.6;">
+          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
+          <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 담당 기사님(${esc(driverText(info))})께 문의하십시오.</span>
+        </div>`;
+
       document.getElementById('stop-list').innerHTML = stops.map((st, i) => {
         const tm = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
         const handler = mode === 'boarding' ? 'selectBoardStop' : 'selectAlightStop';
@@ -4130,7 +4136,7 @@
             </div>
           </button>
         `;
-      }).join('') || '<div style="font-size:13px;color:var(--text-muted);">등록된 정류장이 없습니다.</div>';
+      }).join('') || supportNote;
     }
 
     function syncInputs() {
