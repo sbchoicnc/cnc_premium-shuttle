@@ -1361,16 +1361,17 @@
       const linkedAlighting = mode === 'boarding' && A.linked && a.name && a.slot
         ? `${a.name} ${alightingDepartText(a.slot)}`
         : '';
-      const linkedLine = linkedAlighting ? `\n- 하원: ${linkedAlighting}` : '';
+      const linkedLine = linkedAlighting ? `\n● 하원: ${linkedAlighting}` : '';
 
-      //  글머리 기호는 ASCII 하이픈 '-' 만 쓴다('•' U+2022 는 문자앱 복사·붙여넣기에서 '?' 로 깨짐 — 2026-12-15).
+      //  글머리 기호는 '●'(U+25CF)만 쓴다 — KS X 1001 / EUC-KR 0xA1DC 에 들어 있어 문자앱에서 깨지지 않는다.
+      //  ('•' U+2022 는 문자앱 복사·붙여넣기에서 '?' 로 깨졌다 — 2026-12-15 팀장님 지시로 '●' 로 통일)
       const full = `[씨앤씨프리미엄관 ${activeVehName}]
 ${headerMsg}
 
-- 학생이름: ${stuName || '(입력)'}
-- ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
-- 탑승장소: ${stopName}
-- 출발시간: ${depTime}${linkedLine}
+● 학생이름: ${stuName || '(입력)'}
+● ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
+● 탑승장소: ${stopName}
+● 출발시간: ${depTime}${linkedLine}
 
 ※ 원활한 운행을 위해 3분 전까지 나와 주시기 바랍니다.`;
 
