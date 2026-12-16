@@ -1627,16 +1627,22 @@
     .gd-support .gd-sub { font-size: 9px; font-weight: 800; color: #1f2937; line-height: 1.2; letter-spacing: -0.04em; }
     .gd-support .gd-room.gd-plain { font-size: 9.5px; }
 
-    /* ── 행정 데스크 4석: 네 분 각각 1줄 책상 칸 ── */
-    .gd-deskbank { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; min-height: 0; }
+    /* ── 행정 데스크 4석: 네 분 자리 가로 1줄 · 책상 아이콘 ── */
+    .gd-deskbank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; min-height: 0; align-items: stretch; }
     .gd-desk {
-      display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0;
-      background: #F7F9FB; border: 1px solid #D8DFE7; border-left: 3px solid var(--g-head);
-      border-radius: 6px; padding: 1px 3px 1px 4px;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1px; min-width: 0; text-align: center; line-height: 1.1; overflow: hidden;
+      background: linear-gradient(#FCFDFE 0%, #EFF5FB 100%);
+      border: 1px solid #D8DFE7; border-top: 4px solid var(--g-head);
+      border-radius: 3px 3px 7px 7px; padding: 2px 2px 3px;
     }
-    .gd-desk .gd-dname { font-size: 8.6px; font-weight: 900; letter-spacing: -0.06em; color: #1f2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gd-desk .gd-dname i { font-style: normal; font-size: 7.4px; font-weight: 800; color: #5b6472; letter-spacing: -0.04em; }
-    .gd-desk .gd-dext { font-size: 7.4px; font-weight: 800; color: #4b5563; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .gd-desk .gd-dline { display: flex; align-items: center; justify-content: center; gap: 2px; max-width: 100%; }
+    .gd-desk .gd-dchair { font-size: 9px; line-height: 1; flex: none; }
+    .gd-desk .gd-dname { font-size: 10.4px; font-weight: 900; letter-spacing: -0.06em; color: #1f2937; white-space: nowrap; }
+    .gd-desk .gd-dmeta { display: flex; align-items: baseline; justify-content: center; gap: 2px; max-width: 100%; white-space: nowrap; }
+    .gd-desk .gd-drole { font-size: 8.2px; font-weight: 800; color: #4b5563; letter-spacing: -0.04em; }
+    .gd-desk .gd-ddot { font-size: 8.2px; font-weight: 800; color: #97a3b1; }
+    .gd-desk .gd-dext { font-size: 8.2px; font-weight: 800; color: #2f5480; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .gd-support .gd-ext { color: #5b6472; }
 
     .gd-brand { background: var(--g-head); border-color: var(--g-head); color: #ffffff; padding: 4px 2px; }
@@ -1657,9 +1663,10 @@
       .gd-support { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); }
       .gd-support .gd-room, .gd-support .gd-ext { color: #cbd5e1; }
       .gd-support .gd-sub { color: #e2e8f0; }
-      .gd-desk { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); border-left-color: var(--g-head); }
+      .gd-desk { background: linear-gradient(rgba(148, 163, 184, 0.10), rgba(148, 163, 184, 0.22)); border-color: rgba(148, 163, 184, 0.3); border-top-color: var(--g-head); }
       .gd-desk .gd-dname { color: #e2e8f0; }
-      .gd-desk .gd-dname i, .gd-desk .gd-dext { color: #aeb9c7; }
+      .gd-desk .gd-drole, .gd-desk .gd-ddot { color: #aeb9c7; }
+      .gd-desk .gd-dext { color: #bfdbfe; }
     }
 
     .gd-note { margin: 6px 1px 0; font-size: 10px; line-height: 1.45; color: var(--text-muted); word-break: keep-all; }
@@ -1718,9 +1725,13 @@
       .gd-cell .gd-name { font-size: 9.5px; }
       .gd-cell .gd-ext { font-size: 7px; }
       .gd-cell .gd-cap { font-size: 7px; padding: 0 1px; }
-      .gd-desk { padding: 0 2px 0 3px; border-left-width: 2px; border-radius: 5px; }
-      .gd-desk .gd-dname { font-size: 8px; }
-      .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 6.9px; }
+      .gd-deskbank { gap: 2px; }
+      .gd-desk { padding: 2px 1px 2px; border-top-width: 3px; border-radius: 3px 3px 6px 6px; }
+      .gd-desk .gd-dchair { font-size: 8px; }
+      .gd-desk .gd-dname { font-size: 9.6px; }
+      .gd-desk .gd-drole, .gd-desk .gd-dext { font-size: 7.4px; }
+      .gd-desk .gd-dmeta { gap: 3px; }
+      .gd-desk .gd-ddot { display: none; }
       .gd-pname { font-size: 13px; }
       .gd-brand .gd-bshort { font-size: 15px; }
     }
@@ -1736,14 +1747,19 @@
       .gd-cell .gd-room { font-size: 10px; } .gd-cell .gd-name { font-size: 12.5px; } .gd-cell .gd-ext { font-size: 9px; } .gd-cell .gd-cap { font-size: 8.5px; }
       .gd-brand .gd-btitle { font-size: 15px; } .gd-brand .gd-bsub { font-size: 9.5px; }
       .gd-support .gd-sub { font-size: 10.5px; } .gd-support .gd-room.gd-plain { font-size: 11px; }
-      .gd-desk .gd-dname { font-size: 10.2px; } .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 8.6px; }
+      .gd-desk { padding: 4px 4px 5px; border-top-width: 5px; }
+      .gd-desk .gd-dchair { font-size: 11px; }
+      .gd-desk .gd-dname { font-size: 12.6px; } .gd-desk .gd-drole, .gd-desk .gd-dext { font-size: 9.8px; }
       .gd-note { font-size: 11px; } .gd-legend { font-size: 11px; } .gd-foot { font-size: 10px; }
     }
     @media (min-width: 900px) {
       .gd-cell .gd-room { font-size: 11.5px; } .gd-cell .gd-name { font-size: 14.5px; } .gd-cell .gd-ext { font-size: 10px; } .gd-cell .gd-cap { font-size: 9.5px; }
       .gd-brand .gd-btitle { font-size: 18px; } .gd-brand .gd-bsub { font-size: 11px; }
       .gd-support .gd-sub { font-size: 12px; } .gd-support .gd-room.gd-plain { font-size: 12.5px; }
-      .gd-desk .gd-dname { font-size: 12px; } .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 9.8px; }
+      .gd-desk { flex-direction: row; gap: 10px; padding: 8px 14px; }
+      .gd-desk .gd-dline { gap: 6px; }
+      .gd-desk .gd-dchair { font-size: 20px; }
+      .gd-desk .gd-dname { font-size: 14.5px; } .gd-desk .gd-drole, .gd-desk .gd-dext { font-size: 11px; }
     }
 
     /* ── 관별 상세 배치도 끝 ── */
@@ -2136,23 +2152,23 @@
             <div class="gd-cell gd-class" style="grid-row:1 / span 1;grid-column:12 / span 2"><div class="gd-ctop"><span class="gd-room">강의실3</span><span class="gd-cap">20석</span></div><div class="gd-name">유진</div><div class="gd-ext">☎8003</div></div>
             <div class="gd-cell gd-class" style="grid-row:2 / span 1;grid-column:8 / span 4"><div class="gd-ctop"><span class="gd-room">강의실1</span><span class="gd-cap">16석</span></div><div class="gd-name">미나c</div><div class="gd-ext">☎8001</div></div>
             <div class="gd-cell gd-class" style="grid-row:2 / span 1;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실4</span><span class="gd-cap">16석</span></div><div class="gd-name">쥬빌리</div><div class="gd-ext">☎8004</div></div>
-            <div class="gd-cell gd-support" style="grid-row:3 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실1</div><div class="gd-sub">김선희 팀장</div><div class="gd-ext">☎8016</div></div>
-            <div class="gd-cell gd-class" style="grid-row:3 / span 1;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실5</span><span class="gd-cap">17석</span></div><div class="gd-name">엘레나b</div><div class="gd-ext">☎8005</div></div>
-            <div class="gd-cell gd-support" style="grid-row:4 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실2</div><div class="gd-sub">이선영 팀장</div><div class="gd-ext">☎8018</div></div>
-            <div class="gd-deskbank" style="grid-row:4 / span 4;grid-column:4 / span 5"><div class="gd-desk"><span class="gd-dname">이은숙 <i>실장</i></span><span class="gd-dext">☎8011</span></div><div class="gd-desk"><span class="gd-dname">성지연 <i>부원장</i></span><span class="gd-dext">☎8012</span></div><div class="gd-desk"><span class="gd-dname">송지선 <i>부장</i></span><span class="gd-dext">☎8013</span></div><div class="gd-desk"><span class="gd-dname">유인영 <i>실장</i></span><span class="gd-dext">☎8014</span></div></div>
-            <div class="gd-cell gd-support" style="grid-row:4 / span 4;grid-column:10 / span 2"><div class="gd-room">상담실5</div><div class="gd-ext">☎8016</div></div>
-            <div class="gd-cell gd-class" style="grid-row:4 / span 4;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실6</span><span class="gd-cap">16석</span></div><div class="gd-name">카렌b</div><div class="gd-ext">☎8006</div></div>
-            <div class="gd-cell gd-support" style="grid-row:5 / span 2;grid-column:1 / span 1"><div class="gd-room">상담실3</div><div class="gd-sub">최성애 팀장</div><div class="gd-ext">☎1310</div></div>
-            <div class="gd-cell gd-support" style="grid-row:8 / span 2;grid-column:4 / span 8"><div class="gd-room gd-plain">대기실</div></div>
-            <div class="gd-cell gd-class" style="grid-row:8 / span 2;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실7</span><span class="gd-cap">18석</span></div><div class="gd-name">데이지d</div><div class="gd-ext">☎8007</div></div>
-            <div class="gd-cell gd-support" style="grid-row:7 / span 5;grid-column:1 / span 1"><div class="gd-room">상담실4</div><div class="gd-sub">김지연 실장</div><div class="gd-ext">☎8020</div></div>
-            <div class="gd-cell gd-support" style="grid-row:10 / span 2;grid-column:13 / span 1"><div class="gd-room gd-plain">복사기</div></div>
-            <div class="gd-cell gd-support" style="grid-row:11 / span 1;grid-column:5 / span 6"><div class="gd-room gd-plain">정수기</div></div>
-            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:1 / span 2"><div class="gd-ctop"><span class="gd-room">강의실10</span><span class="gd-cap">16석</span></div><div class="gd-name">그레이스정</div><div class="gd-ext">☎8017</div></div>
-            <div class="gd-cell gd-support" style="grid-row:12 / span 1;grid-column:3 / span 2"><div class="gd-room gd-plain">테스트실</div></div>
-            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:5 / span 2"><div class="gd-ctop"><span class="gd-room">강의실9</span><span class="gd-cap">15석</span></div><div class="gd-name">캐머런</div><div class="gd-ext">☎8010</div></div>
-            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:7 / span 4"><div class="gd-ctop"><span class="gd-room">강의실8</span><span class="gd-cap">20석</span></div><div class="gd-name">민경</div><div class="gd-ext">☎8008</div></div>
-            <div class="gd-cell gd-spa" style="grid-row:12 / span 1;grid-column:11 / span 3"><div class="gd-ctop"><span class="gd-room">스파실</span><span class="gd-cap">40석</span></div><div class="gd-ext">☎8000</div></div>
+            <div class="gd-cell gd-support" style="grid-row:4 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실1</div><div class="gd-sub">김선희 팀장</div><div class="gd-ext">☎8016</div></div>
+            <div class="gd-cell gd-class" style="grid-row:4 / span 1;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실5</span><span class="gd-cap">17석</span></div><div class="gd-name">엘레나b</div><div class="gd-ext">☎8005</div></div>
+            <div class="gd-cell gd-support" style="grid-row:5 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실2</div><div class="gd-sub">이선영 팀장</div><div class="gd-ext">☎8018</div></div>
+            <div class="gd-deskbank" style="grid-row:3 / span 1;grid-column:1 / span 13"><div class="gd-desk"><span class="gd-dline"><span class="gd-dchair" aria-hidden="true">🪑</span><span class="gd-dname">이은숙</span></span><span class="gd-dmeta"><span class="gd-drole">실장</span><span class="gd-ddot" aria-hidden="true">·</span><span class="gd-dext">☎8011</span></span></div><div class="gd-desk"><span class="gd-dline"><span class="gd-dchair" aria-hidden="true">🪑</span><span class="gd-dname">성지연</span></span><span class="gd-dmeta"><span class="gd-drole">부원장</span><span class="gd-ddot" aria-hidden="true">·</span><span class="gd-dext">☎8012</span></span></div><div class="gd-desk"><span class="gd-dline"><span class="gd-dchair" aria-hidden="true">🪑</span><span class="gd-dname">송지선</span></span><span class="gd-dmeta"><span class="gd-drole">부장</span><span class="gd-ddot" aria-hidden="true">·</span><span class="gd-dext">☎8013</span></span></div><div class="gd-desk"><span class="gd-dline"><span class="gd-dchair" aria-hidden="true">🪑</span><span class="gd-dname">유인영</span></span><span class="gd-dmeta"><span class="gd-drole">실장</span><span class="gd-ddot" aria-hidden="true">·</span><span class="gd-dext">☎8014</span></span></div></div>
+            <div class="gd-cell gd-support" style="grid-row:4 / span 3;grid-column:10 / span 2"><div class="gd-room">상담실5</div><div class="gd-ext">☎8016</div></div>
+            <div class="gd-cell gd-class" style="grid-row:5 / span 1;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실6</span><span class="gd-cap">16석</span></div><div class="gd-name">카렌b</div><div class="gd-ext">☎8006</div></div>
+            <div class="gd-cell gd-support" style="grid-row:6 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실3</div><div class="gd-sub">최성애 팀장</div><div class="gd-ext">☎1310</div></div>
+            <div class="gd-cell gd-support" style="grid-row:4 / span 4;grid-column:2 / span 8"><div class="gd-room gd-plain">대기실</div></div>
+            <div class="gd-cell gd-class" style="grid-row:6 / span 2;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실7</span><span class="gd-cap">18석</span></div><div class="gd-name">데이지d</div><div class="gd-ext">☎8007</div></div>
+            <div class="gd-cell gd-support" style="grid-row:7 / span 2;grid-column:1 / span 1"><div class="gd-room">상담실4</div><div class="gd-sub">김지연 실장</div><div class="gd-ext">☎8020</div></div>
+            <div class="gd-cell gd-support" style="grid-row:8 / span 1;grid-column:13 / span 1"><div class="gd-room gd-plain">복사기</div></div>
+            <div class="gd-cell gd-support" style="grid-row:8 / span 1;grid-column:4 / span 6"><div class="gd-room gd-plain">정수기</div></div>
+            <div class="gd-cell gd-class" style="grid-row:9 / span 1;grid-column:1 / span 2"><div class="gd-ctop"><span class="gd-room">강의실10</span><span class="gd-cap">16석</span></div><div class="gd-name">그레이스정</div><div class="gd-ext">☎8017</div></div>
+            <div class="gd-cell gd-support" style="grid-row:9 / span 1;grid-column:3 / span 2"><div class="gd-room gd-plain">테스트실</div></div>
+            <div class="gd-cell gd-class" style="grid-row:9 / span 1;grid-column:5 / span 2"><div class="gd-ctop"><span class="gd-room">강의실9</span><span class="gd-cap">15석</span></div><div class="gd-name">캐머런</div><div class="gd-ext">☎8010</div></div>
+            <div class="gd-cell gd-class" style="grid-row:9 / span 1;grid-column:7 / span 4"><div class="gd-ctop"><span class="gd-room">강의실8</span><span class="gd-cap">20석</span></div><div class="gd-name">민경</div><div class="gd-ext">☎8008</div></div>
+            <div class="gd-cell gd-spa" style="grid-row:9 / span 1;grid-column:11 / span 3"><div class="gd-ctop"><span class="gd-room">스파실</span><span class="gd-cap">40석</span></div><div class="gd-ext">☎8000</div></div>
             </div>
 <p class="gd-note">※ 1관은 배치도 원본 표기(강의실1~10)를 따랐습니다. 강사 배치도의 1관801~810호와 같은 방입니다(강의실1=801호 … 강의실10=810호).</p>
           </div>
@@ -3105,7 +3121,8 @@
           };
         });
         const desks = Array.prototype.map.call(p.querySelectorAll('.gd-desk'), function (d) {
-          return txt(d, '.gd-dname') + ' ' + txt(d, '.gd-dext');
+          const role = txt(d, '.gd-drole');
+          return txt(d, '.gd-dname') + (role ? ' ' + role : '') + ' ' + txt(d, '.gd-dext');
         });
         rooms.sort(function (a, b) {
           const na = (a.room.match(/\d+/) || [])[0], nb = (b.room.match(/\d+/) || [])[0];
