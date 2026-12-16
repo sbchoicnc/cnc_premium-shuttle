@@ -5071,8 +5071,11 @@
           inBlock = true;
           return;
         }
-        const item = line.match(/^([^:：]{2,24})[:：]\s*(.+)$/);
-        const html = item
+        // 라벨: 내용 분리 — 콜론 뒤에 공백이 있을 때만 라벨로 보고,
+        // '수업종료(6:15, 7:45)' 같은 시간 표기의 콜론은 라벨 구분자로 쓰지 않는다.
+        const item = line.match(/^([^:：]{2,24})[:：]\s+(.+)$/);
+        const isLabel = !!item && !(/[0-9]$/.test(item[1]) && /^[0-9]/.test(item[2]));
+        const html = isLabel
           ? '<p class="nt-item"><b class="nt-label">' + noticeHi(item[1]) + '</b>' + noticeHi(item[2]) + '</p>'
           : '<p class="nt-item nt-plain">' + noticeHi(line) + '</p>';
         if (inBlock) out += html;
