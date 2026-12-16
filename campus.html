@@ -1140,7 +1140,9 @@
            (내용이 페이지보다 커지는 경우 auto 여백이 0이 되어 위가 잘리지 않고 다음 장으로 흐른다) */
         justify-content: flex-start !important;
         align-items: center !important;
-        min-height: 100vh !important;
+        /* 인쇄에서는 100vh 가 종이 전체 높이(297mm)로 풀려 가운데가 아래로 밀린다.
+           여백 7mm 를 뺀 실제 인쇄 영역(283mm)을 기준으로 잡는다. */
+        min-height: 283mm !important;
         width: 100% !important;
         background: #fff !important;
         padding: 0 !important;
@@ -1453,6 +1455,70 @@
         word-break: keep-all !important;
         overflow-wrap: break-word !important;
       }
+
+      /* ══════════ 전체(1~7관) 상세 배치도 A4 1장 (가로) ══════════
+         기존 캠퍼스 인쇄(printing-campus · A4 세로)와는 다른 @page(이름 붙인 페이지)를
+         쓰므로 두 인쇄가 서로 섞이지 않는다. */
+      @page gwanA4page { size: A4 landscape; margin: 6mm; }
+
+      body.printing-gwan-all {
+        page: gwanA4page;
+        display: block !important;
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body.printing-gwan-all .header,
+      body.printing-gwan-all .bottom-bar,
+      body.printing-gwan-all .dev-credit,
+      body.printing-gwan-all .campus-print-bar,
+      body.printing-gwan-all .inst-pop,
+      body.printing-gwan-all .card:not(#gwan-detail) { display: none !important; }
+
+      body.printing-gwan-all main.container {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+      }
+
+      /* A4 가로(210mm) − 위아래 여백 6mm×2 = 198mm ≈ 748px. 한 장에 딱 맞게 740px 로 잡는다. */
+      body.printing-gwan-all #gwan-detail {
+        display: block !important;
+        height: 740px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      body.printing-gwan-all .gd-head,
+      body.printing-gwan-all .gd-tabs,
+      body.printing-gwan-all .gd-acts,
+      body.printing-gwan-all .gd-sum,
+      body.printing-gwan-all .gd-print-hint,
+      body.printing-gwan-all .gd-note,
+      body.printing-gwan-all .gd-legend,
+      body.printing-gwan-all .gd-foot,
+      body.printing-gwan-all .gd-panels,
+      body.printing-gwan-all .card-hint { display: none !important; }
+
+      body.printing-gwan-all #gwan-all {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        width: 100% !important;
+      }
     }
     /* ── 전용 웹페이지(campus.html) 전용 보정 ─────────────────────────────
        · 아이폰 홈 화면 앱(standalone)에서 머리띠가 상태바 밑에 깔리지 않게 */
@@ -1495,6 +1561,19 @@
       .gd-g6 { --g-bg: rgba(128,120,185,0.24); --g-line: rgba(170,160,224,0.46); --g-ink: #ddd8f6; }
       .gd-g7 { --g-bg: rgba(88,120,150,0.24); --g-line: rgba(140,175,205,0.46); --g-ink: #d4e2ef; }
     }
+
+    /* 선택한 관 A4 출력 */
+    .gd-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 8px; }
+    .gd-print-btn {
+      border: 1px solid #C3D0DE; background: #F3F7FB; color: #23415e;
+      font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.15;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px; flex: none;
+    }
+    .gd-print-btn:active { transform: scale(0.98); }
+    .gd-acts-btns { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .gd-print-btn-all { border-color: #B9C9DA; background: #EAF1F8; color: #1F3A56; }
+    .gd-print-hint { margin: 0 0 8px; font-size: 11px; font-weight: 700; color: #b45309; word-break: keep-all; }
 
     .gd-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 9px; }
     .gd-tab {
@@ -1546,9 +1625,18 @@
     .gd-support { background: #F1F3F6; border-color: #DCE1E8; }
     .gd-support .gd-room { color: #3b4452; }
     .gd-support .gd-sub { font-size: 9px; font-weight: 800; color: #1f2937; line-height: 1.2; letter-spacing: -0.04em; }
-    .gd-support .gd-staff { display: flex; flex-direction: column; gap: 0; font-size: 8px; font-weight: 700; color: #1f2937; line-height: 1.4; letter-spacing: -0.03em; }
-    .gd-support .gd-staff b { font-weight: 800; color: #4b5563; font-variant-numeric: tabular-nums; }
     .gd-support .gd-room.gd-plain { font-size: 9.5px; }
+
+    /* ── 행정 데스크 4석: 네 분 각각 1줄 책상 칸 ── */
+    .gd-deskbank { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; min-height: 0; }
+    .gd-desk {
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0;
+      background: #F7F9FB; border: 1px solid #D8DFE7; border-left: 3px solid var(--g-head);
+      border-radius: 6px; padding: 1px 3px 1px 4px;
+    }
+    .gd-desk .gd-dname { font-size: 8.6px; font-weight: 900; letter-spacing: -0.06em; color: #1f2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gd-desk .gd-dname i { font-style: normal; font-size: 7.4px; font-weight: 800; color: #5b6472; letter-spacing: -0.04em; }
+    .gd-desk .gd-dext { font-size: 7.4px; font-weight: 800; color: #4b5563; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .gd-support .gd-ext { color: #5b6472; }
 
     .gd-brand { background: var(--g-head); border-color: var(--g-head); color: #ffffff; padding: 4px 2px; }
@@ -1568,8 +1656,10 @@
       .gd-spa .gd-room, .gd-spa .gd-cap { color: #99f6e4; }
       .gd-support { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); }
       .gd-support .gd-room, .gd-support .gd-ext { color: #cbd5e1; }
-      .gd-support .gd-sub, .gd-support .gd-staff { color: #e2e8f0; }
-      .gd-support .gd-staff b { color: #94a3b8; }
+      .gd-support .gd-sub { color: #e2e8f0; }
+      .gd-desk { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); border-left-color: var(--g-head); }
+      .gd-desk .gd-dname { color: #e2e8f0; }
+      .gd-desk .gd-dname i, .gd-desk .gd-dext { color: #aeb9c7; }
     }
 
     .gd-note { margin: 6px 1px 0; font-size: 10px; line-height: 1.45; color: var(--text-muted); word-break: keep-all; }
@@ -1581,6 +1671,40 @@
     .gd-sw-support { background: #F1F3F6; }
     .gd-sw-spa { background: #E0F1EE; border-color: #ABDCD4; }
     .gd-foot { margin: 5px 1px 0; font-size: 9px; line-height: 1.45; color: var(--text-muted); word-break: keep-all; }
+
+    /* ── 전체(1~7관) A4 출력용 전체 배치도 — 화면에서는 숨긴다 ── */
+    .gwan-all { display: none; }
+    .ga-head { flex: none; margin-bottom: 2.4mm; }
+    .ga-title { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: #1F2937; display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+    .ga-title span { font-size: 10px; font-weight: 700; color: #5B6675; letter-spacing: 0; }
+    .ga-sub { margin-top: 1mm; font-size: 10px; font-weight: 700; color: #40506a; }
+    .ga-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4mm; }
+    .ga-col { display: flex; flex-direction: column; gap: 2.4mm; min-height: 0; }
+    .ga-g { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; border: 1px solid #C9D3DE; border-radius: 2mm; overflow: hidden; background: #fff; }
+    .ga-ghead { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; padding: 1.1mm 1.8mm; color: #fff; flex: none; }
+    .ga-ghead b { font-size: 12px; font-weight: 900; }
+    .ga-ghead span { font-size: 9.5px; font-weight: 800; }
+    .ga-ghead i { font-style: normal; font-size: 8.5px; font-weight: 700; opacity: 0.9; }
+    .ga-rooms { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0; background: #fff; }
+    .ga-room { background: #F7FAFD; border-right: 1px solid #E3E9EF; border-bottom: 1px solid #E3E9EF; padding: 0.5mm 1.4mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0; min-width: 0; line-height: 1.16; }
+    .ga-room .ga-r { font-size: 7.6px; font-weight: 800; color: #5B6675; }
+    .ga-room .ga-r em { font-style: normal; font-weight: 800; }
+    .ga-room .ga-n { font-size: 10px; font-weight: 900; color: #1F2937; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .ga-room .ga-x { font-style: normal; font-size: 7.8px; font-weight: 700; color: #6B7785; font-variant-numeric: tabular-nums; }
+    .ga-room.ga-room-sup { background: #F1F4F8; }
+    .ga-room.ga-room-sup .ga-r { color: #465568; }
+    .ga-room.ga-room-sup .ga-n { font-size: 9px; font-weight: 800; color: #2F3B4A; }
+    .ga-room.ga-ref { background: #FBFCFE; }
+    .ga-room.ga-ref .ga-n { color: #6B7785; }
+    .ga-desk { flex: none; padding: 1mm 1.8mm; background: #EEF3F8; border-top: 1px solid #D5DFE8; font-size: 8px; font-weight: 700; color: #33445a; line-height: 1.3; }
+    .ga-desk b { font-weight: 900; color: #1F3A56; }
+    .ga-fac { flex: none; padding: 0.9mm 1.8mm 1.2mm; border-top: 1px solid #E3E9EF; font-size: 7.8px; font-weight: 700; color: #5B6675; line-height: 1.3; }
+    .ga-box { flex: none; border: 1px solid #C9D3DE; border-radius: 2mm; padding: 1.4mm 1.8mm; background: #F5F8FB; }
+    .ga-box h4 { margin: 0 0 0.8mm; font-size: 10px; font-weight: 900; color: #1F3A56; }
+    .ga-box .ga-brow { display: flex; justify-content: space-between; gap: 4px; font-size: 8px; font-weight: 700; color: #33445a; padding: 0.5mm 0; border-top: 1px solid #E1E8EF; }
+    .ga-box .ga-brow:first-of-type { border-top: 0; }
+    .ga-box .ga-brow b { font-weight: 900; }
+    .ga-foot { flex: none; display: flex; justify-content: space-between; align-items: center; margin-top: 2mm; font-size: 8px; color: #5B6675; }
 
     @media (max-width: 360px) {
       .gd-card { padding: 10px 9px; }
@@ -1594,6 +1718,9 @@
       .gd-cell .gd-name { font-size: 9.5px; }
       .gd-cell .gd-ext { font-size: 7px; }
       .gd-cell .gd-cap { font-size: 7px; padding: 0 1px; }
+      .gd-desk { padding: 0 2px 0 3px; border-left-width: 2px; border-radius: 5px; }
+      .gd-desk .gd-dname { font-size: 8px; }
+      .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 6.9px; }
       .gd-pname { font-size: 13px; }
       .gd-brand .gd-bshort { font-size: 15px; }
     }
@@ -1608,13 +1735,15 @@
       .gd-cell { padding: 5px 4px; border-radius: 8px; }
       .gd-cell .gd-room { font-size: 10px; } .gd-cell .gd-name { font-size: 12.5px; } .gd-cell .gd-ext { font-size: 9px; } .gd-cell .gd-cap { font-size: 8.5px; }
       .gd-brand .gd-btitle { font-size: 15px; } .gd-brand .gd-bsub { font-size: 9.5px; }
-      .gd-support .gd-sub { font-size: 10.5px; } .gd-support .gd-staff { font-size: 9.5px; } .gd-support .gd-room.gd-plain { font-size: 11px; }
+      .gd-support .gd-sub { font-size: 10.5px; } .gd-support .gd-room.gd-plain { font-size: 11px; }
+      .gd-desk .gd-dname { font-size: 10.2px; } .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 8.6px; }
       .gd-note { font-size: 11px; } .gd-legend { font-size: 11px; } .gd-foot { font-size: 10px; }
     }
     @media (min-width: 900px) {
       .gd-cell .gd-room { font-size: 11.5px; } .gd-cell .gd-name { font-size: 14.5px; } .gd-cell .gd-ext { font-size: 10px; } .gd-cell .gd-cap { font-size: 9.5px; }
       .gd-brand .gd-btitle { font-size: 18px; } .gd-brand .gd-bsub { font-size: 11px; }
-      .gd-support .gd-sub { font-size: 12px; } .gd-support .gd-staff { font-size: 11px; } .gd-support .gd-room.gd-plain { font-size: 12.5px; }
+      .gd-support .gd-sub { font-size: 12px; } .gd-support .gd-room.gd-plain { font-size: 12.5px; }
+      .gd-desk .gd-dname { font-size: 12px; } .gd-desk .gd-dname i, .gd-desk .gd-dext { font-size: 9.8px; }
     }
 
     /* ── 관별 상세 배치도 끝 ── */
@@ -1976,9 +2105,8 @@
     <section class="card no-print gd-card" id="gwan-detail" aria-labelledby="gd-title">
       <div class="gd-head">
         <h2 class="gd-title" id="gd-title">🏫 관별 상세 배치도 <small>1관~7관 · 호실 · 정원 · 내선</small></h2>
-        <span class="card-hint">관을 눌러 보세요</span>
       </div>
-      <p class="gd-sum">건물 4곳 · 관 7개 · <b>강의실 70실(정원 1,140석)</b> · 상담실 5 · 스파실 6실(181석)+추가 1 · 직원석 4
+      <p class="gd-sum">건물 4곳 · 관 7개 · <b>강의실 70실(정원 1,140석)</b> · 상담실 5 · 스파실 6실(181석)+추가 1 · 행정 데스크 4
         <span class="gd-src">2026.12.9 최종 배치도 기준 · 강사명은 최신 강사 배치도(67명) 기준</span></p>
       <div class="gd-tabs" role="tablist" aria-label="관 선택">
         <button type="button" class="gd-tab gd-g1 active" id="gd-tab-1" role="tab" aria-selected="true" aria-controls="gd-panel-1" data-gwan="1" onclick="showGwanDetail(1)"><span class="gd-tn">1관</span><span class="gd-tb">양지 8층</span></button>
@@ -1989,11 +2117,18 @@
         <button type="button" class="gd-tab gd-g6" id="gd-tab-6" role="tab" aria-selected="false" aria-controls="gd-panel-6" data-gwan="6" onclick="showGwanDetail(6)"><span class="gd-tn">6관</span><span class="gd-tb">우성 2층</span></button>
         <button type="button" class="gd-tab gd-g7" id="gd-tab-7" role="tab" aria-selected="false" aria-controls="gd-panel-7" data-gwan="7" onclick="showGwanDetail(7)"><span class="gd-tn">7관</span><span class="gd-tb">맥캠 4층</span></button>
       </div>
+      <div class="gd-acts no-print">
+        <span class="card-hint">관을 눌러 보세요</span>
+        <span class="gd-acts-btns">
+          <button type="button" class="gd-print-btn gd-print-btn-all" onclick="printGwanAll()">🖨️ 전체(1~7관) A4 1장 출력</button>
+        </span>
+      </div>
+      <p class="gd-print-hint no-print" id="gd-print-hint" hidden></p>
       <div class="gd-panels">
           <div class="gd-panel gd-g1 active" id="gd-panel-1" data-gwan="1" role="tabpanel" aria-labelledby="gd-tab-1">
             <div class="gd-phead">
               <div class="gd-pt-row"><span class="gd-pbadge">1관</span><span class="gd-pname">프리미엄 1관</span><span class="gd-pbld">양지빌딩 8층 · 목동서로 61</span></div>
-              <div class="gd-pstats">강의실 10실 · 정원 170석 · 상담실 5 · 스파실 40석 · 대기실 · 테스트실 · 직원석(4) · 복사기 · 정수기</div>
+              <div class="gd-pstats">강의실 10실 · 정원 170석 · 상담실 5 · 스파실 40석 · 대기실 · 테스트실 · 행정 데스크 4 · 복사기 · 정수기</div>
             </div>
             <div class="gd-plan gd-g1" style="grid-template-columns:12.948fr 3.239fr 3.239fr 7.914fr 7.914fr 8.273fr 7.914fr 7.914fr 7.555fr 8.273fr 8.273fr 3.239fr 13.307fr;grid-auto-rows:minmax(40px,auto)">
             <div class="gd-cell gd-brand" style="grid-row:1 / span 2;grid-column:1 / span 7"><div class="gd-btitle"><span class="gd-bfull">프리미엄 1관</span><span class="gd-bshort">1관</span></div><div class="gd-bsub">양지빌딩 8층</div><div class="gd-bsub">목동서로 61</div><div class="gd-bsub">강의실 10실 · 정원 170석</div></div>
@@ -2004,20 +2139,20 @@
             <div class="gd-cell gd-support" style="grid-row:3 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실1</div><div class="gd-sub">김선희 팀장</div><div class="gd-ext">☎8016</div></div>
             <div class="gd-cell gd-class" style="grid-row:3 / span 1;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실5</span><span class="gd-cap">17석</span></div><div class="gd-name">엘레나b</div><div class="gd-ext">☎8005</div></div>
             <div class="gd-cell gd-support" style="grid-row:4 / span 1;grid-column:1 / span 1"><div class="gd-room">상담실2</div><div class="gd-sub">이선영 팀장</div><div class="gd-ext">☎8018</div></div>
-            <div class="gd-cell gd-support" style="grid-row:4 / span 2;grid-column:4 / span 5"><div class="gd-room">직원석</div><div class="gd-staff"><div>이은숙 실장 <b>8011</b></div><div>성지연 부원장 <b>8012</b></div><div>송지선 부장 <b>8013</b></div><div>유인영 실장 <b>8014</b></div></div></div>
-            <div class="gd-cell gd-support" style="grid-row:4 / span 2;grid-column:10 / span 2"><div class="gd-room">상담실5</div><div class="gd-ext">☎8016</div></div>
-            <div class="gd-cell gd-class" style="grid-row:4 / span 2;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실6</span><span class="gd-cap">16석</span></div><div class="gd-name">카렌b</div><div class="gd-ext">☎8006</div></div>
+            <div class="gd-deskbank" style="grid-row:4 / span 4;grid-column:4 / span 5"><div class="gd-desk"><span class="gd-dname">이은숙 <i>실장</i></span><span class="gd-dext">☎8011</span></div><div class="gd-desk"><span class="gd-dname">성지연 <i>부원장</i></span><span class="gd-dext">☎8012</span></div><div class="gd-desk"><span class="gd-dname">송지선 <i>부장</i></span><span class="gd-dext">☎8013</span></div><div class="gd-desk"><span class="gd-dname">유인영 <i>실장</i></span><span class="gd-dext">☎8014</span></div></div>
+            <div class="gd-cell gd-support" style="grid-row:4 / span 4;grid-column:10 / span 2"><div class="gd-room">상담실5</div><div class="gd-ext">☎8016</div></div>
+            <div class="gd-cell gd-class" style="grid-row:4 / span 4;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실6</span><span class="gd-cap">16석</span></div><div class="gd-name">카렌b</div><div class="gd-ext">☎8006</div></div>
             <div class="gd-cell gd-support" style="grid-row:5 / span 2;grid-column:1 / span 1"><div class="gd-room">상담실3</div><div class="gd-sub">최성애 팀장</div><div class="gd-ext">☎1310</div></div>
-            <div class="gd-cell gd-support" style="grid-row:6 / span 2;grid-column:4 / span 8"><div class="gd-room gd-plain">대기실</div></div>
-            <div class="gd-cell gd-class" style="grid-row:6 / span 2;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실7</span><span class="gd-cap">18석</span></div><div class="gd-name">데이지d</div><div class="gd-ext">☎8007</div></div>
-            <div class="gd-cell gd-support" style="grid-row:7 / span 3;grid-column:1 / span 1"><div class="gd-room">상담실4</div><div class="gd-sub">김지연 실장</div><div class="gd-ext">☎8020</div></div>
-            <div class="gd-cell gd-support" style="grid-row:8 / span 2;grid-column:13 / span 1"><div class="gd-room gd-plain">복사기</div></div>
-            <div class="gd-cell gd-support" style="grid-row:9 / span 1;grid-column:5 / span 6"><div class="gd-room gd-plain">정수기</div></div>
-            <div class="gd-cell gd-class" style="grid-row:10 / span 1;grid-column:1 / span 2"><div class="gd-ctop"><span class="gd-room">강의실10</span><span class="gd-cap">16석</span></div><div class="gd-name">그레이스정</div><div class="gd-ext">☎8017</div></div>
-            <div class="gd-cell gd-support" style="grid-row:10 / span 1;grid-column:3 / span 2"><div class="gd-room gd-plain">테스트실</div></div>
-            <div class="gd-cell gd-class" style="grid-row:10 / span 1;grid-column:5 / span 2"><div class="gd-ctop"><span class="gd-room">강의실9</span><span class="gd-cap">15석</span></div><div class="gd-name">캐머런</div><div class="gd-ext">☎8010</div></div>
-            <div class="gd-cell gd-class" style="grid-row:10 / span 1;grid-column:7 / span 4"><div class="gd-ctop"><span class="gd-room">강의실8</span><span class="gd-cap">20석</span></div><div class="gd-name">민경</div><div class="gd-ext">☎8008</div></div>
-            <div class="gd-cell gd-spa" style="grid-row:10 / span 1;grid-column:11 / span 3"><div class="gd-ctop"><span class="gd-room">스파실</span><span class="gd-cap">40석</span></div><div class="gd-ext">☎8000</div></div>
+            <div class="gd-cell gd-support" style="grid-row:8 / span 2;grid-column:4 / span 8"><div class="gd-room gd-plain">대기실</div></div>
+            <div class="gd-cell gd-class" style="grid-row:8 / span 2;grid-column:13 / span 1"><div class="gd-ctop"><span class="gd-room">강의실7</span><span class="gd-cap">18석</span></div><div class="gd-name">데이지d</div><div class="gd-ext">☎8007</div></div>
+            <div class="gd-cell gd-support" style="grid-row:7 / span 5;grid-column:1 / span 1"><div class="gd-room">상담실4</div><div class="gd-sub">김지연 실장</div><div class="gd-ext">☎8020</div></div>
+            <div class="gd-cell gd-support" style="grid-row:10 / span 2;grid-column:13 / span 1"><div class="gd-room gd-plain">복사기</div></div>
+            <div class="gd-cell gd-support" style="grid-row:11 / span 1;grid-column:5 / span 6"><div class="gd-room gd-plain">정수기</div></div>
+            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:1 / span 2"><div class="gd-ctop"><span class="gd-room">강의실10</span><span class="gd-cap">16석</span></div><div class="gd-name">그레이스정</div><div class="gd-ext">☎8017</div></div>
+            <div class="gd-cell gd-support" style="grid-row:12 / span 1;grid-column:3 / span 2"><div class="gd-room gd-plain">테스트실</div></div>
+            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:5 / span 2"><div class="gd-ctop"><span class="gd-room">강의실9</span><span class="gd-cap">15석</span></div><div class="gd-name">캐머런</div><div class="gd-ext">☎8010</div></div>
+            <div class="gd-cell gd-class" style="grid-row:12 / span 1;grid-column:7 / span 4"><div class="gd-ctop"><span class="gd-room">강의실8</span><span class="gd-cap">20석</span></div><div class="gd-name">민경</div><div class="gd-ext">☎8008</div></div>
+            <div class="gd-cell gd-spa" style="grid-row:12 / span 1;grid-column:11 / span 3"><div class="gd-ctop"><span class="gd-room">스파실</span><span class="gd-cap">40석</span></div><div class="gd-ext">☎8000</div></div>
             </div>
 <p class="gd-note">※ 1관은 배치도 원본 표기(강의실1~10)를 따랐습니다. 강사 배치도의 1관801~810호와 같은 방입니다(강의실1=801호 … 강의실10=810호).</p>
           </div>
@@ -2158,6 +2293,8 @@
         <span>각 칸: 호실 · 정원 · 강사 · ☎내선</span>
       </div>
       <p class="gd-foot">※ 출처: 프리미엄관 배치도(new)12.9 최종 한글 문서(2026.12.9 기준) · 정원은 좌석 수 기준 · 점선 칸(4관 901·906호, 6관 208·213호)은 12.9 배치도에만 있는 신규 강좌·공석 표기입니다.</p>
+      <!-- 인쇄(전체 1~7관 A4)에서만 나오는 전체 배치도 · 내용은 buildGwanAll() 이 관별 패널에서 읽어 채운다 -->
+      <div class="gwan-all" id="gwan-all"></div>
     </section>
     <!-- GWAN:END -->
 
@@ -2892,8 +3029,156 @@
 
     window.addEventListener('afterprint', () => {
       document.body.classList.remove('printing-campus');
+      document.body.classList.remove('printing-gwan-all');
     });
 
+    /* ── 관별 상세 배치도 A4 인쇄 ──
+       위의 캠퍼스 인쇄(printing-campus · A4 세로)와는 body 클래스가 달라
+       두 인쇄가 서로 섞이지 않는다. 인쇄용 @page 이름도 따로다(gwanA4page). */
+    function gwanPrintHint(msg) {
+      const el = document.getElementById('gd-print-hint');
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(window.__gwanPrintHintTimer);
+      window.__gwanPrintHintTimer = setTimeout(() => { el.hidden = true; }, 7000);
+    }
+
+    function gwanPrintBlocked() {
+      const msg = '이 화면에서는 인쇄 창이 열리지 않습니다. 크롬·사파리에서 campus.html 을 열어 인쇄해 주세요.';
+      if (typeof shareGwanPrintPdf === 'function') { shareGwanPrintPdf('all'); return; }
+      gwanPrintHint(msg);
+    }
+
+    /* 전체(1~7관) 배치도를 A4 가로 1장으로 인쇄한다. */
+    function printGwanAll() {
+      closeInstPop();
+      buildGwanAll();
+      if (!printWindowAvailable()) { gwanPrintBlocked(); return; }
+      document.body.classList.add('printing-gwan-all');
+      // 인쇄 창이 뜬 뒤에도 화면을 다시 그려 PDF 를 만드는 브라우저가 있어 afterprint 에서 뺀다.
+      let fired = false;
+      const onBefore = () => { fired = true; };
+      window.addEventListener('beforeprint', onBefore);
+      const t0 = Date.now();
+      try { window.print(); } catch (e) { /* 막힌 화면이면 아래로 */ }
+      window.removeEventListener('beforeprint', onBefore);
+      if (!fired && Date.now() - t0 < 150) {
+        document.body.classList.remove('printing-gwan-all');
+        gwanPrintBlocked();
+      }
+    }
+
+    /* ── 전체(1~7관) A4 1장 — 관별 패널에 있는 칸(호실·정원·강사·내선)을 읽어 4열로 다시 그린다 ── */
+    var GA_THEME = { '1': '#31608A', '2': '#3E715B', '3': '#516F48', '4': '#826632', '5': '#9A5B3B', '6': '#5E5985', '7': '#3E546A' };
+    function gaEsc(t) {
+      return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+
+    function buildGwanAll() {
+      const host = document.getElementById('gwan-all');
+      if (!host || host.getAttribute('data-built') === '1') return;
+      const txt = function (root, sel) {
+        const e = root.querySelector(sel);
+        return e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
+      };
+      const gwans = Array.prototype.map.call(document.querySelectorAll('.gd-panel'), function (p) {
+        const rooms = Array.prototype.map.call(p.querySelectorAll('.gd-cell.gd-class'), function (c) {
+          return {
+            room: txt(c, '.gd-room'),
+            cap: txt(c, '.gd-cap').replace(/[^0-9]/g, ''),
+            name: txt(c, '.gd-name'),
+            ext: txt(c, '.gd-ext'),
+            ref: c.classList.contains('gd-ref'),
+          };
+        });
+        const support = Array.prototype.map.call(p.querySelectorAll('.gd-cell.gd-support, .gd-cell.gd-spa'), function (c) {
+          return {
+            room: txt(c, '.gd-room'),
+            cap: txt(c, '.gd-cap').replace(/[^0-9]/g, ''),
+            name: txt(c, '.gd-sub'),
+            ext: txt(c, '.gd-ext'),
+            ref: false,
+            kind: 'sup',
+          };
+        });
+        const desks = Array.prototype.map.call(p.querySelectorAll('.gd-desk'), function (d) {
+          return txt(d, '.gd-dname') + ' ' + txt(d, '.gd-dext');
+        });
+        rooms.sort(function (a, b) {
+          const na = (a.room.match(/\d+/) || [])[0], nb = (b.room.match(/\d+/) || [])[0];
+          if (na && nb) return parseInt(na, 10) - parseInt(nb, 10);
+          if (na) return -1;
+          if (nb) return 1;
+          return 0;
+        });
+        return {
+          no: p.getAttribute('data-gwan'),
+          name: txt(p, '.gd-pname'),
+          bld: txt(p, '.gd-pbld'),
+          stats: txt(p, '.gd-pstats'),
+          rooms: rooms,
+          support: support,
+          cap: rooms.reduce(function (s, r) { return s + (parseInt(r.cap, 10) || 0); }, 0),
+          desks: desks,
+        };
+      });
+      const totalRooms = gwans.reduce(function (s, g) { return s + g.rooms.length; }, 0);
+      const totalCap = gwans.reduce(function (s, g) { return s + g.cap; }, 0);
+
+      const roomChip = function (r) {
+        return '<div class="ga-room' + (r.ref ? ' ga-ref' : '') + (r.kind === 'sup' ? ' ga-room-sup' : '') + '">' +
+          '<span class="ga-r">' + gaEsc(r.room) + (r.cap ? ' <em>' + gaEsc(r.cap) + '석</em>' : '') + '</span>' +
+          (r.name ? '<b class="ga-n">' + gaEsc(r.name) + '</b>' : '') +
+          (r.ext ? '<i class="ga-x">' + gaEsc(r.ext) + '</i>' : '') + '</div>';
+      };
+      const gwanBlock = function (g) {
+        const head = '<div class="ga-ghead" style="background:' + (GA_THEME[g.no] || '#31608A') + '">' +
+          '<b>' + gaEsc(g.no) + '관</b><span>' + gaEsc(g.name) + '</span><i>' + gaEsc(g.bld) + '</i></div>';
+        const rooms = '<div class="ga-rooms">' + g.rooms.map(roomChip).join('') + g.support.map(roomChip).join('') + '</div>';
+        const desk = g.desks.length
+          ? '<div class="ga-desk"><b>행정 데스크 ' + g.desks.length + '석</b> · ' + gaEsc(g.desks.join(' · ')) + '</div>'
+          : '';
+        const fac = '<div class="ga-fac">' + gaEsc(g.stats) + '</div>';
+        return '<div class="ga-g">' + head + rooms + desk + fac + '</div>';
+      };
+      const buildings = [
+        ['양지빌딩 본관', '목동서로 61', '8층', '1관'],
+        ['광장빌딩Ⅲ', '목동서로 49', '3층 · 4층', '2관 · 3관'],
+        ['우성에펠타운', '목동서로 67', '9층 · 6층 · 2층', '4관 · 5관 · 6관'],
+        ['맥캠퍼스', '목동서로 45', '4층', '7관'],
+      ];
+      const bRows = buildings.map(function (b) {
+        return '<div class="ga-brow"><b>' + b[0] + '</b><span>' + b[1] + ' · ' + b[2] + '</span><span>' + b[3] + '</span></div>';
+      }).join('');
+      const summaryBox = function () {
+        return '<div class="ga-box">' +
+          '<h4>건물 안내 · 한눈에 보기</h4>' + bRows +
+          '<div class="ga-brow" style="border-top:1px solid #DCE3EA;margin-top:1mm;padding-top:1mm">' +
+          '<b>합계</b><span>강의실 ' + totalRooms + '실</span><span>정원 ' + totalCap.toLocaleString('ko-KR') + '석</span></div>' +
+          '<div class="ga-brow"><b>지원 시설</b><span>상담실 5 · 스파실 6실(181석)+추가 1</span><span>행정 데스크 4</span></div>' +
+          '</div>';
+      };
+
+
+      const columns = [[0], [1, 2], [3, 4], [5, 6]].map(function (idx, ci) {
+        const body = idx.filter(function (i) { return gwans[i]; }).map(function (i) {
+          return gwanBlock(gwans[i]);
+        }).join('');
+        return '<div class="ga-col">' + body + (ci === 0 ? summaryBox() : '') + '</div>';
+      }).join('');
+
+      host.innerHTML =
+        '<div class="ga-head">' +
+          '<div class="ga-title">씨앤씨 프리미엄관 배치도 <span>전체(1~7관) 한눈 보기 · 프리미엄관 배치도(new)12.9 최종(2026.12.9 기준)</span></div>' +
+          '<div class="ga-sub">건물 4곳 · 관 7개 · 강의실 ' + totalRooms + '실(정원 ' + totalCap.toLocaleString('ko-KR') + '석) · 상담실 5 · 스파실 6실(181석)+추가 1 · 1관 행정 데스크 4석</div>' +
+        '</div>' +
+        '<div class="ga-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">' + columns + '</div>' +
+        '<div class="ga-foot"><span>출처 · 프리미엄관 배치도(new)12.9 최종 한글 문서(2026.12.9 기준) · 정원은 좌석 수 기준 · 점선 칸은 12.9 기준 신규 강좌</span><span>개발자 가별鑫</span></div>';
+      host.setAttribute('data-built', '1');
+    }
 
     /* ── 관별 상세 배치도 탭 전환 (1관~7관) ── */
     function showGwanDetail(g) {
@@ -2946,6 +3231,19 @@
     fitGwanNames();
     window.addEventListener('resize', function () { clearTimeout(window.__fitGwanTimer); window.__fitGwanTimer = setTimeout(fitGwanNames, 150); });
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGwanNames); } catch (e) { /* 글씨 맞춤은 화면을 막지 않는다 */ }
+
+    /* ?print=gwan-all 로 열면(미니앱·문자 링크) 전체 배치도 A4 인쇄를 바로 띄운다. */
+    (function autoPrintGwanAllFromQuery() {
+      let mode = '';
+      try { mode = new URLSearchParams(location.search).get('print') || ''; } catch (e) { return; }
+      if (mode !== 'gwan-all') return;
+      try {
+        const u = new URL(location.href);
+        u.searchParams.delete('print');
+        history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+      } catch (e) { /* 주소를 못 바꿔도 인쇄는 한다 */ }
+      window.addEventListener('load', function () { setTimeout(printGwanAll, 500); });
+    })();
 
     /* ── 관별 상세 배치도 스크립트 끝 ── */
     // Initialize
