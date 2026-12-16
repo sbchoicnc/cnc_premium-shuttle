@@ -3137,7 +3137,19 @@
       const gwanBlock = function (g) {
         const head = '<div class="ga-ghead" style="background:' + (GA_THEME[g.no] || '#31608A') + '">' +
           '<b>' + gaEsc(g.no) + '관</b><span>' + gaEsc(g.name) + '</span><i>' + gaEsc(g.bld) + '</i></div>';
-        const rooms = '<div class="ga-rooms">' + g.rooms.map(roomChip).join('') + g.support.map(roomChip).join('') + '</div>';
+        // 지원 시설은 종류 순서(상담실 → 스파실 → 대기실 → 테스트실 → 복사기 → 정수기 → 데스크)로 정리
+        const supOrder = ['상담실', '스파실', '대기실', '테스트실', '복사기', '정수기', '데스크', '창고'];
+        const supKey = function (r) {
+          const pref = (r.room.match(/^[가-힣]+/) || [''])[0].replace(/추가$/, '');
+          const num = (r.room.match(/\d+/) || ['0'])[0];
+          const idx = supOrder.indexOf(pref);
+          return [idx < 0 ? 99 : idx, parseInt(num, 10)];
+        };
+        const sup = g.support.slice().sort(function (a, b) {
+          const ka = supKey(a), kb = supKey(b);
+          return ka[0] - kb[0] || ka[1] - kb[1];
+        });
+        const rooms = '<div class="ga-rooms">' + g.rooms.map(roomChip).join('') + sup.map(roomChip).join('') + '</div>';
         const desk = g.desks.length
           ? '<div class="ga-desk"><b>행정 데스크 ' + g.desks.length + '석</b> · ' + gaEsc(g.desks.join(' · ')) + '</div>'
           : '';
