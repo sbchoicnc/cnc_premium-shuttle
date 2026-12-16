@@ -1107,12 +1107,57 @@
       margin-bottom: 16px;
     }
 
+    /* 토요일 시간대는 세로로 쌓지 않고, 수업명 · 시간 · 운행 대수를 가로 1줄 바(bar)로 담는다. */
     .slot-btn.slot-sat-center {
       grid-column: 1 / -1;
       justify-self: stretch;
       width: 100%;
       max-width: none;
       box-sizing: border-box;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    /* 세 칸 모두 줄바꿈 없이 한 줄 — 폭이 모자라면 fitSatBars() 가 시간 글씨만 줄인다. */
+    .slot-btn.slot-sat-center > span {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .slot-btn.slot-sat-center .slot-time {
+      max-width: none;
+      padding: 0 2px;
+      letter-spacing: -0.04em;
+    }
+
+    /* 아주 좁은 화면(320px)에서도 세 칸이 한 줄로 — 간격·글씨를 조금만 줄인다. */
+    @media (max-width: 360px) {
+      .slot-btn.slot-sat-center {
+        gap: 5px;
+        padding: 9px 8px;
+      }
+
+      .slot-btn.slot-sat-center .slot-label {
+        font-size: 11px;
+        letter-spacing: -0.02em;
+      }
+
+      .slot-btn.slot-sat-center .slot-count {
+        font-size: 10px;
+      }
+    }
+
+    /* 넓은 화면에서는 양 끝으로 벌어지지 않게 가운데로 모은다. */
+    @media (min-width: 560px) {
+      .slot-btn.slot-sat-center {
+        justify-content: center;
+        gap: 22px;
+        padding: 10px 16px;
+      }
     }
 
     .slot-btn {
@@ -5127,6 +5172,27 @@
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
+    // 토요일 수업 바 — 수업명·시간·운행 대수가 어떤 화면 폭에서도 1줄로 들어가게 시간 글씨만 줄인다.
+    //  CSS 가 nowrap 이라 줄은 갈라지지 않고, 넘칠 때만 시간 글씨를 조금씩 줄여 폭에 맞춘다.
+    function fitSatBars(root) {
+      try {
+        const bars = (root || document).querySelectorAll('.slot-btn.slot-sat-center, .slot-btn.slot-sat-wide');
+        Array.prototype.forEach.call(bars, function (bar) {
+          const time = bar.querySelector('.slot-time, .s-time');
+          if (!time) return;
+          time.style.fontSize = '';
+          if (!bar.clientWidth) return;   // 화면에 그려지기 전에는 잰 값이 없다
+          let size = parseFloat(getComputedStyle(time).fontSize) || 13;
+          let guard = 0;
+          while (bar.scrollWidth > bar.clientWidth + 1 && size > 9 && guard < 40) {
+            size = Math.round((size - 0.25) * 100) / 100;
+            time.style.fontSize = size + 'px';
+            guard++;
+          }
+        });
+      } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
     function fitClassLines() {
       try {
         const vw = (typeof window !== 'undefined' && window.innerWidth) || 0;
@@ -6049,6 +6115,11 @@
         html += `</div>`;
 
         panel.innerHTML = html;
+        fitSatBars(panel);
+        // 글꼴이 늦게 준비되어 글자 폭이 달라지면 한 번 더 맞춘다.
+        try {
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitSatBars(panel); });
+        } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
         return;
       }
 
@@ -7323,6 +7394,7 @@
         if (modal && modal.classList.contains('open')) fitClassLines();
         if (modal && modal.classList.contains('open')) fitStopNames();
         if (currentMode === 'campus') fitCampusHint();
+        fitSatBars(document.getElementById('main-panel'));
         fitHeaderTitle();
       });
     }

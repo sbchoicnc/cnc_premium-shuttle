@@ -454,9 +454,39 @@
       word-break: keep-all;
     }
 
-    /* 토요일 시간대는 글자가 길어 한 줄을 다 쓰게 한다 (index와 같은 배치) */
+    /* 토요일 시간대는 글자가 길어 한 줄을 다 쓰되, 안쪽은 가로 1줄 바(bar)로 담는다 (index와 같은 배치) */
     .slot-btn.slot-sat-wide {
       grid-column: 1 / -1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+
+    .slot-btn.slot-sat-wide .s-lbl,
+    .slot-btn.slot-sat-wide .s-time {
+      display: inline-block;
+      margin-top: 0;
+      white-space: nowrap;
+    }
+
+    /* 아주 좁은 화면(320px)에서도 한 줄로 — 글씨·간격만 조금 줄인다. */
+    @media (max-width: 360px) {
+      .slot-btn.slot-sat-wide {
+        gap: 6px;
+        padding: 8px 6px;
+      }
+
+      .slot-btn.slot-sat-wide .s-lbl {
+        font-size: 10.5px;
+      }
+
+      .slot-btn.slot-sat-wide .s-time {
+        font-size: 12.5px;
+        letter-spacing: -0.03em;
+      }
     }
 
     .slot-btn.active .s-lbl {
