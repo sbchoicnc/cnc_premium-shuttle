@@ -344,6 +344,35 @@
       gap: 8px;
     }
 
+    /* 1번 카드 입력칸은 4열 기준 — 날짜·요일은 한 줄 전체, 짧은 칸(반명·이름·학교·학년)은 4칸 한 줄,
+       전화번호·차량은 2칸씩(13자리 번호가 375px·320px에서도 잘리지 않게), 수업시간은 한 줄 전체. */
+    #auto-fields,
+    #l2-auto-fields {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* 좁은 화면에서도 4칸이 한 줄에 가지런히 — 짧은 칸만 여백·글씨를 조금 줄인다. */
+    #auto-fields > .field.f-short input {
+      padding: 8px 6px;
+      font-size: 12.5px;
+    }
+
+    #auto-fields > .field.f-short label {
+      font-size: 10.5px;
+      letter-spacing: -0.01em;
+    }
+
+    @media (max-width: 360px) {
+      #auto-fields > .field.f-short input {
+        padding: 8px 4px;
+        font-size: 11.5px;
+      }
+
+      #auto-fields > .field.f-short label {
+        font-size: 10px;
+      }
+    }
+
     .field {
       min-width: 0;
     }
@@ -817,9 +846,11 @@
     }
 
     /* ══════════ 📊 엑셀 누적 대장 ══════════ */
-    .field.span-2 { grid-column: 1 / -1; }
+    /* 4열 그리드에서 span-2 = 4칸 중 2칸, span-4 = 한 줄 전체 */
+    .field.span-2 { grid-column: span 2; }
+    .field.span-4 { grid-column: 1 / -1; }
 
-    /* 마지막 칸이 한 줄에 혼자 남으면 두 칸을 다 쓰게 해 여백이 비지 않게 한다 */
+    /* 마지막 칸이 한 줄에 혼자 남으면 한 줄 전체를 쓰게 해 여백이 비지 않게 한다 */
     .input-grid > .field:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
     /* 날짜 구분(첫수업 / 이동일) + 요일 복수 선택 */
@@ -1694,7 +1725,7 @@
         <span class="as-item cls" id="badge-class-time">🕘 수업시간: -</span>
       </div>
       <div class="input-grid" id="auto-fields">
-        <div class="field span-2">
+        <div class="field span-4">
           <div class="led-date-head">
             <label for="led-date">날짜</label>
             <div class="dk-chips" id="dk-chips" role="group" aria-label="날짜 구분">
@@ -1704,7 +1735,7 @@
           </div>
           <input id="led-date" type="date" onchange="onLedgerDateChange()" />
         </div>
-        <div class="field span-2">
+        <div class="field span-4">
           <div class="led-dow-head">
             <label>요일 <span class="led-dow-hint">(복수 선택)</span></label>
             <span class="led-dow-hint" id="led-dow-state">선택 없음</span>
@@ -1719,51 +1750,51 @@
             <button type="button" class="dow-chip" data-dow="일" aria-pressed="false" onclick="toggleDow('일')">일</button>
           </div>
         </div>
-        <div class="field">
+        <div class="field f-short">
           <label for="stu-class">반명</label>
-          <input id="stu-class" type="text" placeholder="예: M1 / 초등A" oninput="buildSmsText()" />
+          <input id="stu-class" type="text" placeholder="M1" oninput="buildSmsText()" />
         </div>
-        <div class="field">
+        <div class="field f-short">
           <label for="stu-name">학생 이름</label>
-          <input id="stu-name" type="text" placeholder="예: 김민준" oninput="buildSmsText()" />
+          <input id="stu-name" type="text" placeholder="김민준" oninput="buildSmsText()" />
         </div>
-        <!-- 전화번호는 팀장님 지시(2026-12-15)대로 학생 이름 바로 아래에 둔다. -->
-        <div class="field">
+        <div class="field f-short">
+          <label for="stu-school">학교명</label>
+          <input id="stu-school" type="text" placeholder="목동초" />
+        </div>
+        <div class="field f-short">
+          <label for="stu-grade">학년</label>
+          <input id="stu-grade" type="text" placeholder="3학년" />
+        </div>
+        <!-- 전화번호는 팀장님 지시(2026-12-15)대로 이름이 있는 짧은 칸 줄 바로 아래, 2칸씩 둔다. -->
+        <div class="field span-2">
           <label for="stu-phone">학부모 번호</label>
           <input id="stu-phone" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
-        <div class="field">
+        <div class="field span-2">
           <label for="stu-phone2">학생 번호</label>
           <input id="stu-phone2" type="tel" inputmode="numeric" placeholder="예: 010-1234-5678" oninput="onPhoneInput(this)" onkeydown="onPhoneKeydown(event)" />
         </div>
-        <div class="field">
-          <label for="stu-school">학교명</label>
-          <input id="stu-school" type="text" placeholder="예: 목동초" />
-        </div>
-        <div class="field">
-          <label for="stu-grade">학년</label>
-          <input id="stu-grade" type="text" placeholder="예: 3학년" />
-        </div>
-        <div class="field">
+        <div class="field span-2">
           <label for="teacher-name">강사명</label>
           <input id="teacher-name" type="text" list="teacher-list" placeholder="강사 선택/직접 입력" oninput="onTeacherInput(this)" onchange="onTeacherInput(this)" />
           <datalist id="teacher-list"></datalist>
         </div>
-        <div class="field">
+        <div class="field span-2">
           <label for="teacher-room">강의실</label>
           <input id="teacher-room" type="text" placeholder="예: 3관401호" oninput="LED_ROOM_AUTO = false;buildSmsText()" onchange="buildSmsText()" />
         </div>
-        <div class="field auto-field">
+        <div class="field span-2 auto-field">
           <label for="boarding-veh">등원 차량</label>
           <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="onBoardingVehInput(this)" />
           <datalist id="boarding-veh-list"></datalist>
         </div>
-        <div class="field auto-field">
+        <div class="field span-2 auto-field">
           <label for="alighting-veh">하원 차량</label>
           <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
-        <div class="field span-2 auto-field">
+        <div class="field span-4 auto-field">
           <label for="led-class">수업시간 (자동)</label>
           <input id="led-class" type="text" placeholder="노선을 고르면 자동 입력" oninput="LED_MANUAL.classTime = true" />
         </div>
@@ -1850,7 +1881,7 @@
             <button type="button" class="auto-edit-btn" id="l2-auto-edit-toggle" aria-expanded="false" aria-controls="l2-auto-fields" onclick="toggleAutoFields2()">✏️ 직접 수정</button>
           </div>
           <div class="input-grid" id="l2-auto-fields">
-            <div class="field span-2">
+            <div class="field span-4">
               <div class="led-date-head">
                 <label for="led-date2">2수업 날짜</label>
                 <div class="dk-chips" id="dk2-chips" role="group" aria-label="2수업 날짜 구분">
@@ -1861,7 +1892,7 @@
               <input id="led-date2" type="date" onchange="onLesson2DateChange()" />
               <p class="lesson2-note" style="margin-top:5px;">비우면 1수업 날짜·구분(첫수업/이동일)과 같게 기록됩니다.</p>
             </div>
-            <div class="field span-2">
+            <div class="field span-4">
               <div class="led-dow-head">
                 <label>2수업 요일 <span class="led-dow-hint">(복수 선택)</span></label>
                 <span class="led-dow-hint" id="led2-dow-state">선택 없음</span>
@@ -1876,30 +1907,30 @@
                 <button type="button" class="dow-chip" data-dow="일" aria-pressed="false" onclick="toggleDow2('일')">일</button>
               </div>
             </div>
-            <div class="field">
+            <div class="field span-2">
               <label for="stu-class2">반명</label>
               <input id="stu-class2" type="text" placeholder="예: E1 / 영어B" oninput="buildSmsText()" />
             </div>
-            <div class="field">
+            <div class="field span-2">
               <label for="teacher-name2">강사명</label>
               <input id="teacher-name2" type="text" list="teacher-list2" placeholder="강사 선택/직접 입력" oninput="onTeacherInput2(this)" />
               <datalist id="teacher-list2"></datalist>
             </div>
-            <div class="field">
+            <div class="field span-2">
               <label for="teacher-room2">강의실</label>
               <input id="teacher-room2" type="text" placeholder="예: 2관302호" oninput="LED_ROOM2_AUTO = false;buildSmsText()" />
             </div>
-            <div class="field auto-field">
+            <div class="field span-2">
+              <label for="led-class2">2수업 시간 (자동)</label>
+              <input id="led-class2" type="text" placeholder="자동 입력" oninput="onClassTime2Input()" />
+            </div>
+            <div class="field span-2 auto-field">
               <label for="boarding-veh2">2수업 등원 차량</label>
               <input id="boarding-veh2" type="text" list="boarding-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
             </div>
-            <div class="field auto-field">
+            <div class="field span-2 auto-field">
               <label for="alighting-veh2">2수업 하원 차량</label>
               <input id="alighting-veh2" type="text" list="alighting-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
-            </div>
-            <div class="field">
-              <label for="led-class2">2수업 시간 (자동)</label>
-              <input id="led-class2" type="text" placeholder="위에서 고르거나 직접 입력" oninput="onClassTime2Input()" />
             </div>
           </div>
         </div>
