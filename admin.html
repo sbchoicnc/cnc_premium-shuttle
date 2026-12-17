@@ -4323,7 +4323,13 @@
         LED_MANUAL.classTime = !!slotText && slotText !== ct;
       }
 
-      // ⑥ 등원 탭으로 맞춰 요약·선택기가 등원 기준으로 보이게 한다.
+      // ⑥ 등원·하원 차량 칸은 '직접 적은 값'으로 남기므로 여기서 직접 맞춘다.
+      const bEl = ledEl('boarding-veh');
+      if (bEl) bEl.value = B.manualSet ? (B.manualName || '') : '';
+      const aEl = ledEl('alighting-veh');
+      if (aEl) aEl.value = A.manualSet ? (A.manualName || '') : '';
+
+      // ⑦ 등원 탭으로 맞춰 요약·선택기가 등원 기준으로 보이게 한다.
       mode = 'boarding';
       document.querySelectorAll('#l1-mode-row .mode-btn').forEach(b => {
         const on = b.dataset.mode === mode;
