@@ -4513,12 +4513,15 @@
           rsMsg('⚠️ 명단을 찾지 못했습니다 — 첫 줄에 반명·학생명·학교 같은 머리글이 있는지 확인해 주십시오.', 'warn');
           return;
         }
-        const added = rsMergeImport(rows);
+        const before = rsAll().length;
+        rsMergeImport(rows);
         rsSaveImport();
         rsRenderCount();
+        const after = rsAll().length;
         const q = ledEl('roster-q');
         if (q && q.value) rsRenderList(q.value);
-        rsMsg('✅ ' + file.name + ' — ' + rows.length + '명을 읽어 ' + added + '명을 명단에 넣었습니다 (합계 ' + rsAll().length + '명).', 'ok');
+        const added = after > before ? ' · ' + (after - before) + '명 추가' : ' · 이미 있던 학생은 최신 값으로 고침';
+        rsMsg('✅ ' + file.name + ' — ' + rows.length + '명을 읽었습니다 (합계 ' + after + '명' + added + ').', 'ok');
       } catch (e) {
         rsMsg('⚠️ ' + ((e && e.message) ? e.message : '명단을 읽지 못했습니다.'), 'warn');
       }
