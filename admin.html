@@ -325,6 +325,80 @@
 
     .roster-bar .rb-file:active { transform: translateY(1px); }
 
+    /* 🗓️ 토요일 — 탑승장소·출발시간 직접 입력 (2026-12-18 팀장님 지시) */
+    .sat-manual {
+      margin: 9px 0 10px;
+      padding: 10px 11px 11px;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      background: #fffbeb;
+    }
+
+    .sat-manual[hidden] { display: none; }
+
+    .sat-manual-title {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: #92400e;
+      word-break: keep-all;
+    }
+
+    .sat-manual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 359px) {
+      .sat-manual-grid { grid-template-columns: 1fr; }
+    }
+
+    .sat-fld {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .sat-fld > span {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .sat-fld input {
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid #fcd34d;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 10px 10px;
+    }
+
+    .sat-fld input::placeholder { color: #b9a071; font-weight: 700; }
+
+    .sat-fld input:focus {
+      outline: none;
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .sat-manual-hint {
+      margin: 8px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #a16207;
+      word-break: keep-all;
+    }
+
     .rb-list {
       display: flex;
       flex-direction: column;
@@ -369,29 +443,41 @@
     }
 
     /* 오른쪽 — 강사명 / 강의실 배지 (2026-12-18)
-       팀장님 지시: 굵고 진하게, 화면에 꽉 차게 — 줄 높이만큼 늘어난 진한 파랑 블록 + 흰 굵은 글씨. */
+       팀장님 지시: 굵고 진하게, 화면에 꽉 차게 — 줄 높이만큼 늘어난 진한 파랑 블록 + 흰 굵은 글씨.
+       그 아래에 건물명·층(예: 맥캠퍼스 · 4층)을 한 줄 더 적는다. (#11347) */
     .rb-tr {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0 4px;
+      gap: 2px;
       flex: 0 0 50%;
       align-self: stretch;
       max-width: 50%;
       min-width: 0;
-      min-height: 42px;
-      padding: 4px 9px;
+      min-height: 46px;
+      padding: 5px 9px;
       border: 1.5px solid #1e40af;
       background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
       border-radius: 10px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(29, 78, 216, 0.35);
       font-size: clamp(12px, 3.4vw, 14.5px);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.02em;
       color: #fff;
       overflow: hidden;
+    }
+
+    /* 첫째 줄 — 강사명 / 강의실 (좁으면 알아서 두 줄로 접힌다) */
+    .rb-tr-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0 4px;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .rb-tr-t {
@@ -411,7 +497,7 @@
     }
 
     .rb-tr-r {
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       min-width: 0;
       overflow: hidden;
       white-space: nowrap;
@@ -420,21 +506,34 @@
       color: #e8f0ff;
     }
 
-    /* 아주 좁은 화면(320px) — 배지가 반 폭이라 한 줄로는 강사명·강의실이 잘리므로 위아래로 나눈다 */
+    /* 둘째 줄 — 건물 · 층 (예: 우성어펠타운 · 9층) */
+    .rb-tr-b {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 0.8em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* 아주 좁은 화면(320px) — 배지가 반 폭이라 글자를 조금 줄여 두 줄이 넘치지 않게 한다 */
     @media (max-width: 359px) {
       .rb-tr {
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
         gap: 1px;
         padding: 4px 6px;
         font-size: 11.5px;
-        line-height: 1.25;
+        line-height: 1.22;
       }
 
-      .rb-tr-t { flex: 0 1 auto; max-width: 100%; }
-      .rb-tr-s { display: none; }
-      .rb-tr-r { flex: 0 1 auto; max-width: 100%; }
+      .rb-tr-line {
+        gap: 0 3px;
+        justify-content: center;
+      }
+
+      .rb-tr-b { font-size: 0.85em; }
     }
 
     /* 강사·강의실이 비어 있는 줄은 눈에 띄게(값이 있는 것만 표시) */
@@ -521,6 +620,11 @@
     .rb-msg[hidden] { display: none; }
 
     @media (prefers-color-scheme: dark) {
+      .sat-manual { background: #2a2116; border-color: #b45309; }
+      .sat-manual-title, .sat-fld > span { color: #fbbf24; }
+      .sat-fld input { background: #1b1710; border-color: #78350f; color: #fde68a; }
+      .sat-fld input::placeholder { color: #8a6a33; }
+      .sat-manual-hint { color: #d6a33a; }
       .roster-bar .rb-file { background: #10251f; border-color: #115e59; color: #5eead4; }
       .rb-list { border-color: #1e40af; }
       .rb-item { background: var(--surface-2); }
@@ -529,6 +633,7 @@
       .rb-tag { background: #2a2116; color: #fbbf24; }
       .rb-tr { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8; color: #fff; }
       .rb-tr-t { color: #fff; }
+      .rb-tr-b { color: rgba(255, 255, 255, 0.88); }
       .rb-tr-s { color: rgba(255, 255, 255, 0.62); }
       .rb-tr-r { color: #eff6ff; }
       .rb-tr.warn { background: linear-gradient(180deg, #d97706 0%, #b45309 100%); border-color: #92400e; color: #fff; }
@@ -2123,7 +2228,22 @@
           <div class="stop-area" id="stop-area">
             <div class="stop-head">
               <p class="sec-label" style="margin:0;"><span id="stop-title-1">📍 정류장 선택</span></p>
-              <span class="stop-hint">(누르면 문자·대장 자동 입력)</span>
+              <span class="stop-hint" id="stop-hint-1">(누르면 문자·대장 자동 입력)</span>
+            </div>
+            <!-- 🗓️ 토요일 — 고정 정류장이 없어 탑승장소·출발시간을 직접 적는다 (2026-12-18 팀장님 지시) -->
+            <div class="sat-manual" id="sat-manual" hidden>
+              <p class="sat-manual-title">🗓️ <b>토요일 차량</b> — <b>탑승장소</b>와 <b>출발시간</b>을 직접 적어 주십시오.</p>
+              <div class="sat-manual-grid">
+                <label class="sat-fld" for="sat-stop">
+                  <span>탑승장소</span>
+                  <input id="sat-stop" type="text" autocomplete="off" placeholder="예: 목동역 1번출구" oninput="onSatManualInput(this)" />
+                </label>
+                <label class="sat-fld" for="sat-depart">
+                  <span>출발시간</span>
+                  <input id="sat-depart" type="text" autocomplete="off" placeholder="예: 오전 9:15" oninput="onSatManualInput(this)" />
+                </label>
+              </div>
+              <p class="sat-manual-hint">적은 값이 <b>3번 학부모 문자 · 4번 대장 · 5번 기사님 문자</b>에 그대로 들어갑니다.</p>
             </div>
             <div class="stop-list" id="stop-list">
               <div style="font-size:13px;color:var(--text-muted);padding:12px 0;">노선 정보를 불러오는 중입니다...</div>
@@ -3191,7 +3311,10 @@
     function currentLedgerRow2(base) {
       const bVeh2 = ledVal('boarding-veh2');
       const aVeh2 = ledVal('alighting-veh2');
-      const depart2 = lesson2Depart(base);
+      let depart2 = lesson2Depart(base);
+      // 2수업도 토요일 시간대면 직접 적은 출발시간을 쓴다.
+      const sat2 = satValues();
+      if (sat2.depart && hasSat(l2Info().slot)) depart2 = sat2.depart;
       // 2차 하원 칸은 없어졌다(1수업·2수업 모두 ‘등원 · 하원’ 두 칸만). 옛 대장 줄에 남은 2차 하원 값은 읽기만 한다.
       return {
         className: ledVal('stu-class2'),
@@ -3248,10 +3371,14 @@
       if (bActive && b.stop && b.stop.time) depart = format12h(b.stop.time, hasSat(b.slot));
       else if (anyTouched && a.slot) depart = format12h(slotStart(a.slot), hasSat(a.slot));
 
+      const satPick = satManualPick(stop, depart);
+      const shownStop = satPick.stop;
+      const shownDepart = satPick.depart;
+
       const strip = ledEl('ledger-auto-strip');
       if (strip) {
-        strip.innerHTML = (stopName || depart)
-          ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(stopName || '-')}</b> · 출발시간 <b>${esc(depart || '-')}</b>`
+        strip.innerHTML = (shownStop || shownDepart)
+          ? `🚏 대장에 함께 기록 — 탑승장소 <b>${esc(shownStop || '-')}</b> · 출발시간 <b>${esc(shownDepart || '-')}</b>`
           : '🚏 정류장을 고르면 <b>탑승장소</b>·<b>출발시간</b>이 대장에 기록됩니다.';
       }
     }
@@ -3266,6 +3393,9 @@
       let depart = '';
       if (bActive && b.stop && b.stop.time) depart = format12h(b.stop.time, hasSat(b.slot));
       else if (anyTouched && a.slot) depart = format12h(slotStart(a.slot), hasSat(a.slot));
+      // 🗓️ 토요일은 정류장 목록에 고정 값이 없으므로 직접 적은 탑승장소·출발시간을 그대로 쓴다.
+      const sat = satValues();
+      const satPick = satManualPick(stop, depart);
       const linked = A.linked && !!a.name;
       const dateVal = ledVal('led-date');
       return {
@@ -3276,8 +3406,8 @@
         name: ledVal('stu-name'),
         school: ledVal('stu-school'),
         grade: ledVal('stu-grade'),
-        stop: stop ? String(stop.stopName || '') : '',
-        depart,
+        stop: satPick.stop,
+        depart: satPick.depart,
         bVeh: bActive && b.name ? b.name : '',
         aVeh: linked ? a.name : (A.manualName || ''),
         aVeh2: '',
@@ -3364,6 +3494,7 @@
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       Object.assign(B, { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false });
+      clearSatValues();   // 🗓️ 토요일 직접 입력칸(탑승장소·출발시간)도 함께 비운다.
       Object.assign(A, { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false });
 
       // 2수업 — 칸을 비우고 토글도 기본(닫힘)으로 되돌린다.
@@ -4216,6 +4347,35 @@
       return { a: '담임 미배정', b: '', warn: true };
     }
 
+    // ── 강의실 관 번호 → 건물명·층 (2026-12-18 팀장님 지시 #11347) ──
+    //  1관 양지빌딩 8층 · 2관 광장빌딩Ⅲ 3층 · 3관 광장빌딩Ⅲ 4층 ·
+    //  4관 우성어펠타운 9층 · 5관 우성어펠타운 6층 · 6관 우성어펠타운 2층 · 7관 맥캠퍼스 4층
+    const ROOM_BUILDING = {
+      1: { name: '양지빌딩', floor: 8 },
+      2: { name: '광장빌딩Ⅲ', floor: 3 },
+      3: { name: '광장빌딩Ⅲ', floor: 4 },
+      4: { name: '우성어펠타운', floor: 9 },
+      5: { name: '우성어펠타운', floor: 6 },
+      6: { name: '우성어펠타운', floor: 2 },
+      7: { name: '맥캠퍼스', floor: 4 },
+    };
+
+    // "7관404호" → "맥캠퍼스 · 4층"  (호실 번호 앞자리가 층이다. 없으면 위 표의 층을 쓴다)
+    function rsBuildingText(room) {
+      const m = String(room == null ? '' : room).match(/(\d)\s*관\s*(\d+)/);
+      if (!m) return '';
+      const info = ROOM_BUILDING[Number(m[1])];
+      if (!info) return '';
+      const num = m[2];
+      let floor = '';
+      if (num.length >= 3) {
+        const f = Number(num.slice(0, num.length - 2));
+        if (f >= 1 && f <= 20) floor = f;
+      }
+      if (!floor) floor = info.floor;
+      return `${info.name} · ${floor}층`;
+    }
+
     function rsItemHtml(r, i) {
       const meta = [];
       if (r.school) meta.push(r.school + (rsGradeText(r.grade) ? ' ' + rsGradeText(r.grade) : ''));
@@ -4224,10 +4384,13 @@
       if (rsDateText(r)) meta.push(rsDateText(r));
       const tag = r.classes > 1 ? `<span class="rb-tag">${r.classes}개 반</span>` : '';
       const tr = rsTeacherRoom(r);
-      const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ').replace(/"/g, '&quot;');
-      const trHtml = `<span class="rb-tr${tr.warn ? ' warn' : ''}" title="강사 · 강의실: ${esc(trTitle)}">`
-        + `<span class="rb-tr-t">${esc(tr.a)}</span>`
+      const bld = rsBuildingText(tr.b);
+      const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ') + (bld ? ' · ' + bld : '');
+      const trHtml = `<span class="rb-tr${tr.warn ? ' warn' : ''}" title="강사 · 강의실: ${esc(trTitle.replace(/"/g, '&quot;'))}">`
+        + `<span class="rb-tr-line"><span class="rb-tr-t">${esc(tr.a)}</span>`
         + (tr.b ? `<span class="rb-tr-s">/</span><span class="rb-tr-r">${esc(tr.b)}</span>` : '')
+        + `</span>`
+        + (bld ? `<span class="rb-tr-b">${esc(bld)}</span>` : '')
         + `</span>`;
       return `<button type="button" class="rb-item" onclick="rsPick(${i})">`
         + `<span class="rb-main"><span class="rb-top"><span class="rb-nm">${esc(r.name || '')}</span>`
@@ -4291,6 +4454,7 @@
       if (!rec || !DATA) return;
       const setV = (id, v) => { const el = ledEl(id); if (el) el.value = (v == null ? '' : v); };
       const notes = [];
+      clearSatValues();   // 앞 학생의 토요일 직접 입력값이 따라오지 않게 먼저 비운다.
 
       // ① 이름·반·학교·학년·번호·강사·강의실
       setV('stu-class', rec.class || '');
@@ -4440,6 +4604,16 @@
         const slotText = bSlot ? classTimeOnly(slotClassLine(bSlot, 'boarding')) : '';
         classEl.value = ct;
         LED_MANUAL.classTime = !!slotText && slotText !== ct;
+      }
+
+      // ⑤-2 🗓️ 토요일이면 명단의 탑승장소·출발시간을 직접 입력칸에 미리 채운다.
+      if (hasSat(bSlot)) {
+        const satStop = satIsNotice(rsStopText(rec.stop)) ? '' : rsStopText(rec.stop);
+        const satDepart = rec.depart ? format12h(rec.depart, true) : '';
+        if (satStop || satDepart) {
+          setSatValues(satStop, satDepart, { force: true });
+          notes.push('토요일 탑승장소·출발시간을 2번 직접 입력칸에 채웠습니다(고쳐 쓰십시오)');
+        }
       }
 
       // ⑥ 등원·하원 차량 칸은 '직접 적은 값'으로 남기므로 여기서 직접 맞춘다.
@@ -5102,6 +5276,7 @@
     function selectBoardStop(i) {
       B.stopIdx = i;
       B.touched = true;
+      satPrefillFromStop((bInfo().stops || [])[i], bInfo().slot);
       ensureAlightingLink(false);
       renderAll();
       document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -5175,6 +5350,7 @@
     function selectAlightStop(i) {
       A.stopIdx = i;
       A.touched = true;
+      satPrefillFromStop((aInfo().stops || [])[i], aInfo().slot);
       renderAll();
       document.getElementById('sms-compose-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -5336,6 +5512,104 @@
         </div>`;
     }
 
+    // ══════════ 🗓️ 토요일 — 탑승장소·출발시간 직접 입력 (2026-12-18 팀장님 지시) ══════════
+    //  토요일 노선에는 고정 정류장이 없다('토요일 탑승 시 담당기사에게 전화 …' 자리만 있다).
+    //  그래서 토요일 시간대를 고르면 정류장 목록 위에 직접 적는 칸을 내주고,
+    //  적은 값이 3번 학부모 문자 · 4번 대장(탑승장소·출발시간) · 5번 기사님 문자에 그대로 들어간다.
+    const SAT_MANUAL = { stop: '', depart: '' };
+
+    function satEl(id) {
+      return document.getElementById(id);
+    }
+
+    // 지금 화면(등원/하원)에서 토요일 시간대가 골라져 있는가
+    function satSlotActive() {
+      if (hasSat(bInfo().slot)) return true;
+      if (mode === 'alighting' && hasSat(aInfo().slot)) return true;
+      return false;
+    }
+
+    // 토요일일 때만 직접 적은 값을 쓴다(다른 요일에는 정류장 목록 값이 그대로 쓰인다).
+    function satValues() {
+      if (!satSlotActive()) return { stop: '', depart: '' };
+      return {
+        stop: String(SAT_MANUAL.stop || '').trim(),
+        depart: String(SAT_MANUAL.depart || '').trim(),
+      };
+    }
+
+    // '토요일 탑승 시 담당기사에게 전화 …' 같은 안내 문구는 탑승장소가 아니다.
+    function satIsNotice(name) {
+      const t = String(name || '');
+      if (!t) return true;
+      return /토요일\s*탑승\s*시|담당기사에게\s*전화|전화\s*해\s*주십시오|학원도착장소|학원출발/.test(t);
+    }
+
+    // 직접 입력칸을 화면에 내주거나 숨긴다(값은 건드리지 않는다).
+    function renderSatManual() {
+      const box = satEl('sat-manual');
+      if (!box) return;
+      const on = satSlotActive();
+      box.hidden = !on;
+      const st = satEl('sat-stop');
+      const dp = satEl('sat-depart');
+      if (st && st.value !== SAT_MANUAL.stop) st.value = SAT_MANUAL.stop;
+      if (dp && dp.value !== SAT_MANUAL.depart) dp.value = SAT_MANUAL.depart;
+      // 정류장 목록 머리말 — 토요일에는 직접 입력이 먼저라는 것을 알린다.
+      const hint = satEl('stop-hint-1');
+      if (hint) hint.textContent = on ? '(토요일은 위에 직접 적어 주십시오)' : '(누르면 문자·대장 자동 입력)';
+    }
+
+    // 값 넣기(명단에서 들어온 값·정류장을 누른 경우)
+    //  opts.force 가 없으면 이미 적어 둔 값을 지우지 않는다.
+    function setSatValues(stop, depart, opts) {
+      const o = opts || {};
+      if (stop != null && (o.force || stop)) SAT_MANUAL.stop = String(stop);
+      if (depart != null && (o.force || depart)) SAT_MANUAL.depart = String(depart);
+      const st = satEl('sat-stop');
+      const dp = satEl('sat-depart');
+      if (st) st.value = SAT_MANUAL.stop;
+      if (dp) dp.value = SAT_MANUAL.depart;
+    }
+
+    function clearSatValues() {
+      SAT_MANUAL.stop = '';
+      SAT_MANUAL.depart = '';
+      const st = satEl('sat-stop');
+      const dp = satEl('sat-depart');
+      if (st) st.value = '';
+      if (dp) dp.value = '';
+    }
+
+    function onSatManualInput(el) {
+      if (!el) return;
+      if (el.id === 'sat-stop') SAT_MANUAL.stop = el.value;
+      else if (el.id === 'sat-depart') SAT_MANUAL.depart = el.value;
+      // 적는 대로 3번 학부모 문자와 대장 요약이 바로 바뀐다.
+      syncLedgerAutoFields();
+      buildSmsText();
+    }
+
+    // 4번 대장·3번 문자가 쓸 탑승장소·출발시간을 고른다.
+    //  토요일 등원은 정류장 목록에 '전화 해주세요' 안내문만 있어 직접 적은 값만 쓴다.
+    function satManualPick(stop, depart, stopNameOverride) {
+      const autoStop = stopNameOverride != null ? String(stopNameOverride || '') : (stop ? String(stop.stopName || '') : '');
+      const autoDepart = String(depart || '');
+      if (!satSlotActive()) return { stop: autoStop, depart: autoDepart };
+      const sat = satValues();
+      if (hasSat(bInfo().slot)) return { stop: sat.stop, depart: sat.depart };
+      return { stop: sat.stop || autoStop, depart: sat.depart || autoDepart };
+    }
+
+    // 정류장을 눌렀을 때(토요일) — 실제 장소명이면 그 값을 입력칸에 옮겨 적는다.
+    function satPrefillFromStop(stop, slot) {
+      if (!stop || !hasSat(slot)) return;
+      const name = String(stop.stopName || '');
+      if (satIsNotice(name)) return;
+      const time = stop.time ? format12h(stop.time, true) : '';
+      setSatValues(name, time);
+    }
+
     function renderStops() {
       const info = mode === 'boarding' ? bInfo() : aInfo();
       const stops = info.stops || [];
@@ -5356,6 +5630,16 @@
           <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
           <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 담당 기사님(${esc(driverText(info))})께 문의하십시오.</span>
         </div>`;
+
+      // 🗓️ 토요일 등원은 고정 정류장이 없다 — 목록 대신 직접 입력칸을 쓰라는 안내만 남긴다.
+      if (isSat && mode === 'boarding') {
+        document.getElementById('stop-list').innerHTML = `
+          <div style="border:1.5px dashed #f59e0b;border-radius:12px;padding:11px 12px;background:#fffbeb;line-height:1.6;">
+            <strong style="display:block;font-size:12.5px;font-weight:900;color:#92400e;">🗓️ 토요일은 고정 정류장이 없습니다</strong>
+            <span style="font-size:12px;font-weight:700;color:#92400e;">위 <b>탑승장소·출발시간</b>을 직접 적어 주십시오. 적은 값이 문자·대장에 그대로 들어갑니다.</span>
+          </div>`;
+        return;
+      }
 
       document.getElementById('stop-list').innerHTML = stops.map((st, i) => {
         const tm = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
@@ -5405,6 +5689,7 @@
       renderSubVehCombo();
       renderLinkArea();
       renderStops();
+      renderSatManual();
       syncInputs();
       buildSmsText();
     }
@@ -5534,8 +5819,12 @@
       if (!row1.bVeh) row1.bVeh = ledVal('boarding-veh') || (B.manualSet ? B.manualName : '');
 
       const linked = A.linked && !!a.name;
-      const bStopName = boardingActive && b.stop ? String(b.stop.stopName || '') : '';
-      const bDepart = boardingActive && b.stop && b.stop.time ? format12h(b.stop.time, hasSat(b.slot)) : '';
+      const satSms = satValues();
+      const autoStop = boardingActive && b.stop ? String(b.stop.stopName || '') : '';
+      const autoDepart = boardingActive && b.stop && b.stop.time ? format12h(b.stop.time, hasSat(b.slot)) : '';
+      const satSmsPick = satManualPick(boardingActive ? b.stop : null, autoDepart, autoStop);
+      const bStopName = satSmsPick.stop;
+      const bDepart = satSmsPick.depart;
 
       const lines = [];
       lines.push(`${stuPrefix}차량안내(${headBoardTime}) ${headBoardVeh}`);
