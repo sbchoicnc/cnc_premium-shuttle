@@ -343,8 +343,9 @@
 
     .rb-item {
       display: flex;
-      flex-direction: column;
-      gap: 1px;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
       width: 100%;
       min-width: 0;
       text-align: left;
@@ -356,6 +357,69 @@
       font-family: inherit;
       cursor: pointer;
     }
+
+    /* 왼쪽 — 이름·반(1줄) + 학교·학년·날짜(2줄) */
+    .rb-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* 오른쪽 — 강사명 / 강의실 배지 (2026-12-18) */
+    .rb-tr {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      flex: 0 0 auto;
+      max-width: 47%;
+      min-width: 0;
+      padding: 2px 7px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #1e3a8a;
+      overflow: hidden;
+    }
+
+    .rb-tr-t {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: 900;
+    }
+
+    .rb-tr-s {
+      flex: 0 0 auto;
+      color: #93c5fd;
+      font-weight: 900;
+    }
+
+    .rb-tr-r {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    /* 강사·강의실이 비어 있는 줄은 눈에 띄게(값이 있는 것만 표시) */
+    .rb-tr.warn {
+      border-color: #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .rb-tr.warn .rb-tr-s { color: #d6b16b; }
+    .rb-tr.warn .rb-tr-r { color: #b45309; }
 
     .rb-item:active { background: #eff6ff; border-color: #93c5fd; }
 
@@ -435,6 +499,12 @@
       .rb-item:active { background: #1e293b; border-color: #3b82f6; }
       .rb-nm { color: #bfdbfe; }
       .rb-tag { background: #2a2116; color: #fbbf24; }
+      .rb-tr { background: #0f1f3d; border-color: #1e40af; color: #bfdbfe; }
+      .rb-tr-s { color: #60a5fa; }
+      .rb-tr-r { color: #93c5fd; }
+      .rb-tr.warn { background: #2a2116; border-color: #78350f; color: #fbbf24; }
+      .rb-tr.warn .rb-tr-s { color: #b08a3c; }
+      .rb-tr.warn .rb-tr-r { color: #fbbf24; }
       .rb-msg { background: #0f1f3d; border-color: #1e40af; color: #bfdbfe; }
       .rb-msg.warn { background: #2a2116; border-color: #78350f; color: #fbbf24; }
     }
@@ -4103,6 +4173,19 @@
       return String(v == null ? '' : v).replace(/^탑승장소\s*[:：]?/, '').trim();
     }
 
+    // ── 강사명 / 강의실 — 명단 값이 비었거나 '확인필요'면 배치표(TEACHER_ROOMS)로 채운다. ──
+    function rsTeacherRoom(r) {
+      if (!r) return { a: '담임 미배정', b: '', warn: true };
+      const teacher = String(r.teacher || '').trim();
+      const rawRoom = String(r.room || '').trim();
+      const roomOk = rawRoom && !/확인\s*필요|미정|미배정/.test(rawRoom);
+      const room = roomOk ? rawRoom : (TEACHER_ROOMS[teacher] || '');
+      if (teacher && room) return { a: teacher, b: room, warn: false };
+      if (teacher) return { a: teacher, b: '강의실 미정', warn: true };
+      if (room) return { a: '담임 미배정', b: room, warn: true };
+      return { a: '담임 미배정', b: '', warn: true };
+    }
+
     function rsItemHtml(r, i) {
       const meta = [];
       if (r.school) meta.push(r.school + (rsGradeText(r.grade) ? ' ' + rsGradeText(r.grade) : ''));
@@ -4110,10 +4193,16 @@
       if (r.boardVeh) meta.push('등원 ' + r.boardVeh + (r.alightVeh ? '→' + r.alightVeh : ''));
       if (rsDateText(r)) meta.push(rsDateText(r));
       const tag = r.classes > 1 ? `<span class="rb-tag">${r.classes}개 반</span>` : '';
+      const tr = rsTeacherRoom(r);
+      const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ');
+      const trHtml = `<span class="rb-tr${tr.warn ? ' warn' : ''}" title="강사 · 강의실: ${esc(trTitle)}">`
+        + `<span class="rb-tr-t">${esc(tr.a)}</span>`
+        + (tr.b ? `<span class="rb-tr-s">/</span><span class="rb-tr-r">${esc(tr.b)}</span>` : '')
+        + `</span>`;
       return `<button type="button" class="rb-item" onclick="rsPick(${i})">`
-        + `<span class="rb-top"><span class="rb-nm">${esc(r.name || '')}</span>`
+        + `<span class="rb-main"><span class="rb-top"><span class="rb-nm">${esc(r.name || '')}</span>`
         + `<span class="rb-cl">${esc(r.class || '')}</span>${tag}</span>`
-        + `<span class="rb-mt">${esc(meta.join(' · '))}</span></button>`;
+        + `<span class="rb-mt">${esc(meta.join(' · '))}</span></span>${trHtml}</button>`;
     }
 
     function rsRenderList(q) {
