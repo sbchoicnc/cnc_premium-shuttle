@@ -3475,81 +3475,167 @@
     }
     .inst-search-sum { margin: 6px 2px 0; font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
     .inst-search-sum strong { color: var(--red); }
-    .inst-search-list { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+    /* 강사·강의실 검색 결과: 세로 1열 → 가로 2열 카드
+       카드 한 장 = [사진] 이름 / 호실 / 건물·층 · 블로그 (375px에서 폭 147px 실측값)
+       왼쪽 색 띠와 오른쪽 위 a·b·c·d 배지가 건물을 알려 준다 — 배치도 핀과 같은 색 */
+    .inst-search-list { margin-top: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    /* 시안 3 · 순백·금테 + 건물별 컬러 (2026-12-18) */
     .isr {
-      display: flex;
+      position: relative;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      grid-template-areas:
+        "av name name"
+        "av room room"
+        "meta meta blog";
+      align-content: center;
       align-items: center;
-      gap: 7px;
+      column-gap: 4px;
+      row-gap: 2px;
       width: 100%;
-      padding: 5px 7px 5px 5px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #fff;
+      min-width: 0;
+      min-height: 62px;
+      box-sizing: border-box;
+      padding: 7px 7px 6px 11px;
+      border: 1px solid #e6d3a2;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      color: #2b2118;
+      box-shadow: 0 2px 6px rgba(92, 72, 30, 0.10), inset 0 1px 0 #ffffff;
       cursor: pointer;
       text-align: left;
+      overflow: hidden;
     }
-    .isr:active { background: #f3f5fb; }
+    /* 왼쪽 건물 색 띠 */
+    .isr::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: var(--bld, #c9a24a);
+      pointer-events: none;
+    }
+    /* 오른쪽 위 건물 색 배지(a·b·c·d) — data-letter 가 있는 카드에만 그린다 */
+    .isr[data-letter]::before {
+      content: attr(data-letter);
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 13px;
+      height: 13px;
+      border-bottom-left-radius: 7px;
+      background: var(--bld, #8a6a1f);
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 13px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .isr:active { background: #f7f2e6; }
+    /* 건물별 컬러 — 캠퍼스 배치도의 a·b·c·d 칩과 같은 색 */
+    .isr.bld-yangji { --bld: #c74e64; --bld-soft: #fdf2f5; --bld-line: #f1ccd8; }
+    .isr.bld-gwangjang { --bld: #3d7cc9; --bld-soft: #eef5fe; --bld-line: #c8ddf9; }
+    .isr.bld-woosung { --bld: #a76f08; --bld-soft: #fdf5ea; --bld-line: #f2dcb9; }
+    .isr.bld-mac { --bld: #1f8563; --bld-soft: #edf9f2; --bld-line: #c3e6d5; }
     .isr-avatar {
-      width: 30px;
-      height: 30px;
+      grid-area: av;
+      align-self: center;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
       border-radius: 50%;
       overflow: hidden;
-      background: var(--surface-2);
+      background: #faf7ef;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px #eadcb8, 0 1px 3px rgba(92, 72, 30, 0.14);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .isr-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .isr-avatar .avatar-initial { font-size: 12px; font-weight: 800; color: var(--text-muted); }
-    .isr-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .isr-top, .isr-bottom { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .isr-avatar .avatar-initial { font-size: 12px; font-weight: 900; color: #9a7c33; }
+    /* 사진·이름·호실·건물줄을 카드 격자에 바로 놓는다(한 겹 감싼 span 은 통과) */
+    .isr-main, .isr-top, .isr-bottom { display: contents; }
     .isr-name {
-      flex: 1;
+      grid-area: name;
+      flex: none;
       min-width: 0;
-      font-size: 12.5px;
-      font-weight: 800;
+      padding-right: 11px;
+      font-size: 12px;
+      font-weight: 900;
       color: #2b2118;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .isr-meta {
-      flex: 1;
+      grid-area: meta;
+      flex: none;
       min-width: 0;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #6f665a;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .isr-room {
+      grid-area: room;
+      justify-self: start;
       flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #8b0f1b;
-      background: #fff0f1;
-      border: 1px solid rgba(200, 30, 43, 0.22);
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--bld, #8b0f1b);
+      background: var(--bld-soft, #fff0f1);
+      border: 1px solid var(--bld-line, rgba(200, 30, 43, 0.22));
       border-radius: 999px;
-      padding: 2px 7px;
+      padding: 1px 5px;
       white-space: nowrap;
     }
     .isr-blog {
+      grid-area: blog;
+      justify-self: end;
+      align-self: center;
       flex-shrink: 0;
       font-family: inherit;
-      font-size: 10px;
-      font-weight: 700;
-      color: #1d4ed8;
-      background: #eef3ff;
-      border: 1px solid rgba(29, 78, 216, 0.25);
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #8a6a1f;
+      background: #fffaf0;
+      border: 1px solid #e6d3a2;
       border-radius: 999px;
-      padding: 2px 7px;
+      padding: 2px 3px;
       white-space: nowrap;
       cursor: pointer;
     }
-    .inst-search-empty { padding: 7px 2px 2px; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
+    /* 365px 이하의 작은 폰: 글자를 한 단계 줄여 건물·층까지 잘리지 않게 한다 */
+    @media (max-width: 365px) {
+      .isr { grid-template-columns: 30px minmax(0, 1fr) auto; padding: 6px 6px 5px 10px; }
+      .isr-avatar { width: 30px; height: 30px; }
+      .isr-name { font-size: 11.5px; }
+      .isr-room { font-size: 9px; padding: 1px 4px; }
+      .isr-meta { font-size: 9px; }
+      .isr-blog { font-size: 8px; }
+    }
+    /* 344px 이하 아주 작은 폰: 카드가 너무 좁아지므로 원래의 1열 목록으로 돌린다 */
+    @media (max-width: 344px) {
+      .inst-search-list { grid-template-columns: 1fr; }
+      .isr { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 7px 8px 7px 12px; }
+      .isr-avatar { width: 32px; height: 32px; }
+      .isr-name { font-size: 12px; }
+      .isr-room { font-size: 9.5px; padding: 1px 5px; }
+      .isr-meta { font-size: 9.5px; }
+      .isr-blog { font-size: 8.5px; padding: 2px 4px; }
+    }
+    .inst-search-empty { grid-column: 1 / -1; padding: 7px 2px 2px; font-size: 11px; line-height: 1.45; color: var(--text-muted); }
     /* 검색으로 찾아 연 강사 줄: 이름에 빨강을 쓰지 않는다(사람 이름은 남색 강조) */
     .inst-row.found { background: #eef3ff; border-color: rgba(37, 99, 235, 0.45); }
     @media (prefers-color-scheme: dark) {
@@ -3557,12 +3643,9 @@
         border-color: rgba(239, 68, 68, 0.35);
         background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, var(--surface) 100%);
       }
-      .inst-search-input, .isr { background: var(--surface-2); }
-      .isr-name { color: var(--text); }
+      .inst-search-input { background: var(--surface-2); }
       .inst-search-input::placeholder { color: #9aa0aa; }
-      .isr-room { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-      .isr-blog { background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border-color: rgba(59, 130, 246, 0.4); }
-      .isr:active { background: rgba(59, 130, 246, 0.12); }
+      /* 검색 결과 카드는 시안 3의 순백·금테를 어두운 화면에서도 그대로 쓴다(건물 색 띠·배지 유지) */
       .inst-row.found { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.45); }
     }
 
@@ -6505,6 +6588,15 @@
       return 0;
     }
 
+    // 건물별 표시(시안 3): 왼쪽 색 띠·오른쪽 위 a·b·c·d 배지 + 카드 폭에 맞춘 짧은 건물 이름
+    //  (배치도 카카오맵 핀·버튼과 같은 색: a 양지 장미 · b 광장 하늘 · c 우성 살구 · d 맥 민트)
+    const INST_BLD_STYLE = {
+      yangji: { cls: 'bld-yangji', letter: 'a', short: '양지빌딩' },
+      gwangjang: { cls: 'bld-gwangjang', letter: 'b', short: '광장빌딩3차' },
+      woosung: { cls: 'bld-woosung', letter: 'c', short: '우성어펠타운' },
+      mac: { cls: 'bld-mac', letter: 'd', short: '맥캠퍼스' }
+    };
+
     function instResultHtml(r) {
       const initial = String(r.name).replace(/[\s\/]/g, '').charAt(0) || '·';
       const avatar = r.img
@@ -6513,8 +6605,10 @@
       const blog = r.blog
         ? '<button type="button" class="isr-blog" onclick="event.stopPropagation();openInstBlog(\'' + instEsc(r.blog) + '\')">블로그 ›</button>'
         : '';
-      const label = instEsc(r.bName) + ' · ' + instEsc(r.floor);
-      return '<div class="isr" role="button" tabindex="0" onclick="pickInstResult(\'' + instEsc(r.bId) + '\',\'' + instEsc(r.name) + '\')"'
+      const bs = INST_BLD_STYLE[r.bId] || null;
+      const label = instEsc((bs && bs.short) || r.bName) + ' · ' + instEsc(r.floor);
+      return '<div class="isr' + (bs ? ' ' + bs.cls : '') + '"' + (bs ? ' data-letter="' + bs.letter + '"' : '')
+        + ' role="button" tabindex="0" onclick="pickInstResult(\'' + instEsc(r.bId) + '\',\'' + instEsc(r.name) + '\')"'
         + ' onkeydown="if(event.key===\'Enter\'){pickInstResult(\'' + instEsc(r.bId) + '\',\'' + instEsc(r.name) + '\')}">'
         + avatar
         + '<span class="isr-main">'
