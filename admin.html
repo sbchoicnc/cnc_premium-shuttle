@@ -328,7 +328,7 @@
     .rb-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       max-height: 232px;
       overflow-y: auto;
       margin: 0 0 8px;
@@ -344,8 +344,8 @@
     .rb-item {
       display: flex;
       flex-direction: row;
-      align-items: center;
-      gap: 7px;
+      align-items: stretch;
+      gap: 8px;
       width: 100%;
       min-width: 0;
       text-align: left;
@@ -353,7 +353,7 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 5px 5px 5px 9px;
       font-family: inherit;
       cursor: pointer;
     }
@@ -362,27 +362,35 @@
     .rb-main {
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 1px;
       flex: 1 1 auto;
       min-width: 0;
     }
 
-    /* 오른쪽 — 강사명 / 강의실 배지 (2026-12-18) */
+    /* 오른쪽 — 강사명 / 강의실 배지 (2026-12-18)
+       팀장님 지시: 굵고 진하게, 화면에 꽉 차게 — 줄 높이만큼 늘어난 진한 파랑 블록 + 흰 굵은 글씨. */
     .rb-tr {
       display: flex;
-      align-items: baseline;
-      gap: 3px;
-      flex: 0 0 auto;
-      max-width: 47%;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0 4px;
+      flex: 0 0 50%;
+      align-self: stretch;
+      max-width: 50%;
       min-width: 0;
-      padding: 2px 7px;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      border-radius: 8px;
-      font-size: 10.5px;
-      font-weight: 800;
-      line-height: 1.35;
-      color: #1e3a8a;
+      min-height: 42px;
+      padding: 4px 9px;
+      border: 1.5px solid #1e40af;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(29, 78, 216, 0.35);
+      font-size: clamp(12px, 3.4vw, 14.5px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #fff;
       overflow: hidden;
     }
 
@@ -393,12 +401,13 @@
       white-space: nowrap;
       text-overflow: ellipsis;
       font-weight: 900;
+      color: #fff;
     }
 
     .rb-tr-s {
       flex: 0 0 auto;
-      color: #93c5fd;
-      font-weight: 900;
+      color: rgba(255, 255, 255, 0.62);
+      font-weight: 800;
     }
 
     .rb-tr-r {
@@ -408,18 +417,37 @@
       white-space: nowrap;
       text-overflow: ellipsis;
       font-weight: 800;
-      color: #1d4ed8;
+      color: #e8f0ff;
+    }
+
+    /* 아주 좁은 화면(320px) — 배지가 반 폭이라 한 줄로는 강사명·강의실이 잘리므로 위아래로 나눈다 */
+    @media (max-width: 359px) {
+      .rb-tr {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        padding: 4px 6px;
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+
+      .rb-tr-t { flex: 0 1 auto; max-width: 100%; }
+      .rb-tr-s { display: none; }
+      .rb-tr-r { flex: 0 1 auto; max-width: 100%; }
     }
 
     /* 강사·강의실이 비어 있는 줄은 눈에 띄게(값이 있는 것만 표시) */
     .rb-tr.warn {
-      border-color: #fcd34d;
-      background: #fffbeb;
-      color: #92400e;
+      border-color: #78350f;
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 3px rgba(146, 64, 14, 0.35);
+      color: #fff;
     }
 
-    .rb-tr.warn .rb-tr-s { color: #d6b16b; }
-    .rb-tr.warn .rb-tr-r { color: #b45309; }
+    .rb-tr.warn .rb-tr-t { color: #fff; }
+    .rb-tr.warn .rb-tr-s { color: rgba(255, 255, 255, 0.6); }
+    .rb-tr.warn .rb-tr-r { color: #fff3d6; }
 
     .rb-item:active { background: #eff6ff; border-color: #93c5fd; }
 
@@ -499,12 +527,14 @@
       .rb-item:active { background: #1e293b; border-color: #3b82f6; }
       .rb-nm { color: #bfdbfe; }
       .rb-tag { background: #2a2116; color: #fbbf24; }
-      .rb-tr { background: #0f1f3d; border-color: #1e40af; color: #bfdbfe; }
-      .rb-tr-s { color: #60a5fa; }
-      .rb-tr-r { color: #93c5fd; }
-      .rb-tr.warn { background: #2a2116; border-color: #78350f; color: #fbbf24; }
-      .rb-tr.warn .rb-tr-s { color: #b08a3c; }
-      .rb-tr.warn .rb-tr-r { color: #fbbf24; }
+      .rb-tr { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border-color: #1d4ed8; color: #fff; }
+      .rb-tr-t { color: #fff; }
+      .rb-tr-s { color: rgba(255, 255, 255, 0.62); }
+      .rb-tr-r { color: #eff6ff; }
+      .rb-tr.warn { background: linear-gradient(180deg, #d97706 0%, #b45309 100%); border-color: #92400e; color: #fff; }
+      .rb-tr.warn .rb-tr-t { color: #fff; }
+      .rb-tr.warn .rb-tr-s { color: rgba(255, 255, 255, 0.6); }
+      .rb-tr.warn .rb-tr-r { color: #fff7e6; }
       .rb-msg { background: #0f1f3d; border-color: #1e40af; color: #bfdbfe; }
       .rb-msg.warn { background: #2a2116; border-color: #78350f; color: #fbbf24; }
     }
