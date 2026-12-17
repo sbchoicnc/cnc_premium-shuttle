@@ -1,0 +1,18 @@
+{
+  "name": "씨앤씨프리미엄관 기사님·안전Tr 전용 문자 발송",
+  "short_name": "기사 문자",
+  "description": "내 차량 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./driver.html",
+  "start_url": "./driver.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#c81e2b",
+  "icons": [
+    { "src": "icons/driver-icon-192.png?v=20261217b", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/driver-icon.png?v=20261217b", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

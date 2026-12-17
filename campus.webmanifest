@@ -4,6 +4,7 @@
   "description": "건물별 강의실·강사 배치도와 차량 등하원 구역 안내",
   "lang": "ko",
   "dir": "ltr",
+  "id": "./campus.html",
   "start_url": "./campus.html",
   "scope": "./",
   "display": "standalone",

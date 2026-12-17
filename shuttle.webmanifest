@@ -4,6 +4,7 @@
   "description": "노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내",
   "lang": "ko",
   "dir": "ltr",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

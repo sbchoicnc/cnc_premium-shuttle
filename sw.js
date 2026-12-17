@@ -1,0 +1,100 @@
+/* 프리미엄관 셔틀·강의실 위치 안내 — PWA Service Worker
+ * 만든 날: 2026-12-17
+ *
+ * 전략: 네트워크 우선(Network-first)
+ *   - 항상 서버에서 최신 파일을 먼저 받아 화면에 넘긴다. → 고친 내용이 바로 보인다.
+ *   - 받은 응답은 캐시에 복사해 두었다가, 인터넷이 끊겼을 때만 그 캐시를 쓴다.
+ *   - 주소 뒤에 붙는 캐시 방지용 `?t=…`·`?v=…` 값은 무시하고 파일 경로 하나로만 저장한다.
+ *     (그대로 두면 새로고침할 때마다 같은 파일이 다른 주소로 쌓여 캐시가 끝없이 늘어난다.)
+ *
+ * 주의: 이 파일은 웹 URL(GitHub Pages) 전용이다. 피클 미니앱은 페이지 안에 데이터를 넣어
+ *       따로 만들므로 여기서 다루지 않는다.
+ */
+
+var CACHE = 'cnc-shuttle-v20261217-1';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
+
+var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
+  '<title>인터넷 연결을 확인해 주십시오</title>' +
+  '<style>html,body{margin:0;height:100%;background:#f6f4ef;color:#181a1f;' +
+  "font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif}" +
+  '.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}' +
+  '.e{font-size:40px}.t{font-size:16px;font-weight:800}.d{font-size:13px;line-height:1.6;color:#5c606b}' +
+  '.b{border:0;border-radius:12px;background:#c81e2b;color:#fff;font-family:inherit;font-size:14px;' +
+  'font-weight:800;padding:12px 22px;cursor:pointer}</style></head><body><div class="w">' +
+  '<div class="e">🚌</div><div class="t">인터넷 연결을 확인해 주십시오</div>' +
+  '<div class="d">저장해 둔 화면은 보이지만, 최신 노선·공지는<br />연결된 뒤에 다시 열어 주십시오.</div>' +
+  '<button class="b" onclick="location.reload()">다시 열기</button></div></body></html>';
+
+// 새 서비스 워커는 기다리지 않고 바로 활성화한다(수정 내용이 빨리 반영되도록).
+self.addEventListener('install', function () {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    // 이전 버전이 남긴 캐시는 지운다.
+    var keys = await caches.keys();
+    await Promise.all(keys.filter(function (k) {
+      return k.indexOf('cnc-shuttle-') === 0 && k !== CACHE;
+    }).map(function (k) { return caches.delete(k); }));
+    await self.clients.claim();   // 열려 있는 화면도 바로 이 워커가 맡는다
+  })());
+});
+
+// 같은 파일을 가리키는 주소는 하나로 모은다(/index.html?t=123 → /index.html)
+function canonKey(url) {
+  var path = url.pathname;
+  if (path.charAt(path.length - 1) === '/') path += 'index.html';
+  return url.origin + path;
+}
+
+async function trim(cache) {
+  try {
+    var keys = await cache.keys();
+    var over = keys.length - MAX_ENTRIES;
+    for (var i = 0; i < over; i++) await cache.delete(keys[i]);
+  } catch (e) { /* 정리는 실패해도 화면과 상관없다 */ }
+}
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+
+  // 화면 이동·파일 받기는 GET만 다룬다.
+  if (req.method !== 'GET') return;
+
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+
+  // 바깥 주소(방문자 수 집계 등)는 그대로 브라우저에 맡긴다.
+  if (url.origin !== self.location.origin) return;
+
+  // 일부만 받는 요청(동영상 등)은 건드리지 않는다.
+  if (req.headers.has('range')) return;
+
+  event.respondWith((async function () {
+    var cache = await caches.open(CACHE);
+    var key = canonKey(url);
+    try {
+      // 네트워크 우선 — 캐시 방지 헤더가 있어도 항상 새 파일을 받는다.
+      var fresh = await fetch(req, { cache: 'no-store' });
+      if (fresh && fresh.ok) {
+        var copy = fresh.clone();
+        cache.put(key, copy).then(function () { trim(cache); }).catch(function () {});
+      }
+      return fresh;
+    } catch (e) {
+      // 인터넷이 끊겼을 때만 저장해 둔 파일을 쓴다.
+      var hit = await cache.match(key);
+      if (hit) return hit;
+      if (req.mode === 'navigate') {
+        return new Response(OFFLINE_HTML, {
+          status: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
+      }
+      return Response.error();
+    }
+  })());
+});
