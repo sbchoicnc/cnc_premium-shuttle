@@ -4194,7 +4194,7 @@
       if (rsDateText(r)) meta.push(rsDateText(r));
       const tag = r.classes > 1 ? `<span class="rb-tag">${r.classes}개 반</span>` : '';
       const tr = rsTeacherRoom(r);
-      const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ');
+      const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ').replace(/"/g, '&quot;');
       const trHtml = `<span class="rb-tr${tr.warn ? ' warn' : ''}" title="강사 · 강의실: ${esc(trTitle)}">`
         + `<span class="rb-tr-t">${esc(tr.a)}</span>`
         + (tr.b ? `<span class="rb-tr-s">/</span><span class="rb-tr-r">${esc(tr.b)}</span>` : '')
