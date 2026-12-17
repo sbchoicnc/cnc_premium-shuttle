@@ -256,6 +256,189 @@
 
     .auto-edit-btn.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
 
+    /* ══════════ 🔍 신규생 검색 1줄 바 + 결과 목록 (2026-12-18) ══════════ */
+    .roster-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 8px;
+      min-width: 0;
+    }
+
+    .roster-bar .rb-find {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .roster-bar input[type="search"],
+    .roster-bar input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 48px 9px 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .roster-bar input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+    .roster-bar .rb-count {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 46px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .roster-bar .rb-file {
+      flex: 0 0 auto;
+      border: 1.5px solid #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .roster-bar .rb-file:active { transform: translateY(1px); }
+
+    .rb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 232px;
+      overflow-y: auto;
+      margin: 0 0 8px;
+      padding: 5px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      background: var(--surface-2);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .rb-list[hidden] { display: none; }
+
+    .rb-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      width: 100%;
+      min-width: 0;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .rb-item:active { background: #eff6ff; border-color: #93c5fd; }
+
+    .rb-top {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .rb-nm {
+      flex: 0 0 auto;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .rb-cl {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rb-tag {
+      flex: 0 0 auto;
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #92400e;
+      background: #fef3c7;
+      border-radius: 999px;
+      padding: 1px 5px;
+    }
+
+    .rb-mt {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .rb-empty {
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .rb-msg {
+      margin: 0 0 8px;
+      padding: 6px 9px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 9px;
+      background: #f5f9ff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.5;
+      word-break: keep-all;
+      color: #1d4ed8;
+    }
+
+    .rb-msg.warn { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .rb-msg[hidden] { display: none; }
+
+    @media (prefers-color-scheme: dark) {
+      .roster-bar .rb-file { background: #10251f; border-color: #115e59; color: #5eead4; }
+      .rb-list { border-color: #1e40af; }
+      .rb-item { background: var(--surface-2); }
+      .rb-item:active { background: #1e293b; border-color: #3b82f6; }
+      .rb-nm { color: #bfdbfe; }
+      .rb-tag { background: #2a2116; color: #fbbf24; }
+      .rb-msg { background: #0f1f3d; border-color: #1e40af; color: #bfdbfe; }
+      .rb-msg.warn { background: #2a2116; border-color: #78350f; color: #fbbf24; }
+    }
+
     /* 1번 카드 제목 줄 — 🧹 다음 학생 입력 + ✏️ 직접 수정 단추를 오른쪽에 나란히 */
     .head-btns {
       display: flex;
@@ -1719,6 +1902,17 @@
           <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
         </div>
       </div>
+      <!-- 🔍 신규생 명단 검색 — 고르면 아래 자동 입력칸·등하원 선택이 채워진다. (2026-12-18) -->
+      <div class="roster-bar">
+        <div class="rb-find">
+          <input id="roster-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔍 신규생 이름 검색·선택" aria-label="신규생 이름·반명·학교 검색" oninput="onRosterInput(this.value)" onfocus="onRosterInput(this.value)" onkeydown="onRosterKey(event)" />
+          <span class="rb-count" id="roster-count">0명</span>
+        </div>
+        <button type="button" class="rb-file" id="roster-file-btn" onclick="pickRosterFile()" title="엑셀(.xlsx)이나 CSV 명단을 이 기기에서만 불러옵니다">📂 엑셀 불러오기</button>
+        <input type="file" id="roster-file" accept=".xlsx,.xlsm,.csv,.txt" onchange="onRosterFile(this)" hidden />
+      </div>
+      <div class="rb-list" id="roster-list" hidden></div>
+      <p class="rb-msg" id="roster-msg" hidden></p>
       <div class="auto-summary" id="auto-summary">
         <span class="as-item board" id="badge-boarding-veh">🚌 등원: -</span>
         <span class="as-dot">·</span>
@@ -2338,8 +2532,8 @@
       const veh = vehs[B.vehIdx] || null;
       const crew = crewInfo(veh, B.crewIdx);
       const stops = (veh && veh.stops) || [];
-      if (B.stopIdx >= stops.length || B.stopIdx < 0) B.stopIdx = 0;
-      const stop = stops[B.stopIdx] || null;
+      if (B.stopIdx >= stops.length || B.stopIdx < RS_NO_STOP) B.stopIdx = 0;
+      const stop = B.stopIdx < 0 ? null : (stops[B.stopIdx] || null);
       const name = B.manualSet ? B.manualName : crew.vehName;
       return { dir, slots, slot, slotIdx: B.slotIdx, vehs, veh, vehIdx: B.vehIdx, crew, stops, stop, name };
     }
@@ -2357,8 +2551,8 @@
       const crew = crewInfo(veh, A.crewIdx);
       const stops = (veh && veh.stops) || [];
       let sti = A.stopIdx;
-      if (sti >= stops.length || sti < 0) sti = 0;
-      const stop = stops[sti] || null;
+      if (sti >= stops.length || sti < RS_NO_STOP) sti = 0;
+      const stop = sti < 0 ? null : (stops[sti] || null);
       const name = A.manualSet ? A.manualName : crew.vehName;
       return { dir, slots, slot, slotIdx: si, vehs, veh, vehIdx: vi, crew, stops, stop, name, linked: A.linked };
     }
@@ -3050,6 +3244,11 @@
         const el = ledEl(id);
         if (el) el.value = '';
       });
+      // 신규생 검색줄도 지운다(다음 학생 이름을 바로 칠 수 있게).
+      if (typeof rsMsg === 'function') rsMsg('');
+      if (typeof rsHideList === 'function') rsHideList();
+      const rq = ledEl('roster-q');
+      if (rq) rq.value = '';
 
       // 자동으로 채워지던 등원·하원 차량 칸과, 그 바탕이 된 선택 상태(정류장·출발시간 포함)를 되돌린다.
       ['boarding-veh', 'alighting-veh'].forEach(id => {
@@ -3810,8 +4009,849 @@
       }
     }
 
+    // ══════════ 🔍 신규생 명단 검색 — 고르면 1번 카드 입력칸과 등·하원 선택이 채워진다 (2026-12-18) ══════════
+    //  · 웹(admin.html)은 명단을 페이지에 넣지 않는다. 팀장님이 📂 엑셀로 고른 파일을 브라우저 안에서만
+    //    풀어(외부 전송 없음) 이 기기의 localStorage 에 둔다.
+    //  · 미니앱은 work/build_admin_mini.py 가 ROSTER_SEED 에 신규생 명단 3종을 병합해 넣는다.
+    let ROSTER_SEED = [];
+    const ROSTER_IMPORT_KEY = 'cncShuttleRosterV1';
+    let ROSTER_IMPORT = [];
+    let RS_RESULTS = [];
+    const RS_NO_STOP = -1;          // 명단의 정류장을 찾지 못한 상태(묽은 정류장을 넣지 않는다)
+    const RS_MAX_RESULTS = 8;
+    const RS_SHEET_MAX = 20 * 1024 * 1024;   // 시트 하나가 이보다 크면 건너딘다(전화기 브라우저 보호)
+
+    function rsLoadImport() {
+      try {
+        const raw = localStorage.getItem(ROSTER_IMPORT_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        ROSTER_IMPORT = Array.isArray(arr) ? arr : [];
+      } catch (e) { ROSTER_IMPORT = []; }
+    }
+
+    function rsSaveImport() {
+      try { localStorage.setItem(ROSTER_IMPORT_KEY, JSON.stringify(ROSTER_IMPORT)); } catch (e) { }
+    }
+
+    // 이 기기에서 불러온 명단이 먼저, 미니앱 기본 명단이 뒤 — 같은 학생·반이면 불러온 것을 쓴다.
+    function rsAll() {
+      const out = [];
+      const seen = {};
+      const push = (r, src) => {
+        if (!r || !r.name) return;
+        const k = r.name + '|' + (r.class || '');
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push(Object.assign({}, r, { __src: src }));
+      };
+      ROSTER_IMPORT.forEach(r => push(r, 'file'));
+      ROSTER_SEED.forEach(r => push(r, 'mn'));
+      return out;
+    }
+
+    function rsMsg(text, kind) {
+      const el = ledEl('roster-msg');
+      if (!el) return;
+      if (!text) { el.hidden = true; el.textContent = ''; el.className = 'rb-msg'; return; }
+      el.hidden = false;
+      el.className = 'rb-msg' + (kind ? ' ' + kind : '');
+      el.textContent = text;
+    }
+
+    function rsRenderCount() {
+      const el = ledEl('roster-count');
+      if (el) el.textContent = rsAll().length ? rsAll().length + '명' : '명단없음';
+    }
+
+    function rsGradeText(g) {
+      const s = String(g == null ? '' : g).trim();
+      if (!s) return '';
+      if (/학년$/.test(s)) return s;
+      return s + '학년';
+    }
+
+    // ── 이름·반·학교로 찾기 (이름이 맞는 순서로 앞에) ──
+    function rsSearch(q) {
+      const key = String(q || '').trim().toLowerCase();
+      const list = rsAll();
+      if (!key) return list.slice(0, RS_MAX_RESULTS);
+      const scored = [];
+      list.forEach(r => {
+        const nm = String(r.name || '').toLowerCase();
+        const cl = String(r.class || '').toLowerCase();
+        const sc = String(r.school || '').toLowerCase();
+        let s = 0;
+        if (nm === key) s = 100;
+        else if (nm.indexOf(key) === 0) s = 80;
+        else if (nm.indexOf(key) > 0) s = 60;
+        else if (cl.indexOf(key) >= 0) s = 40;
+        else if (sc.indexOf(key) >= 0) s = 20;
+        if (s) scored.push({ s, r });
+      });
+      scored.sort((a, b) => b.s - a.s || String(a.r.name).localeCompare(String(b.r.name), 'ko'));
+      return scored.slice(0, RS_MAX_RESULTS).map(x => x.r);
+    }
+
+    function rsDateText(r) {
+      const d = String(r.startDate || '');
+      const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return r.startRaw ? String(r.startRaw) : '';
+      return Number(m[2]) + '/' + Number(m[3]);
+    }
+
+    function rsStopText(v) {
+      return String(v == null ? '' : v).replace(/^탑승장소\s*[:：]?/, '').trim();
+    }
+
+    function rsItemHtml(r, i) {
+      const meta = [];
+      if (r.school) meta.push(r.school + (rsGradeText(r.grade) ? ' ' + rsGradeText(r.grade) : ''));
+      if (r.classTime) meta.push(r.classTime);
+      if (r.boardVeh) meta.push('등원 ' + r.boardVeh + (r.alightVeh ? '→' + r.alightVeh : ''));
+      if (rsDateText(r)) meta.push(rsDateText(r));
+      const tag = r.classes > 1 ? `<span class="rb-tag">${r.classes}개 반</span>` : '';
+      return `<button type="button" class="rb-item" onclick="rsPick(${i})">`
+        + `<span class="rb-top"><span class="rb-nm">${esc(r.name || '')}</span>`
+        + `<span class="rb-cl">${esc(r.class || '')}</span>${tag}</span>`
+        + `<span class="rb-mt">${esc(meta.join(' · '))}</span></button>`;
+    }
+
+    function rsRenderList(q) {
+      const box = ledEl('roster-list');
+      if (!box) return;
+      RS_RESULTS = rsSearch(q);
+      const total = rsAll().length;
+      if (!total) {
+        box.innerHTML = '<div class="rb-empty">아직 명단이 없습니다. <b>📂 엑셀</b>을 눌러 신규생 명단(00_2612월신규생 · 1217 · 1218)을 불러와 주십시오.<br />파일은 이 기기 안에서만 풀리고 어디로도 보내지 않습니다.</div>';
+        box.hidden = false;
+        return;
+      }
+      if (!RS_RESULTS.length) {
+        box.innerHTML = `<div class="rb-empty">'${esc(q)}' 로 찾은 학생이 없습니다. 이름·반명·학교 일부만 다시 쳐 보십시오.</div>`;
+        box.hidden = false;
+        return;
+      }
+      box.innerHTML = RS_RESULTS.map(rsItemHtml).join('');
+      box.hidden = false;
+    }
+
+    function rsHideList() {
+      const box = ledEl('roster-list');
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+    }
+
+    function onRosterInput(q) {
+      rsRenderCount();
+      const el = ledEl('roster-q');
+      const val = el ? el.value : q;
+      if (!String(val || '').trim()) { rsHideList(); return; }
+      rsRenderList(String(val || ''));
+    }
+
+    function onRosterKey(ev) {
+      if (!ev) return;
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (RS_RESULTS.length) rsPick(0);
+      } else if (ev.key === 'Escape') {
+        rsHideList();
+      }
+    }
+
+    function rsPick(i) {
+      const r = RS_RESULTS[i];
+      if (!r) return;
+      const q = ledEl('roster-q');
+      if (q) q.value = r.name || '';
+      rsHideList();
+      rsApply(r);
+    }
+
+    // ── 명단 학생 → 화면 자동 입력 ──
+    function rsApply(rec) {
+      if (!rec || !DATA) return;
+      const setV = (id, v) => { const el = ledEl(id); if (el) el.value = (v == null ? '' : v); };
+      const notes = [];
+
+      // ① 이름·반·학교·학년·번호·강사·강의실
+      setV('stu-class', rec.class || '');
+      setV('stu-name', rec.name || '');
+      setV('stu-school', rec.school || '');
+      setV('stu-grade', rsGradeText(rec.grade));
+      setV('stu-phone', rec.parentPhone ? formatPhoneDigits(rec.parentPhone) : '');
+      setV('stu-phone2', rec.stuPhone ? formatPhoneDigits(rec.stuPhone) : '');
+      const teacher = String(rec.teacher || '').trim();
+      setV('teacher-name', teacher);
+      LED_ROOM_AUTO = false;
+      const tableRoom = TEACHER_ROOMS[teacher] || '';
+      const rawRoom = String(rec.room || '').trim();
+      // 명단의 '확인필요'·'미배정' 은 호실이 아니다 — 배치표 값으로 채운다.
+      const roomOk = rawRoom && !/확인\s*필요|미정|미배정/.test(rawRoom);
+      const room = roomOk ? rawRoom : tableRoom;
+      setV('teacher-room', room);
+      if (roomOk && tableRoom && rawRoom !== tableRoom) notes.push('강의실 ' + rawRoom + '(배치표 ' + tableRoom + ')');
+      else if (!roomOk && rawRoom) notes.push('명단 강의실이 "' + rawRoom + '"라 배치표 ' + (tableRoom || '값 없음') + '로 채웠습니다');
+
+      // ② 날짜·요일
+      const dEl = ledEl('led-date');
+      if (dEl && rec.startDate && !rec.startWarn) {
+        dEl.value = rec.startDate;
+        setDateKind(rec.startKind || '첫수업');
+      } else if (rec.startWarn) {
+        notes.push('날짜 확인 필요(' + (rec.startRaw || rec.startDate) + ')');
+      }
+      const dows = String(rec.dow || '').split('·').map(s => s.trim()).filter(Boolean);
+      LED_DOW.clear();
+      LED_DOW_AUTO = '';
+      if (dows.length) dows.forEach(d => LED_DOW.add(d));
+      else syncLedgerDow();
+      renderDowChips();
+
+      // ③ 수업시간 → 등원 시간대 → 차량 → 정류장
+      const ct = String(rec.classTime || '').trim();
+      const bSlot = rsSlotForDir('등원', ct);
+      if (ct && !bSlot) notes.push('수업시간 ' + ct + ' 시간대 확인 필요');
+      const bDir = dirOf('등원');
+      const bSlots = (bDir && bDir.timeSlots) || [];
+
+      if (bSlot || rec.boardVeh) {
+        if (bSlot) B.slotIdx = Math.max(0, bSlots.indexOf(bSlot));
+        const wantVeh = rsNormVeh(rec.boardVeh);
+        const hit = bSlot ? rsFindVeh(bSlot, rec.boardVeh, rec.stop) : null;
+        if (hit) {
+          B.vehIdx = hit.vi;
+          B.crewIdx = hit.ci || 0;
+          B.touched = true;
+          B.manualSet = false;
+          B.manualName = '';
+          const si = rsFindStop(hit.veh, rec.stop);
+          if (si >= 0) {
+            B.stopIdx = si;
+          } else {
+            B.stopIdx = RS_NO_STOP;
+            if (rec.stop) notes.push('정류장 "' + rsStopText(rec.stop) + '" 확인 필요');
+          }
+        } else if (wantVeh) {
+          // 차량을 못 찾으면 빈 정류장으로 두고 안내만 한다(묽은 값을 넣지 않는다).
+          B.vehIdx = 0;
+          B.crewIdx = 0;
+          B.touched = false;
+          B.manualSet = true;
+          B.manualName = wantVeh;
+          B.stopIdx = RS_NO_STOP;
+          notes.push('등원 차량 ' + wantVeh + ' 확인 필요(2번에서 골라 주십시오)');
+        } else {
+          // 차량·수업시간이 명단에 없으면 기본 노선이 문자에 섮이지 않도록 차량·정류장을 비워 둔다.
+          B.vehIdx = 0;
+          B.crewIdx = 0;
+          B.touched = false;
+          B.manualSet = true;
+          B.manualName = '';
+          B.stopIdx = RS_NO_STOP;
+          notes.push('등원 차량이 명단에 없어 차량·정류장을 비워 두었습니다(2번에서 골라 주십시오)');
+        }
+      } else {
+        // 차량도 수업시간도 없는 명단(1217·1218처럼 반·강의실만 있는 명단)
+        B.vehIdx = 0;
+        B.crewIdx = 0;
+        B.touched = false;
+        B.manualSet = true;
+        B.manualName = '';
+        B.stopIdx = RS_NO_STOP;
+        A.auto = false;
+        A.linked = false;
+        A.cleared = false;
+        A.touched = false;
+        A.slotIdx = null;
+        A.vehIdx = null;
+        A.crewIdx = 0;
+        A.manualSet = true;
+        A.manualName = '';
+        A.stopIdx = RS_NO_STOP;
+        notes.push('명단에 차량·수업시간이 없어 2번(시간대·차량·정류장)을 비워 두었습니다 — 골라 주십시오');
+      }
+
+      // ④ 하원 차량 — 등원 시간대에 맞는 하원 노선에서 먼저 찾는다.
+      const wantA = rsNormVeh(rec.alightVeh);
+      if (wantA) {
+        const ah = rsFindAlight(wantA, bSlot);
+        if (ah) {
+          A.auto = false;
+          A.linked = true;
+          A.cleared = false;
+          A.touched = true;
+          A.slotIdx = ah.slotIdx;
+          A.vehIdx = ah.vehIdx;
+          A.crewIdx = ah.crewIdx || 0;
+          A.manualSet = false;
+          A.manualName = '';
+          A.stopIdx = 0;
+        } else {
+          A.auto = false;
+          A.linked = false;
+          A.cleared = true;
+          A.touched = true;
+          A.slotIdx = null;
+          A.vehIdx = null;
+          A.crewIdx = 0;
+          A.manualSet = true;
+          A.manualName = wantA;
+          A.stopIdx = RS_NO_STOP;
+          notes.push('하원 차량 ' + wantA + ' 확인 필요');
+        }
+      } else if (rec.boardVeh) {
+        // 하원 정보가 명단에 없을 때 같은 호차로 지레짐작하지 않고 비워 둔다.
+        A.auto = false;
+        A.linked = false;
+        A.cleared = true;
+        A.touched = false;
+        A.slotIdx = null;
+        A.vehIdx = null;
+        A.crewIdx = 0;
+        A.manualSet = true;
+        A.manualName = '';
+        A.stopIdx = RS_NO_STOP;
+        notes.push('하원 차량이 명단에 없어 비워 두었습니다(2번에서 골라 주십시오)');
+      }
+
+      // ⑤ 수업시간 칸 — 명단 값이 시간대 문구와 다르면 명단 값을 지킨다.
+      LED_MANUAL.classTime = false;
+      const classEl = ledEl('led-class');
+      if (ct && classEl) {
+        const slotText = bSlot ? classTimeOnly(slotClassLine(bSlot, 'boarding')) : '';
+        classEl.value = ct;
+        LED_MANUAL.classTime = !!slotText && slotText !== ct;
+      }
+
+      // ⑥ 등원 탭으로 맞춰 요약·선택기가 등원 기준으로 보이게 한다.
+      mode = 'boarding';
+      document.querySelectorAll('#l1-mode-row .mode-btn').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderAll();
+      syncLedgerAutoFields();
+      rsPreviewDriver(rec);
+
+      const who = [rec.name, rec.class].filter(Boolean).join(' · ');
+      if (notes.length) {
+        rsMsg('⚠️ ' + who + ' — ' + notes.join(' / '), 'warn');
+      } else {
+        rsMsg('✅ ' + who + ' 자동 입력 완료 — 3번 학부모 문자·5번 기사님 문자를 확인해 주십시오.', 'ok');
+      }
+    }
+
+    // 5번 담당기사 문자를 대장에 저장하기 전에 미리 채워 본다.
+    function rsPreviewDriver(rec) {
+      if (!rec || !ledVal('stu-name')) return;
+      const row = currentLedgerRow();
+      DRV = { crews: crewsOfRows([row]), text: buildDriverSmsFor([row]) };
+      renderDriverSection(row, '📩 명단에서 고른 학생으로 담당 기사님 문자를 미리 채웠습니다. (대장에는 아직 저장 전)');
+    }
+
+    // ── 명단 매칭 도우미 (정류장·차량 이름 표기 차이를 좁혀 본다) ──
+    function rsNormVeh(v) {
+      let s = String(v == null ? '' : v).replace(/\s+/g, '');
+      s = s.replace(/^(등원|하원)/, '').replace(/^탑승장소[:：]?/, '');
+      s = s.replace(/^[\(（]+|[）\)]+$/g, '');
+      if (!s || /없음|업음|없슴|미배정|차량X/.test(s)) return '';
+      if (!/호$|#\d+$/.test(s)) s += '호';
+      return s;
+    }
+
+    function rsNormStop(v) {
+      let s = String(v == null ? '' : v).replace(/^탑승장소\s*[:：]?/, '');
+      s = s.replace(/[‘’]/g, "'").replace(/\s+/g, '');
+      s = s.replace(/[A-Z]{1,2}-?\d?호$/, '').replace(/(초등|중등)전용$/, '');
+      return s.replace(/^[\(（]+|[）\)]+$/g, '');
+    }
+
+    function rsBigrams(s) {
+      const t = String(s || '').replace(/[^0-9A-Za-z가-힣]/g, '');
+      const set = new Set();
+      for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+      if (!set.size && t) set.add(t);
+      return set;
+    }
+
+    function rsDice(a, b) {
+      const x = rsBigrams(a);
+      const y = rsBigrams(b);
+      if (!x.size || !y.size) return 0;
+      let inter = 0;
+      x.forEach(t => { if (y.has(t)) inter++; });
+      return (2 * inter) / (x.size + y.size);
+    }
+
+    function rsVehOptions(slot) {
+      const out = [];
+      ((slot && slot.vehicles) || []).forEach((v, vi) => {
+        const opts = getCrewOptions(v);
+        if (opts.length > 1) opts.forEach((o, ci) => out.push({ vi, ci, name: o.vehName, veh: v }));
+        else out.push({ vi, ci: 0, name: v.name, veh: v });
+      });
+      return out;
+    }
+
+    // 한 시간대 안에서 차량 이름 찾기 — 같지 않으면 "C-1호"↔"C-1호#1" 처럼 앞부분으로, 그것도 여러 개면 정류장으로 가린다.
+    //  'G호,M호' 처럼 합승으로 적힌 명단은 두 차량을 모두 후보로 둔다.
+    function rsFindVeh(slot, vehName, stopName) {
+      const raw = rsNormVeh(vehName);
+      if (!slot || !raw) return null;
+      const targets = raw.split(/[,/]/).map(s => s.trim()).filter(Boolean);
+      const opts = rsVehOptions(slot);
+      let cands = opts.filter(o => targets.some(t => rsNormVeh(o.name) === t));
+      if (!cands.length) {
+        cands = opts.filter(o => targets.some(t => {
+          const n = rsNormVeh(o.name);
+          return n && (n.indexOf(t) === 0 || t.indexOf(n) === 0);
+        }));
+      }
+      if (cands.length > 1 && stopName) {
+        const byStop = cands.filter(o => rsFindStop(o.veh, stopName) >= 0);
+        if (byStop.length === 1) return byStop[0];
+      }
+      // 같은 이름이 두 번 잡히는 경우(합승 승무원 칸 등)는 이름으로 하나로 따른다.
+      if (cands.length > 1) {
+        const uniq = {};
+        cands.forEach(c => {
+          const k = rsNormVeh(c.name);
+          if (!uniq[k]) uniq[k] = c;
+        });
+        const names = Object.keys(uniq);
+        if (names.length === 1) return uniq[names[0]];
+      }
+      return cands.length === 1 ? cands[0] : null;
+    }
+
+    // 차량 한 대의 정류장 목록에서 명단 정류장 찾기 (못 찾으면 -1)
+    function rsFindStop(veh, stopName) {
+      const n = rsNormStop(stopName);
+      const stops = (veh && veh.stops) || [];
+      if (!n || !stops.length) return -1;
+      for (let i = 0; i < stops.length; i++) {
+        if (rsNormStop(stops[i].stopName) === n) return i;
+      }
+      let cand = [];
+      for (let i = 0; i < stops.length; i++) {
+        const k = rsNormStop(stops[i].stopName);
+        if (k && (k.indexOf(n) >= 0 || n.indexOf(k) >= 0)) cand.push(i);
+      }
+      if (!cand.length) {
+        const base = n.split('(')[0];
+        if (base && base.length >= 3) {
+          for (let i = 0; i < stops.length; i++) {
+            if (rsNormStop(stops[i].stopName).split('(')[0] === base) cand.push(i);
+          }
+        }
+      }
+      if (cand.length === 1) return cand[0];
+      const scored = stops.map((s, i) => ({ i, d: rsDice(n, rsNormStop(s.stopName)) })).sort((a, b) => b.d - a.d);
+      if (scored.length) {
+        const best = scored[0];
+        const second = scored[1] ? scored[1].d : 0;
+        if (best.d >= 0.72 || (best.d >= 0.55 && best.d - second >= 0.15)) return best.i;
+      }
+      return -1;
+    }
+
+    function rsSlotForDir(dirKey, classTime) {
+      const dir = dirOf(dirKey);
+      const slots = (dir && dir.timeSlots) || [];
+      const start = ledgerStartTime(classTime);
+      if (!start) return null;
+      let hit = slots.find(s => slotStart(s) === start) || null;
+      if (!hit) {
+        // '10:00~2:30' 처럼 오전으로 읽어야 하는 표기
+        const m = String(classTime || '').match(/(\d{1,2}):(\d{2})/);
+        if (m && Number(m[1]) < 12) {
+          const alt = String(Number(m[1])).padStart(2, '0') + ':' + m[2];
+          hit = slots.find(s => slotStart(s) === alt) || null;
+        }
+      }
+      return hit;
+    }
+
+    // 하원 차량 — 등원 시간대에 대응하는 하원 시간대를 먼저 보고, 없으면 다른 시간대도 본다.
+    function rsFindAlight(vehName, boardSlot) {
+      const dir = dirOf('하원');
+      const slots = (dir && dir.timeSlots) || [];
+      if (!slots.length) return null;
+      const order = [];
+      const mapped = boardSlot ? mappedAlightingIdx(boardSlot) : -1;
+      if (mapped >= 0) order.push(mapped);
+      slots.forEach((s, i) => { if (order.indexOf(i) < 0) order.push(i); });
+      for (const si of order) {
+        const hit = rsFindVeh(slots[si], vehName, '');
+        if (hit) return { slotIdx: si, vehIdx: hit.vi, crewIdx: hit.ci || 0 };
+      }
+      return null;
+    }
+
+    // ── 📂 엑셀(.xlsx)·CSV 불러오기 — 모든 계산은 이 브라우저 안에서만 ──
+    function pickRosterFile() {
+      const el = ledEl('roster-file');
+      if (!el) return;
+      el.value = '';
+      el.click();
+    }
+
+    async function onRosterFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      rsMsg('⏳ ' + file.name + ' 읽는 중…', '');
+      try {
+        const rows = await rsReadFile(file);
+        if (!rows.length) {
+          rsMsg('⚠️ 명단을 찾지 못했습니다 — 첫 줄에 반명·학생명·학교 같은 머리글이 있는지 확인해 주십시오.', 'warn');
+          return;
+        }
+        const added = rsMergeImport(rows);
+        rsSaveImport();
+        rsRenderCount();
+        const q = ledEl('roster-q');
+        if (q && q.value) rsRenderList(q.value);
+        rsMsg('✅ ' + file.name + ' — ' + rows.length + '명을 읽어 ' + added + '명을 명단에 넣었습니다 (합계 ' + rsAll().length + '명).', 'ok');
+      } catch (e) {
+        rsMsg('⚠️ ' + ((e && e.message) ? e.message : '명단을 읽지 못했습니다.'), 'warn');
+      }
+    }
+
+    function rsMergeImport(rows) {
+      const map = {};
+      ROSTER_IMPORT.forEach(r => { if (r && r.name) map[r.name + '|' + (r.class || '')] = r; });
+      let added = 0;
+      rows.forEach(r => {
+        if (!r || !r.name) return;
+        const k = r.name + '|' + (r.class || '');
+        if (!map[k]) added++;
+        map[k] = Object.assign({}, map[k] || {}, r);
+      });
+      ROSTER_IMPORT = Object.keys(map).map(k => map[k]);
+      return added;
+    }
+
+    async function rsReadFile(file) {
+      const nm = String(file.name || '').toLowerCase();
+      if (nm.endsWith('.csv') || nm.endsWith('.txt')) return rsParseCsv(await file.text());
+      if (nm.endsWith('.xlsx') || nm.endsWith('.xlsm')) return rsParseXlsx(await file.arrayBuffer());
+      throw new Error('엑셀(.xlsx) 또는 CSV 파일을 골라 주십시오.');
+    }
+
+    function rsSplitCsvLine(line, sep) {
+      const out = [];
+      let cur = '';
+      let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (q) {
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') q = false;
+          else cur += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === sep) { out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out;
+    }
+
+    function rsParseCsv(text) {
+      const src = String(text || '').replace(/^\uFEFF/, '');
+      const lines = src.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return [];
+      const tabs = (lines[0].match(/\t/g) || []).length;
+      const commas = (lines[0].match(/,/g) || []).length;
+      const sep = tabs > commas ? '\t' : ',';
+      return rsRowsToRecords(lines.map(l => rsSplitCsvLine(l, sep)));
+    }
+
+    async function rsInflate(bytes, method) {
+      if (method === 0) return bytes;
+      if (typeof DecompressionStream !== 'function') {
+        throw new Error('이 화면에서는 엑셀 압축을 풀 수 없습니다. 엑셀에서 CSV로 저장한 뒤 불러와 주십시오.');
+      }
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+
+    // zip 안의 파일 목록을 읽고(중앙 디렉터리) 이름으로 꺼낸다 — 엑셀은 zip 묶음이다.
+    async function rsUnzip(buf) {
+      const u8 = new Uint8Array(buf);
+      const dv = new DataView(buf);
+      let eocd = -1;
+      const min = Math.max(0, u8.length - 66560);
+      for (let i = u8.length - 22; i >= min; i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('엑셀 파일을 읽지 못했습니다(압축 형식).');
+      const count = dv.getUint16(eocd + 10, true);
+      let off = dv.getUint32(eocd + 16, true);
+      const files = {};
+      for (let n = 0; n < count && off + 46 <= u8.length; n++) {
+        if (dv.getUint32(off, true) !== 0x02014b50) break;
+        const method = dv.getUint16(off + 10, true);
+        const csize = dv.getUint32(off + 20, true);
+        const usize = dv.getUint32(off + 24, true);
+        const nameLen = dv.getUint16(off + 28, true);
+        const extraLen = dv.getUint16(off + 30, true);
+        const cmtLen = dv.getUint16(off + 32, true);
+        const lho = dv.getUint32(off + 42, true);
+        const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+        files[name] = { method, csize, usize, lho };
+        off += 46 + nameLen + extraLen + cmtLen;
+      }
+      async function read(name) {
+        const f = files[name];
+        if (!f) return null;
+        const nameLen = dv.getUint16(f.lho + 26, true);
+        const extraLen = dv.getUint16(f.lho + 28, true);
+        const start = f.lho + 30 + nameLen + extraLen;
+        const raw = u8.subarray(start, start + f.csize);
+        const bytes = await rsInflate(raw, f.method);
+        return new TextDecoder().decode(bytes);
+      }
+      return { names: Object.keys(files), read, sizeOf: (name) => (files[name] ? files[name].usize : 0) };
+    }
+
+    function rsColIndex(ref) {
+      let n = 0;
+      const s = String(ref || '').toUpperCase();
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c < 65 || c > 90) break;
+        n = n * 26 + (c - 64);
+      }
+      return n - 1;
+    }
+
+    function rsSerialDate(num) {
+      const ms = Math.round((num - 25569) * 86400 * 1000);
+      const d = new Date(ms);
+      if (isNaN(d.getTime())) return '';
+      return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+    }
+
+    function rsUnesc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCharCode(Number(d)))
+        .replace(/&#x([0-9a-fA-F]+);/g, (m, h) => String.fromCharCode(parseInt(h, 16)))
+        .replace(/&amp;/g, '&');
+    }
+
+    function rsTexts(inner) {
+      const out = [];
+      const re = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+      let m;
+      while ((m = re.exec(inner)) !== null) out.push(rsUnesc(m[1]));
+      return out.join('');
+    }
+
+    // 시트 XML을 DOM 으로 만들지 않고 행·칸 단위로 훑는다(큰 파일에서도 버틴다).
+    function rsSheetRows(xml, shared) {
+      const rows = [];
+      const len = xml.length;
+      let pos = 0;
+      const cellRe = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+      while (pos < len) {
+        const a = xml.indexOf('<row', pos);
+        if (a < 0) break;
+        const aEnd = xml.indexOf('>', a);
+        if (aEnd < 0) break;
+        const selfClose = xml.charAt(aEnd - 1) === '/';
+        let b;
+        let body = '';
+        if (selfClose) {
+          b = aEnd + 1;
+        } else {
+          b = xml.indexOf('</row>', aEnd);
+          if (b < 0) b = len;
+          body = xml.slice(aEnd + 1, b);
+        }
+        if (body) {
+          const cells = [];
+          cellRe.lastIndex = 0;
+          let m;
+          while ((m = cellRe.exec(body)) !== null) {
+            const attrs = m[1] || '';
+            const inner = m[2] || '';
+            const refM = attrs.match(/r="([A-Z]+)\d+"/);
+            const col = refM ? rsColIndex(refM[1]) : -1;
+            const tM = attrs.match(/t="([^"]+)"/);
+            const t = tM ? tM[1] : '';
+            let v = '';
+            if (inner) {
+              if (t === 's') {
+                const vm = inner.match(/<v>([\s\S]*?)<\/v>/);
+                const idx = vm ? parseInt(vm[1], 10) : -1;
+                v = (idx >= 0 && shared[idx] != null) ? shared[idx] : '';
+              } else if (t === 'inlineStr') {
+                v = rsTexts(inner);
+              } else {
+                const vm = inner.match(/<v>([\s\S]*?)<\/v>/);
+                v = vm ? rsUnesc(vm[1]) : '';
+              }
+            }
+            if (col >= 0 && String(v).trim() !== '') cells[col] = String(v).trim();
+          }
+          if (cells.length) rows.push(cells);
+        }
+        pos = b + 6;
+      }
+      return rows;
+    }
+
+    async function rsParseXlsx(buf) {
+      const zip = await rsUnzip(buf);
+      const shared = [];
+      const ssXml = await zip.read('xl/sharedStrings.xml');
+      if (ssXml) {
+        const re = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+        let m;
+        while ((m = re.exec(ssXml)) !== null) shared.push(rsTexts(m[1]));
+      }
+      const sheets = zip.names
+        .filter(n => /^xl\/worksheets\/sheet\d+\.xml$/i.test(n))
+        .sort((a, b) => Number(a.replace(/\D+/g, '')) - Number(b.replace(/\D+/g, '')));
+      const out = [];
+      const skipped = [];
+      for (const sn of sheets) {
+        if (zip.sizeOf(sn) > RS_SHEET_MAX) { skipped.push(sn); continue; }
+        const xml = await zip.read(sn);
+        if (!xml) continue;
+        rsRowsToRecords(rsSheetRows(xml, shared)).forEach(r => out.push(r));
+      }
+      if (!out.length && skipped.length) {
+        throw new Error('시트가 너무 큽니다(' + skipped.length + '개). 엑셀에서 필요한 줄만 남겨 저장하거나, CSV로 저장해 불러와 주십시오.');
+      }
+      return out;
+    }
+
+    // 머리글 이름으로 칸을 찾아 명단 레코드로 바꾼다(파일마다 열 순서가 달라도 된다).
+    const RS_HEAD_MAP = {
+      class: ['반명', '반', '클래스'],
+      name: ['학생명', '학생', '이름', '성명'],
+      school: ['학교', '학교명'],
+      grade: ['학년', '년'],
+      parentPhone: ['부모핸드폰', '부모폰', '학부모핸드폰', '학부모번호', '부모연락처'],
+      stuPhone: ['학생핸드폰', '학생폰', '학생번호', '학생연락처'],
+      boardVeh: ['등원', '등원차량', '등원차'],
+      alightVeh: ['하원', '하원차량', '하원차'],
+      stop: ['승하차', '탑승장소', '정류장'],
+      dow: ['요일'],
+      classTime: ['수업시간'],
+      depart: ['출발시간'],
+      startRaw: ['시작일', '시작'],
+      teacher: ['담임명', '강사명', '담임', '강사'],
+      room: ['강의실', '호실'],
+    };
+
+    function rsHeadKey(h) {
+      return String(h || '').replace(/[\s()（）\[\]]/g, '');
+    }
+
+    function rsRowsToRecords(rows) {
+      if (!Array.isArray(rows) || !rows.length) return [];
+      let hi = -1;
+      for (let i = 0; i < Math.min(rows.length, 12); i++) {
+        const vals = (rows[i] || []).map(rsHeadKey);
+        if (vals.indexOf('학생명') >= 0 || vals.indexOf('학생') >= 0) { hi = i; break; }
+      }
+      if (hi < 0) return [];
+      const header = rows[hi].map(rsHeadKey);
+      const col = {};
+      Object.keys(RS_HEAD_MAP).forEach(k => {
+        RS_HEAD_MAP[k].forEach(nm => {
+          if (col[k] == null) {
+            const idx = header.indexOf(nm);
+            if (idx >= 0) col[k] = idx;
+          }
+        });
+      });
+      const get = (cells, k) => {
+        const i = col[k];
+        return (i == null) ? '' : String(cells[i] == null ? '' : cells[i]).trim();
+      };
+      const out = [];
+      for (let i = hi + 1; i < rows.length; i++) {
+        const cells = rows[i] || [];
+        const name = get(cells, 'name');
+        if (!name || name === '학생명' || name === '학생') continue;
+        const rec = rsRowToRec({
+          name,
+          class: get(cells, 'class'),
+          school: get(cells, 'school'),
+          grade: get(cells, 'grade'),
+          parentPhone: get(cells, 'parentPhone'),
+          stuPhone: get(cells, 'stuPhone'),
+          boardVeh: get(cells, 'boardVeh'),
+          alightVeh: get(cells, 'alightVeh'),
+          stop: get(cells, 'stop'),
+          dow: get(cells, 'dow'),
+          classTime: get(cells, 'classTime'),
+          depart: get(cells, 'depart'),
+          startRaw: get(cells, 'startRaw'),
+          teacher: get(cells, 'teacher'),
+          room: get(cells, 'room'),
+        });
+        if (rec.name) out.push(rec);
+      }
+      return out;
+    }
+
+    function rsRowToRec(r) {
+      const rec = {
+        name: String(r.name || '').trim(),
+        class: String(r.class || '').trim(),
+        school: String(r.school || '').trim(),
+        grade: String(r.grade || '').trim(),
+        parentPhone: formatPhoneDigits(String(r.parentPhone || '')),
+        stuPhone: formatPhoneDigits(String(r.stuPhone || '')),
+        boardVeh: rsNormVeh(r.boardVeh),
+        alightVeh: rsNormVeh(r.alightVeh),
+        stop: String(r.stop || '').trim(),
+        dow: String(r.dow || '').replace(/\s+/g, '').split('').filter(ch => '월화수목금토일'.indexOf(ch) >= 0).join('·'),
+        classTime: String(r.classTime || '').trim(),
+        depart: String(r.depart || '').trim(),
+        teacher: String(r.teacher || '').trim(),
+        room: String(r.room || '').trim(),
+      };
+      const kindM = String(r.startRaw || '').match(/^(첫수업|이동일)/);
+      rec.startKind = kindM ? kindM[1] : '';
+      let ds = String(r.startRaw || '').trim().replace(/^(첫수업|이동일)\s*/, '');
+      if (/^\d{4,5}(\.\d+)?$/.test(ds)) ds = rsSerialDate(Number(ds));
+      const md = ds.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})/);
+      if (md) {
+        rec.startDate = md[1] + '-' + String(Number(md[2])).padStart(2, '0') + '-' + String(Number(md[3])).padStart(2, '0');
+      } else {
+        const md2 = ds.match(/^(\d{1,2})[-./](\d{1,2})$/);
+        if (md2) {
+          const y = Number(md2[1]) >= 7 ? 2026 : 2027;
+          rec.startDate = y + '-' + String(Number(md2[1])).padStart(2, '0') + '-' + String(Number(md2[2])).padStart(2, '0');
+        } else rec.startDate = '';
+      }
+      if (rec.startDate && rec.startDate < '2026-07-01') {
+        rec.startWarn = '원본 표기 ' + (ds || rec.startDate) + ' — 날짜 확인 필요';
+      }
+      if (rec.name && rec.name === rec.school) rec.flag = '이름 확인 필요(학교명과 같음)';
+      // 출발시간이 엑셀 시간값(0~1)이면 '15:29' 로 바꾼다.
+      if (/^0?\.\d+$/.test(rec.depart)) {
+        const mins = Math.round(Number(rec.depart) * 24 * 60);
+        rec.depart = String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+      }
+      return rec;
+    }
+
+    function initRosterUi() {
+      rsLoadImport();
+      rsRenderCount();
+    }
+
     function initLedgerUi() {
       loadLedger();
+      initRosterUi();
       populateTeacherList();
       setDateKind(LED_DATE_KIND);
       setDateKind2(LED_DATE_KIND2);
