@@ -1543,26 +1543,33 @@
       }
 
       /* ══════════ 전체(1~7관) 상세 배치도 A4 1장 (가로) ══════════
-         기존 캠퍼스 인쇄(printing-campus · A4 세로)와는 다른 @page(이름 붙인 페이지)를
+         화면에 보이는 관별 상세 패널(.gd-panel)을 그대로 복제해 3열로 모아 인쇄한다.
+         색감·테두리·호실 격자·매뉴얼 바 책상(1관 8014→8011)을 화면 그대로 유지하고,
+         A4 가로 한 장(285×198mm) 안에 잘림·넘침 없이 꽉 차게 배치한다.
+         캠퍼스 인쇄(printing-campus · A4 세로)와는 다른 @page(이름 붙인 페이지)를
          쓰므로 두 인쇄가 서로 섞이지 않는다. */
-      @page gwanA4page { size: A4 landscape; margin: 6mm; }
+      @page gwanA4page { size: A4 landscape; margin: 5mm; }
 
       body.printing-gwan-all {
         page: gwanA4page;
         display: block !important;
-        background: #fff !important;
-        color: #000 !important;
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
+      html:has(body.printing-gwan-all) { background: #fff !important; }
 
       body.printing-gwan-all .header,
       body.printing-gwan-all .bottom-bar,
       body.printing-gwan-all .dev-credit,
       body.printing-gwan-all .campus-print-bar,
       body.printing-gwan-all .inst-pop,
+      body.printing-gwan-all .pwa-install,
+      body.printing-gwan-all .pwa-sheet,
       body.printing-gwan-all .card:not(#gwan-detail) { display: none !important; }
 
       body.printing-gwan-all main.container {
@@ -1573,38 +1580,118 @@
         max-width: none !important;
       }
 
-      /* A4 가로(210mm) − 위아래 여백 6mm×2 = 198mm ≈ 748px. 한 장에 딱 맞게 740px 로 잡는다. */
       body.printing-gwan-all #gwan-detail {
         display: block !important;
-        height: 740px !important;
-        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         background: #fff !important;
+        width: 100% !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
 
-      body.printing-gwan-all .gd-head,
-      body.printing-gwan-all .gd-tabs,
-      body.printing-gwan-all .gd-acts,
-      body.printing-gwan-all .gd-sum,
-      body.printing-gwan-all .gd-print-hint,
-      body.printing-gwan-all .gd-note,
-      body.printing-gwan-all .gd-legend,
-      body.printing-gwan-all .gd-foot,
-      body.printing-gwan-all .gd-panels,
+      body.printing-gwan-all #gwan-detail > .gd-head,
+      body.printing-gwan-all #gwan-detail > .gd-tabs,
+      body.printing-gwan-all #gwan-detail > .gd-acts,
+      body.printing-gwan-all #gwan-detail > .gd-sum,
+      body.printing-gwan-all #gwan-detail > .gd-print-hint,
+      body.printing-gwan-all #gwan-detail > .gd-legend,
+      body.printing-gwan-all #gwan-detail > .gd-foot,
+      body.printing-gwan-all #gwan-detail > .gd-panels,
       body.printing-gwan-all .card-hint { display: none !important; }
 
-      body.printing-gwan-all #gwan-all {
-        display: flex !important;
-        flex-direction: column !important;
-        height: 100% !important;
-        width: 100% !important;
+      /* 인쇄용 전체 배치도 — 화면에서는 .gwan-all 숨김 */
+      body.printing-gwan-all #gwan-all { display: flex !important; flex-direction: column !important; width: 100% !important; }
+      body.printing-gwan-all #gwan-all .ga-head {
+        flex: none; margin-bottom: 1.4mm; padding-bottom: 0.8mm;
+        border-bottom: 1.6px solid #222;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
       }
+      body.printing-gwan-all #gwan-all .ga-title { font-size: 14px !important; font-weight: 900; color: #1F2937; letter-spacing: -0.02em; white-space: nowrap; }
+      body.printing-gwan-all #gwan-all .ga-title small { font-size: 9.5px !important; font-weight: 700; color: #5B6675; margin-left: 5px; }
+      body.printing-gwan-all #gwan-all .ga-sub { font-size: 9.5px !important; font-weight: 700; color: #40506a; white-space: nowrap; }
+
+      body.printing-gwan-all #gwan-all .ga-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2mm; align-items: start; }
+      body.printing-gwan-all #gwan-all .ga-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      body.printing-gwan-all #gwan-all .ga-foot {
+        flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1px 8px;
+        margin-top: 1mm; padding-top: 0.6mm; border-top: 1px solid #c5d0da;
+        font-size: 7.2px !important; color: #5B6675; line-height: 1.3;
+      }
+      body.printing-gwan-all #gwan-all .ga-foot .gd-sw { width: 6px; height: 6px; border-radius: 2px; }
+      body.printing-gwan-all #gwan-all .ga-leg { white-space: nowrap; }
+
+      /* 화면 관별 패널을 그대로 3열 폭에 맞춰 축소 — 글자 크기·여백은 휴대폰(375px) 화면과 같다 */
+      body.printing-gwan-all #gwan-all .gd-panel { display: block !important; }
+      body.printing-gwan-all #gwan-all .gd-phead { padding: 3.5px 6px !important; border-radius: 7px !important; margin-bottom: 3px !important; }
+      body.printing-gwan-all #gwan-all .gd-pbadge { font-size: 9.5px !important; padding: 0 5px !important; border-radius: 5px !important; }
+      body.printing-gwan-all #gwan-all .gd-pname { font-size: 12px !important; }
+      body.printing-gwan-all #gwan-all .gd-pbld { font-size: 8.6px !important; }
+      body.printing-gwan-all #gwan-all .gd-pstats { font-size: 8.2px !important; margin-top: 0.5px !important; line-height: 1.3 !important; }
+
+      body.printing-gwan-all #gwan-all .gd-plan { gap: 2px !important; }
+      body.printing-gwan-all #gwan-all .gd-g1 .gd-plan { grid-auto-rows: minmax(43px, auto) !important; }
+      body.printing-gwan-all #gwan-all .gd-g2 .gd-plan { grid-auto-rows: minmax(55px, auto) !important; }
+      body.printing-gwan-all #gwan-all .gd-g3 .gd-plan, body.printing-gwan-all #gwan-all .gd-g7 .gd-plan { grid-auto-rows: minmax(47px, auto) !important; }
+      body.printing-gwan-all #gwan-all .gd-g4 .gd-plan { grid-auto-rows: minmax(41px, auto) !important; }
+      body.printing-gwan-all #gwan-all .gd-g5 .gd-plan { grid-auto-rows: minmax(49px, auto) !important; }
+      body.printing-gwan-all #gwan-all .gd-g6 .gd-plan { grid-auto-rows: minmax(41px, auto) !important; }
+
+      body.printing-gwan-all #gwan-all .gd-cell { padding: 2px 1px 1.5px !important; border-radius: 5px !important; gap: 0.5px !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-room { font-size: 7.8px !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-cap { font-size: 7px !important; padding: 0 1.5px !important; border-radius: 3px !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-name { font-size: 9.4px !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-ext { font-size: 7px !important; }
+      body.printing-gwan-all #gwan-all .gd-support .gd-sub { font-size: 8.2px !important; }
+      body.printing-gwan-all #gwan-all .gd-support .gd-room.gd-plain { font-size: 8.6px !important; }
+      body.printing-gwan-all #gwan-all .gd-class .gd-refmark { font-size: 6px !important; padding: 0 1.5px !important; }
+
+      body.printing-gwan-all #gwan-all .gd-brand { padding: 3px 2px !important; }
+      body.printing-gwan-all #gwan-all .gd-brand .gd-btitle { font-size: 16px !important; line-height: 1.1 !important; }
+      body.printing-gwan-all #gwan-all .gd-brand .gd-bfull { display: none !important; }
+      body.printing-gwan-all #gwan-all .gd-brand .gd-bshort { display: inline !important; font-size: 16px !important; letter-spacing: -0.02em !important; }
+      body.printing-gwan-all #gwan-all .gd-brand .gd-bsub { display: none !important; }
+
+      body.printing-gwan-all #gwan-all .gd-deskbank { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk { flex-direction: column !important; gap: 0.5px !important; padding: 2px 2px 3px !important; border-radius: 999px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-dchair { font-size: 7.5px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-dname { font-size: 8.8px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-drole, body.printing-gwan-all #gwan-all .gd-desk .gd-dext { font-size: 6.6px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-ddot { display: none !important; }
+
+      body.printing-gwan-all #gwan-all .gd-note { margin: 2.5px 1px 0 !important; font-size: 7.2px !important; line-height: 1.28 !important; display: block !important; }
+
+      /* 인쇄은 항상 밝은 화면 색 그대로 — 기기 다크 모드에서도 관별 색·글자색이 바뀌지 않게 고정 */
+      body.printing-gwan-all #gwan-all .gd-g1 { --g-head: #31608A; --g-bg: #E6F0FA; --g-line: #B7D1EA; --g-ink: #234A6E; }
+      body.printing-gwan-all #gwan-all .gd-g2 { --g-head: #3E715B; --g-bg: #E4F0E8; --g-line: #B9D8C5; --g-ink: #244E3C; }
+      body.printing-gwan-all #gwan-all .gd-g3 { --g-head: #516F48; --g-bg: #EAF2E0; --g-line: #C6DAB5; --g-ink: #36502E; }
+      body.printing-gwan-all #gwan-all .gd-g4 { --g-head: #826632; --g-bg: #F7EEDB; --g-line: #E0CB9E; --g-ink: #5B451C; }
+      body.printing-gwan-all #gwan-all .gd-g5 { --g-head: #9A5B3B; --g-bg: #FBE8DC; --g-line: #EBC4AC; --g-ink: #6E3A20; }
+      body.printing-gwan-all #gwan-all .gd-g6 { --g-head: #5E5985; --g-bg: #EDEBF7; --g-line: #C9C4E3; --g-ink: #3F3A63; }
+      body.printing-gwan-all #gwan-all .gd-g7 { --g-head: #3E546A; --g-bg: #E5ECF2; --g-line: #B6C7D6; --g-ink: #283B4D; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-name { color: #1F2937 !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-ext { color: #6B7785 !important; }
+      body.printing-gwan-all #gwan-all .gd-class.gd-ref .gd-name { color: #6B7785 !important; }
+      body.printing-gwan-all #gwan-all .gd-class .gd-refmark { color: #6B7785 !important; border-color: #DCE1E8 !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-cap { background: rgba(255, 255, 255, 0.72) !important; }
+      body.printing-gwan-all #gwan-all .gd-spa { background: #E0F1EE !important; border-color: #ABDCD4 !important; }
+      body.printing-gwan-all #gwan-all .gd-spa .gd-room, body.printing-gwan-all #gwan-all .gd-spa .gd-cap { color: #0e5c54 !important; }
+      body.printing-gwan-all #gwan-all .gd-support { background: #F1F3F6 !important; border-color: #DCE1E8 !important; }
+      body.printing-gwan-all #gwan-all .gd-support .gd-room { color: #3b4452 !important; }
+      body.printing-gwan-all #gwan-all .gd-support .gd-ext { color: #5b6472 !important; }
+      body.printing-gwan-all #gwan-all .gd-support .gd-sub { color: #1f2937 !important; }
+      body.printing-gwan-all #gwan-all .gd-pname { color: #1F2937 !important; }
+      body.printing-gwan-all #gwan-all .gd-pbld, body.printing-gwan-all #gwan-all .gd-pstats { color: var(--g-ink) !important; }
+      body.printing-gwan-all #gwan-all .gd-note { color: #5B6675 !important; }
+      body.printing-gwan-all #gwan-all .gd-note b { color: #1F2937 !important; }
+      body.printing-gwan-all #gwan-all .gd-desk { background: linear-gradient(135deg, #fffef8 0%, #fff3cf 46%, #f6d277 100%) !important; border-color: rgba(255, 255, 255, 0.95) !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-dname { color: #1f3a56 !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-drole, body.printing-gwan-all #gwan-all .gd-desk .gd-ddot { color: #3f5470 !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-dext { color: #1e4e79 !important; }
+      /* ── 전체(1~7관) A4 인쇄 끝 ── */
     }
     /* ── 전용 웹페이지(campus.html) 전용 보정 ─────────────────────────────
        · 아이폰 홈 화면 앱(standalone)에서 머리띠가 상태바 밑에 깔리지 않게 */
@@ -1774,39 +1861,8 @@
     .gd-sw-spa { background: #E0F1EE; border-color: #ABDCD4; }
     .gd-foot { margin: 5px 1px 0; font-size: 9px; line-height: 1.45; color: var(--text-muted); word-break: keep-all; }
 
-    /* ── 전체(1~7관) A4 출력용 전체 배치도 — 화면에서는 숨긴다 ── */
+    /* ── 전체(1~7관) A4 출력용 전체 배치도 — 화면에서는 숨긴다 (인쇄 규칙은 @media print 안) ── */
     .gwan-all { display: none; }
-    .ga-head { flex: none; margin-bottom: 2.4mm; }
-    .ga-title { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: #1F2937; display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
-    .ga-title span { font-size: 10px; font-weight: 700; color: #5B6675; letter-spacing: 0; }
-    .ga-sub { margin-top: 1mm; font-size: 10px; font-weight: 700; color: #40506a; }
-    .ga-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4mm; }
-    .ga-col { display: flex; flex-direction: column; gap: 2.4mm; min-height: 0; }
-    .ga-g { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; border: 1px solid #C9D3DE; border-radius: 2mm; overflow: hidden; background: #fff; }
-    .ga-ghead { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; padding: 1.1mm 1.8mm; color: #fff; flex: none; }
-    .ga-ghead b { font-size: 12px; font-weight: 900; }
-    .ga-ghead span { font-size: 9.5px; font-weight: 800; }
-    .ga-ghead i { font-style: normal; font-size: 8.5px; font-weight: 700; opacity: 0.9; }
-    .ga-rooms { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0; background: #fff; }
-    .ga-room { background: #F7FAFD; border-right: 1px solid #E3E9EF; border-bottom: 1px solid #E3E9EF; padding: 0.5mm 1.4mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0; min-width: 0; line-height: 1.16; }
-    .ga-room .ga-r { font-size: 7.6px; font-weight: 800; color: #5B6675; }
-    .ga-room .ga-r em { font-style: normal; font-weight: 800; }
-    .ga-room .ga-n { font-size: 10px; font-weight: 900; color: #1F2937; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .ga-room .ga-x { font-style: normal; font-size: 7.8px; font-weight: 700; color: #6B7785; font-variant-numeric: tabular-nums; }
-    .ga-room.ga-room-sup { background: #F1F4F8; }
-    .ga-room.ga-room-sup .ga-r { color: #465568; }
-    .ga-room.ga-room-sup .ga-n { font-size: 9px; font-weight: 800; color: #2F3B4A; }
-    .ga-room.ga-ref { background: #FBFCFE; }
-    .ga-room.ga-ref .ga-n { color: #6B7785; }
-    .ga-desk { flex: none; padding: 1mm 1.8mm; background: #EEF3F8; border-top: 1px solid #D5DFE8; font-size: 8px; font-weight: 700; color: #33445a; line-height: 1.3; }
-    .ga-desk b { font-weight: 900; color: #1F3A56; }
-    .ga-fac { flex: none; padding: 0.9mm 1.8mm 1.2mm; border-top: 1px solid #E3E9EF; font-size: 7.8px; font-weight: 700; color: #5B6675; line-height: 1.3; }
-    .ga-box { flex: none; border: 1px solid #C9D3DE; border-radius: 2mm; padding: 1.4mm 1.8mm; background: #F5F8FB; }
-    .ga-box h4 { margin: 0 0 0.8mm; font-size: 10px; font-weight: 900; color: #1F3A56; }
-    .ga-box .ga-brow { display: flex; justify-content: space-between; gap: 4px; font-size: 8px; font-weight: 700; color: #33445a; padding: 0.5mm 0; border-top: 1px solid #E1E8EF; }
-    .ga-box .ga-brow:first-of-type { border-top: 0; }
-    .ga-box .ga-brow b { font-weight: 900; }
-    .ga-foot { flex: none; display: flex; justify-content: space-between; align-items: center; margin-top: 2mm; font-size: 8px; color: #5B6675; }
 
     @media (max-width: 360px) {
       .gd-card { padding: 10px 9px; }
@@ -3194,10 +3250,9 @@
       }
     }
 
-    /* ── 전체(1~7관) A4 1장 — 관별 패널에 있는 칸(호실·정원·강사·내선)을 읽어 4열로 다시 그린다 ── */
-    var GA_THEME = { '1': '#31608A', '2': '#3E715B', '3': '#516F48', '4': '#826632', '5': '#9A5B3B', '6': '#5E5985', '7': '#3E546A' };
+    /* ── 전체(1~7관) A4 1장 — 화면의 관별 상세 패널(.gd-panel)을 그대로 3열로 복제해 인쇄한다 ── */
     function gaEsc(t) {
-      return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return String(t == null ? '' : t).replace(/[&<>\"]/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
       });
     }
@@ -3205,116 +3260,40 @@
     function buildGwanAll() {
       const host = document.getElementById('gwan-all');
       if (!host || host.getAttribute('data-built') === '1') return;
-      const txt = function (root, sel) {
-        const e = root.querySelector(sel);
-        return e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
+      const panels = Array.prototype.slice.call(document.querySelectorAll('#gwan-detail .gd-panels > .gd-panel'));
+      if (panels.length !== 7) return;
+      const clonePanel = function (p) {
+        const c = p.cloneNode(true);
+        if (c.id) c.removeAttribute('id');
+        Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+        c.classList.add('active');
+        return c;
       };
-      const gwans = Array.prototype.map.call(document.querySelectorAll('.gd-panel'), function (p) {
-        const rooms = Array.prototype.map.call(p.querySelectorAll('.gd-cell.gd-class'), function (c) {
-          return {
-            room: txt(c, '.gd-room'),
-            cap: txt(c, '.gd-cap').replace(/[^0-9]/g, ''),
-            name: txt(c, '.gd-name'),
-            ext: txt(c, '.gd-ext'),
-            ref: c.classList.contains('gd-ref'),
-          };
-        });
-        const support = Array.prototype.map.call(p.querySelectorAll('.gd-cell.gd-support, .gd-cell.gd-spa'), function (c) {
-          return {
-            room: txt(c, '.gd-room'),
-            cap: txt(c, '.gd-cap').replace(/[^0-9]/g, ''),
-            name: txt(c, '.gd-sub'),
-            ext: txt(c, '.gd-ext'),
-            ref: false,
-            kind: 'sup',
-          };
-        });
-        const desks = Array.prototype.map.call(p.querySelectorAll('.gd-desk'), function (d) {
-          const role = txt(d, '.gd-drole');
-          return txt(d, '.gd-dname') + (role ? ' ' + role : '') + ' ' + txt(d, '.gd-dext');
-        });
-        rooms.sort(function (a, b) {
-          const na = (a.room.match(/\d+/) || [])[0], nb = (b.room.match(/\d+/) || [])[0];
-          if (na && nb) return parseInt(na, 10) - parseInt(nb, 10);
-          if (na) return -1;
-          if (nb) return 1;
-          return 0;
-        });
-        return {
-          no: p.getAttribute('data-gwan'),
-          name: txt(p, '.gd-pname'),
-          bld: txt(p, '.gd-pbld'),
-          stats: txt(p, '.gd-pstats'),
-          rooms: rooms,
-          support: support,
-          cap: rooms.reduce(function (s, r) { return s + (parseInt(r.cap, 10) || 0); }, 0),
-          desks: desks,
-        };
-      });
-      const totalRooms = gwans.reduce(function (s, g) { return s + g.rooms.length; }, 0);
-      const totalCap = gwans.reduce(function (s, g) { return s + g.cap; }, 0);
-
-      const roomChip = function (r) {
-        return '<div class="ga-room' + (r.ref ? ' ga-ref' : '') + (r.kind === 'sup' ? ' ga-room-sup' : '') + '">' +
-          '<span class="ga-r">' + gaEsc(r.room) + (r.cap ? ' <em>' + gaEsc(r.cap) + '석</em>' : '') + '</span>' +
-          (r.name ? '<b class="ga-n">' + gaEsc(r.name) + '</b>' : '') +
-          (r.ext ? '<i class="ga-x">' + gaEsc(r.ext) + '</i>' : '') + '</div>';
-      };
-      const gwanBlock = function (g) {
-        const head = '<div class="ga-ghead" style="background:' + (GA_THEME[g.no] || '#31608A') + '">' +
-          '<b>' + gaEsc(g.no) + '관</b><span>' + gaEsc(g.name) + '</span><i>' + gaEsc(g.bld) + '</i></div>';
-        // 지원 시설은 종류 순서(상담실 → 스파실 → 대기실 → 테스트실 → 복사기 → 정수기 → 데스크)로 정리
-        const supOrder = ['상담실', '스파실', '대기실', '테스트실', '복사기', '정수기', '데스크', '창고'];
-        const supKey = function (r) {
-          const pref = (r.room.match(/^[가-힣]+/) || [''])[0].replace(/추가$/, '');
-          const num = (r.room.match(/\d+/) || ['0'])[0];
-          const idx = supOrder.indexOf(pref);
-          return [idx < 0 ? 99 : idx, parseInt(num, 10)];
-        };
-        const sup = g.support.slice().sort(function (a, b) {
-          const ka = supKey(a), kb = supKey(b);
-          return ka[0] - kb[0] || ka[1] - kb[1];
-        });
-        const rooms = '<div class="ga-rooms">' + g.rooms.map(roomChip).join('') + sup.map(roomChip).join('') + '</div>';
-        const desk = g.desks.length
-          ? '<div class="ga-desk"><b>행정 데스크 ' + g.desks.length + '석</b> · ' + gaEsc(g.desks.join(' · ')) + '</div>'
-          : '';
-        const fac = '<div class="ga-fac">' + gaEsc(g.stats) + '</div>';
-        return '<div class="ga-g">' + head + rooms + desk + fac + '</div>';
-      };
-      const buildings = [
-        ['양지빌딩 본관', '목동서로 61', '8층', '1관'],
-        ['광장빌딩Ⅲ', '목동서로 49', '3층 · 4층', '2관 · 3관'],
-        ['우성에펠타운', '목동서로 67', '9층 · 6층 · 2층', '4관 · 5관 · 6관'],
-        ['맥캠퍼스', '목동서로 45', '4층', '7관'],
-      ];
-      const bRows = buildings.map(function (b) {
-        return '<div class="ga-brow"><b>' + b[0] + '</b><span>' + b[1] + ' · ' + b[2] + '</span><span>' + b[3] + '</span></div>';
-      }).join('');
-      const summaryBox = function () {
-        return '<div class="ga-box">' +
-          '<h4>건물 안내 · 한눈에 보기</h4>' + bRows +
-          '<div class="ga-brow" style="border-top:1px solid #DCE3EA;margin-top:1mm;padding-top:1mm">' +
-          '<b>합계</b><span>강의실 ' + totalRooms + '실</span><span>정원 ' + totalCap.toLocaleString('ko-KR') + '석</span></div>' +
-          '<div class="ga-brow"><b>지원 시설</b><span>상담실 5 · 스파실 6실(181석)+추가 1</span><span>행정 데스크 4</span></div>' +
-          '</div>';
-      };
-
-
-      const columns = [[0], [1, 2], [3, 4], [5, 6]].map(function (idx, ci) {
-        const body = idx.filter(function (i) { return gwans[i]; }).map(function (i) {
-          return gwanBlock(gwans[i]);
-        }).join('');
-        return '<div class="ga-col">' + body + (ci === 0 ? summaryBox() : '') + '</div>';
-      }).join('');
-
+      // A4 가로 3열에 높이를 고르게 채우는 묶음: 1·2관 | 3·4·7관 | 5·6관
+      const layout = [[0, 1], [2, 3, 6], [4, 5]];
+      const titleEl = document.querySelector('#gwan-detail .gd-title');
+      const sumEl = document.querySelector('#gwan-detail .gd-sum');
+      let sumTxt = '';
+      if (sumEl) {
+        const sc = sumEl.cloneNode(true);
+        Array.prototype.forEach.call(sc.querySelectorAll('.gd-src'), function (e) { e.remove(); });
+        sumTxt = sc.textContent.replace(/\s+/g, ' ').trim();
+      }
+      const footEl = document.querySelector('#gwan-detail .gd-foot');
+      const footTxt = footEl ? footEl.textContent.replace(/\s+/g, ' ').trim() : '';
       host.innerHTML =
         '<div class="ga-head">' +
-          '<div class="ga-title">씨앤씨 프리미엄관 배치도 <span>전체(1~7관) 한눈 보기 · 프리미엄관 배치도(new)12.9 최종(2026.12.9 기준)</span></div>' +
-          '<div class="ga-sub">건물 4곳 · 관 7개 · 강의실 ' + totalRooms + '실(정원 ' + totalCap.toLocaleString('ko-KR') + '석) · 상담실 5 · 스파실 6실(181석)+추가 1 · 1관 행정 데스크 4석</div>' +
+          '<div class="ga-title">' + (titleEl ? titleEl.innerHTML : '관별 상세 배치도') + '</div>' +
+          (sumTxt ? '<div class="ga-sub">' + gaEsc(sumTxt) + '</div>' : '') +
         '</div>' +
-        '<div class="ga-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">' + columns + '</div>' +
-        '<div class="ga-foot"><span>출처 · 프리미엄관 배치도(new)12.9 최종 한글 문서(2026.12.9 기준) · 정원은 좌석 수 기준 · 점선 칸은 12.9 기준 신규 강좌</span><span>개발자 가별鑫</span></div>';
+        '<div class="ga-cols">' + layout.map(function (idx) {
+          return '<div class="ga-col">' + idx.map(function (i) { return clonePanel(panels[i]).outerHTML; }).join('') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="ga-foot">' +
+          '<span class="ga-src">' + gaEsc(footTxt) + '</span>' +
+          '<span class="ga-leg"><i class="gd-sw gd-sw-class"></i> 강의실(관별 색) <i class="gd-sw gd-sw-support"></i> 상담·지원 <i class="gd-sw gd-sw-spa"></i> 스파실 · 각 칸: 호실 · 정원 · 강사 · ☎내선</span>' +
+          '<span>개발자 가별鑫</span>' +
+        '</div>';
       host.setAttribute('data-built', '1');
     }
 
