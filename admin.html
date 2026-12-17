@@ -3444,9 +3444,44 @@
       return slots.find(s => slotStart(s) === start) || null;
     }
 
+    // 정류장 이름 비교 열쇠 — 같은 곳을 조금 다르게 적은 표기를 같게 본다.
+    //   '늘푸른문구(GS편의점)' ↔ '늘푸른문구(GS25) R호' · '상암DMC12단지(GS편의점건너편)' ↔ '상암DMC12단지(GS25편의점건너편)'
+    //   공백·전각괄호·'초등전용/중등전용'·차량 꼬리표('R호')·'Bus정류장'은 무시한다. (2026-12-18)
+    function canonStopName(v) {
+      let s = String(v == null ? '' : v).normalize('NFKC');
+      s = s.replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\s+/g, '').toLowerCase();
+      s = s.replace(/gs25편의점|gs25/g, 'gs편의점');
+      s = s.replace(/초등전용|중등전용/g, '');
+      s = s.replace(/버스정류장|bus정류장/g, '');
+      s = s.replace(/[a-z]{0,2}\d*호$/, '');       // 끝에 붙은 차량 꼬리표(R호·D호·7호)
+      s = s.replace(/[()]/g, '');
+      return s;
+    }
+
+    // 괄호 설명을 뺀 기본 이름 — '한신청구아파트입구(버스정류장)' ↔ '한신청구아파트입구'
+    function stopBaseName(v) {
+      const s = String(v == null ? '' : v).replace(/[（(][^)）]*[)）]/g, '');
+      return canonStopName(s);
+    }
+
+    // 같은 정류장인지 점수: 3 = 같은 이름, 2 = 괄호 설명만 다른 같은 곳, 0 = 다른 곳
+    function stopMatchScore(a, b) {
+      if (!a || !b) return 0;
+      if (canonStopName(a) === canonStopName(b)) return 3;
+      const ba = stopBaseName(a), bb = stopBaseName(b);
+      if (!ba || ba !== bb) return 0;
+      // 학원 도착·출발지는 괄호 안 장소가 서로 다른 곳이라 같은 이름으로 보지 않는다.
+      if (/^학원(도착장소|출발)/.test(String(a).trim()) || /^학원(도착장소|출발)/.test(String(b).trim())) return 0;
+      return 2;
+    }
+
     // 2수업 차량이 그 정류장에 서는 시각 (모르면 빈 값)
     //  classTime 을 주면 그 수업시간대 안에서만 찾는다. 차량이 1수업과 같아도 수업시간대가
     //  다르면 출발시간이 다르므로, 2수업은 반드시 2수업 시간대에서 찾아야 한다. (팀장님 지시 2026-12-15)
+    //  1) 그 시간대의 그 차량 노선에서 정류장을 찾고(표기 차이 무시),
+    //  2) 그 차량이 그 정류장에 서지 않으면 같은 시간대의 다른 차량 노선에서 같은 정류장을 찾는다.
+    //     출발시간은 ‘정류장 + 수업시간대’가 정하는 값(한 시간대에 한 정류장은 한 차량만 선다)이라,
+    //     2수업 차량이 1수업 정류장을 서지 않는 노선이거나 표기가 달라도 출발시간이 비지 않는다. (2026-12-18 팀장님 지시)
     function stopTimeInDir(dirKey, vehName, stopName, classTime) {
       if (!DATA || !vehName) return '';
       const dir = dirOf(dirKey);
@@ -3457,19 +3492,31 @@
         slots = [only];
       }
       const target = normVehName(vehName);
-      const want = normVehName(stopName);
-      if (!target) return '';
-      let hit = '';
+      const want = String(stopName || '').trim();
+      if (!target || !want) return '';
+      let hit = '', hitScore = 0;
       slots.forEach(sl => {
         (sl.vehicles || []).forEach(v => {
           const opts = getCrewOptions(v);
           const names = opts.length ? opts.map(o => o.vehName) : [v.name];
           if (!names.some(n => normVehName(n) === target)) return;
-          const st = (v.stops || []).find(s => want && normVehName(s.stopName) === want);
-          if (st && st.time && !hit) hit = st.time;
+          (v.stops || []).forEach(s => {
+            const sc = stopMatchScore(s.stopName, want);
+            if (sc > hitScore && s.time) { hit = s.time; hitScore = sc; }
+          });
         });
       });
-      return hit;
+      if (hit) return hit;
+      let anyHit = '', anyScore = 0;
+      slots.forEach(sl => {
+        (sl.vehicles || []).forEach(v => {
+          (v.stops || []).forEach(s => {
+            const sc = stopMatchScore(s.stopName, want);
+            if (sc > anyScore && s.time) { anyHit = s.time; anyScore = sc; }
+          });
+        });
+      });
+      return anyHit;
     }
 
     // 2수업 날짜 칸이 비어 있으면 1수업 날짜·구분을 그대로 쓴다.
@@ -4181,7 +4228,8 @@
       const first = rows[0];
       const lines = [DRV_SMS_HEAD];
       rows.forEach((r, i) => {
-        lines.push(i === 0 ? `》 [1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
+        // [1수업] 줄은 [2수업] 줄과 같이 앞에 ‘》’ 없이 적는다. (팀장님 지시 2026-12-18)
+        lines.push(i === 0 ? `[1수업] ${drvDateLine(first)}` : `[${i + 1}수업] ${drvDateLine(r)}`);
         if (i === 0) {
           lines.push(drvStudentLine(first));
           drvPush(lines, drvPhoneLine(first));   // 학생 줄 바로 아래(팀장님 지시 2026-12-15)
@@ -6362,7 +6410,8 @@
       const has2 = LESSON2_OPEN && lesson2Filled();
 
       // ── 1수업 ──
-      const s1 = smsScheduleLine(row1, has2 ? '[1수업]' : '');
+      // [1수업] 줄은 [2수업] 줄과 같이 앞에 ‘》’ 없이 적는다. (팀장님 지시 2026-12-18)
+      const s1 = smsScheduleLine(row1, has2 ? '[1수업]' : '', has2);
       if (s1) lines.push(s1);
       const bl1 = smsBoardingLine(row1, bStopName, bDepart);
       if (bl1) lines.push(bl1);
