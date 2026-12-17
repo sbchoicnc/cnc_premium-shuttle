@@ -17,10 +17,10 @@
   <meta name="twitter:title" content="프리미엄관 셔틀·강의실 위치 안내" />
   <meta name="twitter:description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
   <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/shuttle-icon-32.png?v=20261217" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/shuttle-icon-192.png?v=20261217" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/shuttle-icon.png?v=20261217" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/shuttle-icon-180.png?v=20261217" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/shuttle-icon-32.png?v=20261217b" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/shuttle-icon-192.png?v=20261217b" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/shuttle-icon.png?v=20261217b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/shuttle-icon-180.png?v=20261217b" />
   <link rel="manifest" href="shuttle.webmanifest?v=20261217" />
   <meta name="theme-color" content="#c81e2b" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
@@ -1117,8 +1117,8 @@
     .slot-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     /* 토요일 시간대는 세로로 쌓지 않고, 수업명 · 시간 · 운행 대수를 가로 1줄 바(bar)로 담는다. */
@@ -1132,7 +1132,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       text-align: left;
     }
 
@@ -1152,7 +1152,7 @@
     @media (max-width: 360px) {
       .slot-btn.slot-sat-center {
         gap: 5px;
-        padding: 9px 8px;
+        padding: 7px 8px;
       }
 
       .slot-btn.slot-sat-center .slot-label {
@@ -1170,7 +1170,7 @@
       .slot-btn.slot-sat-center {
         justify-content: center;
         gap: 22px;
-        padding: 10px 16px;
+        padding: 8px 16px;
       }
     }
 
@@ -1180,7 +1180,7 @@
       background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
       color: #0f172a;
       font-family: inherit;
-      padding: 10px 8px;
+      padding: 7px 8px;
       border-radius: 13px;
       cursor: pointer;
       text-align: center;
@@ -1188,7 +1188,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 1px;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -6244,7 +6244,6 @@
             <button type="button" class="slot-btn${isSat ? ' slot-sat-center' : ''}${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
               <span class="slot-label">${esc(s.label)}</span>
               <span class="slot-time">${esc(timeText)}</span>
-              <span class="slot-count">${s.vehicles.length}대 운행</span>
             </button>
           `;
         });
