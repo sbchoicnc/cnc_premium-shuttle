@@ -11,7 +11,9 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261217-1';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261218-1';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+// 2026-12-18: 옛 노란 지도(campus-map.jpg)를 저장소에서 완전히 지웠으므로 캐시 이름을 올려
+//             예전에 캐시에 남아 있던 옛 지도·옛 화면을 한 번에 지운다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
