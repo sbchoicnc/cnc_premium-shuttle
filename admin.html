@@ -4227,7 +4227,7 @@
       if (!raw) return '';
       const desc = gateShort(stop);
       if (!desc) return '';
-      const z1 = /광장\s*3차|부영\s*1|현대파크빌/.test(raw);
+      const z1 = /광장\s*3차|부영\s*1|현대파리지앙/.test(raw);
       const z2 = /부영\s*[23]차|수협|나폴레옹|주민센터|피자헛/.test(raw);
       const zone = z1 && !z2 ? '1구역' : (z2 && !z1 ? '2구역' : '');
       return zone ? `${zone}(${desc})` : desc;

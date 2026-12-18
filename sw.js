@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261219-8';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261219-9';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 차량 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -31,6 +31,8 @@ var CACHE = 'cnc-shuttle-v20261219-8';   // 내용이 바뀌면 이 이름을 �
 //             — kakaomap-cnc.jpg·campus-og.jpg·og-image.jpg·index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-7 로 올렸다.
 // 2026-12-19: 1구역(25인승 노란 버스 2대)·2구역(45인승 노란 버스 3대) 로드뷰 현장 사진 zone1-buses.jpg·zone2-buses.jpg 추가와
 //             1·2구역 클릭 시 승하차 위치 사진 팝업(.z1p-backdrop) — index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-8 로 올렸다.
+// 2026-12-19: 1구역 명칭을 '현대파리지앙'으로 교체(지도 라벨·구역 버튼·설명·관리자 1구역 판별·A4 인쇄 PDF)
+//             — index.html·campus.html·admin.html 이 바뀌었으므로 캐시 이름을 20261219-9 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
