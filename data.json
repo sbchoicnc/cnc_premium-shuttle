@@ -25,7 +25,7 @@
       "정해진 정차위치 외에는 정차하지 않습니다."
     ],
     "counts": {
-      "notices": 3,
+      "notices": 4,
       "holidays": 50,
       "directions": 2,
       "timeSlots": 10,
