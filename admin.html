@@ -6363,6 +6363,45 @@
       '※ 자녀분의 안전한 등.하원을 위해 최선을 다하겠습니다. 감사합니다.',
     ];
 
+    // ══════════ 염창동 6:15 등원 차량 안내 (2026-12-19 팀장님 지시) ══════════
+    //  등원 6:15(18:15 · 초등수업 6:15~8:30) 시간대에 염창동 노선 D-1호·M-2호를 골랐을 때
+    //  학부모 문자 맨 아래에 이 안내를 자동으로 붙인다. 다른 시간대·다른 차량에는 붙지 않는다.
+    //  (안내문에 함께 적힌 A-2호도 6:15에 들어오면 같은 안내 대상이라 이름 목록에 둔다.)
+    const YEOMCHANG_615_VEHS = ['D-1호', 'M-2호', 'A-2호'];
+    const YEOMCHANG_615_NOTICE = [
+      '[안내]',
+      '염창동 오후 6시 15분 수업 등원 차량은 씨앤씨프리미엄관 D-1호, M-2호, A-2호 차량입니다.',
+      '※ 고등관(하이씨앤씨) 셔틀 차량도 12월부터 프리미엄관 셔틀과 비슷한 시간대에 운행되고 있습니다. 프리미엄관 학생은 고등관 하이씨앤씨 차량에 탑승하시면 안 됩니다.',
+    ];
+
+    // 차량 이름이 염창동 6:15 차량(D-1호·M-2호)이고 등원 수업시간이 6:15(18:15) 시간대인가.
+    //  classTime 은 '6:15~8:30' 같은 대장 수업시간, slot 은 등원 시간대(있으면 시작 시각을 먼저 본다).
+    function isYeomchang615Boarding(vehName, classTime, slot) {
+      const v = normVehName(vehName).toUpperCase();
+      if (!v || !YEOMCHANG_615_VEHS.some(n => n.toUpperCase() === v)) return false;
+      if (slot && !hasSat(slot) && slotStart(slot) === '18:15') return true;
+      return ledgerStartTime(classTime) === '18:15';
+    }
+
+    // 지금 화면(1수업·2수업)의 등원이 염창동 6:15(D-1호·M-2호)면 안내 줄을, 아니면 빈 배열을 돌려준다.
+    function yeomchang615NoticeLines() {
+      if (!DATA) return [];
+      const b = bInfo();
+      const row1 = currentLedgerRow();
+      const bVeh1 = String(row1.bVeh || '').trim() || ledVal('boarding-veh');
+      const bPicked = B.touched || B.manualSet;
+      if (isYeomchang615Boarding(bVeh1, row1.classTime, bPicked ? b.slot : null)) return YEOMCHANG_615_NOTICE;
+
+      if (LESSON2_OPEN && lesson2Filled()) {
+        // 2수업 차량·시간을 비워 두면 1수업과 같다고 보는 규칙(lesson2Depart)을 그대로 따른다.
+        const bVeh2 = String(ledVal('boarding-veh2') || '').trim() || bVeh1;
+        const ct2 = classTimeOnly(ledVal('led-class2')) || classTimeOnly(row1.classTime);
+        const slot2 = (L2.mode === 'boarding' && L2.b && L2.b.slotIdx != null) ? l2Info().slot : null;
+        if (isYeomchang615Boarding(bVeh2, ct2, slot2)) return YEOMCHANG_615_NOTICE;
+      }
+      return [];
+    }
+
     // 차량 이름 → "유민성기사님 010-3667-2325" (그 방향·그 시간대 기준, 모르면 빈 값)
     function smsDriverOf(dirKey, vehName, hint) {
       if (!vehName) return '';
@@ -6678,6 +6717,10 @@ ${teacherBlock ? teacherBlock + '\n' : ''}》 탑승장소: ${stopName}
 》 출발시간: ${depTime}
 》 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
+
+      // 염창동 6:15 등원 차량(D-1호·M-2호) 안내 — 해당하면 학부모 문자 맨 아래에 붙인다. (2026-12-19)
+      const ycNotice = yeomchang615NoticeLines();
+      if (ycNotice.length) full += '\n' + ycNotice.join('\n');
 
       document.getElementById('sms-preview').value = full;
       updateSmsHref();
