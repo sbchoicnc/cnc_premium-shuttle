@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261219-6';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261219-7';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 차량 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -27,6 +27,8 @@ var CACHE = 'cnc-shuttle-v20261219-6';   // 내용이 바뀌면 이 이름을 �
 //             — kakaomap-cnc.jpg·campus-og.jpg·og-image.jpg·index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-5 로 올렸다.
 // 2026-12-19: 카카오맵 지도 위 1구역·2구역 차량(버스+배지)을 직접 누르면 깜빡임(.kmap-zone-hotspot <button>)이
 //             켜지도록 index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-6 으로 올렸다.
+// 2026-12-19: 카카오맵 핀·관명 배지를 엷고 간결하게 다시 그림(아주 엷은 파스텔 바탕·얇은 2px 테두리·외곽선 없는 Regular 글씨)
+//             — kakaomap-cnc.jpg·campus-og.jpg·og-image.jpg·index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-7 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
