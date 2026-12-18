@@ -4344,22 +4344,34 @@
 
     .notice-doc .nt-plain { color: var(--text); }
 
-    .notice-doc .nt-key {
-      background: var(--red-soft);
-      color: var(--red-strong, #b91c1c);
-      font-weight: 900;
-      padding: 0 3px;
-      border-radius: 4px;
+    /* 핵심 강조 문구 — 주의(빨강)·시간/차량/수치(네이비)·기관(틸) 세 톤만 쓴다 */
+    .notice-doc .nt-hi {
+      color: inherit;
+      background: transparent;
+      font-weight: 800;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
+
+    .notice-doc .nt-warn {
+      color: #a8101d;
+      background: rgba(200, 30, 43, 0.14);
+      font-weight: 900;
+      padding: 0 4px;
+      border-radius: 5px;
+    }
+
+    .notice-doc .nt-info { color: #1c3fa3; }
+    .notice-doc .nt-org { color: #0e6b63; }
 
     @media (prefers-color-scheme: dark) {
       .notice-doc .nt-block.tint-1 { --tint-bg: rgba(252, 165, 165, 0.12); --tint-line: #fca5a5; --tint-title: #fca5a5; --tint-badge: #fca5a5; --tint-badge-text: #14161b; }
       .notice-doc .nt-block.tint-2 { --tint-bg: rgba(147, 197, 253, 0.13); --tint-line: #93c5fd; --tint-title: #bfdbfe; --tint-badge: #93c5fd; --tint-badge-text: #14161b; }
       .notice-doc .nt-block.tint-3 { --tint-bg: rgba(252, 211, 77, 0.13); --tint-line: #fcd34d; --tint-title: #fde68a; --tint-badge: #fcd34d; --tint-badge-text: #14161b; }
       .notice-doc .nt-block.tint-4 { --tint-bg: rgba(45, 212, 191, 0.13); --tint-line: #2dd4bf; --tint-title: #99f6e4; --tint-badge: #2dd4bf; --tint-badge-text: #14161b; }
-      .notice-doc .nt-key { background: rgba(252, 165, 165, 0.18); color: #fca5a5; }
+      .notice-doc .nt-warn { color: #fecaca; background: rgba(239, 68, 68, 0.30); }
+      .notice-doc .nt-info { color: #bfdbfe; }
+      .notice-doc .nt-org { color: #99f6e4; }
     }
 
     /* ── 이용 매뉴얼 팝업 ── */
@@ -5560,17 +5572,28 @@
         .replace(/'/g, '&#39;');
     }
 
-    // 공지 본문: 소제목·항목·핵심 문구를 살려 읽기 쉽게 그린다(모두 이스케이프 후 처리).
-    const NOTICE_KEYS = ['3분 전', '방학특강', '공휴일', '보강', '미운행', '02-2647-2025'];
+    // 공지 본문 강조: 학부모님이 놓치면 안 되는 문구를 세 가지 톤으로만 표시한다.
+    //   nt-warn — 주의·금지(진한 빨간 글씨 + 연한 붉은 하이라이트)
+    //   nt-info — 시간·차량·핵심 수치(네이비/코발트 블루 굵게)
+    //   nt-org  — 기관·구분(틸 포인트 컬러 굵게)
+    // 한 번에 찾아 겹쳐 표시하지 않는다(앞 규칙이 먼저). 모두 이스케이프한 글자 위에서 찾는다.
+    const NOTICE_MARK_RULES = [
+      { cls: 'nt-warn', re: '탑승하시면 안 됩니다|셔틀 탑승이 불가합니다|셔틀이 운행되지 않습니다|정규수업만 탑승 가능합니다|별도의 시간표는 없습니다|토요일 운행이 없습니다|정차하지 않습니다' },
+      { cls: 'nt-info', re: '12월 17일부터 정식운행|오후 6시 15분|D-1호,\\s*M-2호,\\s*A-2호|3분 전|02-2647-2025|\\d{1,2}:\\d{2}(?:\\s*[,/]\\s*\\d{1,2}:\\d{2})*|P호' },
+      { cls: 'nt-org', re: '씨앤씨프리미엄관|고등관\\(하이씨앤씨\\)|고등관\\s*하이씨앤씨' }
+    ];
+    const NOTICE_MARK_RE = new RegExp(NOTICE_MARK_RULES.map(function (r) { return '(' + r.re + ')'; }).join('|'), 'g');
 
     function noticeHi(text) {
-      let html = esc(text);
-      NOTICE_KEYS.forEach(function (k) {
-        const e = esc(k);
-        if (html.indexOf(e) === -1) return;
-        html = html.split(e).join('<mark class="nt-key">' + e + '</mark>');
+      return esc(text).replace(NOTICE_MARK_RE, function () {
+        const m = arguments;
+        for (let i = 0; i < NOTICE_MARK_RULES.length; i++) {
+          if (m[i + 1] !== undefined) {
+            return '<mark class="nt-hi ' + NOTICE_MARK_RULES[i].cls + '">' + m[0] + '</mark>';
+          }
+        }
+        return m[0];
       });
-      return html;
     }
 
     function renderNoticeDoc(msg) {
