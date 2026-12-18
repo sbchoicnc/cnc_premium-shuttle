@@ -3779,9 +3779,8 @@
 
     /* 차량 상세에서 그 차량의 승하차 구역을 지도에서 깜빡여 보는 버튼 */
     .vz-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      display: inline-block;
+      max-width: 100%;
       margin-top: 7px;
       padding: 5px 11px;
       border: 1px solid rgba(15, 118, 110, 0.35);
@@ -3790,6 +3789,9 @@
       font: inherit;
       font-size: 12px;
       font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+      text-align: left;
       color: #0f766e;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -7492,7 +7494,7 @@
       const z = vehicleZoneOf(name);
       if (!z) return '';
       const label = z === 'z1' ? '1구역 · 서쪽 사잇길' : '2구역 · 동쪽 사잇길';
-      return `<button type="button" class="vz-chip ${z} no-print" onclick="showVehicleZone('${z}')">🚌 승하차 위치 <b>${label}</b> · 카카오맵에서 깜빡여 보기</button>`;
+      return `<button type="button" class="vz-chip ${z} no-print" onclick="showVehicleZone('${z}')">🚌 승하차 <b>${label}</b> · 지도에서 깜빡여 보기</button>`;
     }
     function showVehicleZone(zId) {
       const info = CAMPUS_ZONES[zId];
