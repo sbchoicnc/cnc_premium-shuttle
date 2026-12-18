@@ -3912,6 +3912,12 @@
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
       padding: 14px;
       animation: z1pPop 0.16s ease-out;
+      /* 2구역은 사진이 두 장이라 낮은 화면(375px)에서도 잘리지 않게 대화 상자 안에서 스크롤한다. */
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     @keyframes z1pPop {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -3952,10 +3958,11 @@
     }
     .z1p-close:hover { filter: brightness(0.97); }
     .z1p-close:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-    .z1p-shot { margin: 0; }
+    .z1p-shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
     .z1p-img { display: none; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
     #zone-popup[data-zone="z1"] .z1p-img-z1,
-    #zone-popup[data-zone="z2"] .z1p-img-z2 { display: block; }
+    #zone-popup[data-zone="z2"] .z1p-img-z2,
+    #zone-popup[data-zone="z2"] .z1p-img-z2b { display: block; }
     .z1p-cap { display: none; }
     #zone-popup[data-zone="z1"] .z1p-cap-z1,
     #zone-popup[data-zone="z2"] .z1p-cap-z2 { display: block; }
@@ -8305,6 +8312,7 @@
       <figure class="z1p-shot">
         <img class="z1p-img z1p-img-z1" src="zone1-buses.jpg?v=20261219a" width="1327" height="736" alt="씨앤씨프리미엄관 1구역 승하차 위치 현장 사진 — 25인승 노란색 셔틀버스 2대가 도로에 정차한 모습" loading="lazy" decoding="async" />
         <img class="z1p-img z1p-img-z2" src="zone2-buses.jpg?v=20261219a" width="1332" height="736" alt="씨앤씨프리미엄관 2구역 승하차 위치 현장 사진 — 45인승 노란색 셔틀버스 3대가 수협·나폴레옹제과점 앞 도로에 정차한 모습" loading="lazy" decoding="async" />
+        <img class="z1p-img z1p-img-z2b" src="zone2-buses-2.jpg?v=20261219a" width="1332" height="740" alt="씨앤씨프리미엄관 2구역 승하차 위치 두 번째 현장 사진 — 45인승 노란색 셔틀버스 3대가 수협·부영2차 앞 도로에 정차한 모습" loading="lazy" decoding="async" />
       </figure>
       <div class="z1p-cap z1p-cap-z1">
         <p class="z1p-desc">현대파리지앙 · 광장3차·<span class="z1p-nowrap">부영 1·2차</span> 사이 <span class="z1p-nowrap">횡단보도(중간)</span></p>
