@@ -230,6 +230,108 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
 
+    /* ── 상단 배너 맨 윗줄 · 현재 시간 디지털(LED) 시계 (2026-12-19) ──
+       배너 위쪽 가운데에 7세그먼트 숫자판처럼 보이는 어두운 금테 알약을 둔다.
+       숫자는 initHeaderClock()이 1초마다 서울 시간(HH:MM:SS)으로 바꿔 끼운다.
+       인쇄에서는 숨긴다. */
+    .header-clock-row {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 3px;
+    }
+
+    .header-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2c1608 0%, #120702 100%);
+      border: 1px solid rgba(255, 216, 112, 0.82);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), inset 0 1px 1px rgba(255, 224, 140, 0.22), inset 0 -2px 5px rgba(0, 0, 0, 0.55);
+      --dc-h: 13px;
+      line-height: 1;
+    }
+
+    .header-clock .dc-label {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffe9a8;
+      white-space: nowrap;
+    }
+
+    .header-clock .dc-digits {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: var(--dc-h);
+    }
+
+    .header-clock .dc-digit {
+      position: relative;
+      display: inline-block;
+      width: calc(var(--dc-h) * 0.58);
+      height: 100%;
+      filter: drop-shadow(0 0 2.5px rgba(255, 190, 40, 0.7));
+    }
+
+    .header-clock .dc-digit .sg {
+      position: absolute;
+      background: rgba(255, 208, 96, 0.13);
+      border-radius: 1px;
+    }
+
+    .header-clock .dc-digit .sg.h {
+      left: 13%; right: 13%; height: 13%;
+      clip-path: polygon(0 50%, 15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%);
+    }
+
+    .header-clock .dc-digit .sg.v {
+      width: 17%; height: 40%;
+      clip-path: polygon(50% 0, 100% 14%, 100% 86%, 50% 100%, 0 86%, 0 14%);
+    }
+
+    .header-clock .dc-digit .sg.a { top: 0; }
+    .header-clock .dc-digit .sg.g { top: 43.5%; }
+    .header-clock .dc-digit .sg.d { bottom: 0; }
+    .header-clock .dc-digit .sg.f { left: 0; top: 6%; }
+    .header-clock .dc-digit .sg.b { right: 0; top: 6%; }
+    .header-clock .dc-digit .sg.e { left: 0; bottom: 6%; }
+    .header-clock .dc-digit .sg.c { right: 0; bottom: 6%; }
+
+    .header-clock .dc-digit .sg.on {
+      background: #ffd84a;
+    }
+
+    .header-clock .dc-colon {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--dc-h) * 0.24);
+      width: calc(var(--dc-h) * 0.26);
+      height: 100%;
+    }
+
+    .header-clock .dc-colon i {
+      display: block;
+      width: calc(var(--dc-h) * 0.17);
+      height: calc(var(--dc-h) * 0.17);
+      border-radius: 50%;
+      background: #ffd84a;
+      box-shadow: 0 0 3px rgba(255, 190, 40, 0.9);
+    }
+
+    @media (min-width: 640px) {
+      .header-clock { --dc-h: 16px; padding: 3px 11px 3px 11px; gap: 6px; }
+      .header-clock .dc-label { font-size: 10.5px; }
+    }
+
+    @media print {
+      .header-clock-row { display: none !important; }
+    }
+
     /* ── 상단 배너 · 본관 연락처 + 업무시간 (한 줄) ──
        차량팀장 번호를 빼고 본관 번호와 업무시간을 한 줄에 나란히 둔다(2026-12-17).
        375px 같은 좁은 화면에서도 줄이 갈라지지 않도록 flex-wrap:nowrap 으로 잡고,
@@ -5092,6 +5194,13 @@
     </svg>
 
     <div class="header-inner">
+      <!-- 🕒 현재 시간 디지털(LED) 시계 — 배너 맨 윗줄 가운데 · 1초마다 갱신 · 인쇄에서는 숨김 -->
+      <div class="header-clock-row">
+        <div class="header-clock" id="header-clock" role="timer" aria-label="현재 시간">
+          <span class="dc-label" aria-hidden="true">현재 시간</span>
+          <span class="dc-digits" id="header-clock-digits" aria-hidden="true"></span>
+        </div>
+      </div>
       <div class="header-top">
         <div class="header-brand">
           <div class="logo-badge">
@@ -5099,7 +5208,7 @@
           </div>
         </div>
         <h1 class="header-title">프리미엄관 셔틀·강의실 위치 안내</h1>
-        <button type="button" class="manual-badge" onclick="openManualModal()" title="프리미엄관 셔틀·강의실 위치 안내 매뉴얼 보기" aria-label="이용 매뉴얼 보기">📖 <span class="mb-long">이용 </span>매뉴얼</button>
+        <button type="button" class="manual-badge" onclick="openManualModal()" title="프리미엄관 셔틀·강의실 위치 안내 메뉴얼 보기" aria-label="메뉴얼 보기">📖 메뉴얼</button>
         <button type="button" class="qr-badge" onclick="openQrModal()" title="QR 코드 크게 보기">
           <img src="qr-code.png" alt="프리미엄관 셔틀·강의실 위치 안내 QR 코드" />
         </button>
@@ -5245,7 +5354,7 @@
           <div class="manual-kicker">프리미엄관 셔틀·강의실 위치 안내</div>
           <button type="button" class="manual-print" onclick="printManualA4()" title="매뉴얼을 A4 1장으로 인쇄" aria-label="매뉴얼 A4 1장 인쇄">🖨️ A4<span class="mp-long"> 1장</span> 인쇄</button>
         </div>
-        <h2 id="manual-title">📖 프리미엄관 셔틀·강의실 위치 안내 이용 매뉴얼</h2>
+        <h2 id="manual-title">📖 프리미엄관 셔틀·강의실 위치 안내 메뉴얼</h2>
         <p>처음 이용하시는 학부모님도 3분이면 학생 셔틀을 찾습니다. 화면 순서대로 따라 해 보세요.</p>
         <button type="button" class="manual-close" onclick="closeManualModal()" aria-label="매뉴얼 닫기">✕</button>
       </div>
@@ -5396,7 +5505,7 @@
         </section>
 
         <div class="manual-foot">
-          이 매뉴얼은 언제든 위쪽 배너의 <strong>📖 이용 매뉴얼</strong> 버튼으로 다시 열 수 있습니다.<br />
+          이 매뉴얼은 언제든 위쪽 배너의 <strong>📖 메뉴얼</strong> 버튼으로 다시 열 수 있습니다.<br />
           궁금한 점은 <strong>본관 02-2647-2025</strong>로 연락 주세요.          <div>
             <button type="button" class="manual-top-btn" onclick="manualScrollTop()">↑ 맨 위로</button>
           </div>
@@ -5413,7 +5522,7 @@
         <div class="a4-brand">
           <img class="a4-logo" src="cnc-logo.png" alt="씨앤씨프리미엄관" />
           <div>
-            <div class="a4-kicker">학부모님 이용 매뉴얼</div>
+            <div class="a4-kicker">학부모님 메뉴얼</div>
             <h1>프리미엄관 셔틀·강의실 위치 안내</h1>
             <p class="a4-tagline">검색 → 등원·하원 → 호차 → 노선표 → 위치 → 휴무일, 여섯 단계면 충분합니다.</p>
           </div>
@@ -5702,6 +5811,60 @@
           guard++;
         }
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+    }
+
+    // ── 상단 배너 · 현재 시간 디지털(LED) 시계 ──
+    //  배너 맨 윗줄의 7세그먼트 숫자판(.header-clock)에 서울 시간 HH:MM:SS 를
+    //  1초마다 바꿔 끼운다(기기 시간대와 상관없이 한국 시간 기준).
+    function initHeaderClock() {
+      try {
+        var host = document.getElementById('header-clock-digits');
+        if (!host) return;
+        var SEG = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+        var html = '';
+        for (var i = 0; i < 8; i++) {
+          if (i === 2 || i === 5) {
+            html += '<span class="dc-colon"><i></i><i></i></span>';
+            continue;
+          }
+          html += '<span class="dc-digit">';
+          for (var s = 0; s < 7; s++) {
+            var seg = SEG[s];
+            var kind = (seg === 'a' || seg === 'd' || seg === 'g') ? 'h' : 'v';
+            html += '<i class="sg ' + kind + ' ' + seg + '"></i>';
+          }
+          html += '</span>';
+        }
+        host.innerHTML = html;
+        var cells = host.querySelectorAll('.dc-digit');
+        var LIT = {
+          '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+          '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'
+        };
+        var clockEl = document.getElementById('header-clock');
+        function draw() {
+          var now = new Date();
+          var kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+          var hh = ('0' + kst.getHours()).slice(-2);
+          var mm = ('0' + kst.getMinutes()).slice(-2);
+          var ss = ('0' + kst.getSeconds()).slice(-2);
+          var str = hh + mm + ss;
+          for (var c = 0; c < cells.length; c++) {
+            var lit = LIT[str.charAt(c)] || '';
+            var segs = cells[c].children;
+            for (var k = 0; k < segs.length; k++) {
+              if (lit.indexOf(SEG[k]) !== -1) segs[k].classList.add('on');
+              else segs[k].classList.remove('on');
+            }
+          }
+          host.setAttribute('data-time', hh + ':' + mm + ':' + ss);
+          if (clockEl) clockEl.setAttribute('aria-label', '현재 시간 ' + kst.getHours() + '시 ' + kst.getMinutes() + '분 ' + kst.getSeconds() + '초');
+        }
+        draw();
+        // 다음 1초 경계에 맞춰 시작하고 그 뒤로 1초마다 갱신한다.
+        var wait = 1000 - (Date.now() % 1000) + 15;
+        setTimeout(function () { draw(); setInterval(draw, 1000); }, wait);
+      } catch (e) { /* 시계 표시 실패는 화면을 막지 않는다 */ }
     }
 
     // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
@@ -8112,6 +8275,7 @@
     init();
     fitHeaderTitle();
     fitQuickBar();
+    initHeaderClock();
     window.addEventListener('load', function () {
       fitHeaderTitle();
       fitQuickBar();
