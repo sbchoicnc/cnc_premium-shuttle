@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261219-4';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261219-5';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 차량 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -23,6 +23,8 @@ var CACHE = 'cnc-shuttle-v20261219-4';   // 내용이 바뀌면 이 이름을 �
 //             kakaomap-cnc.jpg·index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-2 로 올렸다.
 // 2026-12-19: 강사 노유경(6관 208호) 정식 추가(70→71명)로 campus.html·index.html·admin.html 이 바뀌었으므로 캐시 이름을 20261219-3 으로 올렸다.
 // 2026-12-19: 카카오맵 4개 핀 직접 클릭·핀 위 관명 알약 배지·manual 바 스타일 핀(kakaomap-cnc.jpg) 배포를 -3 다음에 올리므로 캐시 이름을 20261219-4 로 올렸다.
+// 2026-12-19: 카카오맵 핀·관명 배지 글씨를 고대비로 다시 그림(배지 원색 바탕·흰 글자 26px, 핀 흰 바탕·진한 건물명)
+//             — kakaomap-cnc.jpg·campus-og.jpg·og-image.jpg·index.html·campus.html 이 바뀌었으므로 캐시 이름을 20261219-5 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
