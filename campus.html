@@ -764,7 +764,7 @@
     }
     @media print {
       /* 종이 출력에는 깜빡임 오버레이·안내를 남기지 않는다 */
-      .kmap-zone-blink, .kmap-blink-note, .kmap-pin-link, .kmap-pin-hint, .kmap-pin-slot { display: none !important; }
+      .kmap-zone-blink, .kmap-blink-note, .kmap-pin-link, .kmap-pin-hint, .kmap-pin-slot, .kmap-zone-hotspot { display: none !important; }
     }
     @media (prefers-color-scheme: dark) {
       .campus-zone-tap { background: rgba(255, 255, 255, 0.07); }
@@ -813,6 +813,33 @@
     .kmap-pin-hint b { color: var(--text); font-weight: 900; }
     .kmap-pin-hint-ico { flex: 0 0 auto; font-size: 12px; line-height: 1; }
     /* KMAPPIN:END */
+
+    /* KMAPZONE:START — 지도 위 1구역·2구역 차량 직접 클릭(2026-12-19). kakaomap-cnc.jpg(1280×720) 기준 % 좌표 */
+    .kmap-zone-hotspot {
+      position: absolute;
+      z-index: 3;
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      color: transparent;
+      font-size: 0;
+      line-height: 0;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .kmap-zone-hotspot.zh-z1 { left: 48.125%; top: 46.66667%; width: 10.3125%; height: 16.66667%; }
+    .kmap-zone-hotspot.zh-z2 { left: 64.6875%; top: 55%; width: 10.3125%; height: 17.5%; }
+    .kmap-zone-hotspot:hover { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
+    .kmap-zone-hotspot:active { background: rgba(255, 255, 255, 0.30); }
+    .kmap-zone-hotspot:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    /* KMAPZONE:END */
+
 
     .campus-map-img { display: block; width: 100%; height: auto; }
 
@@ -2388,6 +2415,8 @@
                     <a class="kmap-pin-link kp-b" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener noreferrer" aria-label="광장빌딩3차 위치를 카카오맵에서 열기" title="카카오맵에서 광장빌딩3차 열기"></a>
                     <a class="kmap-pin-link kp-c" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener noreferrer" aria-label="우성어펠타운 위치를 카카오맵에서 열기" title="카카오맵에서 우성어펠타운 열기"></a>
                     <a class="kmap-pin-link kp-d" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener noreferrer" aria-label="맥캠퍼스 위치를 카카오맵에서 열기" title="카카오맵에서 맥캠퍼스 열기"></a>
+                    <button type="button" class="kmap-zone-hotspot zh-z1" data-zone="z1" aria-pressed="false" aria-label="1구역 차량 승하차 위치를 지도에서 깜빡이기" title="1구역 차량 위치 깜빡이기" onclick="onZoneChip('z1', event)"></button>
+                    <button type="button" class="kmap-zone-hotspot zh-z2" data-zone="z2" aria-pressed="false" aria-label="2구역 차량 승하차 위치를 지도에서 깜빡이기" title="2구역 차량 위치 깜빡이기" onclick="onZoneChip('z2', event)"></button>
                   </div>
                   <div class="kmap-pin-hint"><span class="kmap-pin-hint-ico" aria-hidden="true">👆</span><span>지도 속 <b>건물 핀</b>을 누르면 카카오맵이 바로 열립니다</span></div>
                   <div class="campus-map-zone-note" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:var(--text-muted);">
@@ -3193,6 +3222,12 @@
         var tapOn = taps[j].getAttribute('data-zone') === kmapBlinkZone;
         taps[j].classList.toggle('on', tapOn);
         taps[j].setAttribute('aria-pressed', tapOn ? 'true' : 'false');
+      }
+      var hots = document.querySelectorAll('.kmap-zone-hotspot');
+      for (var h = 0; h < hots.length; h++) {
+        var hotOn = hots[h].getAttribute('data-zone') === kmapBlinkZone;
+        hots[h].classList.toggle('on', hotOn);
+        hots[h].setAttribute('aria-pressed', hotOn ? 'true' : 'false');
       }
       var notes = document.querySelectorAll('.kmap-blink-note');
       for (var k = 0; k < notes.length; k++) {
