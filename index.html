@@ -3682,6 +3682,148 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
+    /* ZONEBLINK:START — 구역 선택 시 카카오맵 차량 깜빡임(2026-12-18) */
+    /* 1·2구역 안내 문구는 눌러서 고르는 버튼이다 */
+    .campus-zone-tap {
+      display: inline;
+      margin: 0;
+      padding: 1px 5px 2px;
+      border: 0;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.045);
+      font: inherit;
+      font-weight: 800;
+      line-height: 1.5;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .16s ease, box-shadow .16s ease, color .16s ease;
+    }
+    .campus-zone-tap.z1 b { color: #0f766e; }
+    .campus-zone-tap.z2 b { color: #b45309; }
+    .campus-zone-tap:hover { background: rgba(15, 23, 42, 0.085); }
+    .campus-zone-tap:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .campus-zone-tap.z1.on { color: #0b5f59; background: rgba(13, 148, 136, 0.15); box-shadow: inset 0 0 0 1.5px rgba(13, 148, 136, 0.60); }
+    .campus-zone-tap.z2.on { color: #8a4a08; background: rgba(245, 158, 11, 0.18); box-shadow: inset 0 0 0 1.5px rgba(180, 83, 9, 0.55); }
+    .campus-zone-tap.on b { color: inherit; }
+
+    /* 깜빡이고 있다는 안내 한 줄 (지도 바로 아래) */
+    .kmap-blink-note {
+      display: none;
+      margin: 6px 2px 0;
+      padding: 5px 9px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .kmap-blink-note.on { display: block; }
+    .kmap-blink-note.z1 { color: #0b5f59; background: rgba(13, 148, 136, 0.12); box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.28); }
+    .kmap-blink-note.z2 { color: #8a4a08; background: rgba(245, 158, 11, 0.16); box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.26); }
+
+    /* 지도 위 깜빡임: 지도(1280×720) 기준 % 좌표에 그대로 얹는다 */
+    .kmap-zone-blink {
+      position: absolute;
+      width: 22%;
+      height: 26%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .kmap-zone-blink.z1 { left: 53.28%; top: 54.38%; }
+    .kmap-zone-blink.z2 { left: 69.77%; top: 63.26%; }
+    .kmap-zone-blink.on { opacity: 1; visibility: visible; }
+    .kmap-zone-blink > span { position: absolute; inset: 0; border-radius: 22px; }
+    .kmap-zone-blink .kz-dim {
+      /* 고른 구역만 밝게 남기고 지도 나머지를 살짝 눌러 준다(지도 밖으로는 잘린다) */
+      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.18);
+      border-radius: 22px;
+    }
+    .kmap-zone-blink .kz-halo {
+      background: radial-gradient(ellipse at 50% 52%, rgba(255, 214, 102, 0.95) 0%, rgba(255, 152, 40, 0.55) 38%, rgba(255, 120, 40, 0) 78%);
+      filter: blur(1.5px);
+      animation: kmapZoneHalo 1.15s ease-in-out infinite;
+    }
+    .kmap-zone-blink .kz-flash {
+      background: rgba(255, 248, 214, 0.55);
+      mix-blend-mode: screen;
+      animation: kmapZoneFlash 1.15s ease-in-out infinite;
+    }
+    .kmap-zone-blink .kz-ring {
+      border: 3px solid #f7b731;
+      box-shadow: 0 0 18px 4px rgba(247, 183, 49, 0.90), inset 0 0 16px 4px rgba(247, 183, 49, 0.50);
+      animation: kmapZoneRing 1.45s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+    .kmap-zone-blink .kz-ring.r2 {
+      border-color: #ef4444;
+      box-shadow: 0 0 18px 4px rgba(239, 68, 68, 0.85), inset 0 0 14px 4px rgba(239, 68, 68, 0.45);
+      animation-delay: 0.42s;
+    }
+    .kmap-zone-blink .kz-core {
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 0 2px rgba(200, 30, 43, 0.35), 0 0 22px rgba(255, 190, 70, 0.95);
+      animation: kmapZoneCore 1.15s steps(1, end) infinite;
+    }
+    @keyframes kmapZoneHalo { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.85; } }
+    @keyframes kmapZoneFlash { 0%, 100% { opacity: 0; } 50% { opacity: 0.26; } }
+    @keyframes kmapZoneRing {
+      0% { transform: scale(0.80); opacity: 0.95; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    @keyframes kmapZoneCore { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.22; } }
+
+    /* 차량 상세에서 그 차량의 승하차 구역을 지도에서 깜빡여 보는 버튼 */
+    .vz-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 5px 11px;
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.09);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f766e;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vz-chip.z2 { border-color: rgba(180, 83, 9, 0.35); background: rgba(245, 158, 11, 0.12); color: #b45309; }
+    .vz-chip b { font-weight: 900; }
+    .vz-chip:hover { filter: brightness(0.97); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kmap-zone-blink .kz-halo, .kmap-zone-blink .kz-flash,
+      .kmap-zone-blink .kz-ring, .kmap-zone-blink .kz-core { animation: none; }
+      .kmap-zone-blink .kz-halo { opacity: 0.6; }
+      .kmap-zone-blink .kz-flash { opacity: 0.2; }
+      .kmap-zone-blink .kz-ring { opacity: 0.75; }
+    }
+    @media print {
+      /* 종이 출력에는 깜빡임 오버레이·안내를 남기지 않는다 */
+      .kmap-zone-blink, .kmap-blink-note { display: none !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .campus-zone-tap { background: rgba(255, 255, 255, 0.07); }
+      .campus-zone-tap:hover { background: rgba(255, 255, 255, 0.12); }
+      .campus-zone-tap.z1 b { color: #5eead4; }
+      .campus-zone-tap.z2 b { color: #fbbf24; }
+      .campus-zone-tap.z1.on { color: #99f6e4; background: rgba(45, 212, 191, 0.18); box-shadow: inset 0 0 0 1.5px rgba(94, 234, 212, 0.55); }
+      .campus-zone-tap.z2.on { color: #fcd34d; background: rgba(251, 191, 36, 0.18); box-shadow: inset 0 0 0 1.5px rgba(251, 191, 36, 0.50); }
+      .campus-zone-tap.on b { color: inherit; }
+      .kmap-blink-note.z1 { color: #99f6e4; background: rgba(45, 212, 191, 0.16); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.34); }
+      .kmap-blink-note.z2 { color: #fcd34d; background: rgba(251, 191, 36, 0.16); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.32); }
+      .vz-chip { color: #5eead4; border-color: rgba(94, 234, 212, 0.40); background: rgba(45, 212, 191, 0.14); }
+      .vz-chip.z2 { color: #fbbf24; border-color: rgba(251, 191, 36, 0.40); background: rgba(251, 191, 36, 0.14); }
+    }
+    /* ZONEBLINK:END */
+
     .campus-map-img {
       display: block;
       width: 100%;
@@ -6358,6 +6500,7 @@
       if (currentMode === 'campus') {
         panel.innerHTML = renderCampusTab();
         updateCampusHighlight();
+        selectCampusZone(selectedZoneId);   // 선택해 둔 구역의 상세 상자·깜빡임을 다시 살린다
         fitCampusHint();
         // 글꼴이 늦게 준비되어 글자 폭이 달라지면 다시 맞춘다.
         try {
@@ -6520,6 +6663,8 @@
 
     function selectCampusBuilding(id) {
       selectedCampusId = id;
+      selectedZoneId = '';
+      kmapSetBlink('');
       updateCampusHighlight();
       openCampusInstructorsModal(id);
     }
@@ -6739,17 +6884,69 @@
       highlightInstRow(name);
     }
 
+    /* ZONEBLINK-JS:START — 구역 선택 시 카카오맵 차량 깜빡임(2026-12-18) */
+    var kmapBlinkZone = '';
+    function kmapSetBlink(zoneKey) {
+      kmapBlinkZone = zoneKey || '';
+      var blinks = document.querySelectorAll('.kmap-zone-blink');
+      for (var i = 0; i < blinks.length; i++) {
+        blinks[i].classList.toggle('on', blinks[i].getAttribute('data-zone') === kmapBlinkZone);
+      }
+      var taps = document.querySelectorAll('.campus-zone-tap');
+      for (var j = 0; j < taps.length; j++) {
+        var tapOn = taps[j].getAttribute('data-zone') === kmapBlinkZone;
+        taps[j].classList.toggle('on', tapOn);
+        taps[j].setAttribute('aria-pressed', tapOn ? 'true' : 'false');
+      }
+      var notes = document.querySelectorAll('.kmap-blink-note');
+      for (var k = 0; k < notes.length; k++) {
+        if (!kmapBlinkZone) {
+          notes[k].className = 'kmap-blink-note';
+          notes[k].textContent = '';
+        } else {
+          notes[k].className = 'kmap-blink-note on ' + kmapBlinkZone;
+          notes[k].textContent = '카카오맵에서 ' + (kmapBlinkZone === 'z1' ? '1구역' : '2구역')
+            + ' 차량 승하차 위치가 깜빡이고 있습니다.';
+        }
+      }
+    }
+
+    /* 지도가 화면 밖이면 부드럽게 끌어와 보여 준다 */
+    function kmapScrollToMap() {
+      var shot = document.querySelector('.campus-map-shot');
+      if (!shot || !shot.scrollIntoView) return;
+      try { shot.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { shot.scrollIntoView(); }
+    }
+
+    /* 1구역·2구역 안내를 누르면 그 구역이 깜빡인다. 같은 구역을 다시 누르면 해제. */
+    function onZoneChip(zoneKey, ev) {
+      if (ev) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+      }
+      var same = (kmapBlinkZone === zoneKey);
+      selectCampusZone(same ? '' : zoneKey);
+      if (!same) kmapScrollToMap();
+    }
+    /* ZONEBLINK-JS:END */
+
     function selectCampusZone(zId) {
-      selectedZoneId = zId;
-      const attach = document.getElementById('campus-zone-attach');
       const info = CAMPUS_ZONES[zId];
-      if (attach && info) {
-        attach.className = `map-zone-attach show ${zId}`;
-        attach.innerHTML = `
+      selectedZoneId = info ? zId : '';
+      const attach = document.getElementById('campus-zone-attach');
+      if (attach) {
+        if (!info) {      // 같은 구역을 다시 누르면 깜빡임·상세를 닫는다
+          attach.className = 'map-zone-attach';
+          attach.innerHTML = '';
+        } else {
+          attach.className = `map-zone-attach show ${zId}`;
+          attach.innerHTML = `
           <div class="map-zone-attach-title">🚌 ${esc(info.title)}</div>
           <div class="map-zone-attach-desc">${esc(info.desc)}</div>
           <div class="map-zone-pills">${info.list.map(x => `<span class="map-zone-pill">${esc(x)}</span>`).join('')}</div>
         `;
+        }
       }
       const z1 = document.getElementById('c-svg-zone1');
       const z2 = document.getElementById('c-svg-zone2');
@@ -6757,6 +6954,7 @@
         z1.style.opacity = zId === 'z2' ? '0.42' : '1';
         z2.style.opacity = zId === 'z1' ? '0.42' : '1';
       }
+      kmapSetBlink(selectedZoneId);
     }
 
     function updateCampusHighlight() {
@@ -7200,11 +7398,14 @@
               <img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" />
               <span>씨앤씨프리미엄관 위치 <b>(카카오맵)</b></span>
             </div>
+            <div class="kmap-zone-blink z1" data-zone="z1" aria-hidden="true"><span class="kz-dim"></span><span class="kz-halo"></span><span class="kz-flash"></span><span class="kz-ring"></span><span class="kz-ring r2"></span><span class="kz-core"></span></div>
+            <div class="kmap-zone-blink z2" data-zone="z2" aria-hidden="true"><span class="kz-dim"></span><span class="kz-halo"></span><span class="kz-flash"></span><span class="kz-ring"></span><span class="kz-ring r2"></span><span class="kz-core"></span></div>
           </div>
           <div class="campus-map-zone-note" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:var(--text-muted);">
-            <span>🚌 <b style="color:#0f766e;">1구역</b> 현대파크빌 앞 · 광장3차·부영 1·2차 사이 횡단보도(중간)</span>
-            <span>🚌 <b style="color:#b45309;">2구역</b> 부영3차·목5동주민센터·나폴레옹제과점·수협(부영2차) 부근</span>
+            <button type="button" class="campus-zone-tap z1" data-zone="z1" aria-pressed="false" onclick="onZoneChip('z1', event)">🚌 <b>1구역</b> 현대파크빌 앞 · 광장3차·부영 1·2차 사이 횡단보도(중간)</button>
+            <button type="button" class="campus-zone-tap z2" data-zone="z2" aria-pressed="false" onclick="onZoneChip('z2', event)">🚌 <b>2구역</b> 부영3차·목5동주민센터·나폴레옹제과점·수협(부영2차) 부근</button>
           </div>
+          <div class="kmap-blink-note" role="status" aria-live="polite"></div>
           <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">알파벳(a·b·c·d)을 누르면 카카오맵이 열립니다</span></div>
           <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
@@ -7276,6 +7477,31 @@
 
     // 인쇄 창이 실제로 뜨면 beforeprint 가 먼저 온다(자동 인쇄가 막혔는지 판단하는 데 쓴다).
     window.addEventListener('beforeprint', function () { window.__cncPrinted = true; });
+
+    /* ── 차량 상세 → 그 차량의 승하차 구역을 지도에서 깜빡인다(2026-12-18) ── */
+    function vehicleZoneOf(name) {
+      const n = String(name || '').trim();
+      if (!n) return '';
+      const keys = Object.keys(CAMPUS_ZONES);
+      for (let i = 0; i < keys.length; i++) {
+        if ((CAMPUS_ZONES[keys[i]].list || []).indexOf(n) !== -1) return keys[i];
+      }
+      return '';
+    }
+    function vehicleZoneChip(name) {
+      const z = vehicleZoneOf(name);
+      if (!z) return '';
+      const label = z === 'z1' ? '1구역 · 서쪽 사잇길' : '2구역 · 동쪽 사잇길';
+      return `<button type="button" class="vz-chip ${z} no-print" onclick="showVehicleZone('${z}')">🚌 승하차 위치 <b>${label}</b> · 카카오맵에서 깜빡여 보기</button>`;
+    }
+    function showVehicleZone(zId) {
+      const info = CAMPUS_ZONES[zId];
+      if (!info) return;
+      closeVehicleModal();
+      setMode('campus');
+      selectCampusZone(zId);
+      requestAnimationFrame(function () { kmapScrollToMap(); });
+    }
 
     function renderVehicleDetail(v, mode, slot) {
       const isSat = ((slot && slot.label) || '').includes('토요일');
@@ -7387,6 +7613,7 @@
             <div>
               <h2 class="vehicle-name">${esc(v.name)}</h2>
               <div class="vehicle-route">${esc(v.route || '')} ${timeSummary ? `· <strong style="color:var(--red);font-weight:900;">${esc(timeSummary)}</strong>` : ''}</div>
+              ${vehicleZoneChip(v.name)}
             </div>
             <div class="print-only-qr">
               <img src="qr-code.png" alt="모바일 셔틀안내 QR" />
