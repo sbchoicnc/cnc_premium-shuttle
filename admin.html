@@ -4105,11 +4105,11 @@
     //   - 학생: 홍길동 (우리중 / 3)
     //   - Trin4(월·금) 7:45~10:00 · 쥬빌리 / 1관804호
     //   - 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
-    //   - 하원: K-1호
+    //   - 하원: K-1호 ·탑승위치: 2구역(부영3차,수협,나폴레옹제과점)   ← 팀장님 지시(2026-12-18)로 탑승 위치를 넣었다
     //   [2수업] 첫수업 12/17 (화·목)
     //   - Trin5(화·목) 5:30~7:45 · 카렌b / 1관806호
     //   - 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)
-    //   - 하원: K-1호
+    //   - 하원: K-1호 ·탑승위치: 2구역(부영3차,수협,나폴레옹제과점)
     //   - 부모폰: 010-0000-0001 · 학생폰: 010-0000-0002   ← 팀장님 지시(2026-12-15)로 ‘- 학생:’ 바로 아래로 옮겼다
     //   * 학생의 안전한 등하원 안내 부탁드립니다. 늘 노고에 깊이 감사드립니다.
     const DRV_SMS_HEAD = '[씨앤씨셔틀 배차]';
@@ -4178,13 +4178,75 @@
       return s;
     }
 
+    // 하원 차량 탑승 위치 — data.json 하원 노선의 그 차량 '학원출발(...)' 정류장을 찾는다.
+    //  수업시간(예: 5:30~7:45)과 짝이 되는 하원 시간대(19:55)의 그 차량 정류장이 기준이다.
+    //  (팀장님 지시 2026-12-18: 기사님께 보낼 문자에 하원 차량 탑승 위치가 빠져 있었다)
+    function drvAlightStopOf(vehName, classTime) {
+      if (!DATA || !vehName) return null;
+      const target = normVehName(vehName);
+      if (!target) return null;
+      const bare = (v) => normVehName(v).replace(/\((?:하원|등원)\)/g, '');
+      const dir = dirOf('하원');
+      const slots = (dir && dir.timeSlots) || [];
+      const vehMatch = (v) => {
+        if (!v) return false;
+        if (normVehName(v.name) === target || bare(v.name) === target) return true;
+        return getCrewOptions(v).some(o => normVehName(o.vehName) === target || bare(o.vehName) === target);
+      };
+      const pick = (sl) => {
+        const v = ((sl && sl.vehicles) || []).find(vehMatch);
+        const st = v && (v.stops || [])[0];
+        return st && String(st.stopName || '').trim() ? st : null;
+      };
+      const start = ledgerStartTime(classTime || '');
+      const want = start ? BOARDING_TO_ALIGHTING[start] : '';
+      const slot = want ? slots.find(sl => slotStart(sl) === want) : null;
+      if (slot) {
+        // 그 시간대에 그 차가 있으면 그 차의 정류장만 본다 — 정류장이 없으면 지원 차량(고정 코스 없음).
+        const v = ((slot.vehicles) || []).find(vehMatch);
+        if (v) {
+          const st = (v.stops || [])[0];
+          return st && String(st.stopName || '').trim() ? st : null;
+        }
+      }
+      // 수업시간이 없거나 그 시간대에 그 차가 없으면 평일 시간대 → 토요일 순으로 찾는다.
+      const ordered = slots.filter(sl => !hasSat(sl)).concat(slots.filter(sl => hasSat(sl)));
+      for (let i = 0; i < ordered.length; i++) {
+        const st = pick(ordered[i]);
+        if (st) return st;
+      }
+      return null;
+    }
+
+    // "학원출발(부영3차,수협,나폴레옹제과점)" → 기사님 문자가 읽기 좋은 탑승 위치.
+    //  배치도의 1구역(광장3차·부영 1·2차 사이)·2구역(부영3차·수협·나폴레옹제과점 부근)을 앞에 붙인다.
+    //  어느 구역인지 분명하지 않으면(두 구역 낱말이 섞이거나 모르는 곳) 장소 설명만 쓴다.
+    function drvAlightSpotText(stop) {
+      if (!stop) return '';
+      const raw = String(stop.stopName || '').trim();
+      if (!raw) return '';
+      const desc = gateShort(stop);
+      if (!desc) return '';
+      const z1 = /광장\s*3차|부영\s*1|현대파크빌/.test(raw);
+      const z2 = /부영\s*[23]차|수협|나폴레옹|주민센터|피자헛/.test(raw);
+      const zone = z1 && !z2 ? '1구역' : (z2 && !z1 ? '2구역' : '');
+      return zone ? `${zone}(${desc})` : desc;
+    }
+
     // 1수업·2수업 모두 하원 줄을 빠뜨리지 않고 적는다(같은 차라도 생략하지 않는다 — 팀장님 지시 2026-12-15).
+    //  하원 차량 탑승 위치(학원 출발 구역)도 함께 적는다 — 팀장님 지시 2026-12-18.
     function drvAlightingLines(row) {
       const out = [];
       const a = String((row && row.aVeh) || '').trim();
-      if (a) out.push(`》 하원: ${a}`);
+      if (a) {
+        const spot = drvAlightSpotText(drvAlightStopOf(a, row && row.classTime));
+        out.push(`》 하원: ${a}${spot ? ` ·탑승위치: ${spot}` : ''}`);
+      }
       const a2 = String((row && row.aVeh2) || '').trim();   // 옛 대장 줄에만 남아 있는 2차 하원
-      if (a2) out.push(`》 2차 하원: ${a2}`);
+      if (a2) {
+        const spot2 = drvAlightSpotText(drvAlightStopOf(a2, row && row.classTime));
+        out.push(`》 2차 하원: ${a2}${spot2 ? ` ·탑승위치: ${spot2}` : ''}`);
+      }
       return out;
     }
 
