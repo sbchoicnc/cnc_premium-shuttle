@@ -919,6 +919,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    @media (max-width: 339px) {
+      .campus-kakao-chip { column-gap: 3px; padding: 7px 5px; }
+      .campus-kakao-chip .kk-num { padding: 2px 5px; font-size: 8px; letter-spacing: -0.04em; }
+      .campus-kakao-chip .kk-name { font-size: 11px; }
+    }
 
     .campus-kakao-chip:active, .campus-kakao-chip:hover {
       border-color: var(--chip-line-hot);
