@@ -541,6 +541,35 @@
       margin-top: 10px;
     }
 
+    /* 문자 보내기 상태 줄(받는 번호 있음/비어 있음)과 안내 띠 */
+    .sms-recip {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .sms-recip:empty { display: none; }
+
+    .sms-toast {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #fbbf24;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .sms-toast.show { display: block; }
+    @media (prefers-color-scheme: dark) {
+      .sms-toast { background: #3a2f12; border-color: #b45309; color: #fde68a; }
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -769,6 +798,8 @@
         <button type="button" class="btn-secondary" id="copy-btn" onclick="copySms()">📋 문구 복사</button>
         <a class="btn-primary" id="sms-send-link" href="sms:" onclick="onSmsSendClick(event)">💬 문자 보내기</a>
       </div>
+      <div class="sms-recip" id="sms-recip-note"></div>
+      <div class="sms-toast" id="sms-toast" role="status" aria-live="polite"></div>
       <div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">
         ※ <b>💬 문자 보내기</b>를 누르면 <b>받는 번호</b>와 지금 문구가 채워진 문자 앱이 바로 열립니다. 번호가 비어 있으면 문자 앱에서 연락처를 골라 보내실 수 있습니다.
       </div>
@@ -1457,6 +1488,8 @@ ${headerMsg}
     }
 
     // 아이폰은 sms:번호&body=, 안드로이드는 sms:번호?body= 형식으로 본문을 넘긴다.
+    //  · 번호가 비어 있으면: 안드로이드 크롬은 sms:?body= 를 열지 않는 기기가 있어 'sms:?&body=' 를 쓰고,
+    //    아이폰은 'sms:&body=' 여야 본문이 들어간다. (안드로이드도 ?&body= 를 그대로 읽는다)
     function smsIsIOS() {
       try {
         const ua = navigator.userAgent || '';
@@ -1468,38 +1501,129 @@ ${headerMsg}
     function smsHrefOf(phone, text) {
       const digits = String(phone || '').replace(/[^0-9]/g, '');
       const body = encodeURIComponent(text || '');
-      if (!digits) return `sms:?body=${body}`;
-      return `sms:${digits}${smsIsIOS() ? '&' : '?'}body=${body}`;
+      const ios = smsIsIOS();
+      if (!digits) return ios ? `sms:&body=${body}` : `sms:?&body=${body}`;
+      return `sms:${digits}${ios ? '&' : '?'}body=${body}`;
+    }
+
+    // 지금 받는 번호가 비어 있는지(연락처를 고르는지), 입력돼 있는지 한 줄로 보여 준다.
+    function updateSmsRecipNote() {
+      const note = document.getElementById('sms-recip-note');
+      if (!note) return;
+      const phoneEl = document.getElementById('stu-phone');
+      const raw = phoneEl ? String(phoneEl.value || '').trim() : '';
+      if (raw.replace(/[^0-9]/g, '')) {
+        note.textContent = '📱 받는 번호 ' + raw + ' 으로 문자 앱이 열립니다.';
+      } else {
+        note.textContent = '📱 받는 번호가 비어 있어 문자 앱에서 연락처를 고르게 됩니다.';
+      }
     }
 
     function updateSmsHref() {
       const phoneEl = document.getElementById('stu-phone');
       const ta = document.getElementById('sms-preview');
       const link = document.getElementById('sms-send-link');
+      updateSmsRecipNote();
       if (!link) return;
       link.href = smsHrefOf(phoneEl ? phoneEl.value : '', ta ? ta.value : '');
     }
 
     // 💬 문자 보내기 — 누르는 순간의 번호·본문으로 주소를 한 번 더 맞춘 뒤 문자 앱을 연다.
+    // 문자 앱이 열리면 화면이 숨겨진다. 누른 뒤 2.2초가 지나도 화면이 그대로면(앱이 안 열리면)
+    // 지금 문구를 클립보드에 복사해 두고, 붙여넣어 보낼 수 있게 안내를 띄운다.
+    let smsCheckTimer = null;
+    let smsVisHandler = null;
+
     function onSmsSendClick(ev) {
       updateSmsHref();
       const link = document.getElementById('sms-send-link');
       if (!link || !link.getAttribute('href') || link.getAttribute('href') === 'sms:') {
         if (ev) ev.preventDefault();
         copySms();
+        return;
       }
+      const ta = document.getElementById('sms-preview');
+      const text = ta ? ta.value : '';
+      if (smsVisHandler) document.removeEventListener('visibilitychange', smsVisHandler);
+      clearTimeout(smsCheckTimer);
+      smsVisHandler = function () {
+        if (document.hidden) {
+          clearTimeout(smsCheckTimer);
+          smsCheckTimer = null;
+          document.removeEventListener('visibilitychange', smsVisHandler);
+          smsVisHandler = null;
+        }
+      };
+      document.addEventListener('visibilitychange', smsVisHandler);
+      smsCheckTimer = setTimeout(function () {
+        if (smsVisHandler) document.removeEventListener('visibilitychange', smsVisHandler);
+        smsVisHandler = null;
+        smsCheckTimer = null;
+        if (document.hidden) return;
+        copyTextToClipboard(text).then(function (ok) {
+          showSmsToast(ok
+            ? '문자 앱이 열리지 않으면 지금 문구를 복사해 두었으니, 문자 앱에 붙여넣어 보내 주십시오.'
+            : '문자 앱이 열리지 않으면 📋 문구 복사를 누른 뒤 문자 앱에 붙여넣어 보내 주십시오.');
+        });
+      }, 2200);
     }
 
-    function copySms() {
+    async function copySms() {
       const ta = document.getElementById('sms-preview');
       const btn = document.getElementById('copy-btn');
-      ta.select();
-      ta.setSelectionRange(0, 99999);
+      const ok = await copyTextToClipboard(ta ? ta.value : '');
+      if (btn) {
+        btn.textContent = ok ? '✅ 복사됨!' : '⚠️ 문구를 길게 눌러 복사해 주세요';
+        setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 2200);
+      }
+      return ok;
+    }
+
+    // 문구를 클립보드에 넣는다 — 최신 화면은 navigator.clipboard.writeText,
+    // 막혀 있으면 예전 방식(execCommand)으로, 그래도 안 되면 화면 밖 임시 칸으로 한 번 더 시도한다.
+    async function copyTextToClipboard(text) {
+      const s = String(text || '');
+      if (!s) return false;
       try {
-        document.execCommand('copy');
-        btn.textContent = '✅ 복사됨!';
-        setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 2000);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(s);
+          return true;
+        }
+      } catch (e) { /* 권한·보안 제한이면 아래 예전 방식으로 */ }
+      try {
+        const ta = document.getElementById('sms-preview');
+        if (ta) {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          if (document.execCommand && document.execCommand('copy')) return true;
+        }
       } catch (e) {}
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = s;
+        tmp.setAttribute('readonly', 'readonly');
+        tmp.style.position = 'fixed';
+        tmp.style.left = '-9999px';
+        tmp.style.top = '0';
+        document.body.appendChild(tmp);
+        tmp.focus();
+        tmp.select();
+        tmp.setSelectionRange(0, 99999);
+        const ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(tmp);
+        if (ok) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function showSmsToast(msg) {
+      const el = document.getElementById('sms-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showSmsToast._t);
+      showSmsToast._t = setTimeout(function () { el.classList.remove('show'); }, 9000);
     }
 
     init();
@@ -1545,6 +1669,9 @@ ${headerMsg}
       var VER = '20261217';
       var ua = navigator.userAgent || '';
       var web = /^https?:$/.test(location.protocol);
+
+      /* 0) 미니앱(데이터를 페이지 안에 넣은 화면)은 앱 설치 안내·서비스 워커를 쓰지 않는다. */
+      try { if (typeof INLINE_DATA !== 'undefined') return; } catch (e) { /* 미니앱(데이터를 페이지 안에 넣은 화면) */ }
 
       /* 1) Service Worker — 항상 서버의 최신 파일을 먼저 받고, 연결이 끊겼을 때만 저장본을 쓴다. */
       if (web && 'serviceWorker' in navigator) {
