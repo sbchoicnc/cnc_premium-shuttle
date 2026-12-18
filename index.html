@@ -12,14 +12,14 @@
   <meta property="og:url" content="https://sbchoicnc.github.io/cnc_premium-shuttle/" />
   <meta property="og:title" content="프리미엄관 셔틀·강의실 위치 안내" />
   <meta property="og:description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
-  <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg?v=20261218e" />
+  <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg?v=20261219a" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="씨앤씨프리미엄관 셔틀·강의실 위치 안내 (새 카카오맵)" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="프리미엄관 셔틀·강의실 위치 안내" />
   <meta name="twitter:description" content="노선별 탑승 위치 · 출발 시간 · 담당 기사 연락처 안내" />
-  <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg?v=20261218e" />
+  <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/og-image.jpg?v=20261219a" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/shuttle-icon-32.png?v=20261217b" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/shuttle-icon-192.png?v=20261217b" />
   <link rel="icon" type="image/png" sizes="512x512" href="icons/shuttle-icon.png?v=20261217b" />
@@ -3809,7 +3809,7 @@
     }
     @media print {
       /* 종이 출력에는 깜빡임 오버레이·안내를 남기지 않는다 */
-      .kmap-zone-blink, .kmap-blink-note { display: none !important; }
+      .kmap-zone-blink, .kmap-blink-note, .kmap-pin-link, .kmap-pin-hint, .kmap-pin-slot { display: none !important; }
     }
     @media (prefers-color-scheme: dark) {
       .campus-zone-tap { background: rgba(255, 255, 255, 0.07); }
@@ -3825,6 +3825,39 @@
       .vz-chip.z2 { color: #fbbf24; border-color: rgba(251, 191, 36, 0.40); background: rgba(251, 191, 36, 0.14); }
     }
     /* ZONEBLINK:END */
+
+    /* KMAPPIN:START — 지도 위 건물 핀 클릭 영역(2026-12-19). kakaomap-cnc.jpg(1280×720) 기준 % 좌표 */
+    .kmap-pin-link {
+      position: absolute;
+      z-index: 3;
+      display: block;
+      border-radius: 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .kmap-pin-link.kp-a { left: 37.65625%; top: 47.22222%; width: 9.0625%; height: 20.27778%; }
+    .kmap-pin-link.kp-b { left: 50.78125%; top: 26.11111%; width: 8.75%; height: 20.27778%; }
+    .kmap-pin-link.kp-c { left: 24.375%; top: 46.66667%; width: 9.0625%; height: 20.27778%; }
+    .kmap-pin-link.kp-d { left: 59.6875%; top: 22.22222%; width: 8.75%; height: 20.27778%; }
+    .kmap-pin-link:hover { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
+    .kmap-pin-link:active { background: rgba(255, 255, 255, 0.30); }
+    .kmap-pin-link:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .kmap-pin-slot { display: none; }
+    .kmap-pin-hint {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 6px 2px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .kmap-pin-hint b { color: var(--text); font-weight: 900; }
+    .kmap-pin-hint-ico { flex: 0 0 auto; font-size: 12px; line-height: 1; }
+    /* KMAPPIN:END */
 
     .campus-map-img {
       display: block;
@@ -4970,7 +5003,7 @@
 
 
     <div class="print-only-map" style="display:none;">
-      <img src="kakaomap-cnc.jpg?v=20261218e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" />
+      <img src="kakaomap-cnc.jpg?v=20261219a" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" />
     </div>
 
     <div class="fav-shuttle-card no-print" id="fav-shuttle-card"></div>
@@ -7159,13 +7192,6 @@
           <div class="campus-teachers">👩‍🏫 강사 ${campusTeacherCount(b.id)}명</div>
         </div>
       `).join('');
-      const kakaoChips = CAMPUS_BUILDINGS.map((b, i) => `
-        <a class="campus-kakao-chip kk-${'abcd'[i]}" href="${b.kakao}" target="_blank" rel="noopener">
-          <span class="kk-num">${['1관','2,3관','4,5,6관','7관'][i]}</span>
-          <span class="kk-name">${esc(b.name)}</span>
-          <span class="kk-sub">${esc(b.addr.replace('서울 양천구 ', ''))}</span>
-        </a>
-      `).join('');
 
       return `
         <div class="inst-search no-print" id="inst-search">
@@ -7393,7 +7419,7 @@
           <div class="cpm-kakao">
             <div class="cpm-title">🧭 실제 위치 (카카오맵) <span class="cpm-hint">노란 차량 아이콘 = 1·2구역 등하원 위치</span></div>
             <div class="cpm-shot">
-              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261218e" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원차량 1구역·2구역 등하원 위치" />
+              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261219a" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원차량 1구역·2구역 등하원 위치" />
               <div class="cpm-badge"><img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" /><span>씨앤씨프리미엄관</span></div>
             </div>
             <div class="cpm-abcd">
@@ -7409,21 +7435,24 @@
 
         <div class="campus-kakao-bar no-print">
           <div class="campus-map-shot">
-            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261218e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
+            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261219a" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
             <div class="campus-map-badge">
               <img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" />
               <span>씨앤씨프리미엄관 위치 <b>(카카오맵)</b></span>
             </div>
             <div class="kmap-zone-blink z1" data-zone="z1" aria-hidden="true"><span class="kz-dim"></span><span class="kz-halo"></span><span class="kz-flash"></span><span class="kz-ring"></span><span class="kz-ring r2"></span><span class="kz-core"></span></div>
             <div class="kmap-zone-blink z2" data-zone="z2" aria-hidden="true"><span class="kz-dim"></span><span class="kz-halo"></span><span class="kz-flash"></span><span class="kz-ring"></span><span class="kz-ring r2"></span><span class="kz-core"></span></div>
+            <a class="kmap-pin-link kp-a" href="https://place.map.kakao.com/27235301" target="_blank" rel="noopener noreferrer" aria-label="양지빌딩 본관 위치를 카카오맵에서 열기" title="카카오맵에서 양지빌딩 본관 열기"></a>
+            <a class="kmap-pin-link kp-b" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener noreferrer" aria-label="광장빌딩3차 위치를 카카오맵에서 열기" title="카카오맵에서 광장빌딩3차 열기"></a>
+            <a class="kmap-pin-link kp-c" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener noreferrer" aria-label="우성어펠타운 위치를 카카오맵에서 열기" title="카카오맵에서 우성어펠타운 열기"></a>
+            <a class="kmap-pin-link kp-d" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener noreferrer" aria-label="맥캠퍼스 위치를 카카오맵에서 열기" title="카카오맵에서 맥캠퍼스 열기"></a>
           </div>
+          <div class="kmap-pin-hint"><span class="kmap-pin-hint-ico" aria-hidden="true">👆</span><span>지도 속 <b>건물 핀</b>을 누르면 카카오맵이 바로 열립니다</span></div>
           <div class="campus-map-zone-note" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:var(--text-muted);">
             <button type="button" class="campus-zone-tap z1" data-zone="z1" aria-pressed="false" onclick="onZoneChip('z1', event)">🚌 <b>1구역</b> 현대파크빌 앞 · 광장3차·부영 1·2차 사이 횡단보도(중간)</button>
             <button type="button" class="campus-zone-tap z2" data-zone="z2" aria-pressed="false" onclick="onZoneChip('z2', event)">🚌 <b>2구역</b> 부영3차·목5동주민센터·나폴레옹제과점·수협(부영2차) 부근</button>
           </div>
           <div class="kmap-blink-note" role="status" aria-live="polite"></div>
-          <div class="campus-kakao-head">🧭 건물별 카카오맵 바로 보기 <span class="kk-hint">원하는 관(건물)을 누르면 카카오맵이 열립니다</span></div>
-          <div class="campus-kakao-chips">${kakaoChips}</div>
         </div>
 
         <p class="campus-hint"><span class="campus-hint-text">건물 클릭하면 강사 배치도가 팝업으로 열립니다.</span></p>
