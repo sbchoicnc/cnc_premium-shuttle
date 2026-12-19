@@ -6934,10 +6934,15 @@
         stopTitleEl.textContent = info.veh ? `📍 [${vehName}] 정류장 선택` : '📍 정류장 선택';
       }
 
+      // 담당 기사님 정보가 아직 없는 지원 차량(A-2호 등)은 빈 괄호·'담당기사님(담당기사님)' 대신 '담당 기사님께'로만 안내한다.
+      const supportDriver = info && info.veh ? driverText(info) : '';
+      const supportGuide = (supportDriver && supportDriver !== '담당기사님')
+        ? `담당 기사님(${esc(supportDriver)})께`
+        : '담당 기사님께';
       const supportNote = stops.length ? '' : `
         <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:12px 13px;background:var(--surface-2);line-height:1.6;">
           <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
-          <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 담당 기사님(${esc(driverText(info))})께 문의하십시오.</span>
+          <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 ${supportGuide} 문의하십시오.</span>
         </div>`;
 
       // 🗓️ 토요일 등원은 고정 정류장이 없다 — 목록 대신 직접 입력칸을 쓰라는 안내만 남긴다.

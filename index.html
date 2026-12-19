@@ -951,7 +951,8 @@
 
     .vehicle-pick .vp-route {
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      /* Backup 차량처럼 긴 노선명이 320px에서도 잘리지 않게 3줄까지 (2026-12-20) */
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       max-width: 100%;
       overflow: hidden;
@@ -1042,7 +1043,8 @@
 
     .vp-tile .vp-tile-route {
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      /* Backup 차량처럼 긴 노선명이 작은 휴대폰(360·320px)에서도 잘리지 않게 4줄까지 (2026-12-20) */
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       width: 100%;
       overflow: hidden;
@@ -8243,12 +8245,14 @@
       }
 
       // 🚐 지원 차량 — 고정 코스가 없어 stops 가 비어 있는 차량은 정류장 목록 자리에 안내 상자를 둔다.
+      //    기사님 번호가 아직 없는 차량(A-2호 등)은 위 승무원 칸의 '배정 예정'만 남기고 안내 상자 안 버튼 줄은 뺀다.
       const stopCount = (v.stops || []).length;
+      const supportActions = dDigits ? `<div class="sv-actions">${driverActions}</div>` : '';
       const supportBox = `
         <div class="support-vehicle">
           <span class="sv-badge">🚐 지원 차량 · 고정 코스 없음</span>
           <p class="sv-desc">지원 차량으로 고정 코스가 없습니다.<br>탑승·하차 위치는 담당 기사님께 문의해 주세요.</p>
-          <div class="sv-actions">${driverActions}</div>
+          ${supportActions}
         </div>
       `;
 
