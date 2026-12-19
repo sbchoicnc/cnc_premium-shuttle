@@ -7466,7 +7466,7 @@
       { code: 'F', level: 'mid', zone: 'z1' },
       { code: 'G', level: 'mid', zone: 'z1' },
       { code: 'H', level: 'mid', zone: 'z2' },
-      { code: 'K', level: 'mid', zone: 'z2', note: '초등 4시 수업 등원 K호는 1구역 (서쪽 사잇길)입니다.' },
+      { code: 'K', level: 'mid', zone: 'z2', note: '초등 4시 수업 등원 K호는 1구역 (서쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
       { code: 'M', level: 'mid', zone: 'z2' },
       { code: 'Q', level: 'mid', zone: 'z2', note: '초등 4시 수업 등원·6시 25분 하원 Q호는 1구역 (서쪽 사잇길)입니다.' },
       { code: 'R', level: 'mid', zone: 'z2' },
@@ -7478,6 +7478,7 @@
       { code: 'C-1', level: 'elem', zone: 'z1' },
       { code: 'H-1', level: 'elem', zone: 'z2', note: '나머지 초등 H-1호는 2구역 (동쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
       { code: 'K-1', level: 'elem', zone: 'z2' },
+      { code: 'K-elem', label: 'K호', level: 'elem', zone: 'z2', title: '초등 K호', note: '나머지 초등 K호는 2구역 (동쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
       { code: 'M-2', level: 'elem', zone: 'z1' },
       { code: 'D-1', level: 'elem', zone: 'z1' },
       { code: 'K4', label: 'K호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 K호 · 4시 수업 등원' },
@@ -7518,12 +7519,20 @@
         btn.classList.toggle('active', btn.dataset.filter === finderFilter);
       });
       grid.innerHTML = '';
-      FINDER_CODES.filter(c => finderFilter === 'all' || c.level === finderFilter).forEach(c => {
+      const list = FINDER_CODES.filter(c => finderFilter === 'all' || c.level === finderFilter);
+      const seenLabels = new Set();
+      list.forEach(c => {
+        const label = c.label || `${c.code}호`;
+        if (finderFilter === 'all') {
+          // 전체 탭에서는 같은 이름 칩(중등 K호·초등 K호)이 두 번 보이지 않게 하나만 남긴다
+          if (seenLabels.has(label)) return;
+          seenLabels.add(label);
+        }
         const btn = document.createElement('button');
         btn.type = 'button';
         const zoneClass = c.zone === 'z1' ? 'zone-1' : 'zone-2';
         btn.className = `code-chip ${zoneClass}${activeCode === c.code ? ' active' : ''}`;
-        btn.textContent = c.label || `${c.code}호`;
+        btn.textContent = label;
         btn.onclick = () => selectFinderCode(c.code);
         grid.appendChild(btn);
       });
