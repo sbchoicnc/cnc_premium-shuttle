@@ -2611,6 +2611,77 @@
       }
     }
 
+    /* FINDER-CSS:START — 차량 등하원 구역 찾기 (2026-12-20, campus.html과 같은 모양) */
+    .finder-card .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .finder-card .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      word-break: keep-all;
+    }
+
+    .finder-card .card-hint { font-size: 12px; color: var(--text-muted); white-space: nowrap; flex: none; }
+
+    .filter-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+    .code-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .code-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'JetBrains Mono', 'Pretendard', ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .code-chip.zone-1 { border-color: rgba(15, 118, 110, 0.35); }
+    .code-chip.zone-2 { border-color: rgba(194, 65, 12, 0.35); }
+    .code-chip.active.zone-1 { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .code-chip.active.zone-2 { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .finder-result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+
+    .finder-result.z1 { background: var(--teal-soft); border-color: var(--teal); }
+    .finder-result.z2 { background: var(--orange-soft); border-color: var(--orange); }
+    .finder-result-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; word-break: keep-all; }
+    /* FINDER-CSS:END */
+
     /* 강사배치도 팝업: 건물 카드·지도 핀을 누르면 큰 글씨로 열림 */
     .ci-modal-head {
       display: flex;
@@ -6869,6 +6940,7 @@
         panel.innerHTML = renderCampusTab();
         updateCampusHighlight();
         selectCampusZone(selectedZoneId);   // 선택해 둔 구역의 상세 상자·깜빡임을 다시 살린다
+        renderFinderCodes();
         fitCampusHint();
         // 글꼴이 늦게 준비되어 글자 폭이 달라지면 다시 맞춘다.
         try {
@@ -7372,8 +7444,97 @@
         z1.style.opacity = zId === 'z2' ? '0.42' : '1';
         z2.style.opacity = zId === 'z1' ? '0.42' : '1';
       }
+      updateFinderResult(zId);
       kmapSetBlink(selectedZoneId);
     }
+
+    /* FINDER-JS:START — 차량 등하원 구역 찾기 (2026-12-20, campus.html과 같은 동작) */
+    const FINDER_CODES = [
+      // 중등: B,C,D,F,G,H,K,Q,R,P,7,10 (+ 지도 배너에 있는 M)
+      { code: 'B', level: 'mid', zone: 'z2' },
+      { code: 'C', level: 'mid', zone: 'z1' },
+      { code: 'D', level: 'mid', zone: 'z2' },
+      { code: 'F', level: 'mid', zone: 'z1' },
+      { code: 'G', level: 'mid', zone: 'z1' },
+      { code: 'H', level: 'mid', zone: 'z2' },
+      { code: 'K', level: 'mid', zone: 'z2' },
+      { code: 'M', level: 'mid', zone: 'z2' },
+      { code: 'Q', level: 'mid', zone: 'z2' },
+      { code: 'R', level: 'mid', zone: 'z2' },
+      { code: 'P', level: 'mid', zone: 'z2' },
+      { code: '7', level: 'mid', zone: 'z2' },
+      { code: '10', level: 'mid', zone: 'z2' },
+      // 초등: AA,C-1,H-1,K-1,M-2,D-1
+      { code: 'AA', level: 'elem', zone: 'z1' },
+      { code: 'C-1', level: 'elem', zone: 'z1' },
+      { code: 'H-1', level: 'elem', zone: 'z2' },
+      { code: 'K-1', level: 'elem', zone: 'z2' },
+      { code: 'M-2', level: 'elem', zone: 'z1' },
+      { code: 'D-1', level: 'elem', zone: 'z1' }
+    ];
+    let finderFilter = 'all';
+
+    function setFinderFilter(filter) {
+      finderFilter = filter;
+      renderFinderCodes();
+    }
+
+    function selectFinderCode(code) {
+      const item = FINDER_CODES.find(c => c.code === code);
+      renderFinderCodes(code);
+      if (!item) return;
+      selectCampusZone(item.zone);
+      const info = CAMPUS_ZONES[item.zone];
+      const box = document.getElementById('finder-result');
+      if (!box || !info) return;
+      const levelLabel = item.level === 'mid' ? '중등' : '초등';
+      box.className = `finder-result ${item.zone}`;
+      box.innerHTML = `
+        <div class="finder-result-title">[${levelLabel} ${item.code}호] → ${esc(info.title)}</div>
+        <div>${esc(info.desc)}</div>
+        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 차량: ${info.list.join(', ')}</div>
+      `;
+    }
+
+    function renderFinderCodes(activeCode) {
+      const grid = document.getElementById('code-grid');
+      if (!grid) return;
+      document.querySelectorAll('.finder-card .filter-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === finderFilter);
+      });
+      grid.innerHTML = '';
+      FINDER_CODES.filter(c => finderFilter === 'all' || c.level === finderFilter).forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const zoneClass = c.zone === 'z1' ? 'zone-1' : 'zone-2';
+        btn.className = `code-chip ${zoneClass}${activeCode === c.code ? ' active' : ''}`;
+        btn.textContent = `${c.code}호`;
+        btn.onclick = () => selectFinderCode(c.code);
+        grid.appendChild(btn);
+      });
+    }
+
+    /* 지도 1·2구역(또는 .campus-zone-tap)·기호 칩을 누를 때 찾기 결과 상자를 함께 바꾼다 */
+    function updateFinderResult(zId) {
+      const box = document.getElementById('finder-result');
+      if (!box) return;
+      const info = CAMPUS_ZONES[zId];
+      if (!info) {
+        box.className = 'finder-result';
+        box.innerHTML = `
+        <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
+        <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
+      `;
+        return;
+      }
+      box.className = `finder-result ${zId}`;
+      box.innerHTML = `
+        <div class="finder-result-title">${esc(info.title)}</div>
+        <div>${esc(info.desc)}</div>
+        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 차량: ${info.list.join(', ')}</div>
+      `;
+    }
+    /* FINDER-JS:END */
 
     function updateCampusHighlight() {
       CAMPUS_BUILDINGS.forEach(b => {
@@ -7826,6 +7987,28 @@
           </div>
           <div class="kmap-blink-note" role="status" aria-live="polite"></div>
         </div>
+
+        <!-- FINDER:START — 차량 등하원 구역 찾기 (2026-12-20) -->
+        <section class="card no-print finder-card">
+          <div class="card-head">
+            <h2 class="card-title">🚌 차량 등하원 구역 찾기</h2>
+            <span class="card-hint">기호 선택</span>
+          </div>
+
+          <div class="filter-tabs">
+            <button type="button" class="tab-btn active" data-filter="all" onclick="setFinderFilter('all')">전체</button>
+            <button type="button" class="tab-btn" data-filter="mid" onclick="setFinderFilter('mid')">중등</button>
+            <button type="button" class="tab-btn" data-filter="elem" onclick="setFinderFilter('elem')">초등</button>
+          </div>
+
+          <div class="code-grid" id="code-grid"></div>
+
+          <div class="finder-result" id="finder-result">
+            <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
+            <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
+          </div>
+        </section>
+        <!-- FINDER:END -->
 
         <p class="campus-hint"><span class="campus-hint-text">건물 클릭하면 강사 배치도가 팝업으로 열립니다.</span></p>
         <div class="campus-grid">${cards}</div>
