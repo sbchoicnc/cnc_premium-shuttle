@@ -2532,6 +2532,30 @@
                   </div>
                   <div class="kmap-blink-note" role="status" aria-live="polite"></div>
                 </div>
+    </section>
+
+    <!-- 차량 등하원 구역 찾기 -->
+    <section class="card no-print">
+      <div class="card-head">
+        <h2 class="card-title">🚌 차량 등하원 구역 찾기</h2>
+        <span class="card-hint">기호 선택</span>
+      </div>
+
+      <div class="filter-tabs">
+        <button type="button" class="tab-btn active" data-filter="all" onclick="setFilter('all')">전체</button>
+        <button type="button" class="tab-btn" data-filter="mid" onclick="setFilter('mid')">중등</button>
+        <button type="button" class="tab-btn" data-filter="elem" onclick="setFilter('elem')">초등</button>
+      </div>
+
+      <div class="code-grid" id="code-grid"></div>
+
+      <div class="finder-result" id="finder-result">
+        <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
+        <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
+      </div>
+    </section>
+
+    <section class="card campus-printable" id="campus-buildings">
         <p class="campus-hint"><span class="campus-hint-text">건물 클릭하면 강사 배치도가 팝업으로 열립니다.</span></p>
 
       <div class="campus-grid">
@@ -2778,27 +2802,6 @@
       <div class="gwan-all" id="gwan-all"></div>
     </section>
     <!-- GWAN:END -->
-
-    <!-- 차량 등하원 구역 찾기 -->
-    <section class="card no-print">
-      <div class="card-head">
-        <h2 class="card-title">🚌 차량 등하원 구역 찾기</h2>
-        <span class="card-hint">기호 선택</span>
-      </div>
-
-      <div class="filter-tabs">
-        <button type="button" class="tab-btn active" data-filter="all" onclick="setFilter('all')">전체</button>
-        <button type="button" class="tab-btn" data-filter="mid" onclick="setFilter('mid')">중등</button>
-        <button type="button" class="tab-btn" data-filter="elem" onclick="setFilter('elem')">초등</button>
-      </div>
-
-      <div class="code-grid" id="code-grid"></div>
-
-      <div class="finder-result" id="finder-result">
-        <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
-        <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
-      </div>
-    </section>
 
     <section class="card no-print">
       <a class="link-card" href="https://sbchoicnc.github.io/cnc_premium-shuttle/">
