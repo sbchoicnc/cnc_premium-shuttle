@@ -7473,7 +7473,7 @@
       { code: 'P', level: 'mid', zone: 'z2' },
       { code: '7', level: 'mid', zone: 'z2' },
       { code: '10', level: 'mid', zone: 'z2' },
-      // 초등: AA,C-1,H-1,K-1,M-2,D-1 + K호(4시)·Q호(4시)·A-2호(6:25)·H-1호(4시) 초등 등원 1구역
+      // 초등: AA,C-1,H-1,K-1,M-2,D-1 + K호(4:00등원)·Q호(4:00등원/6:25하원)·A-2호(6:25등원)·H-1호(4:00등원) 초등 등원 1구역
       { code: 'AA', level: 'elem', zone: 'z1' },
       { code: 'C-1', level: 'elem', zone: 'z1' },
       { code: 'H-1', level: 'elem', zone: 'z2', note: '나머지 초등 H-1호는 2구역 (동쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
@@ -7899,17 +7899,19 @@
             <text x="334" y="314" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
 
             <g class="map-node" id="c-svg-zone1" onclick="selectCampusZone('z1')">
-              <rect class="zone-box z1" x="287" y="120" width="94" height="132" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
-              <rect class="zone-gloss" x="289.4" y="122.6" width="89.2" height="50" rx="9.4" fill="url(#cvGlossTopZone)" />
-              <rect class="zone-badge" x="310" y="127" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
-              <text x="334" y="144" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
-              <text x="334" y="162" font-size="9.2" font-weight="700" fill="#0f766e" text-anchor="middle">C호·F호·G호·AA호</text>
-              <text x="334" y="174" font-size="9.2" font-weight="700" fill="#0f766e" text-anchor="middle">C-1호·M-2호·D-1호</text>
-              <text x="334" y="186" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">K호·Q호·H-1호(4시)</text>
-              <text x="334" y="198" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">A-2호(6:25등원)</text>
-              <text x="334" y="214" font-size="10" font-weight="800" fill="#0b3b34" text-anchor="middle">차량 등하원</text>
-              <text x="334" y="228" font-size="9.2" fill="#4f5f5a" text-anchor="middle">현대파리지앙 앞</text>
-              <text x="334" y="242" font-size="9.2" fill="#4f5f5a" text-anchor="middle">횡단보도(중간)</text>
+              <rect class="zone-box z1" x="287" y="112" width="94" height="140" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
+              <rect class="zone-gloss" x="289.4" y="114.6" width="89.2" height="50" rx="9.4" fill="url(#cvGlossTopZone)" />
+              <rect class="zone-badge" x="310" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+              <text x="334" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
+              <text x="334" y="156" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">C호·F호·G호·AA호</text>
+              <text x="334" y="166.5" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">C-1호·M-2호·D-1호</text>
+              <text x="334" y="177" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">K호(4:00등원)</text>
+              <text x="334" y="187.5" font-size="7.6" font-weight="700" fill="#0f766e" text-anchor="middle">Q호(4:00등원/6:25하원)</text>
+              <text x="334" y="198" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">A-2호(6:25등원)</text>
+              <text x="334" y="208.5" font-size="8.2" font-weight="700" fill="#0f766e" text-anchor="middle">H-1호(4:00등원)</text>
+              <text x="334" y="221" font-size="9.6" font-weight="800" fill="#0b3b34" text-anchor="middle">차량 등하원</text>
+              <text x="334" y="233.5" font-size="9.2" fill="#4f5f5a" text-anchor="middle">현대파리지앙 앞</text>
+              <text x="334" y="246" font-size="9.2" fill="#4f5f5a" text-anchor="middle">횡단보도(중간)</text>
             </g>
 
             <g class="map-node" id="c-svg-zone2" onclick="selectCampusZone('z2')">
