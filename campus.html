@@ -243,15 +243,12 @@
 
     .card-hint { font-size: 12px; color: var(--text-muted); white-space: nowrap; flex: none; }
 
-    /* '🚌 차량 등하원 구역 찾기' 오른쪽 안내 문구 — 아주 작은 글씨, 375px 한 줄 (2026-12-20) */
-    .card-head .card-hint { font-size: 10px; letter-spacing: -0.03em; line-height: 1.3; margin-left: auto; }
-    @media (max-width: 420px) {
-      .card-head { gap: 6px; flex-wrap: wrap; row-gap: 2px; }
-      .card-head .card-title { font-size: 13px; letter-spacing: -0.02em; white-space: nowrap; flex: none; }
-      .card-head .card-hint { font-size: 9px; letter-spacing: -0.03em; }
-    }
-    @media (max-width: 365px) {
-      .card-head .card-title { font-size: 12px; letter-spacing: -0.02em; }
+    /* '🚌 차량 등하원 구역 찾기' 오른쪽 안내 문구 — 아주 작은 글씨, 375px 제목과 한 줄 (2026-12-20) */
+    .card-head .card-hint { font-size: 10px; letter-spacing: -0.04em; line-height: 1.3; margin-left: auto; }
+    @media (max-width: 480px) {
+      .card-head { gap: 4px; flex-wrap: wrap; row-gap: 2px; }
+      .card-head .card-title { font-size: clamp(11px, 3.2vw, 13px); letter-spacing: -0.03em; white-space: nowrap; flex: none; }
+      .card-head .card-hint { font-size: 9px; letter-spacing: -0.04em; }
     }
 
     .section-label {
@@ -2509,7 +2506,7 @@
                     <div class="pz z1">
                       <div class="pz-title">🚌 차량 등하원 1구역 (서쪽 사잇길)</div>
                       <div class="pz-desc">현대파리지앙 · 광장3차·부영 1·2⁠차 사이 횡단보도(중간) 도로입니다.</div>
-                      <div class="pz-pills"><span class="pz-pill">C호</span><span class="pz-pill">F호</span><span class="pz-pill">G호</span><span class="pz-pill">AA호</span><span class="pz-pill">C-1호</span><span class="pz-pill">M-2호</span><span class="pz-br"></span><span class="pz-pill">D-1호</span><span class="pz-pill">K호(초등4시)</span><span class="pz-pill">Q호(초등4시)</span><span class="pz-pill">A-2호(6:25등원)</span><span class="pz-pill">H-1호(4시등원)</span></div>
+                      <div class="pz-pills"><span class="pz-pill">C호</span><span class="pz-pill">F호</span><span class="pz-pill">G호</span><span class="pz-pill">AA호</span><span class="pz-pill">C-1호</span><span class="pz-pill">M-2호</span><span class="pz-br"></span><span class="pz-pill">D-1호</span><span class="pz-pill">K호(4:00등원)</span><span class="pz-pill">Q호(4:00등원/6:25하원)</span><span class="pz-pill">A-2호(6:25등원)</span><span class="pz-pill">H-1호(4:00등원)</span></div>
                     </div>
                     <div class="pz z2">
                       <div class="pz-title">🚌 차량 등하원 2구역 (동쪽 사잇길)</div>
@@ -2551,7 +2548,7 @@
     <section class="card no-print">
       <div class="card-head">
         <h2 class="card-title">🚌 차량 등하원 구역 찾기</h2>
-        <span class="card-hint">변동 사항이 발생할 수도 있습니다.</span>
+        <span class="card-hint">등·하원 위치가 차량별 변동이 있어요. 확인 要</span>
       </div>
 
       <div class="filter-tabs">
@@ -3057,10 +3054,10 @@
       { code: 'K-1', level: 'elem', zone: 'z2' },
       { code: 'M-2', level: 'elem', zone: 'z1' },
       { code: 'D-1', level: 'elem', zone: 'z1' },
-      { code: 'K4', label: 'K호(4시)', level: 'elem', zone: 'z1', title: '초등 K호 · 4시 수업 등원' },
-      { code: 'Q4', label: 'Q호(4시)', level: 'elem', zone: 'z1', title: '초등 Q호 · 4시 수업 등원 / 6시 25분 하원' },
-      { code: 'A2-625', label: 'A-2호(6:25)', level: 'elem', zone: 'z1', title: '초등 A-2호 · 6시 25분 등원' },
-      { code: 'H1-4', label: 'H-1호(4시)', level: 'elem', zone: 'z1', title: '초등 H-1호 · 4시 수업 등원' }
+      { code: 'K4', label: 'K호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 K호 · 4시 수업 등원' },
+      { code: 'Q4', label: 'Q호(4:00등원/6:25하원)', level: 'elem', zone: 'z1', title: '초등 Q호 · 4시 수업 등원 / 6시 25분 하원' },
+      { code: 'A2-625', label: 'A-2호(6:25등원)', level: 'elem', zone: 'z1', title: '초등 A-2호 · 6시 25분 등원' },
+      { code: 'H1-4', label: 'H-1호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 H-1호 · 4시 수업 등원' }
     ];
 
     /* ZONES:START */
@@ -3068,7 +3065,7 @@
     z1: {
       title: '차량 등하원 1구역 (서쪽 사잇길)',
       desc: '현대파리지앙 · 광장3차·부영 1·2⁠차 사이 횡단보도(중간) 도로입니다.',
-      list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호', 'K호(초등4시)', 'Q호(초등4시)', 'A-2호(6:25등원)', 'H-1호(4시등원)']
+      list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호', 'K호(4:00등원)', 'Q호(4:00등원/6:25하원)', 'A-2호(6:25등원)', 'H-1호(4:00등원)']
     },
     z2: {
       title: '차량 등하원 2구역 (동쪽 사잇길)',
