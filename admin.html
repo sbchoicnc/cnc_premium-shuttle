@@ -5849,8 +5849,8 @@
     let CR_ROWS = null;
     let CR_RECENT = [];
     const CR_UI = {
-      '1': { list: [], idx: -1, applied: '' },
-      '2': { list: [], idx: -1, applied: '' }
+      '1': { list: [], idx: -1, applied: '', focusVal: '' },
+      '2': { list: [], idx: -1, applied: '', focusVal: '' }
     };
 
     function crInput(which) {
@@ -6043,6 +6043,7 @@
       const inp = crInput(which);
       if (!inp) return;
       CR_UI[which].idx = -1;
+      CR_UI[which].focusVal = String(inp.value || '').trim();
       if (String(inp.value || '').trim() === '') crRender(which);   // 빈 칸이면 '최근에 고른 반'
     }
 
@@ -6092,9 +6093,12 @@
 
     function crCommit(which) {
       const inp = crInput(which);
-      const r = inp ? crLookup(inp.value) : null;
+      const cur = inp ? String(inp.value || '').trim() : '';
+      const r = cur ? crLookup(cur) : null;
       const st = CR_UI[which];
-      if (r && st.applied !== r.cls) {
+      // 이번에 칸에 들어와서 직접 고친 경우에만 그 반으로 채운다.
+      //  (신규생 명단으로 이미 채워진 반명을 그냥 쳐다보고 나올 때 명단 값을 덮어쓰지 않게)
+      if (r && cur !== st.focusVal && st.applied !== r.cls) {
         crApply(which, r);
         if (CLASS_ROOMS[r.cls] != null) crRemember(r.cls);
       } else {
