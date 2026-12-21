@@ -2770,7 +2770,7 @@
         <button type="button" class="next-student-btn" id="next-student-btn-2" onclick="resetStudentForm()" title="학생별 입력칸을 비우고 다음 학생을 받습니다 (대장은 그대로)">🧹 다음 학생 입력</button>
       </div>
       <p class="led-msg" id="ledger-msg"></p>
-      <p class="led-hint">※ 한 줄을 추가하면 <b>대장에만 저장</b>되고 파일은 내려받지 않습니다. 파일로 받으실 때는 4번 카드의 <b>📥 엑셀(CSV) 저장</b>을 눌러 주세요. 저장한 문자를 복사·전송하신 뒤 <b>🧹 다음 학생 입력</b>을 누르시면 입력칸만 깨끗이 비워집니다. (대장은 그대로 남습니다.)</p>
+      <p class="led-hint">※ 한 줄을 추가하면 <b>대장에 저장</b>되고 <b>검색 자료에도 함께 반영</b>됩니다. 파일은 내려받지 않습니다. 파일로 받으실 때는 4번 카드의 <b>📥 엑셀(CSV) 저장</b>을 눌러 주세요. 저장한 문자를 복사·전송하신 뒤 <b>🧹 다음 학생 입력</b>을 누르시면 입력칸만 깨끗이 비워집니다. (대장은 그대로 남습니다.)</p>
     </section>
 
     <section class="card" id="ledger-card">
@@ -4218,15 +4218,31 @@
       });
       saveLedger();
       renderLedger();
+      // 📋 대장에 저장한 값을 위 검색 자료(신규생·통합 명단)에도 바로 반영한다. (2026-12-22 지시)
+      //  2수업까지 함께 저장하면 1수업·2수업 각각의 반을 모두 검색 자료에 반영한다.
+      const rosterEdits = [];
+      rows.forEach((r, i) => {
+        const isL2 = twoLesson && i === 1;
+        const dIso = isL2 ? (ledVal('led-date2') || ledVal('led-date')) : ledVal('led-date');
+        const dKind = isL2 ? (ledVal('led-date2') ? LED_DATE_KIND2 : LED_DATE_KIND) : LED_DATE_KIND;
+        const rec = rsEditFromLedgerRow(r, dIso, dKind);
+        if (rec && rsUpsertEdit(rec)) rosterEdits.push(rec);
+      });
+      if (rosterEdits.length) {
+        rsRefreshAfterEdit();
+        const who2 = rosterEdits.map(r => [r.name, r.class].filter(Boolean).join(' · ')).join(' / ');
+        rsMsg('🔄 대장에 저장한 내용을 검색 자료에도 반영했습니다 — ' + who2, 'ok');
+      }
       // 🗓️ 토요일이면 이 학생의 탑승장소·출발시간을 차량별 목록에도 남긴다(같은 정류장은 최신 시간으로 갱신).
       if (satSlotActive()) saveSatManual({ silent: true });
       const head = `${row.date}${row.dow ? '(' + row.dow + ')' : ''} ${row.name}`;
+      const syncNote = rosterEdits.length ? ' · 검색 자료에도 반영' : '';
       if (msg) {
         msg.className = 'led-msg';
         if (twoLesson) {
-          msg.textContent = `✅ 2수업 2줄(1수업·2수업) 저장 완료 — ${head} · 대장 ${LEDGER.length}줄 (파일은 4번 카드 📥 엑셀(CSV) 저장)`;
+          msg.textContent = `✅ 2수업 2줄(1수업·2수업) 저장 완료 — ${head} · 대장 ${LEDGER.length}줄 (파일은 4번 카드 📥 엑셀(CSV) 저장)${syncNote}`;
         } else {
-          msg.textContent = `✅ ${LEDGER.length}번째 줄 저장 완료 — ${head} · 대장에 저장했습니다. (파일은 4번 카드 📥 엑셀(CSV) 저장)`;
+          msg.textContent = `✅ ${LEDGER.length}번째 줄 저장 완료 — ${head} · 대장에 저장했습니다. (파일은 4번 카드 📥 엑셀(CSV) 저장)${syncNote}`;
           if (LESSON2_OPEN) msg.textContent += ' (2수업 칸이 비어 있어 1수업만 저장했습니다.)';
         }
       }
@@ -5097,6 +5113,10 @@
     let ROSTER_SEED = [];
     const ROSTER_IMPORT_KEY = 'cncShuttleRosterV1';
     let ROSTER_IMPORT = [];
+    // 📊 대장에 한 줄 추가할 때 고친·새로 넣은 값을 검색 자료 위에 덮어 두는 수정 내역 (2026-12-22 지시)
+    //  · ROSTER_SEED·불러온 엑셀 명단은 그대로 두고, 페이지를 열 때마다 이 내역을 위에 병합한다.
+    const ROSTER_EDITS_KEY = 'cncShuttleRosterEditsV1';
+    let ROSTER_EDITS = [];
     let RS_RESULTS = [];
     const RS_NO_STOP = -1;          // 명단의 정류장을 찾지 못한 상태(묽은 정류장을 넣지 않는다)
     const RS_MAX_RESULTS = 8;
@@ -5114,7 +5134,29 @@
       try { localStorage.setItem(ROSTER_IMPORT_KEY, JSON.stringify(ROSTER_IMPORT)); } catch (e) { }
     }
 
+    function rsLoadEdits() {
+      try {
+        const raw = localStorage.getItem(ROSTER_EDITS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        ROSTER_EDITS = Array.isArray(arr) ? arr.filter(r => r && r.name) : [];
+      } catch (e) { ROSTER_EDITS = []; }
+    }
+
+    function rsSaveEdits() {
+      try { localStorage.setItem(ROSTER_EDITS_KEY, JSON.stringify(ROSTER_EDITS)); } catch (e) { }
+    }
+
+    // 학생+반을 맞추는 열쇠 — 반명의 '(A)' 접두·공백·대소문자 차이는 같은 반으로 본다. (시드 병합과 같은 규칙)
+    function rsNormClassKey(c) {
+      return String(c == null ? '' : c).replace(/^\(A\)\s*/i, '').replace(/\s+/g, '').toLowerCase();
+    }
+
+    function rsKeyOf(r) {
+      return String((r && r.name) || '').trim() + '|' + rsNormClassKey(r && r.class);
+    }
+
     // 이 기기에서 불러온 명단이 먼저, 미니앱 기본 명단이 뒤 — 같은 학생·반이면 불러온 것을 쓴다.
+    // 그 위에 '대장에 저장하며 고친 내역(ROSTER_EDITS)'을 덮고, 없던 학생·반이면 새로 넣는다.
     function rsAll() {
       const out = [];
       const seen = {};
@@ -5127,7 +5169,75 @@
       };
       ROSTER_IMPORT.forEach(r => push(r, 'file'));
       ROSTER_SEED.forEach(r => push(r, 'mn'));
+      if (ROSTER_EDITS.length) {
+        const at = {};
+        out.forEach((r, i) => { at[rsKeyOf(r)] = i; });
+        ROSTER_EDITS.forEach(e => {
+          if (!e || !e.name) return;
+          const k = rsKeyOf(e);
+          if (at[k] != null) {
+            Object.assign(out[at[k]], e, { __src: 'edit', __edited: true });
+          } else {
+            at[k] = out.length;
+            out.push(Object.assign({}, e, { __src: 'edit', __edited: true }));
+          }
+        });
+      }
+      // 같은 이름이 여러 반이면 'N개 반' 배지를 다시 센다.
+      const cnt = {};
+      out.forEach(r => { cnt[r.name] = (cnt[r.name] || 0) + 1; });
+      out.forEach(r => {
+        if (cnt[r.name] > 1) r.classes = cnt[r.name];
+        else delete r.classes;
+      });
       return out;
+    }
+
+    // 대장에 저장한 값 하나를 검색 자료 수정 내역에 넣는다(같은 학생·반이면 바꾸고, 없으면 새로).
+    function rsUpsertEdit(rec) {
+      if (!rec || !rec.name) return false;
+      const k = rsKeyOf(rec);
+      const next = Object.assign({}, rec, { editedAt: new Date().toISOString() });
+      const i = ROSTER_EDITS.findIndex(r => r && rsKeyOf(r) === k);
+      if (i >= 0) ROSTER_EDITS[i] = next;
+      else ROSTER_EDITS.push(next);
+      rsSaveEdits();
+      return true;
+    }
+
+    // 15필드 대장 줄 → 검색 명단 레코드 (한 줄로 검색 목록·자동 입력이 그대로 채워지게)
+    function rsEditFromLedgerRow(row, dateIso, kind) {
+      if (!row || !String(row.name || '').trim()) return null;
+      const iso = String(dateIso || '').trim();
+      const kk = kind === '이동일' ? '이동일' : '첫수업';
+      const md = monthDayText(iso) || ((String(row.date || '').match(/(\d{1,2}\/\d{1,2})/) || [''])[0]);
+      return {
+        name: String(row.name || '').trim(),
+        class: String(row.className || '').trim(),
+        school: String(row.school || '').trim(),
+        grade: rsNormGrade(row.grade),
+        parentPhone: formatPhoneDigits(row.parentPhone || ''),
+        stuPhone: formatPhoneDigits(row.stuPhone || ''),
+        teacher: String(row.teacher || '').trim(),
+        room: String(row.room || '').trim(),
+        classTime: classTimeOnly(row.classTime || ''),
+        dow: String(row.dow || '').trim(),
+        boardVeh: rsNormVeh(row.bVeh),
+        alightVeh: rsNormVeh(row.aVeh),
+        stop: rsStopText(row.stop),
+        depart: String(row.depart || '').trim(),
+        startDate: iso,
+        startKind: kk,
+        startRaw: md ? kk + ' ' + md : String(row.date || '').trim(),
+      };
+    }
+
+    // 수정 내역이 바뀌면 인원 배지·열려 있는 검색 목록을 다시 그린다.
+    function rsRefreshAfterEdit() {
+      rsRenderCount();
+      const q = ledEl('roster-q');
+      const box = ledEl('roster-list');
+      if (q && String(q.value || '').trim() && box && !box.hidden) rsRenderList(q.value);
     }
 
     function rsMsg(text, kind) {
@@ -6309,6 +6419,7 @@
 
     function initRosterUi() {
       rsLoadImport();
+      rsLoadEdits();
       rsRenderCount();
     }
 
