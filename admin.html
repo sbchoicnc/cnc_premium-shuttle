@@ -2339,7 +2339,122 @@
       .led-table tbody tr.sel .c-first { background: #1c3a36; }
       .led-table tbody tr.sel .c-del { background: #1e3a36; }
     }
-  </style>
+
+    /* ══════════ 🎨 입력 상태 색 구분 — 입력된 자료는 파랑, 미입력 사항은 노랑 (2026-12-22 팀장님 지시) ══════════ */
+    /*  · is-filled : 값이 들어 있는 입력칸·요약 배지 → 선명한 파란 글씨 + 은은한 파랑 테두리/바탕 */
+    /*  · is-empty  : 비어 있는 입력칸(placeholder·라벨)·미선택 상태 표시 → 노란(황금) 글씨 */
+    /*  상태 클래스는 refreshFieldStates() 가 붙이고 뗀다 — 타이핑·선택·명단 적용·🧹 다음 학생 입력 때마다 즉시. */
+    :root {
+      --st-filled: #1d4ed8;          /* 흰 바탕 대비 6.7:1 */
+      --st-filled-bd: #3b82f6;
+      --st-filled-bg: #eff6ff;
+      --st-empty: #b45309;           /* 진한 황금색 — 흰 바탕 대비 5.0:1 · 연노랑 바탕(#fffbeb) 대비 4.8:1 */
+      --st-empty-bd: #f59e0b;
+      --st-empty-bg: #fffbeb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --st-filled: #60a5fa;        /* 어두운 바탕 대비 6.5:1 */
+        --st-filled-bd: #3b82f6;
+        --st-filled-bg: rgba(59, 130, 246, 0.16);
+        --st-empty: #fde047;         /* 어두운 바탕 대비 12.5:1 */
+        --st-empty-bd: #eab308;
+        --st-empty-bg: rgba(250, 204, 21, 0.10);
+      }
+    }
+
+    /* ── 입력칸(.field) — 라벨·값·placeholder·테두리·바탕 ── */
+    .field.is-filled label { color: var(--st-filled); font-weight: 800; }
+    .field.is-filled input,
+    .field.is-filled select { color: var(--st-filled); border-color: var(--st-filled-bd); background: var(--st-filled-bg); font-weight: 600; }
+    .field.is-filled input::placeholder { color: var(--st-filled); opacity: 0.55; font-weight: 600; }
+    .field.is-filled input[type="date"]::-webkit-datetime-edit { color: var(--st-filled); font-weight: 700; }
+
+    .field.is-empty label { color: var(--st-empty); font-weight: 800; }
+    .field.is-empty input,
+    .field.is-empty select { color: var(--st-empty); border-color: var(--st-empty-bd); background: var(--st-empty-bg); }
+    .field.is-empty input::placeholder { color: var(--st-empty); opacity: 1; font-weight: 800; }
+    .field.is-empty input[type="date"]::-webkit-datetime-edit { color: var(--st-empty); opacity: 1; font-weight: 800; }
+
+    .field.is-filled input:focus, .field.is-filled select:focus { border-color: var(--st-filled); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.20); }
+    .field.is-empty input:focus, .field.is-empty select:focus { border-color: var(--st-empty-bd); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+
+    /* ── 🔍 신규생 검색칸 · 명단 수 ── */
+    .roster-bar input[type="search"].is-filled { color: var(--st-filled); border-color: var(--st-filled-bd); background: var(--st-filled-bg); }
+    .roster-bar input[type="search"].is-filled::placeholder { color: var(--st-filled); opacity: 0.55; }
+    .roster-bar input[type="search"].is-empty { border-color: var(--st-empty-bd); background: var(--st-empty-bg); }
+    .roster-bar input[type="search"].is-empty::placeholder { color: var(--st-empty); opacity: 1; font-weight: 800; }
+    .roster-bar .rb-count.is-filled { color: var(--st-filled); }
+    .roster-bar .rb-count.is-empty { color: var(--st-empty); }
+
+    /* ── 검색 목록 빈 결과 안내 ── */
+    .rb-empty.is-empty { color: var(--st-empty); background: var(--st-empty-bg); border-radius: 8px; }
+
+    /* ── 🗓️ 토요일 직접 입력칸(탑승장소·출발시간) ── */
+    .sat-fld.is-filled > span { color: var(--st-filled); }
+    .sat-fld.is-filled input { color: var(--st-filled); border-color: var(--st-filled-bd); background: var(--st-filled-bg); }
+    .sat-fld.is-filled input::placeholder { color: var(--st-filled); opacity: 0.55; }
+    .sat-fld.is-empty > span { color: var(--st-empty); }
+    .sat-fld.is-empty input { border-color: var(--st-empty-bd); background: var(--st-empty-bg); }
+    .sat-fld.is-empty input::placeholder { color: var(--st-empty); opacity: 1; }
+    .sat-fld.is-filled input:focus { border-color: var(--st-filled); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.20); }
+    .sat-fld.is-empty input:focus { border-color: var(--st-empty-bd); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+
+    /* ── 상태 표시 — 요약 배지 · 선택기 안내 · 요일 선택 ── */
+    .auto-summary .as-item.is-filled,
+    .auto-summary.l2 .as-item.is-filled { color: var(--st-filled); }
+    .auto-summary .as-item.is-empty,
+    .auto-summary.l2 .as-item.is-empty { color: var(--st-empty); }
+    #pick-state-1.is-filled, #l2-pick-state.is-filled { color: var(--st-filled); }
+    #pick-state-1.is-empty, #l2-pick-state.is-empty { color: var(--st-empty); }
+    #led-dow-state.is-filled, #led2-dow-state.is-filled { color: var(--st-filled); font-weight: 800; }
+    #led-dow-state.is-empty, #led2-dow-state.is-empty { color: var(--st-empty); font-weight: 800; }
+
+    /* ══════════ ✨ 깜박임 안내 — 첫수업/이동일 · 기사님 2명 · 아직 고르지 않은 선택 부분 (2026-12-22 팀장님 추가 지시) ══════════ */
+    @keyframes needBlink {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.62); }
+    }
+    @keyframes dkBlink {
+      0%, 100% { box-shadow: 0 0 0 1.5px rgba(245, 158, 11, 0.40); }
+      50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.80); }
+    }
+    @keyframes badgeBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .blink-need { animation: needBlink 1.15s ease-in-out infinite; border-radius: 10px; }
+    .dk-chip { animation: dkBlink 1.25s ease-in-out infinite; }
+    .blink-badge {
+      display: inline-block;
+      margin: 0 0 4px 4px;
+      padding: 2px 6px;
+      border: 1px solid #f59e0b;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.35;
+      white-space: nowrap;
+      vertical-align: middle;
+      animation: badgeBlink 0.9s ease-in-out infinite;
+    }
+    .blink-badge[hidden] { display: none; }
+    .field > .blink-badge { margin: 0 0 3px; }
+    .drv-field label .blink-badge { margin: 0 0 0 4px; }
+
+    @media (prefers-color-scheme: dark) {
+      .blink-badge { background: #2a2116; border-color: #b45309; color: #fde047; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blink-need, .dk-chip, .blink-badge { animation: none; }
+      .blink-need, .dk-chip { outline: 2px solid #f59e0b; outline-offset: 2px; }
+    }
+  </style> 
 </head>
 <body>
   <header class="header">
@@ -2479,6 +2594,7 @@
         <div id="sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
           <div class="field">
             <label for="sub-veh-select">합승 노선 · 문자 발송 차량 선택 (콤보)</label>
+            <span class="blink-badge" id="sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
             <select id="sub-veh-select" onchange="onSubVehChange()"></select>
           </div>
         </div>
@@ -2558,6 +2674,7 @@
             <div id="l2-sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
               <div class="field">
                 <label for="l2-sub-veh-select">합승 노선 · 2수업 차량 선택 (콤보)</label>
+                <span class="blink-badge" id="l2-sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
                 <select id="l2-sub-veh-select" onchange="onL2SubVehChange()"></select>
               </div>
             </div>
@@ -3519,6 +3636,7 @@
       });
       const state = ledEl('led-dow-state');
       if (state) state.textContent = dowText() || '선택 없음';
+      refreshFieldStates();
     }
 
     function toggleDow(dow) {
@@ -3650,6 +3768,7 @@
       });
       const state = ledEl('led2-dow-state');
       if (state) state.textContent = dowText2() || '선택 없음';
+      refreshFieldStates();
     }
 
     function dowText2() {
@@ -3812,7 +3931,8 @@
       const sel = ledEl('l2-sub-veh-select');
       if (wrap && sel) {
         const opts = getCrewOptions(info.veh);
-        if (opts.length > 1) {
+        const two = opts.length > 1;
+        if (two) {
           const c = Math.min(Math.max(l2St().crewIdx || 0, 0), opts.length - 1);
           sel.innerHTML = opts.map((o, idx) =>
             `<option value="${idx}"${idx === c ? ' selected' : ''}>${esc(o.vehName)} — ${esc(cleanDriverName(o.driverName))}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
@@ -3821,10 +3941,15 @@
         } else {
           wrap.style.display = 'none';
         }
+        // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보를 깜박여 고르게 한다.
+        setBlinkNeed(wrap.querySelector('.field'), two);
+        const need = ledEl('l2-sub-veh-need');
+        if (need) need.hidden = !two;
       }
 
       const sum = ledEl('l2-pick-summary');
       if (sum) sum.innerHTML = l2SummaryHtml(info);
+      refreshFieldStates();
     }
 
     // 수업시간("5:30~7:45")에 해당하는 등원 시간대를 찾는다. (없으면 null)
@@ -4154,6 +4279,7 @@
       // 고른 차량·정류장이 없어진 상태로 화면(선택기·정류장·요약 배지·문자)을 다시 그린다.
       ensureAlightingLink(true);
       renderAll();
+      refreshFieldStates();
 
       // 다음 학생은 반명 칸부터 바로 적으시도록 그 칸에 포커스를 준다.
       const first = ledEl('stu-class');
@@ -4747,6 +4873,14 @@
       const warn = crew && (!crew.driverName || !phone)
         ? `<p class="drv-warn">⚠️ ${esc(veh)} 차량의 기사님 번호를 data.json 에서 확인하지 못했습니다. 아래에서 기사님을 고르거나 번호를 직접 넣어 주십시오.</p>`
         : '';
+      // ✨ 기사님이 2명(등원·하원 다른 기사님, 합승 2명 등)이거나 기사님이 비어 있으면
+      //    '기사님 바꾸기'를 깜박여 바로 확인·선택하게 한다. (2026-12-22 팀장님 추가 지시)
+      const crewCount = (typeof DRV !== 'undefined' && DRV && DRV.crews) ? DRV.crews.length : 0;
+      const drvMissing = !!(crew && (!crew.driverName || !phone));
+      const needPick = drvMissing || crewCount > 1;
+      const pickBadge = needPick
+        ? `<span class="blink-badge">👆 ${drvMissing ? '기사님 선택' : '기사님 2명 확인'}</span>`
+        : '';
       return `
         <div class="drv-card ${cls}" data-drv="${role}">
           <div class="drv-head">
@@ -4759,8 +4893,8 @@
             <label for="drv-phone-${role}">기사님 번호</label>
             <input id="drv-phone-${role}" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${esc(phone)}" oninput="onDrvPhoneInput('${role}', this)" />
           </div>
-          <div class="drv-field">
-            <label for="drv-pick-${role}">기사님 바꾸기 (${dirKey} 차량 목록)</label>
+          <div class="drv-field${needPick ? ' blink-need' : ''}">
+            <label for="drv-pick-${role}">기사님 바꾸기 (${dirKey} 차량 목록) ${pickBadge}</label>
             <select id="drv-pick-${role}" onchange="pickDrvCrew('${role}', this.value)">
               <option value="">— 기사님 직접 선택 —</option>
               ${opts}
@@ -4800,6 +4934,7 @@
         if (ta) ta.value = '';
         const box = ledEl('drv-drivers');
         if (box) box.innerHTML = '';
+        refreshFieldStates();
         return;
       }
       body.style.display = 'block';
@@ -5081,7 +5216,7 @@
       const tr = rsTeacherRoom(r);
       const bld = rsBuildingText(tr.b);
       const trTitle = [tr.a, tr.b].filter(Boolean).join(' / ') + (bld ? ' · ' + bld : '');
-      const trHtml = `<span class="rb-tr${tr.warn ? ' warn' : ''}" title="강사 · 강의실: ${esc(trTitle.replace(/"/g, '&quot;'))}">`
+      const trHtml = `<span class="rb-tr${tr.warn ? ' warn is-empty' : ' is-filled'}" title="강사 · 강의실: ${esc(trTitle.replace(/"/g, '&quot;'))}">`
         + `<span class="rb-tr-line"><span class="rb-tr-t">${esc(tr.a)}</span>`
         + (tr.b ? `<span class="rb-tr-s">/</span><span class="rb-tr-r">${esc(tr.b)}</span>` : '')
         + `</span>`
@@ -5099,12 +5234,12 @@
       RS_RESULTS = rsSearch(q);
       const total = rsAll().length;
       if (!total) {
-        box.innerHTML = '<div class="rb-empty">아직 명단이 없습니다. <b>📂 엑셀</b>을 눌러 신규생 명단(00_2612월신규생 · 1217 · 1218)을 불러와 주십시오.<br />파일은 이 기기 안에서만 풀리고 어디로도 보내지 않습니다.</div>';
+        box.innerHTML = '<div class="rb-empty is-empty">아직 명단이 없습니다. <b>📂 엑셀</b>을 눌러 신규생 명단(00_2612월신규생 · 1217 · 1218)을 불러와 주십시오.<br />파일은 이 기기 안에서만 풀리고 어디로도 보내지 않습니다.</div>';
         box.hidden = false;
         return;
       }
       if (!RS_RESULTS.length) {
-        box.innerHTML = `<div class="rb-empty">'${esc(q)}' 로 찾은 학생이 없습니다. 이름·반명·학교 일부만 다시 쳐 보십시오.</div>`;
+        box.innerHTML = `<div class="rb-empty is-empty">'${esc(q)}' 로 찾은 학생이 없습니다. 이름·반명·학교 일부만 다시 쳐 보십시오.</div>`;
         box.hidden = false;
         return;
       }
@@ -6172,6 +6307,13 @@
 
     async function init() {
       initLedgerUi();
+      // 🎨 입력 상태 색 + ✨ 깜박임 안내 — 어떤 칸에서든 타이핑·선택(input·change)하면 그 자리에서 다시 칠한다.
+      const colorScope = document.querySelector('.wrap');
+      if (colorScope) {
+        colorScope.addEventListener('input', refreshFieldStates);
+        colorScope.addEventListener('change', refreshFieldStates);
+      }
+      refreshFieldStates();
       try {
         const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         DATA = await res.json();
@@ -6433,7 +6575,8 @@
       const info = mode === 'boarding' ? bInfo() : aInfo();
       const opts = getCrewOptions(info.veh);
       const cur = mode === 'boarding' ? B.crewIdx : A.crewIdx;
-      if (opts.length > 1) {
+      const two = opts.length > 1;
+      if (two) {
         const c = Math.min(Math.max(cur, 0), opts.length - 1);
         sel.innerHTML = opts.map((o, idx) =>
           `<option value="${idx}"${idx === c ? ' selected' : ''}>${esc(o.vehName)} — ${esc(cleanDriverName(o.driverName))}${o.driverPhone ? ' (' + esc(o.driverPhone) + ')' : ''}</option>`
@@ -6442,6 +6585,10 @@
       } else {
         wrap.style.display = 'none';
       }
+      // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보를 깜박여 고르게 한다.
+      setBlinkNeed(wrap.querySelector('.field'), two);
+      const need = ledEl('sub-veh-need');
+      if (need) need.hidden = !two;
     }
 
     // 하단 연결 영역: 등원 탭에서는 '연결 하원 선택', 하원 탭에서는 '등원 정보 유지' 안내
@@ -7283,6 +7430,7 @@
       btn.classList.toggle('on', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? '🔼 접기' : '✏️ 직접 수정';
+      refreshFieldStates();
     }
 
     function toggleAutoFields2() {
@@ -7294,6 +7442,94 @@
       btn.classList.toggle('on', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? '🔼 접기' : '✏️ 직접 수정';
+      refreshFieldStates();
+    }
+
+    // ══════════ 🎨 입력 상태 색 구분 — 입력된 칸·배지는 파랑(.is-filled), 미입력 칸·안내는 노랑(.is-empty) ══════════
+    //  (2026-12-22 팀장님 지시: "입력된 자료는 파란색으로 미입력 사항은 노란 글씨로 표현해줘.")
+    //  타이핑(input)·선택(change)·명단 선택(rsApply)·🧹 다음 학생 입력(resetStudentForm) 때마다
+    //  refreshFieldStates() 가 그 자리에서 색을 다시 칠한다. (CSS 는 파일 끝 '입력 상태 색' 블록)
+    function markFieldState(el, filled) {
+      if (!el) return;
+      const on = !!filled;
+      el.classList.toggle('is-filled', on);
+      el.classList.toggle('is-empty', !on);
+    }
+
+    // 깜박임 안내(.blink-need) — 아직 고르지 않았거나 기사님이 2명인 곳에 붙인다.
+    function setBlinkNeed(el, need) {
+      if (!el) return;
+      el.classList.toggle('blink-need', !!need);
+    }
+
+    function refreshFieldStates() {
+      // ① 1수업·2수업 입력칸 — .field 안의 input/select
+      //    (날짜·반명·이름·학교·학년·부모폰·학생폰·강사·강의실·등원/하원 차량·수업시간·합승 콤보)
+      document.querySelectorAll('#auto-fields .field, #l2-auto-fields .field, #sub-veh-wrap .field, #l2-sub-veh-wrap .field').forEach(f => {
+        const ctrl = f.querySelector('input, select');
+        if (!ctrl) return;
+        const filled = !!String(ctrl.value || '').trim();
+        markFieldState(f, filled);
+        markFieldState(ctrl, filled);
+      });
+
+      // ② 🗓️ 토요일 직접 입력칸 — 탑승장소·출발시간
+      document.querySelectorAll('.sat-fld').forEach(f => {
+        const ctrl = f.querySelector('input');
+        if (!ctrl) return;
+        const filled = !!String(ctrl.value || '').trim();
+        markFieldState(f, filled);
+        markFieldState(ctrl, filled);
+      });
+
+      // ③ 🔍 신규생 검색칸 · 명단 수 표시
+      const rq = ledEl('roster-q');
+      if (rq) {
+        const filled = !!String(rq.value || '').trim();
+        markFieldState(rq, filled);
+        markFieldState(rq.closest('.rb-find'), filled);
+      }
+      const rc = ledEl('roster-count');
+      if (rc) markFieldState(rc, !!String(rc.textContent || '').trim() && String(rc.textContent).indexOf('명단없음') < 0);
+
+      // ④ 요일 선택 상태
+      markFieldState(ledEl('led-dow-state'), LED_DOW.size > 0);
+      markFieldState(ledEl('led2-dow-state'), LED_DOW2.size > 0);
+
+      // ⑤ 요약 배지 · 선택기 상태 안내
+      const b = bInfo();
+      const a = aInfo();
+      const boardingActive = mode === 'boarding' || B.touched || B.manualSet;
+      const linked = A.linked && !!a.name;
+
+      const bVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '');
+      const aVeh = (linked && a.name) ? a.name : (A.manualName || ledVal('alighting-veh') || '');
+      markFieldState(ledEl('badge-boarding-veh'), !!bVeh);
+      markFieldState(ledEl('badge-alighting-veh'), !!aVeh);
+      markFieldState(ledEl('badge-class-time'), !!ledVal('led-class'));
+      markFieldState(ledEl('badge-boarding-veh2'), !!ledVal('boarding-veh2'));
+      markFieldState(ledEl('badge-alighting-veh2'), !!ledVal('alighting-veh2'));
+      markFieldState(ledEl('badge-class-time2'), !!ledVal('led-class2'));
+
+      const picked = B.touched || B.manualSet || A.touched || !!A.manualName || !!A.linked;
+      const pickVeh = mode === 'boarding'
+        ? (((B.touched || B.manualSet) && b.name) ? b.name : (ledVal('boarding-veh') || ''))
+        : ((linked && a.name) ? a.name : (A.manualName || ''));
+      markFieldState(ledEl('pick-state-1'), picked && !!pickVeh);
+      markFieldState(ledEl('l2-pick-state'), !!L2.mode && (!!ledVal('led-class2') || l2Info().slotIdx != null));
+
+      // ⑥ 깜박임 안내 — 아직 고르지 않은 선택 부분은 눈에 띄게 깜박인다.
+      //    2번 선택기 헤더 · 2수업 선택기 헤더 · (닫혀 있을 때) ✏️ 직접 수정 버튼
+      const pick1Filled = picked && !!pickVeh;
+      const pick2Filled = !!L2.mode && (!!ledVal('led-class2') || l2Info().slotIdx != null);
+      setBlinkNeed(ledEl('pick-toggle-1'), !pick1Filled);
+      setBlinkNeed(ledEl('l2-pick-toggle'), LESSON2_OPEN && !pick2Filled);
+      const autoFields1 = ledEl('auto-fields');
+      const autoFields2 = ledEl('l2-auto-fields');
+      const autoEmpty1 = !ledVal('boarding-veh') || !ledVal('alighting-veh') || !ledVal('led-class');
+      const autoEmpty2 = !ledVal('boarding-veh2') || !ledVal('alighting-veh2') || !ledVal('led-class2');
+      setBlinkNeed(ledEl('auto-edit-toggle'), autoEmpty1 && !(autoFields1 && autoFields1.classList.contains('show-auto')));
+      setBlinkNeed(ledEl('l2-auto-edit-toggle'), LESSON2_OPEN && autoEmpty2 && !(autoFields2 && autoFields2.classList.contains('show-auto')));
     }
 
     // 상단 요약 줄과 선택기 헤더를 지금 화면 상태로 다시 그린다.
@@ -7346,6 +7582,7 @@
         const dir2 = L2.mode === 'alighting' ? '🏠 하원' : '🚌 등원';
         setTextById('l2-pick-state', `${dir2} · ${ct2 ? '🕘 ' + ct2 : '시간 미선택'}`);
       }
+      refreshFieldStates();
     }
 
     // 입력된 강사 / 강의실을 문자 한 줄로 — 없으면 빈 문자열. (#8628 · 팀장님 지시 2026-12-15)
