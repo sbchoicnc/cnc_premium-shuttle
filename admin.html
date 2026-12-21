@@ -2595,7 +2595,7 @@
           <div class="field">
             <label for="sub-veh-select">합승 노선 · 문자 발송 차량 선택 (콤보)</label>
             <span class="blink-badge" id="sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
-            <select id="sub-veh-select" onchange="onSubVehChange()"></select>
+            <select id="sub-veh-select" onchange="onSubVehChange()" onclick="onSubVehOpen()"></select>
           </div>
         </div>
           <div id="link-area" class="link-area"></div>
@@ -2675,7 +2675,7 @@
               <div class="field">
                 <label for="l2-sub-veh-select">합승 노선 · 2수업 차량 선택 (콤보)</label>
                 <span class="blink-badge" id="l2-sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
-                <select id="l2-sub-veh-select" onchange="onL2SubVehChange()"></select>
+                <select id="l2-sub-veh-select" onchange="onL2SubVehChange()" onclick="onL2SubVehOpen()"></select>
               </div>
             </div>
             <p class="pick-summary" id="l2-pick-summary">🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 시간대와 차량이 나옵니다.</p>
@@ -2827,8 +2827,9 @@
 
     // 등원(B)·하원(A) 선택 상태를 각각 따로 보존한다.
     //  - 탭을 바꾸거나 하원을 연결해도 서로의 값을 지우지 않는다.
-    const B = { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false };
-    const A = { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false };
+    // crewPicked — 기사님이 2명(합승)인 차량에서 아래 콤보로 차량·기사님을 직접 골랐는지 (2026-12-22)
+    const B = { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, crewPicked: false };
+    const A = { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false, crewPicked: false };
 
     // 등원 수업 시작 시각 → 수업이 끝나고 나가는 하원 시간대(자동 추천)
     const BOARDING_TO_ALIGHTING = { '10:00': '14:40', '16:00': '18:25', '17:30': '19:55', '18:15': '20:40', '19:45': '22:10' };
@@ -3856,6 +3857,7 @@
       st.slotIdx = i;
       st.vehIdx = null;
       st.crewIdx = 0;
+      st.crewPicked = false;
       const ct = classTimeForL2(l2Info().slot);
       const el = ledEl('led-class2');
       if (el && ct && el.value !== ct) el.value = ct;
@@ -3868,6 +3870,7 @@
       const st = l2St();
       st.vehIdx = i;
       st.crewIdx = ci || 0;
+      st.crewPicked = false;
       const info = l2Info();
       const crew = crewInfo((info.vehs || [])[i], st.crewIdx);
       const el = ledEl(L2.mode === 'alighting' ? 'alighting-veh2' : 'boarding-veh2');
@@ -3881,6 +3884,22 @@
       if (!sel) return;
       const st = l2St();
       pickL2Veh(st.vehIdx == null ? 0 : st.vehIdx, parseInt(sel.value, 10) || 0);
+      st.crewPicked = true;
+      renderL2();
+      buildSmsText();
+    }
+
+    // 기사님이 2명인 2수업 콤보를 한 번 눌러 열어 보면 '확인함'으로 보고 깜박임을 멈춘다.
+    function onL2SubVehOpen() {
+      if (!L2.mode) return;
+      const st = l2St();
+      if (st.crewPicked) return;
+      st.crewPicked = true;
+      const wrap = ledEl('l2-sub-veh-wrap');
+      if (wrap) setBlinkNeed(wrap.querySelector('.field'), false);
+      const need = ledEl('l2-sub-veh-need');
+      if (need) need.hidden = true;
+      buildSmsText();
     }
 
     function l2SummaryHtml(info) {
@@ -3941,10 +3960,11 @@
         } else {
           wrap.style.display = 'none';
         }
-        // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보를 깜박여 고르게 한다.
-        setBlinkNeed(wrap.querySelector('.field'), two);
+        // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
+        const needPick = two && !l2St().crewPicked;
+        setBlinkNeed(wrap.querySelector('.field'), needPick);
         const need = ledEl('l2-sub-veh-need');
-        if (need) need.hidden = !two;
+        if (need) need.hidden = !needPick;
       }
 
       const sum = ledEl('l2-pick-summary');
@@ -4250,9 +4270,9 @@
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      Object.assign(B, { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false });
+      Object.assign(B, { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, crewPicked: false });
       clearSatValues();   // 🗓️ 토요일 직접 입력칸(탑승장소·출발시간)도 함께 비운다.
-      Object.assign(A, { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false });
+      Object.assign(A, { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false, crewPicked: false });
 
       // 2수업 — 칸을 비우고 토글도 기본(닫힘)으로 되돌린다.
       ['stu-class2', 'teacher-name2', 'teacher-room2', 'boarding-veh2', 'alighting-veh2', 'led-class2', 'led-date2'].forEach(id => {
@@ -4270,8 +4290,8 @@
       });
       renderDow2Chips();
       L2.mode = '';
-      L2.b = { slotIdx: null, vehIdx: null, crewIdx: 0 };
-      L2.a = { slotIdx: null, vehIdx: null, crewIdx: 0 };
+      L2.b = { slotIdx: null, vehIdx: null, crewIdx: 0, crewPicked: false };
+      L2.a = { slotIdx: null, vehIdx: null, crewIdx: 0, crewPicked: false };
       if (LESSON2_OPEN) closeLesson2();
       else syncLesson2Button();
       renderL2();
@@ -5285,6 +5305,7 @@
       const setV = (id, v) => { const el = ledEl(id); if (el) el.value = (v == null ? '' : v); };
       const notes = [];
       clearSatValues();   // 앞 학생의 토요일 직접 입력값이 따라오지 않게 먼저 비운다.
+      B.crewPicked = false; A.crewPicked = false;   // 기사님 2명 콤보 선택은 새 학생마다 다시 확인
 
       // ① 이름·반·학교·학년·번호·강사·강의실
       setV('stu-class', rec.class || '');
@@ -6403,6 +6424,7 @@
       B.vehIdx = 0;
       B.stopIdx = 0;
       B.crewIdx = 0;
+      B.crewPicked = false;
       B.touched = true;
       B.manualSet = false;
       B.manualName = '';
@@ -6414,6 +6436,7 @@
       B.vehIdx = i;
       B.stopIdx = 0;
       B.crewIdx = 0;
+      B.crewPicked = false;
       B.touched = true;
       B.manualSet = false;
       B.manualName = '';
@@ -6435,6 +6458,7 @@
       A.slotIdx = i;
       A.vehIdx = null;
       A.crewIdx = 0;
+      A.crewPicked = false;
       A.stopIdx = 0;
       A.cleared = false;
       A.touched = true;
@@ -6460,6 +6484,7 @@
       A.auto = false;
       A.vehIdx = i;
       A.crewIdx = 0;
+      A.crewPicked = false;
       A.stopIdx = 0;
       A.linked = true;
       A.cleared = false;
@@ -6474,6 +6499,7 @@
       A.auto = false;
       A.vehIdx = vi;
       A.crewIdx = ci || 0;
+      A.crewPicked = false;
       A.stopIdx = 0;
       A.linked = true;
       A.cleared = false;
@@ -6488,6 +6514,7 @@
       A.linked = false;
       A.vehIdx = null;
       A.crewIdx = 0;
+      A.crewPicked = false;
       A.stopIdx = 0;
       A.manualSet = false;
       A.manualName = '';
@@ -6508,12 +6535,14 @@
       const v = sel ? (parseInt(sel.value, 10) || 0) : 0;
       if (mode === 'boarding') {
         B.crewIdx = v;
+        B.crewPicked = true;
         B.manualSet = false;
         B.manualName = '';
         ensureAlightingLink(false);
         renderAll();
       } else {
         A.crewIdx = v;
+        A.crewPicked = true;
         A.linked = true;
         A.cleared = false;
         A.manualSet = false;
@@ -6522,10 +6551,24 @@
       }
     }
 
+    // 기사님이 2명인 콤보를 한 번 눌러 열어 보면 '확인함'으로 보고 깜박임을 멈춘다.
+    //  (같은 첫 번째 항목을 그대로 쓰는 경우엔 change 가 안 나므로 click 으로도 확인한다)
+    function onSubVehOpen() {
+      const st = mode === 'boarding' ? B : A;
+      if (st.crewPicked) return;
+      st.crewPicked = true;
+      const wrap = document.getElementById('sub-veh-wrap');
+      if (wrap) setBlinkNeed(wrap.querySelector('.field'), false);
+      const need = ledEl('sub-veh-need');
+      if (need) need.hidden = true;
+      buildSmsText();
+    }
+
     function onBoardingVehInput(el) {
       B.manualSet = true;
       B.manualName = el.value.trim();
       B.touched = true;
+      B.crewPicked = false;
       buildSmsText();
       renderLinkArea();
     }
@@ -6536,6 +6579,7 @@
       A.linked = !!A.manualName;
       A.cleared = false;
       A.touched = true;
+      A.crewPicked = false;
       buildSmsText();
       renderLinkArea();
     }
@@ -6585,10 +6629,12 @@
       } else {
         wrap.style.display = 'none';
       }
-      // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보를 깜박여 고르게 한다.
-      setBlinkNeed(wrap.querySelector('.field'), two);
+      // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
+      const crewDone = mode === 'boarding' ? B.crewPicked : A.crewPicked;
+      const needPick = two && !crewDone;
+      setBlinkNeed(wrap.querySelector('.field'), needPick);
       const need = ledEl('sub-veh-need');
-      if (need) need.hidden = !two;
+      if (need) need.hidden = !needPick;
     }
 
     // 하단 연결 영역: 등원 탭에서는 '연결 하원 선택', 하원 탭에서는 '등원 정보 유지' 안내
@@ -7515,13 +7561,18 @@
       const pickVeh = mode === 'boarding'
         ? (((B.touched || B.manualSet) && b.name) ? b.name : (ledVal('boarding-veh') || ''))
         : ((linked && a.name) ? a.name : (A.manualName || ''));
-      markFieldState(ledEl('pick-state-1'), picked && !!pickVeh);
-      markFieldState(ledEl('l2-pick-state'), !!L2.mode && (!!ledVal('led-class2') || l2Info().slotIdx != null));
+      // ✨ 기사님이 2명(합승·부팀장 동승 등)인 차량 — 아래 콤보에서 아직 고르지 않았으면 아직 다 고른 것이 아니다.
+      const crewTwo1 = getCrewOptions(mode === 'boarding' ? b.veh : a.veh).length > 1
+        && !(mode === 'boarding' ? B.crewPicked : A.crewPicked);
+      const l2info = l2Info();
+      const crewTwo2 = !!L2.mode && getCrewOptions(l2info.veh).length > 1 && !l2St().crewPicked;
+      markFieldState(ledEl('pick-state-1'), picked && !!pickVeh && !crewTwo1);
+      markFieldState(ledEl('l2-pick-state'), !!L2.mode && (!!ledVal('led-class2') || l2info.slotIdx != null) && !crewTwo2);
 
       // ⑥ 깜박임 안내 — 아직 고르지 않은 선택 부분은 눈에 띄게 깜박인다.
       //    2번 선택기 헤더 · 2수업 선택기 헤더 · (닫혀 있을 때) ✏️ 직접 수정 버튼
-      const pick1Filled = picked && !!pickVeh;
-      const pick2Filled = !!L2.mode && (!!ledVal('led-class2') || l2Info().slotIdx != null);
+      const pick1Filled = picked && !!pickVeh && !crewTwo1;
+      const pick2Filled = !!L2.mode && (!!ledVal('led-class2') || l2info.slotIdx != null) && !crewTwo2;
       setBlinkNeed(ledEl('pick-toggle-1'), !pick1Filled);
       setBlinkNeed(ledEl('l2-pick-toggle'), LESSON2_OPEN && !pick2Filled);
       const autoFields1 = ledEl('auto-fields');
@@ -7566,6 +7617,10 @@
         } else if (a.slot) {
           parts.push(alightingDepartText(a.slot));
         }
+        // ✨ 기사님이 2명인 차량(합승) — 콤보에서 아직 고르지 않았으면 한 줄 요약에도 알려 준다.
+        const curVeh1 = mode === 'boarding' ? b.veh : a.veh;
+        const crew1Picked = mode === 'boarding' ? B.crewPicked : A.crewPicked;
+        if (getCrewOptions(curVeh1).length > 1 && !crew1Picked) parts.push('👆 기사님 2명 — 콤보에서 선택');
         setTextById('pick-state-1', parts.join(' · '));
       }
 
@@ -7580,7 +7635,8 @@
         setTextById('l2-pick-state', '👇 눌러서 2수업 시간·차량을 고르십시오');
       } else {
         const dir2 = L2.mode === 'alighting' ? '🏠 하원' : '🚌 등원';
-        setTextById('l2-pick-state', `${dir2} · ${ct2 ? '🕘 ' + ct2 : '시간 미선택'}`);
+        const two2 = getCrewOptions(l2Info().veh).length > 1 && !l2St().crewPicked;
+        setTextById('l2-pick-state', `${dir2} · ${ct2 ? '🕘 ' + ct2 : '시간 미선택'}${two2 ? ' · 👆 기사님 2명 — 콤보에서 선택' : ''}`);
       }
       refreshFieldStates();
     }
