@@ -704,8 +704,9 @@
 
     .rb-top {
       display: flex;
+      flex-wrap: wrap;       /* 반명·2개 반 배지가 잘리지 않게 좌우 50% 안에서 줄을 바꾼다 */
       align-items: baseline;
-      gap: 5px;
+      gap: 0 5px;
       min-width: 0;
     }
 
@@ -718,9 +719,9 @@
 
     .rb-cl {
       min-width: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
       font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
@@ -739,9 +740,10 @@
 
     .rb-mt {
       min-width: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
+      white-space: normal;    /* 학교·학년 · 수업시간 · 차량 · 날짜가 잘리지 않게 두 줄까지 보여 준다 */
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
       font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
@@ -5713,12 +5715,21 @@
         .sort((a, b) => Number(a.replace(/\D+/g, '')) - Number(b.replace(/\D+/g, '')));
       const out = [];
       const skipped = [];
+      const seen = new Map();   // 같은 학생·반이 여러 시트에 또 나오면 먼저 읽은 칸을 살리고 빈 칸만 채운다.
       for (const sn of sheets) {
         if (zip.sizeOf(sn) > RS_SHEET_MAX) { skipped.push(sn); continue; }
         const xml = await zip.read(sn);
         if (!xml) continue;
-        rsRowsToRecords(rsSheetRows(xml, shared)).forEach(r => out.push(r));
+        rsRowsToRecords(rsSheetRows(xml, shared)).forEach(r => {
+          const k = r.name + '|' + (r.class || '');
+          const t = seen.get(k);
+          if (!t) { seen.set(k, r); return; }
+          Object.keys(r).forEach(f => {
+            if ((t[f] == null || t[f] === '') && r[f] != null && r[f] !== '') t[f] = r[f];
+          });
+        });
       }
+      seen.forEach(r => out.push(r));
       if (!out.length && skipped.length) {
         throw new Error('시트가 너무 큽니다(' + skipped.length + '개). 엑셀에서 필요한 줄만 남겨 저장하거나, CSV로 저장해 불러와 주십시오.');
       }
@@ -5728,20 +5739,23 @@
     // 머리글 이름으로 칸을 찾아 명단 레코드로 바꾼다(파일마다 열 순서가 달라도 된다).
     const RS_HEAD_MAP = {
       class: ['반명', '반', '클래스'],
-      name: ['학생명', '학생', '이름', '성명'],
+      name: ['학생명', '학생이름', '학생', '이름', '성명'],
       school: ['학교', '학교명'],
-      grade: ['학년', '년'],
+      grade: ['학년', '년', '학년/구분', '학년구분'],
       parentPhone: ['부모핸드폰', '부모폰', '학부모핸드폰', '학부모번호', '부모연락처'],
       stuPhone: ['학생핸드폰', '학생폰', '학생번호', '학생연락처'],
       boardVeh: ['등원', '등원차량', '등원차'],
       alightVeh: ['하원', '하원차량', '하원차'],
       stop: ['승하차', '탑승장소', '정류장'],
-      dow: ['요일'],
+      dow: ['요일', '수업요일'],
       classTime: ['수업시간'],
       depart: ['출발시간'],
-      startRaw: ['시작일', '시작'],
+      startRaw: ['시작일', '시작', '날짜'],
       teacher: ['담임명', '강사명', '담임', '강사'],
       room: ['강의실', '호실'],
+      gwan: ['관'],
+      floor: ['층수'],
+      note: ['비고'],
     };
 
     function rsHeadKey(h) {
@@ -5753,7 +5767,7 @@
       let hi = -1;
       for (let i = 0; i < Math.min(rows.length, 12); i++) {
         const vals = (rows[i] || []).map(rsHeadKey);
-        if (vals.indexOf('학생명') >= 0 || vals.indexOf('학생') >= 0) { hi = i; break; }
+        if (vals.indexOf('학생명') >= 0 || vals.indexOf('학생이름') >= 0 || vals.indexOf('학생') >= 0) { hi = i; break; }
       }
       if (hi < 0) return [];
       const header = rows[hi].map(rsHeadKey);
@@ -5774,7 +5788,7 @@
       for (let i = hi + 1; i < rows.length; i++) {
         const cells = rows[i] || [];
         const name = get(cells, 'name');
-        if (!name || name === '학생명' || name === '학생') continue;
+        if (!name || name === '학생명' || name === '학생이름' || name === '학생' || /^개발자\s*가별鑫/.test(name)) continue;
         const rec = rsRowToRec({
           name,
           class: get(cells, 'class'),
@@ -5791,10 +5805,24 @@
           startRaw: get(cells, 'startRaw'),
           teacher: get(cells, 'teacher'),
           room: get(cells, 'room'),
+          gwan: get(cells, 'gwan'),
+          floor: get(cells, 'floor'),
+          note: get(cells, 'note'),
         });
         if (rec.name) out.push(rec);
       }
       return out;
+    }
+
+    // 통합자료의 학년/구분('초6'·'중1'·'초(미기재)') → '6'·'1'·'' (화면은 '6학년'으로 보여 준다)
+    function rsNormGrade(g) {
+      const s = String(g == null ? '' : g).trim();
+      if (!s || /미기재|미정/.test(s)) return '';
+      let m = s.match(/^(?:초|중|고)\s*(\d+)/) || s.match(/^(\d+)\s*학년$/) || s.match(/^(\d+)$/);
+      if (m) return String(Number(m[1]));
+      m = s.match(/(\d+)\s*학년/);
+      if (m) return String(Number(m[1]));
+      return s;
     }
 
     function rsRowToRec(r) {
@@ -5802,7 +5830,7 @@
         name: String(r.name || '').trim(),
         class: String(r.class || '').trim(),
         school: String(r.school || '').trim(),
-        grade: String(r.grade || '').trim(),
+        grade: rsNormGrade(r.grade),
         parentPhone: formatPhoneDigits(String(r.parentPhone || '')),
         stuPhone: formatPhoneDigits(String(r.stuPhone || '')),
         boardVeh: rsNormVeh(r.boardVeh),
@@ -5815,7 +5843,15 @@
         room: String(r.room || '').trim(),
       };
       const kindM = String(r.startRaw || '').match(/^(첫수업|이동일)/);
-      rec.startKind = kindM ? kindM[1] : '';
+      let kind = kindM ? kindM[1] : '';
+      if (!kind) {
+        const note = String(r.note || '');
+        if (/이동일/.test(note)) kind = '이동일';
+        else if (/첫수업/.test(note)) kind = '첫수업';
+      }
+      rec.startKind = kind;
+      if (String(r.gwan || '').trim()) rec.gwan = String(r.gwan).trim();
+      if (String(r.floor || '').trim()) rec.floor = String(r.floor).trim();
       let ds = String(r.startRaw || '').trim().replace(/^(첫수업|이동일)\s*/, '');
       if (/^\d{4,5}(\.\d+)?$/.test(ds)) ds = rsSerialDate(Number(ds));
       const md = ds.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})/);
