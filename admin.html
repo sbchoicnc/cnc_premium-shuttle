@@ -2461,6 +2461,232 @@
       .blink-need, .dk-chip, .blink-badge { animation: none; }
       .blink-need, .dk-chip { outline: 2px solid #f59e0b; outline-offset: 2px; }
     }
+
+    /* ══════════ 📋 오늘 명단 복사 — 아주 크고 잘 보이며 번쩍번쩍 (2026-12-22 팀장님 지시) ══════════ */
+    .copy-hero {
+      margin: 0 0 12px;
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff7d6 0%, #ffe9a8 45%, #ccfbf1 100%);
+      border: 2px solid #fbbf24;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.28);
+    }
+
+    .copy-hero-row {
+      display: flex;
+      align-items: stretch;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .copy-hero-btn {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border: 2.5px solid #fff3b0;
+      border-radius: 14px;
+      background: linear-gradient(100deg, #ff5f00 0%, #ff9d00 22%, #ffd740 42%, #ffb100 60%, #ff4d00 82%, #ff9d00 100%);
+      background-size: 220% 100%;
+      color: #3b1500;
+      font-family: inherit;
+      font-size: clamp(15px, 4vw, 20px);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.7), 0 7px 18px rgba(255, 122, 0, 0.45);
+      animation: copyHeroGlow 1.15s ease-in-out infinite, copyHeroShift 2.4s linear infinite, copyHeroFlash 1.15s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-hero-btn:active { transform: translateY(2px) scale(0.985); }
+    .copy-hero-btn:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+    .copy-hero-btn .chb-ico { font-size: 1.15em; line-height: 1; flex-shrink: 0; }
+    .copy-hero-btn .chb-txt { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .copy-hero-btn .chb-l1 { max-width: 100%; }
+    .copy-hero-btn .chb-l2 { white-space: nowrap; }
+    .copy-hero-btn .chb-count { color: #7c2d12; white-space: nowrap; }
+    .copy-hero-btn .chb-count[hidden] { display: none; }
+    .copy-hero-btn .chb-shine {
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -60%;
+      width: 42%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: copyHeroShine 1.6s ease-in-out infinite;
+    }
+    .copy-hero-btn .chb-spark {
+      position: absolute;
+      font-size: 15px;
+      line-height: 1;
+      pointer-events: none;
+      animation: copyHeroTwinkle 1.15s ease-in-out infinite;
+    }
+    .copy-hero-btn .chb-spark.s1 { top: 5px; left: 7px; }
+    .copy-hero-btn .chb-spark.s2 { bottom: 5px; right: 7px; animation-delay: 0.55s; }
+
+    @keyframes copyHeroShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+    @keyframes copyHeroGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.75), 0 6px 16px rgba(255, 122, 0, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0), 0 10px 24px rgba(255, 122, 0, 0.68); }
+    }
+    @keyframes copyHeroFlash {
+      0%, 100% { filter: brightness(1) saturate(1); }
+      50% { filter: brightness(1.22) saturate(1.15); }
+    }
+    @keyframes copyHeroShine {
+      0% { left: -60%; opacity: 0; }
+      18% { opacity: 1; }
+      58% { left: 125%; opacity: 1; }
+      75%, 100% { left: 125%; opacity: 0; }
+    }
+    @keyframes copyHeroTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.72) rotate(-14deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+    }
+
+    .copy-hero-date {
+      flex: 0 0 auto;
+      width: 99px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+      border: 1.5px solid #d97706;
+      border-radius: 12px;
+      background: #fffdf3;
+      min-width: 0;
+    }
+    .copy-hero-date .chd-cap {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #92400e;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .copy-hero-date input[type="date"] {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #78350f;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 2px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .copy-hero.is-empty .copy-hero-btn {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      box-shadow: none;
+      animation: none;
+      cursor: default;
+    }
+    .copy-hero.is-empty .copy-hero-btn .chb-shine,
+    .copy-hero.is-empty .copy-hero-btn .chb-spark { display: none; }
+    .copy-hero.is-empty .copy-hero-btn .chb-count { color: #64748b; }
+
+    .copy-hero-note {
+      margin: 7px 2px 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #475569;
+      word-break: keep-all;
+      text-align: center;
+    }
+    .copy-hero-note[hidden] { display: none; }
+
+    .copy-hero-out {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border: 1.5px solid #5eead4;
+      border-radius: 12px;
+      background: #f0fdfa;
+    }
+    .copy-hero-out[hidden] { display: none; }
+    .cho-head {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f766e;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .cho-head.is-err { color: #b45309; }
+    .cho-more { margin-top: 5px; }
+    .cho-more summary {
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      color: #115e59;
+      padding: 3px 0;
+    }
+    .cho-pre {
+      margin: 5px 0 0;
+      padding: 8px 9px;
+      border: 1px solid #99f6e4;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #111827;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-height: 260px;
+      overflow-y: auto;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .copy-hero { background: linear-gradient(135deg, #3a2c12 0%, #2a2116 50%, #0f2e2c 100%); border-color: #b45309; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+      .copy-hero-date { background: #1b1710; border-color: #b45309; }
+      .copy-hero-date .chd-cap { color: #fbbf24; }
+      .copy-hero-date input[type="date"] { background: #111318; border-color: #78350f; color: #fde68a; color-scheme: dark; }
+      .copy-hero.is-empty .copy-hero-btn { background: #252a35; border-color: #323946; color: #9ca3af; }
+      .copy-hero.is-empty .copy-hero-btn .chb-count { color: #9ca3af; }
+      .copy-hero-note { color: #9ca3af; }
+      .copy-hero-out { background: #0f2e2c; border-color: #115e59; }
+      .cho-head { color: #5eead4; }
+      .cho-head.is-err { color: #fbbf24; }
+      .cho-more summary { color: #99f6e4; }
+      .cho-pre { background: #111318; border-color: #115e59; color: #e5e7eb; }
+    }
+
+    @media (max-width: 349px) {
+      .copy-hero-row { flex-wrap: wrap; }
+      .copy-hero-date { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+      .copy-hero-date input[type="date"] { width: 132px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-hero-btn, .copy-hero-btn .chb-shine, .copy-hero-btn .chb-spark { animation: none; }
+      .copy-hero-btn .chb-shine { display: none; }
+      .copy-hero-btn { outline: 3px solid #0f766e; outline-offset: 2px; }
+    }
   </style> 
 </head>
 <body>
@@ -2477,6 +2703,33 @@
 
   <main class="wrap">
     <section class="card">
+      <!-- ══════════ 📋 오늘 명단 복사 — 아주 크고 번쩍번쩍 빛나는 버튼 (2026-12-22 팀장님 지시) ══════════ -->
+      <div class="copy-hero" id="roster-copy-hero">
+        <div class="copy-hero-row">
+          <button type="button" class="copy-hero-btn" id="roster-copy-btn" onclick="copyRosterDay()" title="이 날짜의 신규생(이동) 명단을 문자용 한 통으로 복사합니다">
+            <span class="chb-shine" aria-hidden="true"></span>
+            <span class="chb-spark s1" aria-hidden="true">✨</span>
+            <span class="chb-spark s2" aria-hidden="true">✨</span>
+            <span class="chb-ico" aria-hidden="true">📋</span>
+            <span class="chb-txt">
+              <span class="chb-l1" id="roster-copy-label">오늘 신규생 명단</span>
+              <span class="chb-l2"><span id="roster-copy-word">복사</span> <span class="chb-count" id="roster-copy-count"></span></span>
+            </span>
+          </button>
+          <label class="copy-hero-date" for="roster-copy-date">
+            <span class="chd-cap">복사할 날짜</span>
+            <input type="date" id="roster-copy-date" aria-label="명단을 복사할 날짜" onchange="onRosterCopyDateChange()" />
+          </label>
+        </div>
+        <p class="copy-hero-note" id="roster-copy-note" hidden></p>
+        <div class="copy-hero-out" id="roster-copy-out" hidden>
+          <div class="cho-head" id="roster-copy-done"></div>
+          <details class="cho-more" id="roster-copy-details">
+            <summary>복사된 명단 원문 보기</summary>
+            <pre class="cho-pre" id="roster-copy-preview"></pre>
+          </details>
+        </div>
+      </div>
       <div class="sec-header-flex">
         <p class="sec-label"><span class="step-badge">1</span> 학생 · 차량 정보 입력 (선택)</p>
         <div class="head-btns">
@@ -5316,6 +5569,267 @@
     function rsRenderCount() {
       const el = ledEl('roster-count');
       if (el) el.textContent = rsAll().length ? rsAll().length + '명' : '명단없음';
+      rcRenderHero();
+    }
+
+    // ══════════ 📋 오늘 명단 복사 — 아주 크고 번쩍번쩍 빛나는 버튼 (2026-12-22 팀장님 지시) ══════════
+    //  · 날짜(기본 오늘)의 신규생(이동) 명단을 rsAll() 에서 뽑아(대장 수정 내역 포함)
+    //    등원차량 호차순 → 수업시간 빠른 순 → 이름 가나다순으로 정렬해 문자용 한 통으로 복사한다.
+    function rcTodayIso() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function rcDateIso() {
+      const el = ledEl('roster-copy-date');
+      const v = el && el.value ? String(el.value).trim() : '';
+      return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : rcTodayIso();
+    }
+
+    function rcRowsFor(iso) {
+      return rsAll().filter(r => String((r && r.startDate) || '').trim() === iso);
+    }
+
+    function rcInitHero() {
+      const el = ledEl('roster-copy-date');
+      if (el && !el.value) el.value = rcTodayIso();
+      rcRenderHero();
+    }
+
+    function onRosterCopyDateChange() {
+      const out = ledEl('roster-copy-out');
+      if (out) out.hidden = true;
+      rcRenderHero();
+    }
+
+    function rcRenderHero() {
+      const hero = ledEl('roster-copy-hero');
+      if (!hero) return;
+      const btn = ledEl('roster-copy-btn');
+      const lab = ledEl('roster-copy-label');
+      const word = ledEl('roster-copy-word');
+      const cnt = ledEl('roster-copy-count');
+      const note = ledEl('roster-copy-note');
+      const iso = rcDateIso();
+      const md = monthDayText(iso) || iso;
+      const isToday = iso === rcTodayIso();
+      const n = rcRowsFor(iso).length;
+      hero.classList.toggle('is-empty', !n);
+      if (btn) {
+        btn.disabled = !n;
+        btn.setAttribute('aria-disabled', n ? 'false' : 'true');
+      }
+      if (lab) lab.textContent = (isToday ? '오늘(' + md + ')' : md) + ' 신규생 명단';
+      if (word) word.textContent = n ? '복사' : '없음';
+      if (cnt) {
+        cnt.textContent = n ? '(' + n + '명)' : '';
+        cnt.hidden = !n;
+      }
+      if (note) {
+        note.hidden = !!n;
+        note.textContent = n ? '' : '이 날짜에는 명단이 없습니다. 다른 날짜를 고르거나 📂 엑셀 불러오기 후 다시 눌러 주십시오.';
+      }
+    }
+
+    // 차량 표기 — 빈 값·'없음'·'미배정' 은 없는 것으로 본다.
+    function rcVehText(v) {
+      const s = String(v == null ? '' : v).trim();
+      if (!s) return '';
+      return rsNormVeh(s) ? s : '';
+    }
+
+    function rcVehPair(r) {
+      const b = rcVehText(r.boardVeh), a = rcVehText(r.alightVeh);
+      if (b && a) return b + '→' + a;
+      return b || a || '';
+    }
+
+    // 명단의 출발시간 값(예: '03:28' · '출발시간(3:28)' · '6:57(4:37)')을 12시간제 H:MM 으로.
+    //  괄호 안 값이 있으면 괄호 안 값(등원 수업시간대)을 먼저 본다.
+    function rcDepartRaw(v) {
+      const s = String(v == null ? '' : v).trim();
+      if (!s) return '';
+      const inParen = s.match(/[（(]\s*(\d{1,2})\s*:\s*(\d{2})/);
+      const m = inParen || s.match(/(\d{1,2})\s*:\s*(\d{2})/);
+      if (!m) return '';
+      return to12hSingle(Number(m[1]) + ':' + m[2], false);
+    }
+
+    // 등원 출발시간 — 노선 데이터(등원 차량 + 수업시간 + 정류장명)에서 찾고, 못 찾으면 명단 depart 값.
+    function rcDepartText(r) {
+      const stop = rsStopText(r.stop);
+      const ct = classTimeOnly(r.classTime || '');
+      if (rcVehText(r.boardVeh) && stop) {
+        const t = stopTimeInDir('등원', r.boardVeh, stop, ct);
+        if (t) return to12hSingle(t, false);
+      }
+      return rcDepartRaw(r.depart);
+    }
+
+    // 건물명 + 층수 (예: '양지빌딩 8층') — 명단 building·floor, 없으면 강의실 호수에서 계산.
+    function rcBuildingFloor(r) {
+      let b = String(r.building || '').trim();
+      let f = String(r.floor || '').trim();
+      if (!b) {
+        const fromRoom = rsBuildingText(rsTeacherRoom(r).b);   // '양지빌딩 · 8층'
+        if (fromRoom) {
+          const p = fromRoom.split(/\s*·\s*/);
+          b = p[0] || '';
+          if (!f) f = p[1] || '';
+        }
+      }
+      if (b && f && !/층$/.test(f)) f += '층';
+      return b ? (f ? b + ' ' + f : b) : '';
+    }
+
+    // 요일 목록 — 명단 dow/day, 없으면 반명 괄호 요일. 월~일 순서(parseDowChars)로 돌려준다.
+    function rcDowList(r) {
+      let ds = parseDowChars(r.dow || r.day || '');
+      if (!ds.length) ds = dowsFromClassText(r.class || '');
+      return ds;
+    }
+
+    // 요일 — '화·목' → '화목', '월·수·금' → '월수금'
+    function rcDowText(r) {
+      return rcDowList(r).join('');
+    }
+
+    // 수업요일 정렬 열쇠 — 월(0)·화(1)·수(2)·목(3)·금(4)·토(5)·일(6) 순서를 이어 붙여 비교한다.
+    //  (예: 월수금 → '024', 화목 → '13', 수 → '2', 토 → '5' / 요일이 없으면 맨 뒤 '9')
+    function rcDowKey(r) {
+      const ds = rcDowList(r);
+      if (!ds.length) return '9';
+      return ds.map(d => String('월화수목금토일'.indexOf(d))).join('');
+    }
+
+    function rcTeacherRoomText(r) {
+      const tr = rsTeacherRoom(r);
+      if (tr.a && tr.b) return tr.a + '/' + tr.b;
+      return tr.a || tr.b || '';
+    }
+
+    function rcStudentLine(r) {
+      const name = String(r.name || '').trim();
+      const school = String(r.school || '').trim();
+      const nameText = name + (school ? '(' + school + ')' : '');   // 2026-12-22 지시: 이름 바로 뒤에 학교명
+      const phone = formatPhoneDigits(String(r.parentPhone || '')) || '미기재';
+      const veh = rcVehPair(r);
+      const parts = [];
+      if (veh) {
+        parts.push(veh);
+        const stop = rsStopText(r.stop);
+        const dep = rcDepartText(r);
+        if (stop) parts.push(stop + (dep ? ' [출발시간 ' + dep + ']' : ''));
+        else if (dep) parts.push('[출발시간 ' + dep + ']');
+      } else {
+        parts.push('차량 미기재');
+      }
+      const dow = rcDowText(r); if (dow) parts.push(dow);
+      const ct = classTimeOnly(r.classTime || ''); if (ct) parts.push(ct);
+      const trText = rcTeacherRoomText(r); if (trText) parts.push(trText);
+      const bld = rcBuildingFloor(r); if (bld) parts.push(bld);
+      return '● ' + nameText + ' 부모폰:' + phone + ' (' + parts.join(' · ') + ')';
+    }
+
+    // 수업시간 빠른 순 — 노선 데이터의 그 시간대 시작 시각(없으면 대장 수업시간)을 분으로.
+    function rcClassStartMin(ct) {
+      const s = classTimeOnly(ct || '');
+      if (!s) return 9999;
+      const slot = rsSlotForDir('등원', s);
+      let t = slot ? slotStart(slot) : '';
+      if (!t) t = ledgerStartTime(s);
+      const m = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+      return m ? Number(m[1]) * 60 + Number(m[2]) : 9999;
+    }
+
+    // 출발시간 빠른 순 — '3:26' 을 분으로. (학교 셔틀은 모두 오후 시간표라 12시 전 시각은 오후로 본다.
+    //  같은 요일 안에서만 비교하므로 토요일 오전 시각도 서로 같은 기준으로 비교된다.)
+    function rcDepartMin(r) {
+      const d = rcDepartText(r);
+      const m = String(d || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return 9999;
+      let h = Number(m[1]);
+      if (h < 12) h += 12;
+      return h * 60 + Number(m[2]);
+    }
+
+    // 정렬(Sort) — 2026-12-22 팀장님 지시: 수업요일 → 수업시간(빠른 순) → 차량(등원 호차순, 없으면 맨 뒤)
+    //                              → 출발시간(빠른 순) → 이름 가나다순
+    function rcSortRows(rows) {
+      return rows.slice().sort((a, b) => {
+        const ad = rcDowKey(a), bd = rcDowKey(b);
+        if (ad !== bd) return ad < bd ? -1 : 1;
+        const at = rcClassStartMin(a.classTime), bt = rcClassStartMin(b.classTime);
+        if (at !== bt) return at - bt;
+        const av = rcVehText(a.boardVeh), bv = rcVehText(b.boardVeh);
+        if (!av && bv) return 1;
+        if (av && !bv) return -1;
+        if (av && bv && av !== bv) return av.localeCompare(bv, 'ko', { numeric: true });
+        const ap = rcDepartMin(a), bp = rcDepartMin(b);
+        if (ap !== bp) return ap - bp;
+        return String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true });
+      });
+    }
+
+    function rcBuildText(iso, rows) {
+      const md = monthDayText(iso) || iso;
+      const lines = ['📌 ' + md + ' 신규생(이동) 명단입니다. 참고하세요. (범례:차량(등원→하원))'];
+      rcSortRows(rows).forEach(r => {
+        lines.push('');
+        lines.push(rcStudentLine(r));
+      });
+      return lines.join('\n');
+    }
+
+    function rcExecCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      let ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      try { document.body.removeChild(ta); } catch (e) {}
+      return ok;
+    }
+
+    async function copyRosterDay() {
+      const iso = rcDateIso();
+      const rows = rcRowsFor(iso);
+      if (!rows.length) { rcRenderHero(); return; }
+      const text = rcBuildText(iso, rows);
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      if (!ok) ok = rcExecCopy(text);
+
+      const out = ledEl('roster-copy-out');
+      const done = ledEl('roster-copy-done');
+      const pre = ledEl('roster-copy-preview');
+      const det = ledEl('roster-copy-details');
+      if (pre) pre.textContent = text;
+      if (out) out.hidden = false;
+      if (done) {
+        done.textContent = ok
+          ? '✅ 복사 완료! (' + rows.length + '명)'
+          : '⚠️ 자동 복사가 막혔습니다 — 아래 원문을 길게 눌러 복사해 주십시오. (' + rows.length + '명)';
+        done.classList.toggle('is-err', !ok);
+      }
+      if (det) det.open = !ok;   // 자동 복사가 막혔을 때만 바로 펼쳐 보여 준다.
+      if (out && out.scrollIntoView) {
+        try { out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      }
     }
 
     function rsGradeText(g) {
@@ -6490,6 +7004,7 @@
       rsLoadImport();
       rsLoadEdits();
       rsRenderCount();
+      rcInitHero();
     }
 
     function initLedgerUi() {
