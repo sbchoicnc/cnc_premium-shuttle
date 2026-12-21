@@ -5800,6 +5800,16 @@
       return ok;
     }
 
+    // 웹 브라우저: 클립보드 API 로 먼저 복사한다. (피클 미니앱은 work/build_admin_mini.py 가 이 함수를 바꾼다:
+    //  앱 화면에서는 클립보드 API 가 없거나(안드로이드) 막혀서(아이폰) 아래 rcExecCopy 로 복사한다.)
+    async function rcClipboardWrite(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      return false;
+    }
+
     async function copyRosterDay() {
       const iso = rcDateIso();
       const rows = rcRowsFor(iso);
@@ -5807,10 +5817,7 @@
       const text = rcBuildText(iso, rows);
       let ok = false;
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        }
+        ok = await rcClipboardWrite(text);
       } catch (e) { ok = false; }
       if (!ok) ok = rcExecCopy(text);
 
