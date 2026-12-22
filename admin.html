@@ -928,6 +928,62 @@
 
     .next-student-btn:active { transform: translateY(1px); }
 
+    /* 🔄 동기화 — 피클 미니앱 빌드(build_admin_mini.py)에서만 이 자리에 prompt: 링크가 들어간다. 웹에서는 보이지 않는다. */
+    /* 학부모용 📖 메뉴얼 배지(.manual-badge)와 같은 광택 입체 알약형 (2026-12-22) */
+    .sync-prompt-btn {
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 3px 11px;
+      background: linear-gradient(135deg, #fffdf2 0%, #ffe7a1 48%, #f3bf3d 100%);
+      color: #86160a;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.5;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.15s ease;
+      animation: syncPromptGlow 2.8s ease-in-out infinite;
+    }
+    .sync-prompt-btn:hover,
+    .sync-prompt-btn:focus-visible { transform: translateY(-1px); }
+    .sync-prompt-btn:active { transform: translateY(0); }
+    .sync-prompt-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform: skewX(-18deg);
+      animation: syncPromptShine 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes syncPromptShine {
+      0%, 64% { left: -60%; }
+      88%, 100% { left: 135%; }
+    }
+    @keyframes syncPromptGlow {
+      0%, 100% { box-shadow: 0 3px 9px rgba(0, 0, 0, 0.26), 0 0 0 0 rgba(255, 214, 102, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+      50% { box-shadow: 0 3px 9px rgba(0, 0, 0, 0.26), 0 0 0 3.5px rgba(255, 214, 102, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sync-prompt-btn,
+      .sync-prompt-btn::after { animation: none; }
+    }
+
     /* 대장 추가 단추 바로 옆에 붙는 큰 🧹 단추 */
     .ledger-add-row {
       display: flex;
@@ -2433,7 +2489,11 @@
     }
 
     .blink-need { animation: needBlink 1.15s ease-in-out infinite; border-radius: 10px; }
-    .dk-chip { animation: dkBlink 1.25s ease-in-out infinite; }
+    /* ✨ 첫수업/이동일 — 선택된(active) 칩만 번쩍인다. 반대쪽은 즉시 멈춘다. (2026-12-23 팀장님 지시: "선택한 부분만 번쩍이도록") */
+    /*    아직 아무것도 고르지 않았을 때만 둘 다 깜박여 선택을 유도한다. */
+    .dk-chip { animation: none; }
+    .dk-chip.active { animation: dkBlink 1.25s ease-in-out infinite; }
+    .dk-chips:not(:has(.dk-chip.active)) .dk-chip { animation: dkBlink 1.25s ease-in-out infinite; }
     .blink-badge {
       display: inline-block;
       margin: 0 0 4px 4px;
@@ -2458,8 +2518,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blink-need, .dk-chip, .blink-badge { animation: none; }
-      .blink-need, .dk-chip { outline: 2px solid #f59e0b; outline-offset: 2px; }
+      .blink-need, .dk-chip, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip, .blink-badge { animation: none; }
+      .blink-need, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip { outline: 2px solid #f59e0b; outline-offset: 2px; }
     }
 
     /* ══════════ 📋 오늘 명단 복사 — 아주 크고 잘 보이며 번쩍번쩍 (2026-12-22 팀장님 지시) ══════════ */
@@ -2735,6 +2795,7 @@
         <div class="head-btns">
           <button type="button" class="next-student-btn" id="next-student-btn" onclick="resetStudentForm()" title="학생별 입력칸을 비우고 다음 학생을 받습니다 (대장은 그대로)">🧹 다음 학생 입력</button>
           <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
+          <!--MINI_SYNC_BTN-->
         </div>
       </div>
       <!-- 🔍 신규생 명단 검색 — 고르면 아래 자동 입력칸·등하원 선택이 채워진다. (2026-12-18) -->
