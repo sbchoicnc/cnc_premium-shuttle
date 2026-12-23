@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>프리미엄관 셔틀·강의실 위치 안내 · 차량 시간표</title>
+  <title>프리미엄관 셔틀·강의실 위치 안내 · 셔틀 시간표</title>
   <!-- 아이콘: index.html 과 같은 셔틀 아이콘(원형 마스크 안전 영역 맞춤) -->
   <link rel="icon" type="image/png" sizes="32x32" href="icons/shuttle-icon-32.png?v=20261217b" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/shuttle-icon-192.png?v=20261217b" />
   <link rel="icon" type="image/png" sizes="512x512" href="icons/shuttle-icon.png?v=20261217b" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/shuttle-icon-180.png?v=20261217b" />
   <meta name="theme-color" content="#c81e2b" />
-  <meta name="apple-mobile-web-app-title" content="차량 시간표" />
+  <meta name="apple-mobile-web-app-title" content="셔틀 시간표" />
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -262,8 +262,8 @@
 <body>
   <div class="toolbar">
     <div class="tab-group">
-      <button type="button" class="t-btn active" data-kind="mid" onclick="setKind('mid')">중등 차량 시간표 (5:30 · 7:45)</button>
-      <button type="button" class="t-btn" data-kind="elem" onclick="setKind('elem')">초등 차량 시간표 (4:00 · 6:15)</button>
+      <button type="button" class="t-btn active" data-kind="mid" onclick="setKind('mid')">중등 셔틀 시간표 (5:30 · 7:45)</button>
+      <button type="button" class="t-btn" data-kind="elem" onclick="setKind('elem')">초등 셔틀 시간표 (4:00 · 6:15)</button>
     </div>
     <div class="act-group">
       <button type="button" class="a-btn" onclick="downloadExcel()">📥 엑셀(.xls) 다운로드</button>
@@ -378,7 +378,7 @@
       return `
         <div class="veh-box">
           <div class="veh-hdr">
-            <strong>운행차량명: ${esc(b.title)}</strong>
+            <strong>운행셔틀명: ${esc(b.title)}</strong>
             ${b.crews.map(c => `<span>${esc(c)}</span>`).join('')}
           </div>
           <table class="st-tbl">
@@ -425,14 +425,14 @@
 
       const campusHtml = `
         <div class="info-box">
-          <div class="info-hdr">캠퍼스 · 차량안내</div>
+          <div class="info-hdr">캠퍼스 · 셔틀안내</div>
           <div class="info-body">
             <strong>• 본관(양지빌딩 8층)</strong>: 목동서로 61<br>
             <strong>• 2·3관(광장빌딩3차)</strong>: 목동서로 49<br>
             <strong>• 4·5·6관(우성어펠타운)</strong>: 목동서로 67<br>
             <strong>• 7관(맥캠퍼스)</strong>: 목동서로 45<br><br>
-            <strong>• 중등차량</strong>: B,C,D,F,G,H,K,M,Q,R,7,10,P<br>
-            <strong>• 초등차량</strong>: AA,C-1,D-1,G,H-1,K,K-1,M-2<br>
+            <strong>• 중등셔틀</strong>: B,C,D,F,G,H,K,M,Q,R,7,10,P<br>
+            <strong>• 초등셔틀</strong>: AA,C-1,D-1,G,H-1,K,K-1,M-2<br>
             <strong>☎ 본관</strong> 02-2647-2025
           </div>
         </div>
@@ -443,7 +443,7 @@
           <div style="display:flex;flex-direction:column;gap:2mm;">
             ${renderVehBox(blocks[8], blocks[8] ? blocks[8].rows.length : 6)}
             <div class="info-box">
-              <div class="info-hdr">차량정보</div>
+              <div class="info-hdr">셔틀정보</div>
               <div class="info-body" style="padding:3px 5px;line-height:1.35;">
                 ◎ <strong>10호</strong> 5:30 등원 · <strong>7호</strong> 7:45 등원 / 7:55·10:10 하원<br>
                 ◎ <strong>R호</strong>(D코스) 5:30·7:45 등원 · <strong>Q호</strong>(M코스) 5:30 등원
@@ -463,7 +463,7 @@
         `;
 
       document.getElementById('a4-page').innerHTML = `
-        <div class="main-title">${isMid ? '씨앤씨프리미엄관 중등 차량 시간표' : '씨앤씨프리미엄관 초등 차량 시간표'}</div>
+        <div class="main-title">${isMid ? '씨앤씨프리미엄관 중등 셔틀 시간표' : '씨앤씨프리미엄관 초등 셔틀 시간표'}</div>
         <div class="grid-5">
           ${[0,1,2,3].map(i => renderVehBox(blocks[i], maxTop)).join('')}
           ${campusHtml}
@@ -486,7 +486,7 @@
           <div>
             ○ 정규수업만 탑승 가능합니다. (보강수업 등은 개별 등/하원)<br>
             ○ 셔틀을 처음 이용하거나 탑승시간 변경 시 기사님께 연락 부탁드립니다.<br>
-            ○ 귀가 차량은 수업종료(6:15, 7:45, 8:30, 10:00) 10분 후 정각(6:25, 7:55, 8:40, 10:10)에 학원에서 출발하며 별도 시간표는 없습니다.
+            ○ 귀가 셔틀은 수업종료(6:15, 7:45, 8:30, 10:00) 10분 후 정각(6:25, 7:55, 8:40, 10:10)에 학원에서 출발하며 별도 시간표는 없습니다.
           </div>
         </div>
       `;
@@ -503,7 +503,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = KIND === 'mid' ? '씨앤씨프리미엄관_중등_차량시간표.xls' : '씨앤씨프리미엄관_초등_차량시간표.xls';
+      a.download = KIND === 'mid' ? '씨앤씨프리미엄관_중등_셔틀시간표.xls' : '씨앤씨프리미엄관_초등_셔틀시간표.xls';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

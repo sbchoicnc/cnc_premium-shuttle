@@ -911,7 +911,7 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* 2. 차량(호차) 선택: 2칸 정렬 + 큰 호차 글씨 */
+    /* 2. 셔틀(호차) 선택: 2칸 정렬 + 큰 호차 글씨 */
     .vehicle-pick-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -951,7 +951,7 @@
 
     .vehicle-pick .vp-route {
       display: -webkit-box;
-      /* Backup 차량처럼 긴 노선명이 320px에서도 잘리지 않게 3줄까지 (2026-12-20) */
+      /* Backup 셔틀처럼 긴 노선명이 320px에서도 잘리지 않게 3줄까지 (2026-12-20) */
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       max-width: 100%;
@@ -989,7 +989,7 @@
       }
     }
 
-    /* 🚌 차량(호차) 선택 팝업: 가로 4칸 격자 (예: 9대 = 4 + 4 + 1) */
+    /* 🚌 셔틀(호차) 선택 팝업: 가로 4칸 격자 (예: 9대 = 4 + 4 + 1) */
     .vp-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1043,7 +1043,7 @@
 
     .vp-tile .vp-tile-route {
       display: -webkit-box;
-      /* Backup 차량처럼 긴 노선명이 작은 휴대폰(360·320px)에서도 잘리지 않게 4줄까지 (2026-12-20) */
+      /* Backup 셔틀처럼 긴 노선명이 작은 휴대폰(360·320px)에서도 잘리지 않게 4줄까지 (2026-12-20) */
       -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       width: 100%;
@@ -1116,7 +1116,7 @@
     }
 
     /* 수업시간 바로 전환 — 팝업 배너의 수업시간을 네이티브 <select> 로 만든다.
-       닫기·메인 이동 없이 그 자리에서 다른 수업시간을 고르면 차량 목록이 즉시 바뀐다 (2026-12-23 팀장님 지시). */
+       닫기·메인 이동 없이 그 자리에서 다른 수업시간을 고르면 셔틀 목록이 즉시 바뀐다 (2026-12-23 팀장님 지시). */
     .slot-pop-banner {
       --slot-pop-sel-bg: #ffffff;
       --slot-pop-sel-border: #a9c2ee;
@@ -1174,7 +1174,7 @@
       font-weight: 700;
     }
 
-    /* 차량 상세 노선표 배너: 화면에서는 수업시간 드롭다운만, 인쇄에서는 이 글자 한 줄(vcb-line)만 보인다. */
+    /* 셔틀 상세 노선표 배너: 화면에서는 수업시간 드롭다운만, 인쇄에서는 이 글자 한 줄(vcb-line)만 보인다. */
     .slot-pop-banner .vcb-line {
       display: none;
     }
@@ -1254,7 +1254,7 @@
       }
     }
 
-    /* 차량 상세 노선표 맨 위: 수업시간 한 줄 배너 */
+    /* 셔틀 상세 노선표 맨 위: 수업시간 한 줄 배너 */
     .vehicle-class-banner {
       display: flex;
       align-items: center;
@@ -2015,7 +2015,7 @@
       body:not(.printing-campus):not(.printing-manual) .crew-grid.crew-one {
         grid-template-columns: 1fr !important;
       }
-      /* 지원 차량(고정 코스 없음): 화면용 전화·문자 단추는 인쇄에서 빼고 안내 상자를 폭 전체로 */
+      /* 지원 셔틀(고정 코스 없음): 화면용 전화·문자 단추는 인쇄에서 빼고 안내 상자를 폭 전체로 */
       body:not(.printing-campus):not(.printing-manual) .timeline .support-vehicle {
         grid-column: 1 / -1 !important;
       }
@@ -2026,7 +2026,7 @@
         margin-top: 6px !important;
       }
 
-      /* 매뉴얼 인쇄면(body.printing-manual)에서는 차량 노선표 팝업을 흐름에서 완전히 뺀다.
+      /* 매뉴얼 인쇄면(body.printing-manual)에서는 셔틀 노선표 팝업을 흐름에서 완전히 뺀다.
          위의 body:not(.printing-campus) .v-modal-backdrop 규칙이 같은 무게인데 뒤에 있어
          노선표를 한 번 열었다 닫은 뒤 매뉴얼을 인쇄하면 팝업이 첫 장을 차지해 2장으로 찍혔다
          (2026-12-14 확인). id 선택자로 항상 이기게 한다. */
@@ -2186,7 +2186,7 @@
       body.printing-campus .map-zone-attach {
         display: none !important;
       }
-      /* 인쇄 전용: 카카오맵(왼쪽) + 1구역·2구역 차량 목록(오른쪽)을 나란히 인쇄 */
+      /* 인쇄 전용: 카카오맵(왼쪽) + 1구역·2구역 셔틀 목록(오른쪽)을 나란히 인쇄 */
       body.printing-campus .campus-print-maps {
         display: grid !important;
         grid-template-columns: 1.3fr 1fr !important;
@@ -2703,7 +2703,7 @@
       }
     }
 
-    /* FINDER-CSS:START — 차량 등하원 구역 찾기 (2026-12-20, campus.html과 같은 모양) */
+    /* FINDER-CSS:START — 셔틀 등하원 구역 찾기 (2026-12-20, campus.html과 같은 모양) */
     .finder-card .card-head {
       display: flex;
       align-items: center;
@@ -2724,7 +2724,7 @@
 
     .finder-card .card-hint { font-size: 10px; color: var(--text-muted); white-space: nowrap; flex: none; letter-spacing: -0.04em; line-height: 1.3; margin-left: auto; }
 
-    /* '차량 등하원 구역 찾기' 오른쪽 안내 문구 — 아주 작은 글씨, 좁은 휴대폰에서도 제목과 한 줄 (2026-12-20) */
+    /* '셔틀 등하원 구역 찾기' 오른쪽 안내 문구 — 아주 작은 글씨, 좁은 휴대폰에서도 제목과 한 줄 (2026-12-20) */
     @media (max-width: 480px) {
       .finder-card { padding-left: 10px; padding-right: 10px; }
       .finder-card .card-head { gap: 4px; flex-wrap: wrap; row-gap: 2px; }
@@ -3277,7 +3277,7 @@
       font-size: 13.5px;
     }
 
-    /* 🚐 지원 차량(고정 코스 없음) — 정류장 목록 자리에 들어가는 안내 상자 */
+    /* 🚐 지원 셔틀(고정 코스 없음) — 정류장 목록 자리에 들어가는 안내 상자 */
     .support-vehicle {
       border: 1px dashed var(--inst-line);
       border-radius: 14px;
@@ -3970,7 +3970,7 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
-    /* ZONEBLINK:START — 구역 선택 시 카카오맵 차량 깜빡임(2026-12-18) */
+    /* ZONEBLINK:START — 구역 선택 시 카카오맵 셔틀 깜빡임(2026-12-18) */
     /* 1·2구역 안내 문구는 눌러서 고르는 버튼이다 */
     .campus-zone-tap {
       display: inline;
@@ -4065,7 +4065,7 @@
     }
     @keyframes kmapZoneCore { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.22; } }
 
-    /* 차량 상세에서 그 차량의 승하차 구역을 지도에서 깜빡여 보는 버튼 */
+    /* 셔틀 상세에서 그 셔틀의 승하차 구역을 지도에서 깜빡여 보는 버튼 */
     .vz-chip {
       display: inline-block;
       max-width: 100%;
@@ -4147,7 +4147,7 @@
     .kmap-pin-hint-ico { flex: 0 0 auto; font-size: 12px; line-height: 1; }
     /* KMAPPIN:END */
 
-    /* KMAPZONE:START — 지도 위 1구역·2구역 차량 직접 클릭(2026-12-19). kakaomap-cnc.jpg(1280×720) 기준 % 좌표 */
+    /* KMAPZONE:START — 지도 위 1구역·2구역 셔틀 직접 클릭(2026-12-19). kakaomap-cnc.jpg(1280×720) 기준 % 좌표 */
     .kmap-zone-hotspot {
       position: absolute;
       z-index: 3;
@@ -4278,7 +4278,7 @@
       .z1p-desc { font-size: 13.5px; }
     }
     @media print { .z1p-backdrop { display: none !important; } }
-    /* ZONECARS:START — 1·2구역 팝업 안 차량 전체 목록(2026-12-23) */
+    /* ZONECARS:START — 1·2구역 팝업 안 셔틀 전체 목록(2026-12-23) */
     .z1p-cars {
       margin: 0 0 10px;
       padding: 9px 10px 10px;
@@ -4655,7 +4655,7 @@
 
     .notice-doc .nt-plain { color: var(--text); }
 
-    /* 핵심 강조 문구 — 주의(빨강)·시간/차량/수치(네이비)·기관(틸) 세 톤만 쓴다 */
+    /* 핵심 강조 문구 — 주의(빨강)·시간/셔틀/수치(네이비)·기관(틸) 세 톤만 쓴다 */
     .notice-doc .nt-hi {
       color: inherit;
       background: transparent;
@@ -5467,7 +5467,7 @@
 
 
     <div class="print-only-map" style="display:none;">
-      <img src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" />
+      <img src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" />
     </div>
 
     <div class="fav-shuttle-card no-print" id="fav-shuttle-card"></div>
@@ -5498,10 +5498,10 @@
     <div class="dev-credit">개발자 가별鑫</div>
   </footer>
 
-  <div class="v-modal-backdrop" id="v-modal" onclick="onModalBackdropClick(event)" role="dialog" aria-modal="true" aria-label="차량 상세 안내">
+  <div class="v-modal-backdrop" id="v-modal" onclick="onModalBackdropClick(event)" role="dialog" aria-modal="true" aria-label="셔틀 상세 안내">
     <div class="v-modal-dialog" id="v-modal-dialog">
       <div class="v-modal-top">
-        <span id="v-modal-title" style="font-size:13px;font-weight:700;color:var(--text-muted);">🚌 차량 상세 노선표</span>
+        <span id="v-modal-title" style="font-size:13px;font-weight:700;color:var(--text-muted);">🚌 셔틀 상세 노선표</span>
         <button type="button" class="v-modal-close" onclick="closeVehicleModal()">✕ 닫기</button>
       </div>
       <div id="v-modal-body"></div>
@@ -5571,7 +5571,7 @@
       <nav class="manual-toc" aria-label="매뉴얼 목차">
         <a href="#m-step1" onclick="manualJump(event, 'm-step1')"><b>1</b>검색·공지</a>
         <a href="#m-step2" onclick="manualJump(event, 'm-step2')"><b>2</b>등원·하원</a>
-        <a href="#m-step3" onclick="manualJump(event, 'm-step3')"><b>3</b>차량 선택</a>
+        <a href="#m-step3" onclick="manualJump(event, 'm-step3')"><b>3</b>셔틀 선택</a>
         <a href="#m-step4" onclick="manualJump(event, 'm-step4')"><b>4</b>노선표</a>
         <a href="#m-step5" onclick="manualJump(event, 'm-step5')"><b>5</b>강의실·위치</a>
         <a href="#m-step6" onclick="manualJump(event, 'm-step6')"><b>6</b>휴무일</a>
@@ -5602,7 +5602,7 @@
             <li>공지 카드를 누르면 전체 내용이 팝업으로 열립니다.</li>
             <li>노선표에서 <span class="ms-key">⭐ 내 셔틀 저장</span>을 눌러 두면, 다음부터 맨 위 카드에서 한 번에 열립니다.</li>
           </ul>
-          <div class="manual-tip">💡 노선표는 매일 바뀌지 않습니다. 학생이 타는 차량 한 대만 저장해 두면 매일 검색하지 않아도 됩니다.</div>
+          <div class="manual-tip">💡 노선표는 매일 바뀌지 않습니다. 학생이 타는 셔틀 한 대만 저장해 두면 매일 검색하지 않아도 됩니다.</div>
         </section>
 
         <section class="manual-step" id="m-step2">
@@ -5619,28 +5619,28 @@
           </figure>
           <ul class="ms-points">
             <li><strong>등원</strong>은 집→학원, <strong>하원</strong>은 학원→집입니다.</li>
-            <li>초등·중등·토요일 수업이 한눈에 보이고, 시간을 누르면 차량 목록이 열립니다.</li>
+            <li>초등·중등·토요일 수업이 한눈에 보이고, 시간을 누르면 셔틀 목록이 열립니다.</li>
             <li>하원은 학원 출발 시각이며, 도착 시간은 교통상황에 따라 달라집니다.</li>
           </ul>
-          <div class="manual-tip">🕙 하원 차량은 수업이 끝나고 10분 뒤 정각에 출발합니다. (6:25 · 7:55 · 8:40 · 10:10)</div>
+          <div class="manual-tip">🕙 하원 셔틀은 수업이 끝나고 10분 뒤 정각에 출발합니다. (6:25 · 7:55 · 8:40 · 10:10)</div>
         </section>
 
         <section class="manual-step" id="m-step3">
           <div class="ms-head">
             <span class="ms-num">3</span>
             <div>
-              <h3>학생 호차(차량) 선택</h3>
-              <p>고른 수업시간에 운행하는 차량만 모아 보여 드립니다.</p>
+              <h3>학생 호차(셔틀) 선택</h3>
+              <p>고른 수업시간에 운행하는 셔틀만 모아 보여 드립니다.</p>
             </div>
           </div>
           <figure class="ms-shot">
-            <img src="manual/step3-buslist.png" alt="차량(호차) 선택 팝업 — 등원·수업시간과 운행 차량 목록" loading="lazy" decoding="async" />
+            <img src="manual/step3-buslist.png" alt="셔틀(호차) 선택 팝업 — 등원·수업시간과 운행 셔틀 목록" loading="lazy" decoding="async" />
             <figcaption>팝업 위쪽에서 등원·하원과 수업시간을 다시 확인할 수 있습니다.</figcaption>
           </figure>
           <ul class="ms-points">
-            <li>차량 이름 옆에 <strong>동네 방향(예: 염창동·상암)</strong>이 함께 나와 헷갈리지 않습니다.</li>
-            <li>학생이 타는 차량을 누르면 상세 노선표가 열립니다.</li>
-            <li>차량이 많아 헷갈리면, 1단계 검색창에 호차를 직접 넣어도 됩니다.</li>
+            <li>셔틀 이름 옆에 <strong>동네 방향(예: 염창동·상암)</strong>이 함께 나와 헷갈리지 않습니다.</li>
+            <li>학생이 타는 셔틀을 누르면 상세 노선표가 열립니다.</li>
+            <li>셔틀이 많아 헷갈리면, 1단계 검색창에 호차를 직접 넣어도 됩니다.</li>
           </ul>
         </section>
 
@@ -5648,12 +5648,12 @@
           <div class="ms-head">
             <span class="ms-num">4</span>
             <div>
-              <h3>차량 상세 노선표</h3>
+              <h3>셔틀 상세 노선표</h3>
               <p>정류장 순서·시간·기사님 연락처를 한 화면에서 확인합니다.</p>
             </div>
           </div>
           <figure class="ms-shot">
-            <img src="manual/step4-route.png" alt="차량 상세 노선표 — 기사님 전화·문자, 내 셔틀 저장, 인쇄·엑셀 버튼, 정류장 목록" loading="lazy" decoding="async" />
+            <img src="manual/step4-route.png" alt="셔틀 상세 노선표 — 기사님 전화·문자, 내 셔틀 저장, 인쇄·엑셀 버튼, 정류장 목록" loading="lazy" decoding="async" />
             <figcaption>위쪽 버튼으로 연락·저장·인쇄를, 아래쪽에서 정류장을 확인합니다.</figcaption>
           </figure>
           <ul class="ms-points">
@@ -5670,12 +5670,12 @@
             <span class="ms-num">5</span>
             <div>
               <h3>강의실·등하원 위치</h3>
-              <p>건물별 강의실과 차량이 서는 자리를 그림으로 보여 드립니다.</p>
+              <p>건물별 강의실과 셔틀이 서는 자리를 그림으로 보여 드립니다.</p>
             </div>
           </div>
           <figure class="ms-shot">
             <img src="manual/step5-campus.png" alt="강의실·등하원 위치 탭 — 캠퍼스 배치도와 건물 카드, A4 1장 인쇄 버튼" loading="lazy" decoding="async" />
-            <figcaption>배치도에서 1구역·2구역 차량 위치를, 아래 카드에서 건물별 강의실을 봅니다.</figcaption>
+            <figcaption>배치도에서 1구역·2구역 셔틀 위치를, 아래 카드에서 건물별 강의실을 봅니다.</figcaption>
           </figure>
           <figure class="ms-shot">
             <img src="manual/step5-instructor.png" alt="건물별 강사 배치도 팝업 — 선생님 사진·이름과 강의실 호수, 층 선택" loading="lazy" decoding="async" />
@@ -5783,38 +5783,38 @@
               <li>하원은 학원 출발 시각이며, 도착은 교통상황에 따라 다릅니다.</li>
             </ul>
           </div>
-          <div class="a4-tip">💡 하원 차량은 수업이 끝나고 10분 뒤 정각에 출발합니다.</div>
+          <div class="a4-tip">💡 하원 셔틀은 수업이 끝나고 10분 뒤 정각에 출발합니다.</div>
         </article>
 
         <article class="a4-card">
           <div class="a4-card-head">
             <span class="a4-num">3</span>
             <div>
-              <h2>학생 호차(차량) 선택</h2>
-              <p class="a4-sub">고른 시간에 운행하는 차량만 보여 드립니다.</p>
+              <h2>학생 호차(셔틀) 선택</h2>
+              <p class="a4-sub">고른 시간에 운행하는 셔틀만 보여 드립니다.</p>
             </div>
           </div>
           <div class="a4-card-body">
-            <figure class="a4-shot"><img data-shot="manual/step3-buslist.png" alt="차량(호차) 선택 목록" /></figure>
+            <figure class="a4-shot"><img data-shot="manual/step3-buslist.png" alt="셔틀(호차) 선택 목록" /></figure>
             <ul class="a4-points">
-              <li>차량 이름 옆 동네 방향(염창동·상암)으로 구분합니다.</li>
-              <li>학생이 타는 차량을 누르면 상세 노선표가 열립니다.</li>
+              <li>셔틀 이름 옆 동네 방향(염창동·상암)으로 구분합니다.</li>
+              <li>학생이 타는 셔틀을 누르면 상세 노선표가 열립니다.</li>
               <li>헷갈리면 검색창에 호차를 직접 넣어도 됩니다.</li>
             </ul>
           </div>
-          <div class="a4-tip">💡 같은 동네 차량은 이름 옆 방향으로 한 번에 구분됩니다.</div>
+          <div class="a4-tip">💡 같은 동네 셔틀은 이름 옆 방향으로 한 번에 구분됩니다.</div>
         </article>
 
         <article class="a4-card">
           <div class="a4-card-head">
             <span class="a4-num">4</span>
             <div>
-              <h2>차량 상세 노선표</h2>
+              <h2>셔틀 상세 노선표</h2>
               <p class="a4-sub">정류장 순서·시간·기사님 연락처를 한 화면에서 봅니다.</p>
             </div>
           </div>
           <div class="a4-card-body">
-            <figure class="a4-shot"><img data-shot="manual/step4-route.png" alt="차량 상세 노선표 화면" /></figure>
+            <figure class="a4-shot"><img data-shot="manual/step4-route.png" alt="셔틀 상세 노선표 화면" /></figure>
             <ul class="a4-points">
               <li>번호 순서대로 정류장과 출발 시간이 나옵니다.</li>
               <li><strong>📞 전화 · 💬 문자</strong>를 누르면 호차·정류장이 자동으로 채워집니다.</li>
@@ -5829,13 +5829,13 @@
             <span class="a4-num">5</span>
             <div>
               <h2>강의실·등하원 위치</h2>
-              <p class="a4-sub">건물별 강의실과 차량이 서는 자리를 그림으로 봅니다.</p>
+              <p class="a4-sub">건물별 강의실과 셔틀이 서는 자리를 그림으로 봅니다.</p>
             </div>
           </div>
           <div class="a4-card-body">
             <figure class="a4-shot"><img data-shot="manual/step5-campus.png" alt="캠퍼스 배치도와 건물 카드" /></figure>
             <ul class="a4-points">
-              <li>배치도에서 1구역·2구역 차량 위치를 봅니다.</li>
+              <li>배치도에서 1구역·2구역 셔틀 위치를 봅니다.</li>
               <li>건물 카드를 누르면 층별 강사 배치도가 <strong>선생님 사진·강의실 호수</strong>와 함께 열립니다.</li>
               <li><strong>강사님 사진이나 이름</strong>을 누르면 네이버 블로그 소개 글이 열립니다.</li>
             </ul>
@@ -5892,7 +5892,7 @@
 
     // 공지 본문 강조: 학부모님이 놓치면 안 되는 문구를 세 가지 톤으로만 표시한다.
     //   nt-warn — 주의·금지(진한 빨간 글씨 + 연한 붉은 하이라이트)
-    //   nt-info — 시간·차량·핵심 수치(네이비/코발트 블루 굵게)
+    //   nt-info — 시간·셔틀·핵심 수치(네이비/코발트 블루 굵게)
     //   nt-org  — 기관·구분(틸 포인트 컬러 굵게)
     // 한 번에 찾아 겹쳐 표시하지 않는다(앞 규칙이 먼저). 모두 이스케이프한 글자 위에서 찾는다.
     const NOTICE_MARK_RULES = [
@@ -6076,7 +6076,7 @@
       } catch (e) { /* 시계 표시 실패는 화면을 막지 않는다 */ }
     }
 
-    // 팝업 안의 수업시간 한 줄(팝업 배너·차량 상세 배너)을 폭에 맞춘다.
+    // 팝업 안의 수업시간 한 줄(팝업 배너·셔틀 상세 배너)을 폭에 맞춘다.
     // 상단 제목이 어떤 화면 폭에서도 한 줄로 잘리지 않게 글씨 크기를 맞춘다.
     function fitHeaderTitle() {
       try { fitOneLine(document.querySelector('.header-title'), 21, 9.5); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
@@ -6421,9 +6421,9 @@
       openSlotModal(idx);
     }
 
-    // 차량 상세 노선표 배너의 수업시간 드롭다운 — 보고 있던 차량 이름을 기억해 두었다가
+    // 셔틀 상세 노선표 배너의 수업시간 드롭다운 — 보고 있던 셔틀 이름을 기억해 두었다가
     //  새 수업시간에 같은 차가 있으면 그 차의 노선표를 그대로 보여 주고,
-    //  없으면 그 시간대 차량(호차) 선택 팝업으로 바꿔 준다 (2026-12-23 팀장님 지시).
+    //  없으면 그 시간대 셔틀(호차) 선택 팝업으로 바꿔 준다 (2026-12-23 팀장님 지시).
     function selectSlotFromDetail(idx) {
       idx = Number(idx);
       if (!Number.isFinite(idx) || !DATA) return;
@@ -6433,7 +6433,7 @@
       const newSlot = slots[idx];
       if (!newSlot) return;
 
-      // 바꾸기 전에 보고 있던 차량(이름)
+      // 바꾸기 전에 보고 있던 셔틀(이름)
       const curSIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
       const curSlot = slots[curSIdx];
       const curVehicles = (curSlot && curSlot.vehicles) || [];
@@ -6447,10 +6447,10 @@
       renderMain();
 
       if (sameIdx >= 0) {
-        openVehicleModal();   // 같은 차량이 새 수업시간에도 있으면 그 차 노선표 유지
+        openVehicleModal();   // 같은 셔틀이 새 수업시간에도 있으면 그 차 노선표 유지
       } else {
-        openSlotModal(idx);   // 없으면 그 시간대 차량 선택 팝업으로
-        if (curName) showToast('🚌 ' + curName + ' 차량이 ' + slotClassLine(newSlot, currentMode) + '에 없어 차량 선택으로 전환했습니다');
+        openSlotModal(idx);   // 없으면 그 시간대 셔틀 선택 팝업으로
+        if (curName) showToast('🚌 ' + curName + ' 셔틀이 ' + slotClassLine(newSlot, currentMode) + '에 없어 셔틀 선택으로 전환했습니다');
       }
     }
 
@@ -6480,7 +6480,7 @@
         `<option value="${i}"${i === idx ? ' selected' : ''}>${esc(slotClassLine(s, currentMode))}</option>`
       ).join('');
 
-      document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 차량(호차) 선택`;
+      document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 셔틀(호차) 선택`;
       const pills = vehicles.map((v, i) => `
         <button type="button" class="vp-tile" onclick="selectVehicle(${i})" aria-label="${esc(v.name)} ${esc(v.route || '노선 안내')} 노선 보기">
           <span class="vp-tile-name">${esc(v.name)}</span>
@@ -6497,8 +6497,8 @@
             </select>
           </span>
         </div>
-        <p class="section-label" style="margin-top:0;">총 ${vehicles.length}대 운행 · 차량을 누르면 노선표가 열립니다</p>
-        <div class="vp-grid">${pills || '<div class="empty-msg" style="grid-column:1 / -1;">운행 차량이 없습니다.</div>'}</div>
+        <p class="section-label" style="margin-top:0;">총 ${vehicles.length}대 운행 · 셔틀을 누르면 노선표가 열립니다</p>
+        <div class="vp-grid">${pills || '<div class="empty-msg" style="grid-column:1 / -1;">운행 셔틀이 없습니다.</div>'}</div>
       `;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -6523,7 +6523,7 @@
       const vehicle = vehicles[vIdx];
       if (!vehicle) return;
 
-      document.getElementById('v-modal-title').textContent = '🚌 차량 상세 노선표';
+      document.getElementById('v-modal-title').textContent = '🚌 셔틀 상세 노선표';
       document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -6771,8 +6771,8 @@
       },
       {
         id: 'askEta',
-        label: '✨ [추천] 차량 도착 위치 · 시간 문의',
-        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 차량 현재 위치(도착 예정 시간) 여쭙습니다. (학생: ${c.student}, 정류장: ${c.stop})`
+        label: '✨ [추천] 셔틀 도착 위치 · 시간 문의',
+        build: c => `[씨앤씨프리미엄관 ${c.vehicle} ${c.dir}] 셔틀 현재 위치(도착 예정 시간) 여쭙습니다. (학생: ${c.student}, 정류장: ${c.stop})`
       },
       {
         id: 'free',
@@ -7115,7 +7115,7 @@
 
         let html = '';
         if (currentMode === 'alighting') {
-          html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 차량은 수업 종료 10분 후 정각에 학원에서 출발하며, 도착 시간은 교통상황에 따라 변동됩니다.</div>`;
+          html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 셔틀은 수업 종료 10분 후 정각에 학원에서 출발하며, 도착 시간은 교통상황에 따라 변동됩니다.</div>`;
         }
 
         html += `<p class="section-label">1. 수업시간 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
@@ -7132,7 +7132,7 @@
         });
         html += `</div>`;
 
-        html += `<p class="section-label">2. 차량(호차) 선택 <span style="font-weight:500;">(누르면 팝업으로 열립니다)</span></p><div class="vehicle-pick-grid">`;
+        html += `<p class="section-label">2. 셔틀(호차) 선택 <span style="font-weight:500;">(누르면 팝업으로 열립니다)</span></p><div class="vehicle-pick-grid">`;
         vehicles.forEach((v, i) => {
           html += `
             <button type="button" class="vehicle-pick${i === vIdx ? ' active' : ''}" onclick="selectVehicle(${i})">
@@ -7301,12 +7301,12 @@
 
     const CAMPUS_ZONES = {
       z1: {
-        title: '차량 등하원 1구역 (서쪽 사잇길)',
+        title: '셔틀 등하원 1구역 (서쪽 사잇길)',
         desc: '현대파리지앙 · 광장3차·부영 1·2⁠차 사이 횡단보도(중간) 도로입니다.',
         list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호', 'K호(4:00등원)', 'Q호(4:00등원/6:25하원)', 'A-2호(6:25등원)', 'H-1호(4:00등원)']
       },
       z2: {
-        title: '차량 등하원 2구역 (동쪽 사잇길)',
+        title: '셔틀 등하원 2구역 (동쪽 사잇길)',
         desc: '부영3차·목5동주민센터·나폴레옹제과점·수협(부영2차) 부근 도로입니다.',
         list: ['B호', 'D호', 'H호', 'K호(중등)', 'M호', 'R호', 'Q호(중등)', '7호', '10호', 'K-1호', 'H-1호', 'P호']
       }
@@ -7540,7 +7540,7 @@
       highlightInstRow(name);
     }
 
-    /* ZONEBLINK-JS:START — 구역 선택 시 카카오맵 차량 깜빡임(2026-12-18) */
+    /* ZONEBLINK-JS:START — 구역 선택 시 카카오맵 셔틀 깜빡임(2026-12-18) */
     var kmapBlinkZone = '';
     function kmapSetBlink(zoneKey) {
       kmapBlinkZone = zoneKey || '';
@@ -7568,7 +7568,7 @@
         } else {
           notes[k].className = 'kmap-blink-note on ' + kmapBlinkZone;
           notes[k].textContent = '카카오맵에서 ' + (kmapBlinkZone === 'z1' ? '1구역' : '2구역')
-            + ' 차량 승하차 위치가 깜빡이고 있습니다.';
+            + ' 셔틀 승하차 위치가 깜빡이고 있습니다.';
         }
       }
     }
@@ -7636,7 +7636,7 @@
       closeZonePopup();
     }, true);
 
-    /* SVG 1·2구역 상자를 누르면 그 구역 차량·위치 팝업을 연다 (2026-12-23) */
+    /* SVG 1·2구역 상자를 누르면 그 구역 셔틀·위치 팝업을 연다 (2026-12-23) */
     function onSvgZoneClick(zoneKey, ev) {
       if (ev) {
         if (ev.preventDefault) ev.preventDefault();
@@ -7653,7 +7653,7 @@
         onSvgZoneClick(zoneKey, ev);
       }
     }
-    /* 2026-12-23: 팝업 안에 그 구역 등하원 차량 전체 목록과 위치를 보여 준다 */
+    /* 2026-12-23: 팝업 안에 그 구역 등하원 셔틀 전체 목록과 위치를 보여 준다 */
     function fillZonePopupCars(zoneKey) {
       var box = document.getElementById('z1p-cars');
       if (!box) return;
@@ -7665,7 +7665,7 @@
       var loc = zoneKey === 'z1' ? '현대파리지앙 앞 횡단보도(중간)' : '부영3차·주민센터·나폴레옹·수협 앞';
       var list = info.list || [];
       var pills = list.map(function (x) { return '<span class="z1p-car">' + x + '</span>'; }).join('');
-      box.innerHTML = '<div class="z1p-cars-head"><span class="z1p-cars-title">🚌 등하원 차량</span>'
+      box.innerHTML = '<div class="z1p-cars-head"><span class="z1p-cars-title">🚌 등하원 셔틀</span>'
         + '<span class="z1p-cars-count">' + list.length + '대</span></div>'
         + '<p class="z1p-cars-loc">📍 ' + loc + '</p>'
         + '<div class="z1p-cars-pills">' + pills + '</div>';
@@ -7700,7 +7700,7 @@
       kmapSetBlink(selectedZoneId);
     }
 
-    /* FINDER-JS:START — 차량 등하원 구역 찾기 (2026-12-20, campus.html과 같은 동작) */
+    /* FINDER-JS:START — 셔틀 등하원 구역 찾기 (2026-12-20, campus.html과 같은 동작) */
     const FINDER_CODES = [
       // 중등: B,C,D,F,G,H,K,Q,R,P,7,10 (+ 지도 배너에 있는 M)
       { code: 'B', level: 'mid', zone: 'z2' },
@@ -7751,7 +7751,7 @@
         <div class="finder-result-title">[${esc(title)}] → ${esc(info.title)}</div>
         <div>${esc(info.desc)}</div>
         ${item.note ? `<div style="margin-top:5px;font-size:12px;font-weight:700;">※ ${esc(item.note)}</div>` : ''}
-        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 차량: ${info.list.join(', ')}</div>
+        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
       `;
     }
 
@@ -7789,7 +7789,7 @@
       if (!info) {
         box.className = 'finder-result';
         box.innerHTML = `
-        <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
+        <div class="finder-result-title">위에서 반 또는 셔틀 기호를 눌러 보세요</div>
         <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
       `;
         return;
@@ -7798,7 +7798,7 @@
       box.innerHTML = `
         <div class="finder-result-title">${esc(info.title)}</div>
         <div>${esc(info.desc)}</div>
-        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 차량: ${info.list.join(', ')}</div>
+        <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
       `;
     }
     /* FINDER-JS:END */
@@ -7951,7 +7951,7 @@
       `;
     }
 
-    // 인쇄물에 늘 함께 들어가는 1구역·2구역 차량 목록 (CAMPUS_ZONES 기준)
+    // 인쇄물에 늘 함께 들어가는 1구역·2구역 셔틀 목록 (CAMPUS_ZONES 기준)
     function campusPrintZonesHtml() {
       return Object.keys(CAMPUS_ZONES).map(k => {
         const z = CAMPUS_ZONES[k];
@@ -8005,14 +8005,14 @@
         </div>
 
         <div class="campus-print-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <p class="section-label" style="margin:0;">🗺️ 한눈에 보는 캠퍼스 · 차량 등하원 배치도</p>
+          <p class="section-label" style="margin:0;">🗺️ 한눈에 보는 캠퍼스 · 셔틀 등하원 배치도</p>
           <button type="button" class="act-btn call" onclick="printCampusMap()" style="font-size:12px;padding:6px 12px;cursor:pointer;border:0;background:#c81e2b;color:#fff;border-radius:8px;font-weight:800;">🖨️ A4 1장 인쇄하기</button>
         </div>
 
         <div class="campus-print-header" style="display:none;">
           <div class="cph-left">
             <img class="cph-logo" src="cnc-logo.png" alt="로고" style="height:15px;" />
-            <strong>씨앤씨프리미엄관 캠퍼스 및 차량 등하원 위치 안내도</strong>
+            <strong>씨앤씨프리미엄관 캠퍼스 및 셔틀 등하원 위치 안내도</strong>
           </div>
           <span>본관 02-2647-2025</span>
         </div>
@@ -8153,24 +8153,24 @@
             <text class="map-label" x="616" y="236" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">신한은행·스타벅스</text>
             <text x="334" y="314" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
 
-            <g class="map-node svg-zone" id="c-svg-zone1" onclick="onSvgZoneClick('z1', event)" role="button" tabindex="0" aria-label="1구역 (셔틀·등하원장소) — 누르면 차량 보기" onkeydown="onSvgZoneKey(event, 'z1')">
+            <g class="map-node svg-zone" id="c-svg-zone1" onclick="onSvgZoneClick('z1', event)" role="button" tabindex="0" aria-label="1구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z1')">
               <rect class="zone-box z1" x="287" y="112" width="94" height="86" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
               <rect class="zone-gloss" x="289.4" y="114.6" width="89.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
               <rect class="zone-badge" x="310" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
               <text x="334" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
               <text x="334" y="160" font-size="8.4" font-weight="800" fill="#0f766e" text-anchor="middle">(셔틀·등하원장소)</text>
               <rect class="zone-tap" x="297" y="170" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#0f766e" stroke-opacity="0.5" stroke-width="1" />
-              <text x="334" y="182" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 차량 보기 ▸</text>
+              <text x="334" y="182" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
-            <g class="map-node svg-zone" id="c-svg-zone2" onclick="onSvgZoneClick('z2', event)" role="button" tabindex="0" aria-label="2구역 (셔틀·등하원장소) — 누르면 차량 보기" onkeydown="onSvgZoneKey(event, 'z2')">
+            <g class="map-node svg-zone" id="c-svg-zone2" onclick="onSvgZoneClick('z2', event)" role="button" tabindex="0" aria-label="2구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z2')">
               <rect class="zone-box z2" x="462" y="112" width="108" height="86" rx="12" fill="url(#cvZoneCoral)" stroke="url(#cvZoneEdgeCoral)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
               <rect class="zone-gloss" x="464.4" y="114.6" width="103.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
               <rect class="zone-badge" x="492" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeCoral)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
               <text x="516" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2구역</text>
               <text x="516" y="160" font-size="8.8" font-weight="800" fill="#a1380f" text-anchor="middle">(셔틀·등하원장소)</text>
               <rect class="zone-tap" x="477" y="170" width="78" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#a1380f" stroke-opacity="0.5" stroke-width="1" />
-              <text x="516" y="182" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 차량 보기 ▸</text>
+              <text x="516" y="182" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
             <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
@@ -8248,9 +8248,9 @@
 
         <div class="campus-print-maps">
           <div class="cpm-kakao">
-            <div class="cpm-title">🧭 실제 위치 (카카오맵) <span class="cpm-hint">노란 차량 아이콘 = 1·2구역 등하원 위치</span></div>
+            <div class="cpm-title">🧭 실제 위치 (카카오맵) <span class="cpm-hint">노란 셔틀 아이콘 = 1·2구역 등하원 위치</span></div>
             <div class="cpm-shot">
-              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261219e" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원차량 1구역·2구역 등하원 위치" />
+              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261219e" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원셔틀 1구역·2구역 등하원 위치" />
               <div class="cpm-badge"><img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" /><span>씨앤씨프리미엄관</span></div>
             </div>
             <div class="cpm-abcd">
@@ -8266,7 +8266,7 @@
 
         <div class="campus-kakao-bar no-print">
           <div class="campus-map-shot">
-            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 차량 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
+            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
             <div class="campus-map-badge">
               <img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" />
               <span>씨앤씨프리미엄관 위치 <b>(카카오맵)</b></span>
@@ -8277,8 +8277,8 @@
             <a class="kmap-pin-link kp-b" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener noreferrer" aria-label="광장빌딩3차 위치를 카카오맵에서 열기" title="카카오맵에서 광장빌딩3차 열기"></a>
             <a class="kmap-pin-link kp-c" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener noreferrer" aria-label="우성어펠타운 위치를 카카오맵에서 열기" title="카카오맵에서 우성어펠타운 열기"></a>
             <a class="kmap-pin-link kp-d" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener noreferrer" aria-label="맥캠퍼스 위치를 카카오맵에서 열기" title="카카오맵에서 맥캠퍼스 열기"></a>
-            <button type="button" class="kmap-zone-hotspot zh-z1" data-zone="z1" aria-pressed="false" aria-label="1구역 차량 승하차 위치를 지도에서 깜빡이기" title="1구역 차량 위치 깜빡이기" onclick="onZoneChip('z1', event)"></button>
-            <button type="button" class="kmap-zone-hotspot zh-z2" data-zone="z2" aria-pressed="false" aria-label="2구역 차량 승하차 위치를 지도에서 깜빡이기" title="2구역 차량 위치 깜빡이기" onclick="onZoneChip('z2', event)"></button>
+            <button type="button" class="kmap-zone-hotspot zh-z1" data-zone="z1" aria-pressed="false" aria-label="1구역 셔틀 승하차 위치를 지도에서 깜빡이기" title="1구역 셔틀 위치 깜빡이기" onclick="onZoneChip('z1', event)"></button>
+            <button type="button" class="kmap-zone-hotspot zh-z2" data-zone="z2" aria-pressed="false" aria-label="2구역 셔틀 승하차 위치를 지도에서 깜빡이기" title="2구역 셔틀 위치 깜빡이기" onclick="onZoneChip('z2', event)"></button>
           </div>
           <div class="kmap-pin-hint"><span class="kmap-pin-hint-ico" aria-hidden="true">👆</span><span>지도 속 <b>건물 핀</b>을 누르면 카카오맵이 바로 열립니다</span></div>
           <div class="campus-map-zone-note" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:var(--text-muted);">
@@ -8288,11 +8288,11 @@
           <div class="kmap-blink-note" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- FINDER:START — 차량 등하원 구역 찾기 (2026-12-20) -->
+        <!-- FINDER:START — 셔틀 등하원 구역 찾기 (2026-12-20) -->
         <section class="card no-print finder-card">
           <div class="card-head">
-            <h2 class="card-title">🚌 차량 등하원 구역 찾기</h2>
-            <span class="card-hint">등·하원 위치가 차량별 변동이 있어요. 확인 要</span>
+            <h2 class="card-title">🚌 셔틀 등하원 구역 찾기</h2>
+            <span class="card-hint">등·하원 위치가 셔틀별 변동이 있어요. 확인 要</span>
           </div>
 
           <div class="filter-tabs">
@@ -8304,7 +8304,7 @@
           <div class="code-grid" id="code-grid"></div>
 
           <div class="finder-result" id="finder-result">
-            <div class="finder-result-title">위에서 반 또는 차량 기호를 눌러 보세요</div>
+            <div class="finder-result-title">위에서 반 또는 셔틀 기호를 눌러 보세요</div>
             <div>어느 사잇길(1구역·2구역)에서 승하차하는지 바로 표시됩니다.</div>
           </div>
         </section>
@@ -8378,7 +8378,7 @@
     // 인쇄 창이 실제로 뜨면 beforeprint 가 먼저 온다(자동 인쇄가 막혔는지 판단하는 데 쓴다).
     window.addEventListener('beforeprint', function () { window.__cncPrinted = true; });
 
-    /* ── 차량 상세 → 그 차량의 승하차 구역을 지도에서 깜빡인다(2026-12-18) ── */
+    /* ── 셔틀 상세 → 그 셔틀의 승하차 구역을 지도에서 깜빡인다(2026-12-18) ── */
     function vehicleZoneOf(name, mode, slot) {
       const n = String(name || '').trim();
       if (!n) return '';
@@ -8458,7 +8458,7 @@
 
       const NON_STOP_RE = /학원출발|학원도착|전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
 
-      // 💬 문자 팝업에 쓸 현재 차량 정보(승무원·방향·정류장)를 담아 둔다.
+      // 💬 문자 팝업에 쓸 현재 셔틀 정보(승무원·방향·정류장)를 담아 둔다.
       const smsStops = [...new Set((v.stops || [])
         .map(st => String(st.stopName || '').trim())
         .filter(n => n && !NON_STOP_RE.test(n)))];
@@ -8515,20 +8515,20 @@
         timeSummary = `출발 ${format12h(v.firstTime, isSat)}`;
       }
 
-      // 🚐 지원 차량 — 고정 코스가 없어 stops 가 비어 있는 차량은 정류장 목록 자리에 안내 상자를 둔다.
-      //    기사님 번호가 아직 없는 차량(A-2호 등)은 위 승무원 칸의 '배정 예정'만 남기고 안내 상자 안 버튼 줄은 뺀다.
+      // 🚐 지원 셔틀 — 고정 코스가 없어 stops 가 비어 있는 셔틀은 정류장 목록 자리에 안내 상자를 둔다.
+      //    기사님 번호가 아직 없는 셔틀(A-2호 등)은 위 승무원 칸의 '배정 예정'만 남기고 안내 상자 안 버튼 줄은 뺀다.
       const stopCount = (v.stops || []).length;
       const supportActions = dDigits ? `<div class="sv-actions">${driverActions}</div>` : '';
       const supportBox = `
         <div class="support-vehicle">
-          <span class="sv-badge">🚐 지원 차량 · 고정 코스 없음</span>
-          <p class="sv-desc">지원 차량으로 고정 코스가 없습니다.<br>탑승·하차 위치는 담당 기사님께 문의해 주세요.</p>
+          <span class="sv-badge">🚐 지원 셔틀 · 고정 코스 없음</span>
+          <p class="sv-desc">지원 셔틀로 고정 코스가 없습니다.<br>탑승·하차 위치는 담당 기사님께 문의해 주세요.</p>
           ${supportActions}
         </div>
       `;
 
       // 상단 배너의 수업시간 드롭다운 — 다른 수업시간을 고르면 selectSlotFromDetail() 이
-      //  같은 차량이면 노선표를 유지하고, 없으면 차량(호차) 선택 팝업으로 전환한다.
+      //  같은 셔틀이면 노선표를 유지하고, 없으면 셔틀(호차) 선택 팝업으로 전환한다.
       const dirKey = mode === 'boarding' ? '등원' : '하원';
       const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[mode === 'boarding' ? 0 : 1];
       const slots = (dirObj && dirObj.timeSlots) || [];
@@ -8674,7 +8674,7 @@
       const driver = v.driver || {};
       const safety = v.safetyTeacher || {};
 
-      const header = ['구분', '시간대', '수업시간', '차량', '코스', '담당기사', '기사연락처', '차량안전선생님', '안전선생님연락처', '순번', '정류장', '시간'];
+      const header = ['구분', '시간대', '수업시간', '셔틀', '코스', '담당기사', '기사연락처', '차량안전선생님', '안전선생님연락처', '순번', '정류장', '시간'];
       const rows = [header.map(csvCell).join(',')];
 
       const stops = v.stops || [];

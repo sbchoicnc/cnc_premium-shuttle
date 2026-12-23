@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>씨앤씨프리미엄관 관리자용 차량팀 문자 발송</title>
-  <meta name="description" content="등원·하원 연결 차량 선택 및 공식 차량팀 안내 문자 자동 작성" />
+  <meta name="description" content="등원·하원 연결 셔틀 선택 및 공식 차량팀 안내 문자 자동 작성" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="씨앤씨프리미엄관 관리자용 차량팀 문자 발송" />
-  <meta property="og:description" content="등원·하원 연결 차량 선택 및 공식 차량팀 안내 문자 자동 작성" />
+  <meta property="og:description" content="등원·하원 연결 셔틀 선택 및 공식 차량팀 안내 문자 자동 작성" />
   <meta property="og:url" content="https://sbchoicnc.github.io/cnc_premium-shuttle/admin.html" />
   <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/admin-icon.png" />
   <meta property="og:image:width" content="512" />
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="씨앤씨프리미엄관 관리자용 셔틀 아이콘" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="씨앤씨프리미엄관 관리자용 차량팀 문자 발송" />
-  <meta name="twitter:description" content="등원·하원 연결 차량 선택 및 공식 차량팀 안내 문자 자동 작성" />
+  <meta name="twitter:description" content="등원·하원 연결 셔틀 선택 및 공식 차량팀 안내 문자 자동 작성" />
   <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/admin-icon.png" />
   <!-- 아이콘: 2026-12-17 원형 마스크 안전 영역에 맞춰 다시 만든 PNG 세트(낡은 SVG 는 참조하지 않는다) -->
   <link rel="icon" type="image/png" sizes="32x32" href="icons/admin-icon-32.png?v=20261217" />
@@ -216,7 +216,7 @@
       color: #0369a1;
     }
 
-    /* ══════════ 자동 채워지는 칸(등원·하원 차량, 수업시간) 1줄 요약 ══════════ */
+    /* ══════════ 자동 채워지는 칸(등원·하원 셔틀, 수업시간) 1줄 요약 ══════════ */
     .auto-summary {
       display: flex;
       align-items: center;
@@ -399,7 +399,7 @@
       word-break: keep-all;
     }
 
-    /* 🗓️ 토요일 — 정류장 검색 후보 · 차량별 저장 목록 (2026-12-18 팀장님 지시) */
+    /* 🗓️ 토요일 — 정류장 검색 후보 · 셔틀별 저장 목록 (2026-12-18 팀장님 지시) */
     .sat-fld-wrap {
       position: relative;
       display: flex;
@@ -740,7 +740,7 @@
 
     .rb-mt {
       min-width: 0;
-      white-space: normal;    /* 학교·학년 · 수업시간 · 차량 · 날짜가 잘리지 않게 두 줄까지 보여 준다 */
+      white-space: normal;    /* 학교·학년 · 수업시간 · 셔틀 · 날짜가 잘리지 않게 두 줄까지 보여 준다 */
       word-break: keep-all;
       overflow-wrap: anywhere;
       line-height: 1.35;
@@ -1046,7 +1046,7 @@
     }
 
     /* 1번 카드 입력칸은 4열 기준 — 날짜·요일은 한 줄 전체, 짧은 칸(반명·이름·학교·학년)은 4칸 한 줄,
-       전화번호·차량은 2칸씩(13자리 번호가 375px·320px에서도 잘리지 않게), 수업시간은 한 줄 전체. */
+       전화번호·셔틀은 2칸씩(13자리 번호가 375px·320px에서도 잘리지 않게), 수업시간은 한 줄 전체. */
     #auto-fields,
     #l2-auto-fields {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1762,7 +1762,7 @@
 
     .grp-badge.b2 { background: #7c3aed; }
 
-    /* ══════════ 1번 카드 안 — 운행 구분 · 수업시간 · 차량 선택 ══════════ */
+    /* ══════════ 1번 카드 안 — 운행 구분 · 수업시간 · 셔틀 선택 ══════════ */
     /*  1수업 선택기는 1번 카드 안(＋ 수업 추가 앞), 2수업 선택기는 2수업 영역 안에 들어간다. */
     .pick-block {
       margin-top: 10px;
@@ -1827,7 +1827,7 @@
     .pick-block .sec-label { margin-bottom: 7px; }
 
     /* ══════════ 2번 안으로 합친 정류장 선택 (2026-12-15 통합) ══════════ */
-    /*  차량(호차) 선택·합승 콤보·연결 하원 아래에 정류장 목록이 이어지고, */
+    /*  셔틀(호차) 선택·합승 콤보·연결 하원 아래에 정류장 목록이 이어지고, */
     /*  정류장을 누르면 문자·대장 탑승장소·출발시간이 바로 채워진다.        */
     .stop-area {
       margin-top: 14px;
@@ -1931,7 +1931,7 @@
       .pick-block.l2-pick .sec-label { color: #c4b5fd; }
       .pick-summary { background: #0b2333; border-color: #0369a1; color: #bae6fd; }
       .pick-block.l2-pick .pick-summary { background: #1f1745; border-color: #6d28d9; color: #ddd6fe; }
-      /* 어두운 화면에서 하원 차량 칩의 흰 바탕에 흰 글씨가 겹치지 않게 */
+      /* 어두운 화면에서 하원 셔틀 칩의 흰 바탕에 흰 글씨가 겹치지 않게 */
       .veh-btn.link-veh { background: var(--surface-2); border-color: var(--border); }
     }
 
@@ -2791,7 +2791,7 @@
         </div>
       </div>
       <div class="sec-header-flex">
-        <p class="sec-label"><span class="step-badge">1</span> 학생 · 차량 정보 입력 (선택)</p>
+        <p class="sec-label"><span class="step-badge">1</span> 학생 · 셔틀 정보 입력 (선택)</p>
         <div class="head-btns">
           <button type="button" class="next-student-btn" id="next-student-btn" onclick="resetStudentForm()" title="학생별 입력칸을 비우고 다음 학생을 받습니다 (대장은 그대로)">🧹 다음 학생 입력</button>
           <button type="button" class="auto-edit-btn" id="auto-edit-toggle" aria-expanded="false" aria-controls="auto-fields" onclick="toggleAutoFields()">✏️ 직접 수정</button>
@@ -2880,12 +2880,12 @@
           <input id="teacher-room" type="text" placeholder="예: 3관401호" oninput="LED_ROOM_AUTO = false;buildSmsText()" onchange="buildSmsText()" />
         </div>
         <div class="field span-2 auto-field">
-          <label for="boarding-veh">등원 차량</label>
+          <label for="boarding-veh">등원 셔틀</label>
           <input id="boarding-veh" type="text" list="boarding-veh-list" placeholder="예: H-1호" oninput="onBoardingVehInput(this)" />
           <datalist id="boarding-veh-list"></datalist>
         </div>
         <div class="field span-2 auto-field">
-          <label for="alighting-veh">하원 차량</label>
+          <label for="alighting-veh">하원 셔틀</label>
           <input id="alighting-veh" type="text" list="alighting-veh-list" placeholder="예: H-1호" oninput="onAlightingVehInput(this)" />
           <datalist id="alighting-veh-list"></datalist>
         </div>
@@ -2897,10 +2897,10 @@
       <div class="pick-block" id="pick-block-1">
         <button type="button" class="pick-toggle" id="pick-toggle-1" aria-expanded="false" aria-controls="pick-body-1" onclick="togglePick('pick-body-1','pick-toggle-1')">
           <span class="pt-top">
-            <span class="pt-title"><span class="step-badge">2</span> 차량 · 시간 · 정류장 선택</span>
+            <span class="pt-title"><span class="step-badge">2</span> 셔틀 · 시간 · 정류장 선택</span>
             <span class="pt-arrow">▼</span>
           </span>
-          <span class="pt-state" id="pick-state-1">👇 눌러서 시간·차량·정류장을 고르십시오 (위는 기본값)</span>
+          <span class="pt-state" id="pick-state-1">👇 눌러서 시간·셔틀·정류장을 고르십시오 (위는 기본값)</span>
         </button>
         <div class="pick-body" id="pick-body-1" hidden>
           <p class="pick-sub">고르는 대로 바로 위 <b>요약</b>이 바뀝니다.</p>
@@ -2910,11 +2910,11 @@
         </div>
         <p class="sec-label" style="margin:0 0 5px;">🕘 수업시간</p>
         <div class="slot-grid" id="slot-grid"></div>
-        <p class="sec-label" style="margin:0 0 5px;">🚏 차량(호차) 선택</p>
+        <p class="sec-label" style="margin:0 0 5px;">🚏 셔틀(호차) 선택</p>
         <div class="veh-row" id="veh-row"></div>
         <div id="sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
           <div class="field">
-            <label for="sub-veh-select">합승 노선 · 문자 발송 차량 선택 (콤보)</label>
+            <label for="sub-veh-select">합승 노선 · 문자 발송 셔틀 선택 (콤보)</label>
             <span class="blink-badge" id="sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
             <select id="sub-veh-select" onchange="onSubVehChange()" onclick="onSubVehOpen()"></select>
           </div>
@@ -2927,7 +2927,7 @@
             </div>
             <!-- 🗓️ 토요일 — 고정 정류장이 없어 탑승장소·출발시간을 직접 적는다 (2026-12-18 팀장님 지시) -->
             <div class="sat-manual" id="sat-manual" hidden>
-              <p class="sat-manual-title">🗓️ <b>토요일 차량</b> — <b>탑승장소</b>와 <b>출발시간</b>을 직접 적어 주십시오.</p>
+              <p class="sat-manual-title">🗓️ <b>토요일 셔틀</b> — <b>탑승장소</b>와 <b>출발시간</b>을 직접 적어 주십시오.</p>
               <div class="sat-manual-grid">
                 <div class="sat-fld-wrap">
                   <label class="sat-fld" for="sat-stop">
@@ -2948,8 +2948,8 @@
                 <button type="button" class="sat-save-btn" id="sat-save-btn" onclick="saveSatManual()">💾 이 정류장 · 시간 저장</button>
                 <span class="sat-save-msg" id="sat-save-msg"></span>
               </div>
-              <p class="sat-manual-hint">적은 값이 <b>3번 학부모 문자 · 4번 대장 · 5번 기사님 문자</b>에 그대로 들어갑니다. 탑승장소는 글자를 치면 <b>정류장 후보</b>가 나오고, 출발시간까지 적으면 <b>차량별로 저장</b>됩니다(같은 정류장은 최신 시간으로 갱신).</p>
-              <!-- 🗂 선택한 차량의 토요일 저장 정류장 · 탑승시간 (토요일일 때만 보인다) -->
+              <p class="sat-manual-hint">적은 값이 <b>3번 학부모 문자 · 4번 대장 · 5번 기사님 문자</b>에 그대로 들어갑니다. 탑승장소는 글자를 치면 <b>정류장 후보</b>가 나오고, 출발시간까지 적으면 <b>셔틀별로 저장</b>됩니다(같은 정류장은 최신 시간으로 갱신).</p>
+              <!-- 🗂 선택한 셔틀의 토요일 저장 정류장 · 탑승시간 (토요일일 때만 보인다) -->
               <div class="sat-saved" id="sat-saved" hidden>
                 <p class="sat-saved-head">
                   <span id="sat-saved-title">📍 토요일 저장 정류장 · 탑승시간</span>
@@ -2977,29 +2977,29 @@
           <div class="pick-block l2-pick" id="l2-pick-block">
             <button type="button" class="pick-toggle" id="l2-pick-toggle" aria-expanded="false" aria-controls="l2-pick-body" onclick="togglePick('l2-pick-body','l2-pick-toggle')">
               <span class="pt-top">
-                <span class="pt-title">2수업 차량 · 시간 선택</span>
+                <span class="pt-title">2수업 셔틀 · 시간 선택</span>
                 <span class="pt-arrow">▼</span>
               </span>
-              <span class="pt-state" id="l2-pick-state">👇 눌러서 2수업 시간·차량을 고르십시오</span>
+              <span class="pt-state" id="l2-pick-state">👇 눌러서 2수업 시간·셔틀을 고르십시오</span>
             </button>
             <div class="pick-body" id="l2-pick-body" hidden>
-            <p class="pick-sub">등원/하원 → 시간 → 차량 순서로 누르면 아래 2수업 칸이 채워집니다.</p>
+            <p class="pick-sub">등원/하원 → 시간 → 셔틀 순서로 누르면 아래 2수업 칸이 채워집니다.</p>
             <div class="mode-row" id="l2-mode-row" role="group" aria-label="2수업 운행 구분">
               <button type="button" class="mode-btn" data-mode="boarding" aria-pressed="false" onclick="setL2Mode('boarding')">🚌 등원</button>
               <button type="button" class="mode-btn" data-mode="alighting" aria-pressed="false" onclick="setL2Mode('alighting')">🏠 하원</button>
             </div>
             <p class="sec-label" style="margin:0 0 5px;">🕘 수업시간</p>
             <div class="slot-grid" id="l2-slot-grid"></div>
-            <p class="sec-label" style="margin:0 0 5px;">🚏 차량(호차) 선택</p>
+            <p class="sec-label" style="margin:0 0 5px;">🚏 셔틀(호차) 선택</p>
             <div class="veh-row" id="l2-veh-row"></div>
             <div id="l2-sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
               <div class="field">
-                <label for="l2-sub-veh-select">합승 노선 · 2수업 차량 선택 (콤보)</label>
+                <label for="l2-sub-veh-select">합승 노선 · 2수업 셔틀 선택 (콤보)</label>
                 <span class="blink-badge" id="l2-sub-veh-need" hidden>👆 기사님 2명 — 아래에서 고르십시오</span>
                 <select id="l2-sub-veh-select" onchange="onL2SubVehChange()" onclick="onL2SubVehOpen()"></select>
               </div>
             </div>
-            <p class="pick-summary" id="l2-pick-summary">🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 시간대와 차량이 나옵니다.</p>
+            <p class="pick-summary" id="l2-pick-summary">🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 시간대와 셔틀이 나옵니다.</p>
             </div>
           </div>
           <div class="auto-summary l2" id="l2-auto-summary">
@@ -3057,11 +3057,11 @@
               <input id="led-class2" type="text" placeholder="자동 입력" oninput="onClassTime2Input()" />
             </div>
             <div class="field span-2 auto-field">
-              <label for="boarding-veh2">2수업 등원 차량</label>
+              <label for="boarding-veh2">2수업 등원 셔틀</label>
               <input id="boarding-veh2" type="text" list="boarding-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
             </div>
             <div class="field span-2 auto-field">
-              <label for="alighting-veh2">2수업 하원 차량</label>
+              <label for="alighting-veh2">2수업 하원 셔틀</label>
               <input id="alighting-veh2" type="text" list="alighting-veh-list" placeholder="1수업과 같음" oninput="buildSmsText()" />
             </div>
           </div>
@@ -3148,7 +3148,7 @@
 
     // 등원(B)·하원(A) 선택 상태를 각각 따로 보존한다.
     //  - 탭을 바꾸거나 하원을 연결해도 서로의 값을 지우지 않는다.
-    // crewPicked — 기사님이 2명(합승)인 차량에서 아래 콤보로 차량·기사님을 직접 골랐는지 (2026-12-22)
+    // crewPicked — 기사님이 2명(합승)인 셔틀에서 아래 콤보로 셔틀·기사님을 직접 골랐는지 (2026-12-22)
     const B = { slotIdx: 0, vehIdx: 0, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, crewPicked: false };
     const A = { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false, crewPicked: false };
 
@@ -3512,7 +3512,7 @@
     let LED_ROOM_AUTO = false;
     let LEDGER = [];
 
-    // ➕ 2수업 (1학생 2수업) — 2번째 수업의 요일·강의실·차량을 따로 기억한다.
+    // ➕ 2수업 (1학생 2수업) — 2번째 수업의 요일·강의실·셔틀을 따로 기억한다.
     const LED_DOW2 = new Set();
     let LED_DOW2_AUTO = '';
     let LED_DOW2_CLASS = '';
@@ -3615,7 +3615,7 @@
     }
 
     // 표·CSV·TSV·기사님 문자에 쓰는 대장 값 (날짜는 월/일, 수업시간은 시간만 남긴다)
-    //  2차 하원 차량이 있으면 「하원」 칸에 "H-1호 / 2차:K호" 로 함께 적는다.
+    //  2차 하원 셔틀이 있으면 「하원」 칸에 "H-1호 / 2차:K호" 로 함께 적는다.
     function ledgerCellText(key, v, row) {
       if (key === 'date') return ledgerDateText(v);
       if (key === 'classTime') return classTimeOnly(v);
@@ -3732,7 +3732,7 @@
       return opts;
     }
 
-    // 차량 1대(합승 포함)의 실제 문자용 차량명·기사님
+    // 셔틀 1대(합승 포함)의 실제 문자용 셔틀명·기사님
     function crewInfo(veh, crewIdx) {
       if (!veh) return { vehName: '', driverName: '담당기사님', driverPhone: '' };
       const opts = getCrewOptions(veh);
@@ -4138,7 +4138,7 @@
       btn.textContent = LESSON2_OPEN ? '📊 엑셀 대장에 2수업(2줄) 추가' : '📊 엑셀 대장에 한 줄 추가';
     }
 
-    // 2수업 칸에 무엇이든 적혔으면(차량·요일 포함) 2수업으로 함께 저장한다.
+    // 2수업 칸에 무엇이든 적혔으면(셔틀·요일 포함) 2수업으로 함께 저장한다.
     function lesson2Filled() {
       return !!(ledVal('stu-class2') || ledVal('teacher-name2') || ledVal('teacher-room2') ||
         ledVal('led-class2') || ledVal('boarding-veh2') || ledVal('alighting-veh2') ||
@@ -4168,7 +4168,7 @@
       buildSmsText();
     }
 
-    // 2수업 시간은 위 ‘2수업 운행 구분 · 수업시간 · 차량 선택’에서 고르면 저절로 채워지고,
+    // 2수업 시간은 위 ‘2수업 운행 구분 · 수업시간 · 셔틀 선택’에서 고르면 저절로 채워지고,
     //  여기서는 1수업과 똑같이 입력칸 하나만 둔다(같은 시간 버튼을 두 번 두지 않는다).
     function onClassTime2Input() {
       buildSmsText();
@@ -4193,9 +4193,9 @@
       buildSmsText();
     }
 
-    // ══════════ 2수업 전용 — 운행 구분 · 수업시간 · 차량 선택 ══════════
+    // ══════════ 2수업 전용 — 운행 구분 · 수업시간 · 셔틀 선택 ══════════
     //  1수업 선택기(mode·B·A)와 완전히 따로 움직인다.
-    //  여기서 등원/하원 → 수업시간 → 차량을 누르면 2수업 입력칸
+    //  여기서 등원/하원 → 수업시간 → 셔틀을 누르면 2수업 입력칸
     //  (boarding-veh2 / alighting-veh2 / led-class2)에 그대로 채워진다.
     //  아무것도 누르지 않으면 아무 칸도 채우지 않는다(2수업을 열기만 해서 저장되는 일이 없다).
     const L2 = {
@@ -4249,7 +4249,7 @@
       buildSmsText();
     }
 
-    // 차량을 누르면 2수업 등원 또는 2수업 하원 차량 칸이 채워진다(지금 고른 등원/하원 쪽만).
+    // 셔틀을 누르면 2수업 등원 또는 2수업 하원 셔틀 칸이 채워진다(지금 고른 등원/하원 쪽만).
     function pickL2Veh(i, ci) {
       const st = l2St();
       st.vehIdx = i;
@@ -4288,11 +4288,11 @@
 
     function l2SummaryHtml(info) {
       const dirTxt = L2.mode === 'alighting' ? '하원' : '등원';
-      if (!L2.mode) return '🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 수업시간·차량이 나옵니다.';
+      if (!L2.mode) return '🚌 <b>등원</b> 또는 <b>하원</b>을 먼저 누르면 수업시간·셔틀이 나옵니다.';
       if (!info.slot) return `🕘 2수업 ${dirTxt} <b>수업시간</b>을 눌러 주십시오.`;
       const ct = ledVal('led-class2');
-      if (!info.veh) return `🕘 2수업 ${dirTxt} 수업시간 <b>${esc(ct || '-')}</b> — 이제 <b>차량</b>을 눌러 주십시오.`;
-      return `✅ 2수업 ${dirTxt} <b>${esc(info.crew.vehName)}</b>${ct ? ` · 수업시간 <b>${esc(ct)}</b>` : ''} → <b>2수업 ${dirTxt} 차량</b>${ct ? ' · <b>2수업 시간</b>' : ''} 칸에 채웠습니다.`;
+      if (!info.veh) return `🕘 2수업 ${dirTxt} 수업시간 <b>${esc(ct || '-')}</b> — 이제 <b>셔틀</b>을 눌러 주십시오.`;
+      return `✅ 2수업 ${dirTxt} <b>${esc(info.crew.vehName)}</b>${ct ? ` · 수업시간 <b>${esc(ct)}</b>` : ''} → <b>2수업 ${dirTxt} 셔틀</b>${ct ? ' · <b>2수업 시간</b>' : ''} 칸에 채웠습니다.`;
     }
 
     function renderL2() {
@@ -4320,14 +4320,14 @@
       if (!L2.mode) {
         vehRow.innerHTML = '<div class="pick-empty">등원/하원을 누르면 시간대가 나옵니다.</div>';
       } else if (!info.slot) {
-        vehRow.innerHTML = '<div class="pick-empty">수업시간을 누르면 차량이 나옵니다.</div>';
+        vehRow.innerHTML = '<div class="pick-empty">수업시간을 누르면 셔틀이 나옵니다.</div>';
       } else {
         vehRow.innerHTML = info.vehs.map((v, i) => `
           <button type="button" class="veh-btn${info.vehIdx === i ? ' active' : ''}" onclick="pickL2Veh(${i},0)">
             <strong>${esc(v.name)}</strong>
             <span>${esc(v.route || '')}</span>
           </button>
-        `).join('') || '<div class="pick-empty">이 시간대에 등록된 차량이 없습니다.</div>';
+        `).join('') || '<div class="pick-empty">이 시간대에 등록된 셔틀이 없습니다.</div>';
       }
 
       const wrap = ledEl('l2-sub-veh-wrap');
@@ -4344,7 +4344,7 @@
         } else {
           wrap.style.display = 'none';
         }
-        // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
+        // 기사님이 2명인 셔틀(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
         const needPick = two && !l2St().crewPicked;
         setBlinkNeed(wrap.querySelector('.field'), needPick);
         const need = ledEl('l2-sub-veh-need');
@@ -4366,14 +4366,14 @@
 
     // 정류장 이름 비교 열쇠 — 같은 곳을 조금 다르게 적은 표기를 같게 본다.
     //   '늘푸른문구(GS편의점)' ↔ '늘푸른문구(GS25) R호' · '상암DMC12단지(GS편의점건너편)' ↔ '상암DMC12단지(GS25편의점건너편)'
-    //   공백·전각괄호·'초등전용/중등전용'·차량 꼬리표('R호')·'Bus정류장'은 무시한다. (2026-12-18)
+    //   공백·전각괄호·'초등전용/중등전용'·셔틀 꼬리표('R호')·'Bus정류장'은 무시한다. (2026-12-18)
     function canonStopName(v) {
       let s = String(v == null ? '' : v).normalize('NFKC');
       s = s.replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\s+/g, '').toLowerCase();
       s = s.replace(/gs25편의점|gs25/g, 'gs편의점');
       s = s.replace(/초등전용|중등전용/g, '');
       s = s.replace(/버스정류장|bus정류장/g, '');
-      s = s.replace(/[a-z]{0,2}\d*호$/, '');       // 끝에 붙은 차량 꼬리표(R호·D호·7호)
+      s = s.replace(/[a-z]{0,2}\d*호$/, '');       // 끝에 붙은 셔틀 꼬리표(R호·D호·7호)
       s = s.replace(/[()]/g, '');
       return s;
     }
@@ -4395,13 +4395,13 @@
       return 2;
     }
 
-    // 2수업 차량이 그 정류장에 서는 시각 (모르면 빈 값)
-    //  classTime 을 주면 그 수업시간대 안에서만 찾는다. 차량이 1수업과 같아도 수업시간대가
+    // 2수업 셔틀이 그 정류장에 서는 시각 (모르면 빈 값)
+    //  classTime 을 주면 그 수업시간대 안에서만 찾는다. 셔틀이 1수업과 같아도 수업시간대가
     //  다르면 출발시간이 다르므로, 2수업은 반드시 2수업 시간대에서 찾아야 한다. (팀장님 지시 2026-12-15)
-    //  1) 그 시간대의 그 차량 노선에서 정류장을 찾고(표기 차이 무시),
-    //  2) 그 차량이 그 정류장에 서지 않으면 같은 시간대의 다른 차량 노선에서 같은 정류장을 찾는다.
-    //     출발시간은 ‘정류장 + 수업시간대’가 정하는 값(한 시간대에 한 정류장은 한 차량만 선다)이라,
-    //     2수업 차량이 1수업 정류장을 서지 않는 노선이거나 표기가 달라도 출발시간이 비지 않는다. (2026-12-18 팀장님 지시)
+    //  1) 그 시간대의 그 셔틀 노선에서 정류장을 찾고(표기 차이 무시),
+    //  2) 그 셔틀이 그 정류장에 서지 않으면 같은 시간대의 다른 셔틀 노선에서 같은 정류장을 찾는다.
+    //     출발시간은 ‘정류장 + 수업시간대’가 정하는 값(한 시간대에 한 정류장은 한 셔틀만 선다)이라,
+    //     2수업 셔틀이 1수업 정류장을 서지 않는 노선이거나 표기가 달라도 출발시간이 비지 않는다. (2026-12-18 팀장님 지시)
     function stopTimeInDir(dirKey, vehName, stopName, classTime) {
       if (!DATA || !vehName) return '';
       const dir = dirOf(dirKey);
@@ -4446,9 +4446,9 @@
       return ledgerDateText(`${LED_DATE_KIND2} ${v}`);
     }
 
-    // 2수업 등원 출발시간 — 2수업 수업시간대에서 그 차량이 그 정류장에 서는 실제 시각.
-    //  2수업 수업시간과 등원 차량이 모두 1수업과 같을 때만 1수업 출발시간을 그대로 쓴다.
-    //  (차량이 같아도 수업시간대가 다르면 출발시간이 다르다 — 팀장님 지시 2026-12-15)
+    // 2수업 등원 출발시간 — 2수업 수업시간대에서 그 셔틀이 그 정류장에 서는 실제 시각.
+    //  2수업 수업시간과 등원 셔틀이 모두 1수업과 같을 때만 1수업 출발시간을 그대로 쓴다.
+    //  (셔틀이 같아도 수업시간대가 다르면 출발시간이 다르다 — 팀장님 지시 2026-12-15)
     function lesson2Depart(base) {
       const bVeh2 = String(ledVal('boarding-veh2') || '').trim();
       const veh2 = bVeh2 || String((base && base.bVeh) || '').trim();
@@ -4461,7 +4461,7 @@
       return t ? format12h(t, false) : '';
     }
 
-    // 2수업 1줄 — 학생·연락처는 1수업과 같고, 날짜·반명·요일·수업시간·강사·강의실·차량만 2수업 값이다.
+    // 2수업 1줄 — 학생·연락처는 1수업과 같고, 날짜·반명·요일·수업시간·강사·강의실·셔틀만 2수업 값이다.
     function currentLedgerRow2(base) {
       const bVeh2 = ledVal('boarding-veh2');
       const aVeh2 = ledVal('alighting-veh2');
@@ -4617,7 +4617,7 @@
         const who2 = rosterEdits.map(r => [r.name, r.class].filter(Boolean).join(' · ')).join(' / ');
         rsMsg('🔄 대장에 저장한 내용을 검색 자료에도 반영했습니다 — ' + who2, 'ok');
       }
-      // 🗓️ 토요일이면 이 학생의 탑승장소·출발시간을 차량별 목록에도 남긴다(같은 정류장은 최신 시간으로 갱신).
+      // 🗓️ 토요일이면 이 학생의 탑승장소·출발시간을 셔틀별 목록에도 남긴다(같은 정류장은 최신 시간으로 갱신).
       if (satSlotActive()) saveSatManual({ silent: true });
       const head = `${row.date}${row.dow ? '(' + row.dow + ')' : ''} ${row.name}`;
       const syncNote = rosterEdits.length ? ' · 검색 자료에도 반영' : '';
@@ -4657,7 +4657,7 @@
         CR_UI['1'].applied = ''; CR_UI['2'].applied = '';
       }
 
-      // 자동으로 채워지던 등원·하원 차량 칸과, 그 바탕이 된 선택 상태(정류장·출발시간 포함)를 되돌린다.
+      // 자동으로 채워지던 등원·하원 셔틀 칸과, 그 바탕이 된 선택 상태(정류장·출발시간 포함)를 되돌린다.
       ['boarding-veh', 'alighting-veh'].forEach(id => {
         const el = ledEl(id);
         if (el) el.value = '';
@@ -4703,7 +4703,7 @@
       else syncLesson2Button();
       renderL2();
 
-      // 고른 차량·정류장이 없어진 상태로 화면(선택기·정류장·요약 배지·문자)을 다시 그린다.
+      // 고른 셔틀·정류장이 없어진 상태로 화면(선택기·정류장·요약 배지·문자)을 다시 그린다.
       ensureAlightingLink(true);
       renderAll();
       refreshFieldStates();
@@ -4912,19 +4912,19 @@
     }
 
     // "방규찬기사님(C호)" → "방규찬기사님", "이근식(부팀장)F호" → "이근식(부팀장)"
-    //  차량 호수는 차량 칸에만 한 번 나오게 하고, 기사님 이름에서는 꺠끗이 지운다.
+    //  셔틀 호수는 셔틀 칸에만 한 번 나오게 하고, 기사님 이름에서는 꺠끗이 지운다.
     function cleanDriverName(v) {
       let s = String(v == null ? '' : v);
       const isDeputy = s.indexOf('부팀장') !== -1;
       s = s.replace(/\([^)]*\)/g, ' ');                       // (C호)·(부팀장) 같은 괄호 설명 제거
-      s = s.replace(/[A-Z]{1,2}(?:[-/][A-Z0-9]+)?(?:#\d+)?\s*호\s*$/i, '');  // 뒤에 붙은 차량 호수 제거
+      s = s.replace(/[A-Z]{1,2}(?:[-/][A-Z0-9]+)?(?:#\d+)?\s*호\s*$/i, '');  // 뒤에 붙은 셔틀 호수 제거
       s = s.replace(/\s+/g, ' ').trim();
       s = s.replace(/([가-힣])부팀장$/, '$1(부팀장)');
       if (isDeputy && s.indexOf('부팀장') === -1) s += '(부팀장)';
       return s;
     }
 
-    // 한 방향(등원/하원)에서 차량 이름으로 담당 기사님을 찾는다 (합승 노선의 두 번째 기사님 포함)
+    // 한 방향(등원/하원)에서 셔틀 이름으로 담당 기사님을 찾는다 (합승 노선의 두 번째 기사님 포함)
     function findCrewInDir(dirKey, vehName, hintText) {
       if (!DATA || !vehName) return null;
       const dir = dirOf(dirKey);
@@ -4995,8 +4995,8 @@
       return list.length ? list : [row];
     }
 
-    // 대장 줄 하나(또는 2수업으로 묶인 여러 줄)에서 기사님 카드에 올릴 차량·기사님을 모은다.
-    //  같은 기사님이 등원·하원을 모두 맡으면 한 장으로 합치고, 차량이 둘이면 두 장으로 보여 준다.
+    // 대장 줄 하나(또는 2수업으로 묶인 여러 줄)에서 기사님 카드에 올릴 셔틀·기사님을 모은다.
+    //  같은 기사님이 등원·하원을 모두 맡으면 한 장으로 합치고, 셔틀이 둘이면 두 장으로 보여 준다.
     function crewsOfRows(rows) {
       const out = [];
       const push = (dirKey, vehName, hint, second) => {
@@ -5031,7 +5031,7 @@
         const hint = classTimeHint(r.classTime);
         push('등원', r.bVeh, hint);
         push('하원', r.aVeh, hint);
-        // 2차 하원 차량이 있으면 그 차 기사님도 별도 카드로 세운다.
+        // 2차 하원 셔틀이 있으면 그 차 기사님도 별도 카드로 세운다.
         push('하원', r.aVeh2, hint, true);
       });
       return out;
@@ -5120,7 +5120,7 @@
     // "- 등원: K호 ·탑승장소: 팜스마트(향동숲내초) (출발 8:15)"
     function drvBoardingLine(row) {
       if (!row || (!row.bVeh && !row.stop && !row.depart)) return '';
-      let s = `》 등원: ${String(row.bVeh || '').trim() || '차량 미정'}`;
+      let s = `》 등원: ${String(row.bVeh || '').trim() || '셔틀 미정'}`;
       const stop = String(row.stop || '').trim();
       if (stop) s += ` ·탑승장소: ${stop}`;
       const depart = String(row.depart || '').trim();
@@ -5128,9 +5128,9 @@
       return s;
     }
 
-    // 하원 차량 탑승 위치 — data.json 하원 노선의 그 차량 '학원출발(...)' 정류장을 찾는다.
-    //  수업시간(예: 5:30~7:45)과 짝이 되는 하원 시간대(19:55)의 그 차량 정류장이 기준이다.
-    //  (팀장님 지시 2026-12-18: 기사님께 보낼 문자에 하원 차량 탑승 위치가 빠져 있었다)
+    // 하원 셔틀 탑승 위치 — data.json 하원 노선의 그 셔틀 '학원출발(...)' 정류장을 찾는다.
+    //  수업시간(예: 5:30~7:45)과 짝이 되는 하원 시간대(19:55)의 그 셔틀 정류장이 기준이다.
+    //  (팀장님 지시 2026-12-18: 기사님께 보낼 문자에 하원 셔틀 탑승 위치가 빠져 있었다)
     function drvAlightStopOf(vehName, classTime) {
       if (!DATA || !vehName) return null;
       const target = normVehName(vehName);
@@ -5152,7 +5152,7 @@
       const want = start ? BOARDING_TO_ALIGHTING[start] : '';
       const slot = want ? slots.find(sl => slotStart(sl) === want) : null;
       if (slot) {
-        // 그 시간대에 그 차가 있으면 그 차의 정류장만 본다 — 정류장이 없으면 지원 차량(고정 코스 없음).
+        // 그 시간대에 그 차가 있으면 그 차의 정류장만 본다 — 정류장이 없으면 지원 셔틀(고정 코스 없음).
         const v = ((slot.vehicles) || []).find(vehMatch);
         if (v) {
           const st = (v.stops || [])[0];
@@ -5184,7 +5184,7 @@
     }
 
     // 1수업·2수업 모두 하원 줄을 빠뜨리지 않고 적는다(같은 차라도 생략하지 않는다 — 팀장님 지시 2026-12-15).
-    //  하원 차량 탑승 위치(학원 출발 구역)도 함께 적는다 — 팀장님 지시 2026-12-18.
+    //  하원 셔틀 탑승 위치(학원 출발 구역)도 함께 적는다 — 팀장님 지시 2026-12-18.
     function drvAlightingLines(row) {
       const out = [];
       const a = String((row && row.aVeh) || '').trim();
@@ -5289,7 +5289,7 @@
       const cls = role === 'a' ? 'alighting' : 'boarding';
       const phone = crew && crew.driverPhone ? crew.driverPhone : '';
       const name = crew && crew.driverName ? crew.driverName : '기사님 미지정';
-      const veh = crew && crew.vehName ? crew.vehName : '차량 미지정';
+      const veh = crew && crew.vehName ? crew.vehName : '셔틀 미지정';
       const list = driverListOf(dirKey);
       const phoneDigits = digitsOf(phone);
       const opts = list.map((dd, i) => {
@@ -5299,7 +5299,7 @@
         return `<option value="${i}"${on ? ' selected' : ''}>${esc(dd.vehName)} · ${esc(dd.driverName || '기사님')}${dd.driverPhone ? ' · ' + esc(dd.driverPhone) : ''}</option>`;
       }).join('');
       const warn = crew && (!crew.driverName || !phone)
-        ? `<p class="drv-warn">⚠️ ${esc(veh)} 차량의 기사님 번호를 data.json 에서 확인하지 못했습니다. 아래에서 기사님을 고르거나 번호를 직접 넣어 주십시오.</p>`
+        ? `<p class="drv-warn">⚠️ ${esc(veh)} 셔틀의 기사님 번호를 data.json 에서 확인하지 못했습니다. 아래에서 기사님을 고르거나 번호를 직접 넣어 주십시오.</p>`
         : '';
       // ✨ 기사님이 2명(등원·하원 다른 기사님, 합승 2명 등)이거나 기사님이 비어 있으면
       //    '기사님 바꾸기'를 깜박여 바로 확인·선택하게 한다. (2026-12-22 팀장님 추가 지시)
@@ -5322,7 +5322,7 @@
             <input id="drv-phone-${role}" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${esc(phone)}" oninput="onDrvPhoneInput('${role}', this)" />
           </div>
           <div class="drv-field${needPick ? ' blink-need' : ''}">
-            <label for="drv-pick-${role}">기사님 바꾸기 (${dirKey} 차량 목록) ${pickBadge}</label>
+            <label for="drv-pick-${role}">기사님 바꾸기 (${dirKey} 셔틀 목록) ${pickBadge}</label>
             <select id="drv-pick-${role}" onchange="pickDrvCrew('${role}', this.value)">
               <option value="">— 기사님 직접 선택 —</option>
               ${opts}
@@ -5338,7 +5338,7 @@
     function renderDrvCards() {
       const box = ledEl('drv-drivers');
       if (!box) return;
-      // 2수업이면 수업별로 차량·기사님이 다를 수 있어, 기사님 한 분마다 카드를 한 장씩 만든다.
+      // 2수업이면 수업별로 셔틀·기사님이 다를 수 있어, 기사님 한 분마다 카드를 한 장씩 만든다.
       if (!DRV.crews.length) {
         box.innerHTML = drvCardHtml('c0', { vehName: '', driverName: '', driverPhone: '' }, '등원');
       } else {
@@ -5650,7 +5650,7 @@
 
     // ══════════ 📋 오늘 명단 복사 — 아주 크고 번쩍번쩍 빛나는 버튼 (2026-12-22 팀장님 지시) ══════════
     //  · 날짜(기본 오늘)의 신규생(이동) 명단을 rsAll() 에서 뽑아(대장 수정 내역 포함)
-    //    등원차량 호차순 → 수업시간 빠른 순 → 이름 가나다순으로 정렬해 문자용 한 통으로 복사한다.
+    //    등원셔틀 호차순 → 수업시간 빠른 순 → 이름 가나다순으로 정렬해 문자용 한 통으로 복사한다.
     function rcTodayIso() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -5707,7 +5707,7 @@
       }
     }
 
-    // 차량 표기 — 빈 값·'없음'·'미배정' 은 없는 것으로 본다.
+    // 셔틀 표기 — 빈 값·'없음'·'미배정' 은 없는 것으로 본다.
     function rcVehText(v) {
       const s = String(v == null ? '' : v).trim();
       if (!s) return '';
@@ -5731,7 +5731,7 @@
       return to12hSingle(Number(m[1]) + ':' + m[2], false);
     }
 
-    // 등원 출발시간 — 노선 데이터(등원 차량 + 수업시간 + 정류장명)에서 찾고, 못 찾으면 명단 depart 값.
+    // 등원 출발시간 — 노선 데이터(등원 셔틀 + 수업시간 + 정류장명)에서 찾고, 못 찾으면 명단 depart 값.
     function rcDepartText(r) {
       const stop = rsStopText(r.stop);
       const ct = classTimeOnly(r.classTime || '');
@@ -5798,7 +5798,7 @@
         if (stop) parts.push(stop + (dep ? ' [출발시간 ' + dep + ']' : ''));
         else if (dep) parts.push('[출발시간 ' + dep + ']');
       } else {
-        parts.push('차량 미기재');
+        parts.push('셔틀 미기재');
       }
       const dow = rcDowText(r); if (dow) parts.push(dow);
       const ct = classTimeOnly(r.classTime || ''); if (ct) parts.push(ct);
@@ -5829,7 +5829,7 @@
       return h * 60 + Number(m[2]);
     }
 
-    // 정렬(Sort) — 2026-12-22 팀장님 지시: 수업요일 → 수업시간(빠른 순) → 차량(등원 호차순, 없으면 맨 뒤)
+    // 정렬(Sort) — 2026-12-22 팀장님 지시: 수업요일 → 수업시간(빠른 순) → 셔틀(등원 호차순, 없으면 맨 뒤)
     //                              → 출발시간(빠른 순) → 이름 가나다순
     function rcSortRows(rows) {
       return rows.slice().sort((a, b) => {
@@ -5849,7 +5849,7 @@
 
     function rcBuildText(iso, rows) {
       const md = monthDayText(iso) || iso;
-      const lines = ['📌 ' + md + ' 신규생(이동) 명단입니다. 참고하세요. (범례:차량(등원→하원))'];
+      const lines = ['📌 ' + md + ' 신규생(이동) 명단입니다. 참고하세요. (범례:셔틀(등원→하원))'];
       rcSortRows(rows).forEach(r => {
         lines.push('');
         lines.push(rcStudentLine(r));
@@ -6116,7 +6116,7 @@
       else syncLedgerDow();
       renderDowChips();
 
-      // ③ 수업시간 → 등원 시간대 → 차량 → 정류장
+      // ③ 수업시간 → 등원 시간대 → 셔틀 → 정류장
       const ct = String(rec.classTime || '').trim();
       const bSlot = rsSlotForDir('등원', ct);
       if (ct && !bSlot) notes.push('수업시간 ' + ct + ' 시간대 확인 필요');
@@ -6141,26 +6141,26 @@
             if (rec.stop) notes.push('정류장 "' + rsStopText(rec.stop) + '" 확인 필요');
           }
         } else if (wantVeh) {
-          // 차량을 못 찾으면 빈 정류장으로 두고 안내만 한다(묽은 값을 넣지 않는다).
+          // 셔틀을 못 찾으면 빈 정류장으로 두고 안내만 한다(묽은 값을 넣지 않는다).
           B.vehIdx = 0;
           B.crewIdx = 0;
           B.touched = false;
           B.manualSet = true;
           B.manualName = wantVeh;
           B.stopIdx = RS_NO_STOP;
-          notes.push('등원 차량 ' + wantVeh + ' 확인 필요(2번에서 골라 주십시오)');
+          notes.push('등원 셔틀 ' + wantVeh + ' 확인 필요(2번에서 골라 주십시오)');
         } else {
-          // 차량·수업시간이 명단에 없으면 기본 노선이 문자에 섮이지 않도록 차량·정류장을 비워 둔다.
+          // 셔틀·수업시간이 명단에 없으면 기본 노선이 문자에 섮이지 않도록 셔틀·정류장을 비워 둔다.
           B.vehIdx = 0;
           B.crewIdx = 0;
           B.touched = false;
           B.manualSet = true;
           B.manualName = '';
           B.stopIdx = RS_NO_STOP;
-          notes.push('등원 차량이 명단에 없어 차량·정류장을 비워 두었습니다(2번에서 골라 주십시오)');
+          notes.push('등원 셔틀이 명단에 없어 셔틀·정류장을 비워 두었습니다(2번에서 골라 주십시오)');
         }
       } else {
-        // 차량도 수업시간도 없는 명단(1217·1218처럼 반·강의실만 있는 명단)
+        // 셔틀도 수업시간도 없는 명단(1217·1218처럼 반·강의실만 있는 명단)
         B.vehIdx = 0;
         B.crewIdx = 0;
         B.touched = false;
@@ -6177,10 +6177,10 @@
         A.manualSet = true;
         A.manualName = '';
         A.stopIdx = RS_NO_STOP;
-        notes.push('명단에 차량·수업시간이 없어 2번(시간대·차량·정류장)을 비워 두었습니다 — 골라 주십시오');
+        notes.push('명단에 셔틀·수업시간이 없어 2번(시간대·셔틀·정류장)을 비워 두었습니다 — 골라 주십시오');
       }
 
-      // ④ 하원 차량 — 등원 시간대에 맞는 하원 노선에서 먼저 찾는다.
+      // ④ 하원 셔틀 — 등원 시간대에 맞는 하원 노선에서 먼저 찾는다.
       const wantA = rsNormVeh(rec.alightVeh);
       if (wantA) {
         const ah = rsFindAlight(wantA, bSlot);
@@ -6206,7 +6206,7 @@
           A.manualSet = true;
           A.manualName = wantA;
           A.stopIdx = RS_NO_STOP;
-          notes.push('하원 차량 ' + wantA + ' 확인 필요');
+          notes.push('하원 셔틀 ' + wantA + ' 확인 필요');
         }
       } else if (rec.boardVeh) {
         // 하원 정보가 명단에 없을 때 같은 호차로 지레짐작하지 않고 비워 둔다.
@@ -6220,7 +6220,7 @@
         A.manualSet = true;
         A.manualName = '';
         A.stopIdx = RS_NO_STOP;
-        notes.push('하원 차량이 명단에 없어 비워 두었습니다(2번에서 골라 주십시오)');
+        notes.push('하원 셔틀이 명단에 없어 비워 두었습니다(2번에서 골라 주십시오)');
       }
 
       // ⑤ 수업시간 칸 — 명단 값이 시간대 문구와 다르면 명단 값을 지킨다.
@@ -6242,7 +6242,7 @@
         }
       }
 
-      // ⑥ 등원·하원 차량 칸은 '직접 적은 값'으로 남기므로 여기서 직접 맞춘다.
+      // ⑥ 등원·하원 셔틀 칸은 '직접 적은 값'으로 남기므로 여기서 직접 맞춘다.
       const bEl = ledEl('boarding-veh');
       if (bEl) bEl.value = B.manualSet ? (B.manualName || '') : '';
       const aEl = ledEl('alighting-veh');
@@ -6275,12 +6275,12 @@
       renderDriverSection(row, '📩 명단에서 고른 학생으로 담당 기사님 문자를 미리 채웠습니다. (대장에는 아직 저장 전)');
     }
 
-    // ── 명단 매칭 도우미 (정류장·차량 이름 표기 차이를 좁혀 본다) ──
+    // ── 명단 매칭 도우미 (정류장·셔틀 이름 표기 차이를 좁혀 본다) ──
     function rsNormVeh(v) {
       let s = String(v == null ? '' : v).replace(/\s+/g, '');
       s = s.replace(/^(등원|하원)/, '').replace(/^탑승장소[:：]?/, '');
       s = s.replace(/^[\(（]+|[）\)]+$/g, '');
-      if (!s || /없음|업음|없슴|미배정|차량X/.test(s)) return '';
+      if (!s || /없음|업음|없슴|미배정|(?:차량|셔틀)X/.test(s)) return '';
       if (!/호$|#\d+$/.test(s)) s += '호';
       return s;
     }
@@ -6319,8 +6319,8 @@
       return out;
     }
 
-    // 한 시간대 안에서 차량 이름 찾기 — 같지 않으면 "C-1호"↔"C-1호#1" 처럼 앞부분으로, 그것도 여러 개면 정류장으로 가린다.
-    //  'G호,M호' 처럼 합승으로 적힌 명단은 두 차량을 모두 후보로 둔다.
+    // 한 시간대 안에서 셔틀 이름 찾기 — 같지 않으면 "C-1호"↔"C-1호#1" 처럼 앞부분으로, 그것도 여러 개면 정류장으로 가린다.
+    //  'G호,M호' 처럼 합승으로 적힌 명단은 두 셔틀을 모두 후보로 둔다.
     function rsFindVeh(slot, vehName, stopName) {
       const raw = rsNormVeh(vehName);
       if (!slot || !raw) return null;
@@ -6350,7 +6350,7 @@
       return cands.length === 1 ? cands[0] : null;
     }
 
-    // 차량 한 대의 정류장 목록에서 명단 정류장 찾기 (못 찾으면 -1)
+    // 셔틀 한 대의 정류장 목록에서 명단 정류장 찾기 (못 찾으면 -1)
     function rsFindStop(veh, stopName) {
       const n = rsNormStop(stopName);
       const stops = (veh && veh.stops) || [];
@@ -6398,7 +6398,7 @@
       return hit;
     }
 
-    // 하원 차량 — 등원 시간대에 대응하는 하원 시간대를 먼저 보고, 없으면 다른 시간대도 본다.
+    // 하원 셔틀 — 등원 시간대에 대응하는 하원 시간대를 먼저 보고, 없으면 다른 시간대도 본다.
     function rsFindAlight(vehName, boardSlot) {
       const dir = dirOf('하원');
       const slots = (dir && dir.timeSlots) || [];
@@ -6674,8 +6674,8 @@
       grade: ['학년', '년', '학년/구분', '학년구분'],
       parentPhone: ['부모핸드폰', '부모폰', '학부모핸드폰', '학부모번호', '부모연락처'],
       stuPhone: ['학생핸드폰', '학생폰', '학생번호', '학생연락처'],
-      boardVeh: ['등원', '등원차량', '등원차'],
-      alightVeh: ['하원', '하원차량', '하원차'],
+      boardVeh: ['등원', '등원차량', '등원차', '등원셔틀', '등원셔'],
+      alightVeh: ['하원', '하원차량', '하원차', '하원셔틀', '하원셔'],
       stop: ['승하차', '탑승장소', '정류장'],
       dow: ['요일', '수업요일'],
       classTime: ['수업시간'],
@@ -7155,7 +7155,7 @@
       if (dl) dl.innerHTML = Array.from(names).map(n => `<option value="${esc(n)}"></option>`).join('');
     }
 
-    // 등원 선택이 바뀌면 하원 시간대·차량을 자동으로 맞춰 연결한다.
+    // 등원 선택이 바뀌면 하원 시간대·셔틀을 자동으로 맞춰 연결한다.
     //  (사용자가 하원을 직접 고른 뒤에는 덮어쓰지 않는다: A.auto === false)
     function ensureAlightingLink(force) {
       if (!A.auto && !force) return;
@@ -7272,7 +7272,7 @@
       renderAll();
     }
 
-    // ↳ 연결 하원 차량 버튼 (등원과 다른 차량이어도 바로 연결)
+    // ↳ 연결 하원 셔틀 버튼 (등원과 다른 셔틀이어도 바로 연결)
     function pickLinkedAlighting(vi, ci) {
       A.auto = false;
       A.vehIdx = vi;
@@ -7387,7 +7387,7 @@
           <strong>${esc(v.name)}</strong>
           <span>${esc(v.route || '')}</span>
         </button>
-      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 차량이 없습니다.</div>';
+      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 셔틀이 없습니다.</div>';
     }
 
     function renderSubVehCombo() {
@@ -7407,7 +7407,7 @@
       } else {
         wrap.style.display = 'none';
       }
-      // 기사님이 2명인 차량(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
+      // 기사님이 2명인 셔틀(합승·부팀장 동승 등) — 콤보로 아직 고르지 않았으면 깜박여 고르게 한다.
       const crewDone = mode === 'boarding' ? B.crewPicked : A.crewPicked;
       const needPick = two && !crewDone;
       setBlinkNeed(wrap.querySelector('.field'), needPick);
@@ -7443,7 +7443,7 @@
       const curIdx = a.slotIdx == null ? 0 : a.slotIdx;
       const slot = slots[curIdx];
       const vehs = (slot && slot.vehicles) || [];
-      // 차량명 중복 없이 칩을 만든다 (합승 노선의 두 번째 기사 차량도 함께 선택 가능)
+      // 셔틀명 중복 없이 칩을 만든다 (합승 노선의 두 번째 기사 셔틀도 함께 선택 가능)
       const chips = [];
       const seen = {};
       vehs.forEach((v, vi) => {
@@ -7466,7 +7466,7 @@
 
       el.innerHTML = `
         <div class="link-head">
-          <p class="sec-label" style="margin:0;">↳ 연결 하원 차량 <span class="link-hint">등원·하원 차량이 달라도 됩니다</span></p>
+          <p class="sec-label" style="margin:0;">↳ 연결 하원 셔틀 <span class="link-hint">등원·하원 셔틀이 달라도 됩니다</span></p>
           <button type="button" class="link-clear-btn${(!A.linked && A.cleared) ? ' active' : ''}" onclick="clearAlightingLink()">✕ 초기화 · 하원 연결 안 함</button>
         </div>
         <div class="field link-slot-field">
@@ -7484,8 +7484,8 @@
         </div>
         <div class="link-summary${A.linked ? ' on' : ''}">
           ${A.linked
-            ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 차량</span>'}`
-            : (A.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 차량을 누르면 문자 하원란에 바로 들어갑니다.')}
+            ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 셔틀</span>'}`
+            : (A.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 셔틀을 누르면 문자 하원란에 바로 들어갑니다.')}
         </div>`;
     }
 
@@ -7522,9 +7522,9 @@
       return /토요일\s*탑승\s*시|담당기사에게\s*전화|전화\s*해\s*주십시오|학원도착장소|학원출발/.test(t);
     }
 
-    // ══════════ 🗂 토요일 저장 정류장 — 차량별 (2026-12-18 팀장님 지시) ══════════
+    // ══════════ 🗂 토요일 저장 정류장 — 셔틀별 (2026-12-18 팀장님 지시) ══════════
     //  구조: { 'C호': { boarding: [{ stop, depart, at }], alighting: [...] }, … }
-    //  토요일 출발시간은 자주 바뀌므로, 같은 차량·같은 정류장이면 새 줄을 쌓지 않고
+    //  토요일 출발시간은 자주 바뀌므로, 같은 셔틀·같은 정류장이면 새 줄을 쌓지 않고
     //  그 줄의 출발시간만 최신 값으로 갈아 끼운다([#11412] 팀장님 지시).
     const SAT_SAVED_KEY = 'cncShuttleSatStopsV1';
     let SAT_VIEW = [];          // 지금 그려 둔 저장 목록(누를 때 이 순서로 찾는다)
@@ -7552,14 +7552,14 @@
       try { localStorage.setItem(SAT_SAVED_KEY, JSON.stringify(store)); } catch (e) {}
     }
 
-    // 지금 화면의 차량 이름(예: C호) — 저장은 이 이름으로 나뉜다.
+    // 지금 화면의 셔틀 이름(예: C호) — 저장은 이 이름으로 나뉜다.
     function satVehName() {
       if (!DATA) return '';
       const info = mode === 'boarding' ? bInfo() : aInfo();
       return String((info && info.name) || '').trim();
     }
 
-    // 지금 차량·지금 운행 구분(등원/하원)의 저장 목록
+    // 지금 셔틀·지금 운행 구분(등원/하원)의 저장 목록
     function satEntries(store) {
       const all = store || satStoreLoad();
       const veh = satVehName();
@@ -7596,7 +7596,7 @@
       }
       if (count) count.textContent = entries.length ? `${entries.length}곳` : '';
       if (!veh) {
-        list.innerHTML = `<span style="font-size:11.5px;font-weight:700;line-height:1.5;color:#a16207;word-break:keep-all;">차량(호차)을 고르면 그 차량에 저장한 정류장이 나옵니다.</span>`;
+        list.innerHTML = `<span style="font-size:11.5px;font-weight:700;line-height:1.5;color:#a16207;word-break:keep-all;">셔틀(호차)을 고르면 그 셔틀에 저장한 정류장이 나옵니다.</span>`;
         return;
       }
       list.innerHTML = entries.length
@@ -7643,16 +7643,16 @@
       satMsg(`🗑 ${e.stop} 을(를) 목록에서 지웠습니다.`, false);
     }
 
-    // 💾 지금 적힌 탑승장소·출발시간을 그 차량의 토요일 목록에 저장한다.
+    // 💾 지금 적힌 탑승장소·출발시간을 그 셔틀의 토요일 목록에 저장한다.
     //   - 두 칸이 모두 채워졌을 때만 저장한다(미완성 타이핑·빈 값으로 덮어쓰지 않는다).
-    //   - 같은 차량·같은 정류장이면 새 줄을 쌓지 않고 출발시간만 갱신한다.
+    //   - 같은 셔틀·같은 정류장이면 새 줄을 쌓지 않고 출발시간만 갱신한다.
     function saveSatManual(opts) {
       const o = opts || {};
       if (!satSlotActive()) return;
       const veh = satVehName();
       if (!veh) return;
-      // 조용한 자동 저장(blur·대장 추가)은 값을 적은 그 차량·그 운행 구분에만 한다.
-      //  (차량을 바꾼 뒤 blur 될 때 엉뚝한 차량 목록에 끼어들지 않게)
+      // 조용한 자동 저장(blur·대장 추가)은 값을 적은 그 셔틀·그 운행 구분에만 한다.
+      //  (셔틀을 바꾼 뒤 blur 될 때 엉뚝한 셔틀 목록에 끼어들지 않게)
       const owner = veh + '|' + mode;
       if (o.silent && SAT_MANUAL.owner && SAT_MANUAL.owner !== owner) return;
       const st = satEl('sat-stop');
@@ -7689,7 +7689,7 @@
     }
 
     // ══════════ 🔎 탑승장소 검색 — data.json 전체 노선의 정류장 ══════════
-    //  지금 고른 차량 계열(C호 → C-1호 …)의 정류장을 먼저, 이어 다른 차량 정류장을 보여 주고,
+    //  지금 고른 셔틀 계열(C호 → C-1호 …)의 정류장을 먼저, 이어 다른 셔틀 정류장을 보여 주고,
     //  이미 저장해 둔 토요일 정류장은 '저장됨 · 시간'으로 표시해 함께 보여 준다.
     function satStopIndexBuild() {
       if (SAT_STOP_INDEX) return SAT_STOP_INDEX;
@@ -7721,7 +7721,7 @@
       const veh = satVehName();
       const fam = String(veh || '').match(/^([A-Za-z]+)/);
       const famKey = fam ? fam[1].toUpperCase() : '';
-      // 이 차량에 저장해 둔 정류장 — 지금 운행 구분(등원/하원)의 것은 시간까지 함께 쓴다.
+      // 이 셔틀에 저장해 둔 정류장 — 지금 운행 구분(등원/하원)의 것은 시간까지 함께 쓴다.
       const store = satStoreLoad();
       const mine = (veh && store[veh]) || {};
       const savedByKey = new Map();
@@ -7899,7 +7899,7 @@
       } else if (el.id === 'sat-depart') {
         SAT_MANUAL.depart = el.value;
       }
-      // 이 값을 적은 차량·운행 구분 — 차량을 바꾼 뒤 blur 로 다른 차량에 저장되지 않게 한다.
+      // 이 값을 적은 셔틀·운행 구분 — 셔틀을 바꾼 뒤 blur 로 다른 셔틀에 저장되지 않게 한다.
       SAT_MANUAL.owner = satVehName() + '|' + mode;
       // 적는 대로 3번 학부모 문자와 대장 요약이 바로 바뀐다.
       syncLedgerAutoFields();
@@ -7941,14 +7941,14 @@
         stopTitleEl.textContent = info.veh ? `📍 [${vehName}] 정류장 선택` : '📍 정류장 선택';
       }
 
-      // 담당 기사님 정보가 아직 없는 지원 차량(A-2호 등)은 빈 괄호·'담당기사님(담당기사님)' 대신 '담당 기사님께'로만 안내한다.
+      // 담당 기사님 정보가 아직 없는 지원 셔틀(A-2호 등)은 빈 괄호·'담당기사님(담당기사님)' 대신 '담당 기사님께'로만 안내한다.
       const supportDriver = info && info.veh ? driverText(info) : '';
       const supportGuide = (supportDriver && supportDriver !== '담당기사님')
         ? `담당 기사님(${esc(supportDriver)})께`
         : '담당 기사님께';
       const supportNote = stops.length ? '' : `
         <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:12px 13px;background:var(--surface-2);line-height:1.6;">
-          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
+          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 셔틀 (고정 코스 없음)</strong>
           <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 ${supportGuide} 문의하십시오.</span>
         </div>`;
 
@@ -7991,7 +7991,7 @@
 
     function driverText(info) {
       if (!info || !info.veh) return '담당기사님';
-      // 차량 호수는 차량 칸에만 한 번 나온다 — 기사님 이름의 "(C호)"는 지운다.
+      // 셔틀 호수는 셔틀 칸에만 한 번 나온다 — 기사님 이름의 "(C호)"는 지운다.
       const name = cleanDriverName(info.crew.driverName) || '담당기사님';
       return info.crew.driverPhone ? `${name} ${info.crew.driverPhone}` : name;
     }
@@ -8026,7 +8026,7 @@
     }
 
     // ══════════ 3번 카드 학부모 문자 — 팀장님 승인 새 폼 (2026-12-15) ══════════
-    //   [홍길동 학생] 차량안내(5:30) B호
+    //   [홍길동 학생] 셔틀안내(5:30) B호
     //   (차량팀)안녕하세요. … 안내드립니다.
     //   [셔틀시간표]
     //   - 첫수업 12/18 (월·금) · Trin4 (5:30~7:45) · 쥬빌리 / 1관804호
@@ -8046,18 +8046,18 @@
       '※ 자녀분의 안전한 등.하원을 위해 최선을 다하겠습니다. 감사합니다.',
     ];
 
-    // ══════════ 염창동 6:15 등원 차량 안내 (2026-12-19 팀장님 지시) ══════════
+    // ══════════ 염창동 6:15 등원 셔틀 안내 (2026-12-19 팀장님 지시) ══════════
     //  등원 6:15(18:15 · 초등수업 6:15~8:30) 시간대에 염창동 노선 D-1호·M-2호를 골랐을 때
-    //  학부모 문자 맨 아래에 이 안내를 자동으로 붙인다. 다른 시간대·다른 차량에는 붙지 않는다.
+    //  학부모 문자 맨 아래에 이 안내를 자동으로 붙인다. 다른 시간대·다른 셔틀에는 붙지 않는다.
     //  (안내문에 함께 적힌 A-2호도 6:15에 들어오면 같은 안내 대상이라 이름 목록에 둔다.)
     const YEOMCHANG_615_VEHS = ['D-1호', 'M-2호', 'A-2호'];
     const YEOMCHANG_615_NOTICE = [
       '[안내]',
-      '염창동 오후 6시 15분 수업 등원 차량은 씨앤씨프리미엄관 D-1호, M-2호, A-2호 차량입니다.',
-      '※ 고등관(하이씨앤씨) 셔틀 차량도 12월부터 프리미엄관 셔틀과 비슷한 시간대에 운행되고 있습니다. 프리미엄관 학생은 고등관 하이씨앤씨 차량에 탑승하시면 안 됩니다.',
+      '염창동 오후 6시 15분 수업 등원 셔틀은 씨앤씨프리미엄관 D-1호, M-2호, A-2호 셔틀입니다.',
+      '※ 고등관(하이씨앤씨) 셔틀도 12월부터 프리미엄관 셔틀과 비슷한 시간대에 운행되고 있습니다. 프리미엄관 학생은 고등관 하이씨앤씨 셔틀에 탑승하시면 안 됩니다.',
     ];
 
-    // 차량 이름이 염창동 6:15 차량(D-1호·M-2호)이고 등원 수업시간이 6:15(18:15) 시간대인가.
+    // 셔틀 이름이 염창동 6:15 셔틀(D-1호·M-2호)이고 등원 수업시간이 6:15(18:15) 시간대인가.
     //  classTime 은 '6:15~8:30' 같은 대장 수업시간, slot 은 등원 시간대(있으면 시작 시각을 먼저 본다).
     function isYeomchang615Boarding(vehName, classTime, slot) {
       const v = normVehName(vehName).toUpperCase();
@@ -8076,7 +8076,7 @@
       if (isYeomchang615Boarding(bVeh1, row1.classTime, bPicked ? b.slot : null)) return YEOMCHANG_615_NOTICE;
 
       if (LESSON2_OPEN && lesson2Filled()) {
-        // 2수업 차량·시간을 비워 두면 1수업과 같다고 보는 규칙(lesson2Depart)을 그대로 따른다.
+        // 2수업 셔틀·시간을 비워 두면 1수업과 같다고 보는 규칙(lesson2Depart)을 그대로 따른다.
         const bVeh2 = String(ledVal('boarding-veh2') || '').trim() || bVeh1;
         const ct2 = classTimeOnly(ledVal('led-class2')) || classTimeOnly(row1.classTime);
         const slot2 = (L2.mode === 'boarding' && L2.b && L2.b.slotIdx != null) ? l2Info().slot : null;
@@ -8085,7 +8085,7 @@
       return [];
     }
 
-    // 차량 이름 → "유민성기사님 010-3667-2325" (그 방향·그 시간대 기준, 모르면 빈 값)
+    // 셔틀 이름 → "유민성기사님 010-3667-2325" (그 방향·그 시간대 기준, 모르면 빈 값)
     function smsDriverOf(dirKey, vehName, hint) {
       if (!vehName) return '';
       const found = findCrewInDir(dirKey, vehName, hint);
@@ -8093,8 +8093,8 @@
       return [found.driverName, found.driverPhone].filter(Boolean).join(' ');
     }
 
-    // 차량 이름 → "B호 (유민성기사님 010-3667-2325)"
-    //  이미 고른 차량(crew)이 있으면 그 기사님을 먼저 쓰고, 모르면 이름으로 다시 찾는다.
+    // 셔틀 이름 → "B호 (유민성기사님 010-3667-2325)"
+    //  이미 고른 셔틀(crew)이 있으면 그 기사님을 먼저 쓰고, 모르면 이름으로 다시 찾는다.
     function smsVehWithDriver(dirKey, vehName, hint, crew) {
       const v = String(vehName || '').trim();
       if (!v) return '';
@@ -8145,7 +8145,7 @@
       const dep = String(depart || '').trim();
       if (!veh && !stop && !dep) return '';
       const hint = classTimeHint(row && row.classTime);
-      let s = `》 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원차량 입력)'}`;
+      let s = `》 등원: ${smsVehWithDriver('등원', veh, hint) || '(등원셔틀 입력)'}`;
       if (stop) s += ` · 탑승장소: ${stop}`;
       if (dep) s += ` (출발 ${dep})`;
       return s;
@@ -8154,7 +8154,7 @@
     // "- 하원: K-1호 (황원석기사님 010-9968-3433) · 7시55분학원에서 출발 (부영2차 등)"
     function smsAlightingLine(vehName, departText, gateText, cleared, crew, hint) {
       const v = String(vehName || '').trim();
-      if (!v) return cleared ? '》 하원: (하원 연결 안 함)' : '》 하원: (하원차량 입력)';
+      if (!v) return cleared ? '》 하원: (하원 연결 안 함)' : '》 하원: (하원셔틀 입력)';
       let s = `》 하원: ${smsVehWithDriver('하원', v, hint, crew)}`;
       const dep = String(departText || '').trim();
       if (dep) s += ` · ${dep}`;
@@ -8170,12 +8170,12 @@
       const stuPrefix = stuName ? `[${stuName} 학생] ` : '';
 
       const boardingActive = mode === 'boarding' || B.touched || B.manualSet;
-      // 맨 윗줄은 탭과 무관하게 언제나 ‘등원차량’ 기준(기존 그대로).
-      const headBoardVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '(등원차량 입력)');
+      // 맨 윗줄은 탭과 무관하게 언제나 ‘등원셔틀’ 기준(기존 그대로).
+      const headBoardVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '(등원셔틀 입력)');
       const headBoardTime = b.slot ? startHourTextOf(b.slot, 'boarding') : '등원 노선 참고';
 
       const row1 = currentLedgerRow();
-      // 하원 탭에서 입력했더라도 대장의 등원 차량 칸에 적힌 차는 그대로 살린다.
+      // 하원 탭에서 입력했더라도 대장의 등원 셔틀 칸에 적힌 차는 그대로 살린다.
       if (!row1.bVeh) row1.bVeh = ledVal('boarding-veh') || (B.manualSet ? B.manualName : '');
 
       const linked = A.linked && !!a.name;
@@ -8187,7 +8187,7 @@
       const bDepart = satSmsPick.depart;
 
       const lines = [];
-      lines.push(`${stuPrefix}차량안내(${headBoardTime}) ${headBoardVeh}`);
+      lines.push(`${stuPrefix}셔틀안내(${headBoardTime}) ${headBoardVeh}`);
       lines.push(PARENT_SMS_GREET);
       lines.push('[셔틀시간표]');
 
@@ -8213,7 +8213,7 @@
         if (s2) lines.push(s2);
         const bVeh2Typed = String(ledVal('boarding-veh2') || '').trim();
         // 2수업 등원 줄은 2수업 시간대 기준 실제 출발시간(r2.depart)을 쓴다.
-        //  같은 차량이라도 1수업(6:53)을 그대로 물려받지 않는다. (팀장님 지시 2026-12-15)
+        //  같은 셔틀이라도 1수업(6:53)을 그대로 물려받지 않는다. (팀장님 지시 2026-12-15)
         const dep2 = (bStopName || bVeh2Typed) ? String(r2.depart || '').trim() : '';
         const bl2 = smsBoardingLine(r2, bStopName, dep2);
         if (bl2) lines.push(bl2);
@@ -8227,7 +8227,7 @@
     }
 
     // ══════════ 자동 입력칸 요약 배지 · 선택기 접기/펴기 (2026-12-15 슬림화) ══════════
-    //  등원·하원 차량과 수업시간 칸은 DOM에 그대로 두고(대장·문자 로직 100% 호환),
+    //  등원·하원 셔틀과 수업시간 칸은 DOM에 그대로 두고(대장·문자 로직 100% 호환),
     //  화면에는 1줄 요약만 보여 준다. ‘직접 수정’을 누를 때만 칸 3개가 열린다.
     function setTextById(id, txt) {
       const el = document.getElementById(id);
@@ -8288,7 +8288,7 @@
 
     function refreshFieldStates() {
       // ① 1수업·2수업 입력칸 — .field 안의 input/select
-      //    (날짜·반명·이름·학교·학년·부모폰·학생폰·강사·강의실·등원/하원 차량·수업시간·합승 콤보)
+      //    (날짜·반명·이름·학교·학년·부모폰·학생폰·강사·강의실·등원/하원 셔틀·수업시간·합승 콤보)
       document.querySelectorAll('#auto-fields .field, #l2-auto-fields .field, #sub-veh-wrap .field, #l2-sub-veh-wrap .field').forEach(f => {
         const ctrl = f.querySelector('input, select');
         if (!ctrl) return;
@@ -8339,7 +8339,7 @@
       const pickVeh = mode === 'boarding'
         ? (((B.touched || B.manualSet) && b.name) ? b.name : (ledVal('boarding-veh') || ''))
         : ((linked && a.name) ? a.name : (A.manualName || ''));
-      // ✨ 기사님이 2명(합승·부팀장 동승 등)인 차량 — 아래 콤보에서 아직 고르지 않았으면 아직 다 고른 것이 아니다.
+      // ✨ 기사님이 2명(합승·부팀장 동승 등)인 셔틀 — 아래 콤보에서 아직 고르지 않았으면 아직 다 고른 것이 아니다.
       const crewTwo1 = getCrewOptions(mode === 'boarding' ? b.veh : a.veh).length > 1
         && !(mode === 'boarding' ? B.crewPicked : A.crewPicked);
       const l2info = l2Info();
@@ -8375,7 +8375,7 @@
       // 1수업 선택기 헤더 — 아직 고르지 않았으면 안내, 골랐으면 지금 선택을 한 줄로.
       const picked = B.touched || B.manualSet || A.touched || !!A.manualName || !!A.linked;
       if (!picked) {
-        setTextById('pick-state-1', '👇 눌러서 시간·차량·정류장을 고르십시오 (위는 기본값)');
+        setTextById('pick-state-1', '👇 눌러서 시간·셔틀·정류장을 고르십시오 (위는 기본값)');
       } else {
         const dirTxt = mode === 'boarding' ? '🚌 등원' : '🏠 하원';
         const veh = mode === 'boarding'
@@ -8395,7 +8395,7 @@
         } else if (a.slot) {
           parts.push(alightingDepartText(a.slot));
         }
-        // ✨ 기사님이 2명인 차량(합승) — 콤보에서 아직 고르지 않았으면 한 줄 요약에도 알려 준다.
+        // ✨ 기사님이 2명인 셔틀(합승) — 콤보에서 아직 고르지 않았으면 한 줄 요약에도 알려 준다.
         const curVeh1 = mode === 'boarding' ? b.veh : a.veh;
         const crew1Picked = mode === 'boarding' ? B.crewPicked : A.crewPicked;
         if (getCrewOptions(curVeh1).length > 1 && !crew1Picked) parts.push('👆 기사님 2명 — 콤보에서 선택');
@@ -8410,7 +8410,7 @@
       setTextById('badge-alighting-veh2', `🏠 2수업 하원: ${a2}`);
       setTextById('badge-class-time2', `🕘 2수업 시간: ${ct2 || '미선택'}`);
       if (!L2.mode) {
-        setTextById('l2-pick-state', '👇 눌러서 2수업 시간·차량을 고르십시오');
+        setTextById('l2-pick-state', '👇 눌러서 2수업 시간·셔틀을 고르십시오');
       } else {
         const dir2 = L2.mode === 'alighting' ? '🏠 하원' : '🚌 등원';
         const two2 = getCrewOptions(l2Info().veh).length > 1 && !l2St().crewPicked;
@@ -8440,14 +8440,14 @@
       const stuLine = stuName ? `${stuName} 학생` : '(학생이름) 학생';
 
       const boardingActive = mode === 'boarding' || B.touched || B.manualSet;
-      const boardingVeh = boardingActive && b.name ? b.name : '(등원차량 입력)';
+      const boardingVeh = boardingActive && b.name ? b.name : '(등원셔틀 입력)';
       const boardingTime = boardingActive && b.slot ? startHourTextOf(b.slot, 'boarding') : '등원 노선 참고';
       const boardingDetail = boardingActive && b.stop
         ? `(출발시간:${format12h(b.stop.time, hasSat(b.slot))} / ${b.stop.stopName})`
         : '(출발시간:-)';
 
       const linked = A.linked && !!a.name;
-      const alightingVeh = linked ? a.name : (A.manualName || '(하원차량 입력)');
+      const alightingVeh = linked ? a.name : (A.manualName || '(하원셔틀 입력)');
       let alightingTime;
       if (A.cleared && !linked) alightingTime = '(하원 연결 안 함)';
       else if (a.slot) alightingTime = alightingDepartText(a.slot);
@@ -8455,9 +8455,9 @@
       const alightingDetail = linked && a.stop ? ` / (${gateShort(a.stop)} / 도착: 교통상황 변동)` : '';
 
       const headVeh = mode === 'boarding' ? boardingVeh : alightingVeh;
-      // ‘차량안내(수업시간) ○호’ 맨 윗줄은 탭과 무관하게 언제나 ‘등원차량’만 쓴다.
-      //  (하원 탭에 있거나 하원차량을 연결해도 맨 윗줄 차량·수업시간은 등원 기준 그대로)
-      const headBoardVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '(등원차량 입력)');
+      // ‘셔틀안내(수업시간) ○호’ 맨 윗줄은 탭과 무관하게 언제나 ‘등원셔틀’만 쓴다.
+      //  (하원 탭에 있거나 하원셔틀을 연결해도 맨 윗줄 셔틀·수업시간은 등원 기준 그대로)
+      const headBoardVeh = (boardingActive && b.name) ? b.name : (ledVal('boarding-veh') || '(등원셔틀 입력)');
       const headBoardTime = b.slot ? startHourTextOf(b.slot, 'boarding') : boardingTime;
       const classTime = mode === 'boarding' ? slotClassLine(b.slot, 'boarding') : slotClassLine(a.slot, 'alighting');
       const stopName = mode === 'boarding'
@@ -8474,7 +8474,7 @@
         driverLine = `${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
-      // 배지 (등원/하원 차량 · 수업시간 요약)은 buildSmsText 끝에서 그린다.
+      // 배지 (등원/하원 셔틀 · 수업시간 요약)은 buildSmsText 끝에서 그린다.
 
       let full = '';
       if (tplType === 'normal') {
@@ -8498,10 +8498,10 @@ ${headerMsg}
 》 ${mode === 'alighting' ? '학원출발' : '수업시간'}: ${classTime}
 ${teacherBlock ? teacherBlock + '\n' : ''}》 탑승장소: ${stopName}
 》 출발시간: ${depTime}
-》 운행차량: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
+》 운행셔틀: ${headVeh} (${mode === 'boarding' ? driverText(b) : driverText(a)})`;
       }
 
-      // 염창동 6:15 등원 차량(D-1호·M-2호) 안내 — 해당하면 학부모 문자 맨 아래에 붙인다. (2026-12-19)
+      // 염창동 6:15 등원 셔틀(D-1호·M-2호) 안내 — 해당하면 학부모 문자 맨 아래에 붙인다. (2026-12-19)
       const ycNotice = yeomchang615NoticeLines();
       if (ycNotice.length) full += '\n' + ycNotice.join('\n');
 

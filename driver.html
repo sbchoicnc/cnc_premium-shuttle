@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>씨앤씨프리미엄관 기사님·안전Tr 전용 문자 발송</title>
-  <meta name="description" content="내 차량 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
+  <meta name="description" content="내 셔틀 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="씨앤씨프리미엄관 기사님·안전Tr 전용 문자 발송" />
-  <meta property="og:description" content="내 차량 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
+  <meta property="og:description" content="내 셔틀 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
   <meta property="og:url" content="https://sbchoicnc.github.io/cnc_premium-shuttle/driver.html" />
   <meta property="og:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/driver-icon.png" />
   <meta property="og:image:width" content="512" />
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="씨앤씨프리미엄관 기사님·직원용 셔틀 아이콘" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="씨앤씨프리미엄관 기사님·안전Tr 전용 문자 발송" />
-  <meta name="twitter:description" content="내 차량 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
+  <meta name="twitter:description" content="내 셔틀 저장 및 정류장 터치 시 자동 문자 발송 (기사님·안전Tr 전용)" />
   <meta name="twitter:image" content="https://sbchoicnc.github.io/cnc_premium-shuttle/icons/driver-icon.png" />
   <!-- 아이콘: 2026-12-17 원형 마스크 안전 영역에 맞춰 다시 만든 PNG 세트(낡은 SVG 는 참조하지 않는다) -->
   <link rel="icon" type="image/png" sizes="32x32" href="icons/driver-icon-32.png?v=20261217" />
@@ -737,7 +737,7 @@
 
   <main class="wrap">
     <div class="my-veh-banner" id="my-veh-banner">
-      <span id="my-veh-banner-text">⭐ 저장된 내 차량: -</span>
+      <span id="my-veh-banner-text">⭐ 저장된 내 셔틀: -</span>
       <div style="display:flex;gap:5px;">
         <button type="button" onclick="jumpToSavedVehicle()">바로 선택</button>
         <button type="button" onclick="clearSavedVehicle()">해제</button>
@@ -759,20 +759,20 @@
     </section>
 
     <section class="card">
-      <p class="sec-label"><span class="step-badge">2</span> 운행 구분 · 수업시간 · 차량 선택</p>
+      <p class="sec-label"><span class="step-badge">2</span> 운행 구분 · 수업시간 · 셔틀 선택</p>
       <div class="mode-row">
         <button type="button" class="mode-btn active" data-mode="boarding" onclick="setMode('boarding')">🚌 등원</button>
         <button type="button" class="mode-btn" data-mode="alighting" onclick="setMode('alighting')">🏠 하원</button>
       </div>
       <div class="slot-grid" id="slot-grid"></div>
       <div class="veh-header-row">
-        <p class="sec-label" style="margin:0;">차량(호차) 선택</p>
-        <button type="button" class="my-veh-btn" id="save-my-veh-btn" onclick="toggleSaveMyVehicle()">⭐ 내 차량으로 저장</button>
+        <p class="sec-label" style="margin:0;">셔틀(호차) 선택</p>
+        <button type="button" class="my-veh-btn" id="save-my-veh-btn" onclick="toggleSaveMyVehicle()">⭐ 내 셔틀로 저장</button>
       </div>
       <div class="veh-row" id="veh-row"></div>
       <div id="sub-veh-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
         <div class="field">
-          <label for="sub-veh-select">합승 노선 · 문자 발송 차량 선택 (콤보)</label>
+          <label for="sub-veh-select">합승 노선 · 문자 발송 셔틀 선택 (콤보)</label>
           <select id="sub-veh-select" onchange="onSubVehChange()"></select>
         </div>
       </div>
@@ -1078,7 +1078,7 @@
       if (banner && bannerText) {
         if (saved) {
           banner.classList.add('show');
-          bannerText.textContent = `⭐ 저장된 내 차량: ${saved}`;
+          bannerText.textContent = `⭐ 저장된 내 셔틀: ${saved}`;
         } else {
           banner.classList.remove('show');
         }
@@ -1088,7 +1088,7 @@
       if (btn && info.veh) {
         const isSaved = saved === info.veh.name;
         btn.classList.toggle('saved', isSaved);
-        btn.textContent = isSaved ? `⭐ 내 차량 저장됨 (${info.veh.name})` : `☆ ${info.veh.name} 내 차량으로 저장`;
+        btn.textContent = isSaved ? `⭐ 내 셔틀 저장됨 (${info.veh.name})` : `☆ ${info.veh.name} 내 셔틀로 저장`;
       }
     }
 
@@ -1219,7 +1219,7 @@
           <strong>${esc(v.name)}</strong>
           <span>${esc(v.route || '')}</span>
         </button>
-      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 차량이 없습니다.</div>';
+      `).join('') || '<div style="font-size:12.5px;color:var(--text-muted);">이 시간대에 등록된 셔틀이 없습니다.</div>';
     }
 
     function renderSubVehCombo() {
@@ -1267,7 +1267,7 @@
       const curIdx = a.slotIdx == null ? 0 : a.slotIdx;
       const slot = slots[curIdx];
       const vehs = (slot && slot.vehicles) || [];
-      // 차량명 중복 없이 칩을 만든다 (합승 노선의 두 번째 기사 차량도 함께 선택 가능)
+      // 셔틀명 중복 없이 칩을 만든다 (합승 노선의 두 번째 기사 셔틀도 함께 선택 가능)
       const chips = [];
       const seen = {};
       vehs.forEach((v, vi) => {
@@ -1290,7 +1290,7 @@
 
       el.innerHTML = `
         <div class="link-head">
-          <p class="sec-label" style="margin:0;">↳ 연결 하원 차량 <span class="link-hint">등원·하원 차량이 달라도 됩니다</span></p>
+          <p class="sec-label" style="margin:0;">↳ 연결 하원 셔틀 <span class="link-hint">등원·하원 셔틀이 달라도 됩니다</span></p>
           <button type="button" class="link-clear-btn${(!A.linked && A.cleared) ? ' active' : ''}" onclick="clearAlightingLink()">✕ 초기화 · 하원 연결 안 함</button>
         </div>
         <div class="field link-slot-field">
@@ -1308,8 +1308,8 @@
         </div>
         <div class="link-summary${A.linked ? ' on' : ''}">
           ${A.linked
-            ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 차량</span>'}`
-            : (A.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 차량을 누르면 문자 하원란에 바로 들어갑니다.')}
+            ? `🏠 <strong>${esc(a.name)}</strong> · ${esc(alightingDepartText(slot))}${a.stop ? ' · ' + esc(gateShort(a.stop)) : ''} <span class="keep-tag">문자 반영</span>${sameAsBoarding ? '' : ' <span class="diff-tag">등원과 다른 셔틀</span>'}`
+            : (A.cleared ? '하원 연결을 해제했습니다. 등원 안내만 발송됩니다.' : '하원 셔틀을 누르면 문자 하원란에 바로 들어갑니다.')}
         </div>`;
     }
 
@@ -1326,14 +1326,14 @@
         ? `<span class="step-badge">3</span> [${esc(info.veh.name)}] 정류장 선택 (누르면 문자 자동 입력)`
         : '<span class="step-badge">3</span> 정류장 선택';
 
-      // 담당 기사님 정보가 아직 없는 지원 차량(A-2호 등)은 빈 괄호·'담당기사님(담당기사님)' 대신 '담당 기사님께'로만 안내한다.
+      // 담당 기사님 정보가 아직 없는 지원 셔틀(A-2호 등)은 빈 괄호·'담당기사님(담당기사님)' 대신 '담당 기사님께'로만 안내한다.
       const supportDriverText = [info.crew.driverName || '', info.crew.driverPhone || ''].filter(Boolean).join(' ').trim();
       const supportGuide = (supportDriverText && supportDriverText !== '담당기사님')
         ? `담당 기사님(${esc(supportDriverText)})께`
         : '담당 기사님께';
       const supportNote = stops.length ? '' : `
         <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:12px 13px;background:var(--surface-2);line-height:1.6;">
-          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 차량 (고정 코스 없음)</strong>
+          <strong style="display:block;font-size:13px;font-weight:900;color:var(--blue);">🚐 지원 셔틀 (고정 코스 없음)</strong>
           <span style="font-size:12.5px;color:var(--text);">고정 코스가 없어 정류장 목록이 없습니다. 탑승·하차 위치는 ${supportGuide} 문의하십시오.</span>
         </div>`;
 
@@ -1387,7 +1387,7 @@
         : (mode === 'alighting'
             ? `학원 출발 ${format12h(slotStart(info.slot), isSat)} (도착: 교통상황 변동)`
             : '시간 확인');
-      const activeVehName = info.name || '(차량 선택)';
+      const activeVehName = info.name || '(셔틀 선택)';
       const dirText = mode === 'boarding' ? '등원' : '하원';
 
       let headerMsg = '';
@@ -1401,7 +1401,7 @@
         headerMsg = `${stuLine} ${dirText} 셔틀(${activeVehName}) 안전하게 출발/하차 완료했습니다.`;
       }
 
-      // 등원 안내에 연결 하원 차량이 있으면 하원 줄을 함께 넣는다 (미연결이면 기존 등원 단일 문자)
+      // 등원 안내에 연결 하원 셔틀이 있으면 하원 줄을 함께 넣는다 (미연결이면 기존 등원 단일 문자)
       const a = aInfo();
       const linkedAlighting = mode === 'boarding' && A.linked && a.name && a.slot
         ? `${a.name} ${alightingDepartText(a.slot)}`
