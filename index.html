@@ -4035,16 +4035,16 @@
     /* 지도 위 깜빡임: 지도(1280×720) 기준 % 좌표에 그대로 얹는다 */
     .kmap-zone-blink {
       position: absolute;
-      width: 22%;
-      height: 26%;
+      width: 14.3%;
+      height: 16.9%;
       transform: translate(-50%, -50%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       z-index: 4;
     }
-    .kmap-zone-blink.z1 { left: 53.28%; top: 54.38%; }
-    .kmap-zone-blink.z2 { left: 69.77%; top: 63.26%; }
+    .kmap-zone-blink.z1 { left: 48.20313%; top: 50.27778%; }
+    .kmap-zone-blink.z2 { left: 74.0625%; top: 49.5%; }
     .kmap-zone-blink.on { opacity: 1; visibility: visible; }
     .kmap-zone-blink > span { position: absolute; inset: 0; border-radius: 22px; }
     .kmap-zone-blink .kz-dim {
@@ -4145,10 +4145,10 @@
       -webkit-tap-highlight-color: transparent;
       transition: background .15s ease, box-shadow .15s ease;
     }
-    .kmap-pin-link.kp-a { left: 37.65625%; top: 48.19444%; width: 9.0625%; height: 19.30556%; }
-    .kmap-pin-link.kp-b { left: 50.78125%; top: 27.08333%; width: 8.75%; height: 19.30556%; }
-    .kmap-pin-link.kp-c { left: 24.375%; top: 47.63889%; width: 9.0625%; height: 19.30556%; }
-    .kmap-pin-link.kp-d { left: 59.6875%; top: 23.19444%; width: 8.75%; height: 19.30556%; }
+    .kmap-pin-link.kp-a { left: 27.08594%; top: 38.34722%; width: 9.84375%; height: 19.30556%; }
+    .kmap-pin-link.kp-b { left: 46.55469%; top: 8.26389%; width: 9.84375%; height: 19.30556%; }
+    .kmap-pin-link.kp-c { left: 8.65625%; top: 37.45833%; width: 9.84375%; height: 19.30556%; }
+    .kmap-pin-link.kp-d { left: 56.55469%; top: 3.58333%; width: 9.84375%; height: 19.30556%; }
     .kmap-pin-link:hover { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
     .kmap-pin-link:active { background: rgba(255, 255, 255, 0.30); }
     .kmap-pin-link:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
@@ -4187,8 +4187,8 @@
       -webkit-tap-highlight-color: transparent;
       transition: background .15s ease, box-shadow .15s ease;
     }
-    .kmap-zone-hotspot.zh-z1 { left: 48.125%; top: 46.66667%; width: 10.3125%; height: 16.66667%; }
-    .kmap-zone-hotspot.zh-z2 { left: 64.6875%; top: 55%; width: 10.3125%; height: 17.5%; }
+    .kmap-zone-hotspot.zh-z1 { left: 44.57813%; top: 44.51389%; width: 7.25%; height: 11.52778%; }
+    .kmap-zone-hotspot.zh-z2 { left: 70.4375%; top: 43.75%; width: 7.25%; height: 11.52778%; }
     .kmap-zone-hotspot:hover { background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
     .kmap-zone-hotspot:active { background: rgba(255, 255, 255, 0.30); }
     .kmap-zone-hotspot:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
@@ -5499,7 +5499,7 @@
 
 
     <div class="print-only-map" style="display:none;">
-      <img src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" />
+      <img src="kakaomap-cnc.jpg?v=20261224a" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" />
     </div>
 
     <div class="fav-shuttle-card no-print" id="fav-shuttle-card"></div>
@@ -8218,10 +8218,11 @@
               <rect class="alley-tag-bg" x="195.6" y="191.8" width="28.8" height="12.4" rx="6.2" />
               <text class="alley-tag" x="210" y="200.5" text-anchor="middle">사잇길</text>
             </g>
-            <text x="84" y="175" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">스타벅스 · 공영주차장</text>
+            <text x="84" y="175" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">스타벅스</text>
             <text x="84" y="232" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">국민건강보험공단 양천지사</text>
-            <text class="map-label" x="232" y="168" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행</text>
-            <text class="map-label" x="232" y="184" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">프랭크버거</text>
+            <text class="map-label" x="232" y="166.5" font-size="9.2" font-weight="600" fill="var(--text-muted)" text-anchor="middle">공영주차장</text>
+            <text class="map-label" x="232" y="177" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행</text>
+            <text class="map-label" x="232" y="187.5" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="middle">프랭크버거</text>
             <text class="map-label" x="232" y="222" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">현대파리지앙 아파트</text>
             <text class="map-label" x="421" y="160" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스</text>
             <text class="map-label" x="421" y="176" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">익스프레스</text>
@@ -8234,23 +8235,23 @@
             <text x="334" y="314" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
 
             <g class="map-node svg-zone" id="c-svg-zone1" onclick="onSvgZoneClick('z1', event)" role="button" tabindex="0" aria-label="1구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z1')">
-              <rect class="zone-box z1" x="287" y="112" width="94" height="86" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
-              <rect class="zone-gloss" x="289.4" y="114.6" width="89.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
-              <rect class="zone-badge" x="310" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
-              <text x="334" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
-              <text x="334" y="160" font-size="8.4" font-weight="800" fill="#0f766e" text-anchor="middle">(셔틀·등하원장소)</text>
-              <rect class="zone-tap" x="297" y="170" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#0f766e" stroke-opacity="0.5" stroke-width="1" />
-              <text x="334" y="182" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 셔틀 보기 ▸</text>
+              <rect class="zone-box z1" x="287" y="166" width="94" height="86" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
+              <rect class="zone-gloss" x="289.4" y="168.6" width="89.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
+              <rect class="zone-badge" x="310" y="173" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+              <text x="334" y="190" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
+              <text x="334" y="214" font-size="8.4" font-weight="800" fill="#0f766e" text-anchor="middle">(셔틀·등하원장소)</text>
+              <rect class="zone-tap" x="297" y="224" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#0f766e" stroke-opacity="0.5" stroke-width="1" />
+              <text x="334" y="236" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
             <g class="map-node svg-zone" id="c-svg-zone2" onclick="onSvgZoneClick('z2', event)" role="button" tabindex="0" aria-label="2구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z2')">
-              <rect class="zone-box z2" x="462" y="112" width="108" height="86" rx="12" fill="url(#cvZoneCoral)" stroke="url(#cvZoneEdgeCoral)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
-              <rect class="zone-gloss" x="464.4" y="114.6" width="103.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
-              <rect class="zone-badge" x="492" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeCoral)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
-              <text x="516" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2구역</text>
-              <text x="516" y="160" font-size="8.8" font-weight="800" fill="#a1380f" text-anchor="middle">(셔틀·등하원장소)</text>
-              <rect class="zone-tap" x="477" y="170" width="78" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#a1380f" stroke-opacity="0.5" stroke-width="1" />
-              <text x="516" y="182" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
+              <rect class="zone-box z2" x="462" y="166" width="108" height="86" rx="12" fill="url(#cvZoneCoral)" stroke="url(#cvZoneEdgeCoral)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
+              <rect class="zone-gloss" x="464.4" y="168.6" width="103.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
+              <rect class="zone-badge" x="492" y="173" width="48" height="26" rx="13" fill="url(#cvBadgeCoral)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+              <text x="516" y="190" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2구역</text>
+              <text x="516" y="214" font-size="8.8" font-weight="800" fill="#a1380f" text-anchor="middle">(셔틀·등하원장소)</text>
+              <rect class="zone-tap" x="477" y="224" width="78" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#a1380f" stroke-opacity="0.5" stroke-width="1" />
+              <text x="516" y="236" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
             <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
@@ -8271,9 +8272,9 @@
             </g>
 
             <g class="map-node" id="c-pin-yangji" onclick="selectCampusBuilding('yangji')">
-              <path class="pin-stem-halo" d="M 240 80 L 240 85 Q 240 90.2 245.2 90.2 L 287 90.2" />
-              <path class="pin-stem" d="M 240 80 L 240 85 Q 240 90.2 245.2 90.2 L 287 90.2" />
-              <g class="pin-mark" transform="translate(287 112)" data-tf="translate(287 112)">
+              <path class="pin-stem-halo" d="M 240 84 L 240 127.4" />
+              <path class="pin-stem" d="M 240 84 L 240 127.4" />
+              <g class="pin-mark" transform="translate(240 134)" data-tf="translate(240 134)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8284,13 +8285,13 @@
               <text class="pin-title" x="240" y="38" font-size="13" font-weight="800" fill="#2b2118" text-anchor="middle">양지빌딩 (본관)</text>
               <text class="pin-sub" x="240" y="56" font-size="11.5" font-weight="700" fill="#a86400" text-anchor="middle">프리미엄관 본관 8층</text>
               <text class="pin-addr" x="240" y="72" font-size="9.5" fill="#6f665a" text-anchor="middle">목동서로 61</text>
-              <use class="cnc-badge" href="#cncGoldBadge" x="323" y="103" />
+              <use class="cnc-badge" href="#cncGoldBadge" x="240" y="145" />
             </g>
 
             <g class="map-node" id="c-pin-gwangjang" onclick="selectCampusBuilding('gwangjang')">
-              <path class="pin-stem-halo" d="M 352 73 L 352 87 Q 352 92.2 357.2 92.2 L 430 92.2" />
-              <path class="pin-stem" d="M 352 73 L 352 87 Q 352 92.2 357.2 92.2 L 430 92.2" />
-              <g class="pin-mark" transform="translate(430 114)" data-tf="translate(430 114)">
+              <path class="pin-stem-halo" d="M 368 78 L 368 127.4" />
+              <path class="pin-stem" d="M 368 78 L 368 127.4" />
+              <g class="pin-mark" transform="translate(368 140)" data-tf="translate(368 140)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8301,13 +8302,13 @@
               <text class="pin-title" x="368" y="34" font-size="12.5" font-weight="800" fill="#2b2118" text-anchor="middle">광장빌딩3차</text>
               <text class="pin-sub" x="368" y="52" font-size="11" font-weight="700" fill="#a86400" text-anchor="middle">2관(3층) · 3관(4층)</text>
               <text class="pin-addr" x="368" y="68" font-size="9.5" fill="#6f665a" text-anchor="middle">목동서로 49</text>
-              <use class="cnc-badge" href="#cncGoldBadge" x="430" y="122" />
+              <use class="cnc-badge" href="#cncGoldBadge" x="368" y="151" />
             </g>
 
             <g class="map-node" id="c-pin-mac" onclick="selectCampusBuilding('mac')">
-              <path class="pin-stem-halo" d="M 502 69 L 502 85 Q 502 90.2 496.8 90.2 L 471 90.2" />
-              <path class="pin-stem" d="M 502 69 L 502 85 Q 502 90.2 496.8 90.2 L 471 90.2" />
-              <g class="pin-mark" transform="translate(471 112)" data-tf="translate(471 112)">
+              <path class="pin-stem-halo" d="M 502 74 L 502 84 Q 502 89.2 496.8 89.2 L 476 89.2 L 476 127.4" />
+              <path class="pin-stem" d="M 502 74 L 502 84 Q 502 89.2 496.8 89.2 L 476 89.2 L 476 127.4" />
+              <g class="pin-mark" transform="translate(476 140)" data-tf="translate(476 140)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8318,7 +8319,7 @@
               <text class="pin-title" x="502" y="32" font-size="12.5" font-weight="800" fill="#2b2118" text-anchor="middle">맥캠퍼스</text>
               <text class="pin-sub" x="502" y="50" font-size="11" font-weight="700" fill="#a86400" text-anchor="middle">7관(4층)</text>
               <text class="pin-addr" x="502" y="65" font-size="9.5" fill="#6f665a" text-anchor="middle">목동서로 45</text>
-              <use class="cnc-badge" href="#cncGoldBadge" x="507" y="103" />
+              <use class="cnc-badge" href="#cncGoldBadge" x="476" y="151" />
             </g>
           </svg>
         </div>
@@ -8334,17 +8335,15 @@
           <div class="cpm-kakao">
             <div class="cpm-title">🧭 실제 위치 (카카오맵) <span class="cpm-hint">노란 셔틀 아이콘 = 1·2구역 등하원 위치</span></div>
             <div class="cpm-shot">
-              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261219e" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원셔틀 1구역·2구역 등하원 위치" />
+              <img class="cpm-img" src="kakaomap-cnc.jpg?v=20261224a" width="1280" height="720" alt="씨앤씨프리미엄관 주변 카카오맵 · a 양지빌딩(본관), b 광장빌딩3차, c 우성어펠타운, d 맥캠퍼스, 노란 학원셔틀 1구역·2구역 등하원 위치" />
               <svg class="kmap-flow" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path class="kf-halo" d="M 446 396 C 470 387 492 371 514 353 C 538 337 574 337 602 343 C 610 345 616 346 620 347" />
-                <path class="kf-line" d="M 446 396 C 470 387 492 371 514 353 C 538 337 574 337 602 343 C 610 345 616 346 620 347" />
-                <path class="kf-chev" transform="translate(482 379) rotate(-30)" d="M -5 -6 L 0.6 0 L -5 6" />
-                <path class="kf-chev" transform="translate(562 337) rotate(-2)" d="M -5 -6 L 0.6 0 L -5 6" />
-                <path class="kf-chev" transform="translate(792 351) rotate(-3)" d="M -5 -6 L 0.6 0 L -5 6" />
-                <path class="kf-halo" d="M 748 354 C 786 349 820 351 842 363 C 858 372 869 386 879 403" />
-                <path class="kf-line" d="M 748 354 C 786 349 820 351 842 363 C 858 372 869 386 879 403" />
-                <path class="kf-chev" transform="translate(619.2 346.8) rotate(12)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
-                <path class="kf-chev" transform="translate(878.6 402.3) rotate(59)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
+                <path class="kf-halo" d="M 613 321 C 611.2 317.8 605.7 308.7 602 302 C 598.3 295.3 593.3 286.5 591 281 C 588.7 275.5 586.5 271.5 588 269 C 589.5 266.5 591.3 267.3 600 266 C 608.7 264.7 627.3 262.7 640 261 C 652.7 259.3 656.2 258.7 676 256 C 695.8 253.3 731.3 249.3 759 245 C 786.7 240.7 824.2 233.2 842 230 C 859.8 226.8 860.2 225.8 866 226 C 871.8 226.2 873.7 227.3 877 231 C 880.3 234.7 882.7 241.2 886 248 C 889.3 254.8 892.8 263.7 897 272 C 901.2 280.3 906.0 290.7 911 298 C 916.0 305.3 924.3 313.0 927 316" />
+                <path class="kf-line" d="M 613 321 C 611.2 317.8 605.7 308.7 602 302 C 598.3 295.3 593.3 286.5 591 281 C 588.7 275.5 586.5 271.5 588 269 C 589.5 266.5 591.3 267.3 600 266 C 608.7 264.7 627.3 262.7 640 261 C 652.7 259.3 656.2 258.7 676 256 C 695.8 253.3 731.3 249.3 759 245 C 786.7 240.7 824.2 233.2 842 230 C 859.8 226.8 860.2 225.8 866 226 C 871.8 226.2 873.7 227.3 877 231 C 880.3 234.7 882.7 241.2 886 248 C 889.3 254.8 892.8 263.7 897 272 C 901.2 280.3 906.0 290.7 911 298 C 916.0 305.3 924.3 313.0 927 316" />
+                <path class="kf-chev" transform="translate(596.4 291.4) rotate(-117.6)" d="M -5 -6 L 0.6 0 L -5 6" />
+                <path class="kf-chev" transform="translate(708 251.7) rotate(-7.6)" d="M -5 -6 L 0.6 0 L -5 6" />
+                <path class="kf-chev" transform="translate(800.5 237.5) rotate(-10.2)" d="M -5 -6 L 0.6 0 L -5 6" />
+                <path class="kf-chev" transform="translate(891.5 260) rotate(65.4)" d="M -5 -6 L 0.6 0 L -5 6" />
+                <path class="kf-chev" transform="translate(918.5 306.5) rotate(48.4)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
               </svg>
               <div class="cpm-badge"><img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" /><span>씨앤씨프리미엄관</span></div>
             </div>
@@ -8361,17 +8360,15 @@
 
         <div class="campus-kakao-bar no-print">
           <div class="campus-map-shot">
-            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261219e" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
+            <img class="campus-map-img" src="kakaomap-cnc.jpg?v=20261224a" alt="씨앤씨프리미엄관 주변 카카오맵 (양지빌딩 본관 · 광장빌딩3차 · 우성어펠타운 · 맥캠퍼스 · 노란 셔틀 1구역·2구역 등하원 위치)" width="1280" height="720" loading="lazy" decoding="async" />
             <svg class="kmap-flow" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="kf-halo" d="M 446 396 C 470 387 492 371 514 353 C 538 337 574 337 602 343 C 610 345 616 346 620 347" />
-              <path class="kf-line" d="M 446 396 C 470 387 492 371 514 353 C 538 337 574 337 602 343 C 610 345 616 346 620 347" />
-              <path class="kf-chev" transform="translate(482 379) rotate(-30)" d="M -5 -6 L 0.6 0 L -5 6" />
-              <path class="kf-chev" transform="translate(562 337) rotate(-2)" d="M -5 -6 L 0.6 0 L -5 6" />
-              <path class="kf-chev" transform="translate(792 351) rotate(-3)" d="M -5 -6 L 0.6 0 L -5 6" />
-              <path class="kf-halo" d="M 748 354 C 786 349 820 351 842 363 C 858 372 869 386 879 403" />
-              <path class="kf-line" d="M 748 354 C 786 349 820 351 842 363 C 858 372 869 386 879 403" />
-              <path class="kf-chev" transform="translate(619.2 346.8) rotate(12)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
-              <path class="kf-chev" transform="translate(878.6 402.3) rotate(59)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
+              <path class="kf-halo" d="M 613 321 C 611.2 317.8 605.7 308.7 602 302 C 598.3 295.3 593.3 286.5 591 281 C 588.7 275.5 586.5 271.5 588 269 C 589.5 266.5 591.3 267.3 600 266 C 608.7 264.7 627.3 262.7 640 261 C 652.7 259.3 656.2 258.7 676 256 C 695.8 253.3 731.3 249.3 759 245 C 786.7 240.7 824.2 233.2 842 230 C 859.8 226.8 860.2 225.8 866 226 C 871.8 226.2 873.7 227.3 877 231 C 880.3 234.7 882.7 241.2 886 248 C 889.3 254.8 892.8 263.7 897 272 C 901.2 280.3 906.0 290.7 911 298 C 916.0 305.3 924.3 313.0 927 316" />
+              <path class="kf-line" d="M 613 321 C 611.2 317.8 605.7 308.7 602 302 C 598.3 295.3 593.3 286.5 591 281 C 588.7 275.5 586.5 271.5 588 269 C 589.5 266.5 591.3 267.3 600 266 C 608.7 264.7 627.3 262.7 640 261 C 652.7 259.3 656.2 258.7 676 256 C 695.8 253.3 731.3 249.3 759 245 C 786.7 240.7 824.2 233.2 842 230 C 859.8 226.8 860.2 225.8 866 226 C 871.8 226.2 873.7 227.3 877 231 C 880.3 234.7 882.7 241.2 886 248 C 889.3 254.8 892.8 263.7 897 272 C 901.2 280.3 906.0 290.7 911 298 C 916.0 305.3 924.3 313.0 927 316" />
+              <path class="kf-chev" transform="translate(596.4 291.4) rotate(-117.6)" d="M -5 -6 L 0.6 0 L -5 6" />
+              <path class="kf-chev" transform="translate(708 251.7) rotate(-7.6)" d="M -5 -6 L 0.6 0 L -5 6" />
+              <path class="kf-chev" transform="translate(800.5 237.5) rotate(-10.2)" d="M -5 -6 L 0.6 0 L -5 6" />
+              <path class="kf-chev" transform="translate(891.5 260) rotate(65.4)" d="M -5 -6 L 0.6 0 L -5 6" />
+              <path class="kf-chev" transform="translate(918.5 306.5) rotate(48.4)" d="M -6.4 -7.4 L 0.8 0 L -6.4 7.4" />
             </svg>
             <div class="campus-map-badge">
               <img src="cnc-logo.png" alt="씨앤씨프리미엄관 로고" />
