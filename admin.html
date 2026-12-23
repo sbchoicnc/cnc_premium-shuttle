@@ -4674,6 +4674,12 @@
       clearSatValues();   // 🗓️ 토요일 직접 입력칸(탑승장소·출발시간)도 함께 비운다.
       Object.assign(A, { slotIdx: null, vehIdx: null, stopIdx: 0, crewIdx: 0, manualName: '', manualSet: false, touched: false, linked: false, auto: true, cleared: false, crewPicked: false });
 
+      // 1수업 요일 — 이전 학생의 선택(자동·수동)을 모두 지우고 칩을 '선택 없음'으로 되돌린다. (2026-12-23)
+      LED_DOW.clear();
+      LED_DOW_AUTO = '';
+      LED_DOW_CLASS = '';
+      renderDowChips();
+
       // 2수업 — 칸을 비우고 토글도 기본(닫힘)으로 되돌린다.
       ['stu-class2', 'teacher-name2', 'teacher-room2', 'boarding-veh2', 'alighting-veh2', 'led-class2', 'led-date2'].forEach(id => {
         const el = ledEl(id);
@@ -4682,7 +4688,6 @@
       LED_DOW2.clear();
       LED_DOW2_AUTO = '';
       LED_DOW2_CLASS = '';
-      LED_DOW_CLASS = '';
       LED_ROOM2_AUTO = false;
       LED_DATE_KIND2 = '첫수업';
       document.querySelectorAll('#dk2-chips .dk-chip').forEach(b => {
