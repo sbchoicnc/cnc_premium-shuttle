@@ -7346,7 +7346,7 @@
       z1: {
         title: '셔틀 등하원 1구역 (서쪽 사잇길)',
         desc: '현대파리지앙 · 광장3차·부영 1·2⁠차 사이 횡단보도(중간) 도로입니다.',
-        list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호', 'K호(4:00등원)', 'Q호(4:00등원/6:25하원)', 'A-2호(6:25등원)', 'H-1호(4:00등원)']
+        list: ['C호', 'F호', 'G호', 'AA호', 'C-1호', 'M-2호', 'D-1호', 'K호(초등 4:00등원)', 'Q호(4:00등원/6:25하원)', 'A-2호(6:15등원)', 'H-1호(4:00등원)']
       },
       z2: {
         title: '셔틀 등하원 2구역 (동쪽 사잇길)',
@@ -7752,25 +7752,24 @@
       { code: 'F', level: 'mid', zone: 'z1' },
       { code: 'G', level: 'mid', zone: 'z1' },
       { code: 'H', level: 'mid', zone: 'z2' },
-      { code: 'K', level: 'mid', zone: 'z2', note: '초등 4시 수업 등원 K호는 1구역 (서쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
+      { code: 'K', label: 'K호(중등)', level: 'mid', zone: 'z2', note: '초등 4시 등원 K호는 1구역 (서쪽 사잇길)입니다. (※ 4시 등원만 1구역)' },
       { code: 'M', level: 'mid', zone: 'z2' },
-      { code: 'Q', level: 'mid', zone: 'z2', note: '초등 4시 수업 등원·6시 25분 하원 Q호는 1구역 (서쪽 사잇길)입니다.' },
+      { code: 'Q', label: 'Q호(중등)', level: 'mid', zone: 'z2', note: '초등 4시 등원·6시 25분 하원 Q호는 1구역 (서쪽 사잇길)입니다.' },
       { code: 'R', level: 'mid', zone: 'z2' },
       { code: 'P', level: 'mid', zone: 'z2' },
       { code: '7', level: 'mid', zone: 'z2' },
       { code: '10', level: 'mid', zone: 'z2' },
-      // 초등: AA,C-1,H-1,K-1,M-2,D-1 + K호(4:00등원)·Q호(4:00등원/6:25하원)·A-2호(6:25등원)·H-1호(4:00등원) 초등 등원 1구역
+      // 초등: AA,C-1,H-1,K-1,M-2,D-1 + K호(초등 4:00등원)·Q호(4:00등원/6:25하원)·A-2호(6:15등원)·H-1호(4:00등원) 초등 등원 1구역
       { code: 'AA', level: 'elem', zone: 'z1' },
       { code: 'C-1', level: 'elem', zone: 'z1' },
-      { code: 'H-1', level: 'elem', zone: 'z2', note: '나머지 초등 H-1호는 2구역 (동쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
+      { code: 'H-1', level: 'elem', zone: 'z2', note: '나머지 초등 H-1호는 2구역 (동쪽 사잇길)입니다. (※ 4시 등원만 1구역)' },
       { code: 'K-1', level: 'elem', zone: 'z2' },
-      { code: 'K-elem', label: 'K호', level: 'elem', zone: 'z2', title: '초등 K호', note: '나머지 초등 K호는 2구역 (동쪽 사잇길)입니다. (※ 4시 수업 등원만 1구역)' },
       { code: 'M-2', level: 'elem', zone: 'z1' },
       { code: 'D-1', level: 'elem', zone: 'z1' },
-      { code: 'K4', label: 'K호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 K호 · 4시 수업 등원' },
-      { code: 'Q4', label: 'Q호(4:00등원/6:25하원)', level: 'elem', zone: 'z1', title: '초등 Q호 · 4시 수업 등원 / 6시 25분 하원' },
-      { code: 'A2-625', label: 'A-2호(6:25등원)', level: 'elem', zone: 'z1', title: '초등 A-2호 · 6시 25분 등원' },
-      { code: 'H1-4', label: 'H-1호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 H-1호 · 4시 수업 등원' }
+      { code: 'K4', label: 'K호(초등 4:00등원)', level: 'elem', zone: 'z1', title: '초등 K호 · 4시 등원' },
+      { code: 'Q4', label: 'Q호(4:00등원/6:25하원)', level: 'elem', zone: 'z1', title: '초등 Q호 · 4시 등원 / 6시 25분 하원' },
+      { code: 'A2-625', label: 'A-2호(6:15등원)', level: 'elem', zone: 'z1', title: '초등 A-2호 · 6시 15분 등원' },
+      { code: 'H1-4', label: 'H-1호(4:00등원)', level: 'elem', zone: 'z1', title: '초등 H-1호 · 4시 등원' }
     ];
     let finderFilter = 'all';
 
@@ -7810,7 +7809,7 @@
       list.forEach(c => {
         const label = c.label || `${c.code}호`;
         if (finderFilter === 'all') {
-          // 전체 탭에서는 같은 이름 칩(중등 K호·초등 K호)이 두 번 보이지 않게 하나만 남긴다
+          // 전체 탭에서는 같은 이름 칩이 두 번 보이지 않게 하나만 남긴다(K호는 K호(중등)·K호(초등 4:00등원)로 구분)
           if (seenLabels.has(label)) return;
           seenLabels.add(label);
         }
