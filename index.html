@@ -1115,6 +1115,79 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 수업시간 바로 전환 — 팝업 배너의 수업시간을 네이티브 <select> 로 만든다.
+       닫기·메인 이동 없이 그 자리에서 다른 수업시간을 고르면 차량 목록이 즉시 바뀐다 (2026-12-23 팀장님 지시). */
+    .slot-pop-banner {
+      --slot-pop-sel-bg: #ffffff;
+      --slot-pop-sel-border: #a9c2ee;
+      --slot-pop-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c81e2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .slot-pop-banner.dir-alighting {
+      --slot-pop-sel-border: #a9c0f0;
+      --slot-pop-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231d4ed8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .slot-pop-banner .slot-pop-pick {
+      display: flex;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .slot-pop-banner .slot-pop-select {
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      font-family: inherit;
+      font-size: clamp(13px, 3.9vw, 20px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--slot-hero-text);
+      text-align: center;
+      text-align-last: center;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--slot-pop-sel-bg);
+      background-image: var(--slot-pop-caret);
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      background-size: 11px 8px;
+      border: 1.5px solid var(--slot-pop-sel-border);
+      border-radius: 11px;
+      padding: 0 21px;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(11, 26, 58, 0.10);
+    }
+
+    .slot-pop-banner .slot-pop-select:focus-visible {
+      outline: 2px solid rgba(29, 78, 216, 0.4);
+      outline-offset: 1px;
+    }
+
+    .slot-pop-banner .slot-pop-select option {
+      color: #0b1a3a;
+      background: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .slot-pop-banner {
+        --slot-pop-sel-bg: #243247;
+        --slot-pop-sel-border: #40587a;
+        --slot-pop-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23ef4444' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .slot-pop-banner.dir-alighting {
+        --slot-pop-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2360a5fa' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .slot-pop-banner .slot-pop-select {
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      }
+    }
+
     .pill-btn.slot-pill-btn {
       display: flex;
       align-items: center;
@@ -6055,12 +6128,44 @@
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
+    // 팝업 배너의 수업시간 드롭다운(네이티브 select): 지금 고른 항목이 한 줄에 꽉 차도록 글씨 크기를 맞춘다.
+    //  select 는 scrollWidth 로 글자 폭을 잴 수 없어 같은 글꼴의 보이지 않는 span 에 그려서 잰다.
+    function fitSlotSelect(sel) {
+      if (!sel || !sel.clientWidth) return;
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      const cs = getComputedStyle(sel);
+      const avail = sel.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - 1;
+      if (avail <= 0) return;
+      const probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;';
+      probe.style.fontFamily = cs.fontFamily;
+      probe.style.fontWeight = cs.fontWeight;
+      probe.style.fontStyle = cs.fontStyle;
+      probe.style.letterSpacing = cs.letterSpacing;
+      probe.style.fontVariantNumeric = 'tabular-nums';
+      probe.style.fontSize = '40px';
+      probe.textContent = opt.textContent;
+      document.body.appendChild(probe);
+      const measured = probe.getBoundingClientRect().width;
+      document.body.removeChild(probe);
+      if (!measured) return;
+      const maxPx = ((typeof window !== 'undefined' && window.innerWidth) || 0) >= 560 ? 22 : 20;
+      const minPx = 10.5;
+      let size = Math.floor((avail / measured) * 40 * 10) / 10;
+      if (size > maxPx) size = maxPx;
+      if (size < minPx) size = minPx;
+      sel.style.fontSize = size + 'px';
+    }
+
     function fitClassLines() {
       try {
         const vw = (typeof window !== 'undefined' && window.innerWidth) || 0;
         const maxPx = vw >= 560 ? 30 : 26;
         const lines = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .slot-pop-line, #v-modal-body .vcb-line'));
         lines.forEach(function (el) { fitOneLine(el, maxPx, 11); });
+        const selects = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .slot-pop-select'));
+        selects.forEach(fitSlotSelect);
       } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
@@ -6291,10 +6396,24 @@
     }
 
     function selectSlot(idx) {
+      idx = Number(idx);
+      if (!Number.isFinite(idx)) return;
       selectedSlotIdx[currentMode] = idx;
       selectedVehicleIdx[currentMode] = 0;
       renderMain();
       openSlotModal(idx);
+    }
+
+    // 수업시간 순서 — 메인 화면 선택 버튼과 팝업의 수업시간 드롭다운이 같은 순서를 쓴다(토요일은 맨 뒤).
+    function orderedSlotIndices(slots) {
+      return (slots || [])
+        .map((s, idx) => ({ s, idx }))
+        .sort((a, b) => {
+          const aSat = (a.s.label || '').includes('토요일') ? 1 : 0;
+          const bSat = (b.s.label || '').includes('토요일') ? 1 : 0;
+          if (aSat !== bSat) return aSat - bSat;
+          return a.idx - b.idx;
+        });
     }
 
     function openSlotModal(idx) {
@@ -6306,8 +6425,10 @@
       if (!slot) return;
       const vehicles = slot.vehicles || [];
 
-      // 팝업 위쪽 배너: 등원/하원 + 수업시간 한 줄(예: 초등수업 (4:00~6:15))
-      const classLine = slotClassLine(slot, currentMode);
+      // 상단 배너의 수업시간 드롭다운 — 다른 수업시간을 고르면 selectSlot() 이 이 팝업을 그 자리에서 다시 그린다.
+      const slotOptions = orderedSlotIndices(slots).map(({ s, idx: i }) =>
+        `<option value="${i}"${i === idx ? ' selected' : ''}>${esc(slotClassLine(s, currentMode))}</option>`
+      ).join('');
 
       document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 차량(호차) 선택`;
       const pills = vehicles.map((v, i) => `
@@ -6320,7 +6441,11 @@
       document.getElementById('v-modal-body').innerHTML = `
         <div class="slot-pop-banner${dirKey === '하원' ? ' dir-alighting' : ''}">
           <span class="slot-pop-dir">${esc(dirKey)}</span>
-          <strong class="slot-pop-line">${esc(classLine)}</strong>
+          <span class="slot-pop-pick">
+            <select class="slot-pop-select" onchange="selectSlot(this.value)" aria-label="수업시간 선택 — 누르면 다른 수업시간으로 바로 바뀝니다" title="눌러서 다른 수업시간 선택">
+              ${slotOptions}
+            </select>
+          </span>
         </div>
         <p class="section-label" style="margin-top:0;">총 ${vehicles.length}대 운행 · 차량을 누르면 노선표가 열립니다</p>
         <div class="vp-grid">${pills || '<div class="empty-msg" style="grid-column:1 / -1;">운행 차량이 없습니다.</div>'}</div>
@@ -6944,14 +7069,7 @@
         }
 
         html += `<p class="section-label">1. 수업시간 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
-        const orderedIndices = slots
-          .map((s, idx) => ({ s, idx }))
-          .sort((a, b) => {
-            const aSat = (a.s.label || '').includes('토요일') ? 1 : 0;
-            const bSat = (b.s.label || '').includes('토요일') ? 1 : 0;
-            if (aSat !== bSat) return aSat - bSat;
-            return a.idx - b.idx;
-          });
+        const orderedIndices = orderedSlotIndices(slots);
         orderedIndices.forEach(({ s, idx: i }) => {
           const isSat = (s.label || '').includes('토요일');
           const timeText = format12h(s.timeRange || s.startTime || '', isSat);
