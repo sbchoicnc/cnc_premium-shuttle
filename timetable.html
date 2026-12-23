@@ -256,6 +256,13 @@
       }
       .bottom-left { padding: 2px 4px; }
       .bottom-qr img { width: 40px; }
+      /* 초등은 G호 정류장이 19개로 가장 길고 D-1·G호 승무원 줄이 늘어난 만큼,
+         인쇄에서만 표 간격을 아주 조금 줄여 하단 공지·QR까지 A4 가로 1장에 담는다. */
+      body.kind-elem .a4-page { gap: 1.6mm; padding: 2.6mm; }
+      body.kind-elem table.st-tbl th, body.kind-elem table.st-tbl td { padding: 1px 3px; line-height: 1.16; }
+      body.kind-elem .veh-hdr { padding: 1px 4px; }
+      body.kind-elem .veh-hdr strong { font-size: 9.5px; }
+      body.kind-elem .veh-hdr span { font-size: 8.2px; line-height: 1.15; }
     }
   </style>
 </head>
@@ -296,6 +303,8 @@
 
     function setKind(k) {
       KIND = k;
+      document.body.classList.toggle('kind-elem', k === 'elem');
+      document.body.classList.toggle('kind-mid', k === 'mid');
       document.querySelectorAll('.t-btn').forEach(b => b.classList.toggle('active', b.dataset.kind === k));
       renderPage();
     }
@@ -318,23 +327,30 @@
         const ref = va || vb;
         if (!ref) return null;
         // 승무원 표기: 팀장님 수정본처럼 한 사람씩 한 줄로 적는다.
-        // 두 시간대에 담당 기사님이 다를 때만(예: K호·K-1호) 각 줄에 어느 수업인지 붙인다.
-        const digitsOf = (v) => ((v && v.driver && v.driver.phoneDigits) || '').replace(/[^0-9]/g, '');
-        const twoDrivers = !!(va && vb && digitsOf(va) !== digitsOf(vb));
-        const tagA = twoDrivers ? `(${slotHourLabel(slotA.startTime)}수업)` : '';
-        const tagB = twoDrivers ? `(${slotHourLabel(slotB.startTime)}수업)` : '';
+        // 두 시간대에 담당 승무원이 다를 때만(예: K호·K-1호, H호 10호/7호) 각 줄에 어느 수업인지 붙인다.
+        // 2026-12-24 수정: 한쪽 시간대에만 운행하는 셔틀(초등 D-1호·G호는 6:15만 운행)도
+        // 그 셔틀의 기사님·안전Tr.가 빠지지 않고 나오도록, 기사님과 안전Tr.를 각각 비교한다.
+        const digitsOf = (p) => ((p && p.phoneDigits) || '').replace(/[^0-9]/g, '');
+        const samePerson = (a, b) => {
+          if (!a || !a.name || !b || !b.name) return false;
+          const da = digitsOf(a), db = digitsOf(b);
+          return da && db ? da === db : a.name === b.name;
+        };
+        const driverDiff = !!(va && vb && va.driver && va.driver.name && vb.driver && vb.driver.name && !samePerson(va.driver, vb.driver));
+        const safetyDiff = !!(va && vb && va.safetyTeacher && va.safetyTeacher.name && vb.safetyTeacher && vb.safetyTeacher.name && !samePerson(va.safetyTeacher, vb.safetyTeacher));
+        const tagA = (driverDiff || safetyDiff) ? `(${slotHourLabel(slotA.startTime)}수업)` : '';
+        const tagB = (driverDiff || safetyDiff) ? `(${slotHourLabel(slotB.startTime)}수업)` : '';
         const crews = [];
         const addCrew = (person, tag) => {
           if (!person || !person.name) return;
           const line = `${person.name} ${person.phone || ''}`.trim() + (tag ? ` ${tag}` : '');
           if (crews.indexOf(line) === -1) crews.push(line);
         };
-        addCrew(va && va.driver, tagA);
-        addCrew(va && va.safetyTeacher, tagA);
-        if (twoDrivers) {
-          addCrew(vb.driver, tagB);
-          addCrew(vb.safetyTeacher, tagB);
-        }
+        addCrew(va && va.driver, driverDiff ? tagA : '');
+        addCrew(va && va.safetyTeacher, safetyDiff ? tagA : '');
+        // B 시간대(첫 줄이 비어 있거나 담당자가 다를 때) 승무원
+        if (!va || !va.driver || !va.driver.name || driverDiff) addCrew(vb && vb.driver, driverDiff ? tagB : '');
+        if (!va || !va.safetyTeacher || !va.safetyTeacher.name || safetyDiff) addCrew(vb && vb.safetyTeacher, safetyDiff ? tagB : '');
         const stopsA = (va ? va.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const stopsB = (vb ? vb.stops : []).filter(s => !s.stopName.includes('학원도착'));
         const arrA = ((va ? va.stops : []).find(s => s.stopName.includes('학원도착')) || {}).time || (va ? va.lastTime : '');
@@ -423,6 +439,38 @@
       const maxTop = Math.max(...blocks.slice(0, 4).map(b => b.rows.length), 8);
       const maxBot = Math.max(...blocks.slice(4, 8).map(b => b.rows.length), 7);
 
+      // 🚐 지원 셔틀(고정 코스 없음, 정류장 0개): 정류장 칸이 없으므로 오른쪽 안내 칸에 따로 적는다.
+      //    · 초등 4시수업 Q호(AA호 Backup) · 6시15수업 A-2호(D-1호 Backup)가 여기에 해당된다.
+      //    · A-2호는 팀장님 지시(2026-12-24)로 시간표에는 승무원을 적지 않고
+      //      오른쪽에 A-2호 셔틀 번호만 적는다. (data.json·index.html의 승무원 정보는 그대로 둔다)
+      const TIMETABLE_NO_CREW = ['A-2호'];
+      const collectSupport = (slotsForKind) => {
+        const rows = [];
+        slotsForKind.forEach(slot => (slot && slot.vehicles ? slot.vehicles : []).forEach(v => {
+          if ((v.stops || []).length) return;
+          const basis = String(v.route || '').split('·')[0].trim();
+          const timeLabel = `${slotHourLabel(slot.startTime)}수업 등원`;
+          const crew = [];
+          if (TIMETABLE_NO_CREW.indexOf(v.name) === -1) {
+            if (v.driver && v.driver.name) crew.push(`${v.driver.name} ${v.driver.phone || ''}`.trim());
+            if (v.safetyTeacher && v.safetyTeacher.name) crew.push(`${v.safetyTeacher.name} ${v.safetyTeacher.phone || ''}`.trim());
+          }
+          rows.push(`◎ <strong>${esc(v.name)}</strong>${basis ? ` <span style="font-weight:400;">(${esc(basis)} Backup)</span>` : ''} · ${esc(timeLabel)}${crew.length ? ' — ' + esc(crew.join(' / ')) : ''}`);
+        }));
+        return rows;
+      };
+      const supportRows = collectSupport(isMid ? [arr[2], arr[4]] : [arr[1], arr[3]]);
+      const supportHtml = supportRows.length
+        ? `
+            <div class="info-box" style="flex:1 1 auto;">
+              <div class="info-hdr">등원 지원 셔틀</div>
+              <div class="info-body" style="padding:4px 6px;line-height:1.5;">
+                ${supportRows.join('<br>')}
+              </div>
+            </div>
+          `
+        : '';
+
       const campusHtml = `
         <div class="info-box">
           <div class="info-hdr">캠퍼스 · 셔틀안내</div>
@@ -432,7 +480,7 @@
             <strong>• 4·5·6관(우성어펠타운)</strong>: 목동서로 67<br>
             <strong>• 7관(맥캠퍼스)</strong>: 목동서로 45<br><br>
             <strong>• 중등셔틀</strong>: B,C,D,F,G,H,K,M,Q,R,7,10,P<br>
-            <strong>• 초등셔틀</strong>: AA,C-1,D-1,G,H-1,K,K-1,M-2<br>
+            <strong>• 초등셔틀</strong>: AA,A-2,C-1,D-1,G,H-1,K,K-1,M-2,Q<br>
             <strong>☎ 본관</strong> 02-2647-2025
           </div>
         </div>
@@ -440,25 +488,29 @@
 
       const vehInfoHtml = isMid
         ? `
-          <div style="display:flex;flex-direction:column;gap:2mm;">
+          <div style="display:flex;flex-direction:column;gap:2mm;height:100%;">
             ${renderVehBox(blocks[8], blocks[8] ? blocks[8].rows.length : 6)}
-            <div class="info-box">
+            <div class="info-box" style="flex:0 0 auto;">
               <div class="info-hdr">셔틀정보</div>
               <div class="info-body" style="padding:3px 5px;line-height:1.35;">
                 ◎ <strong>10호</strong> 5:30 등원 · <strong>7호</strong> 7:45 등원 / 7:55·10:10 하원<br>
                 ◎ <strong>R호</strong>(D코스) 5:30·7:45 등원 · <strong>Q호</strong>(M코스) 5:30 등원
               </div>
             </div>
+            ${supportHtml}
           </div>
         `
         : `
-          <div class="info-box">
-            <div class="info-hdr">초등 하원 안내</div>
-            <div class="info-body">
-              ◎ <strong>4시 수업 하원</strong>: 6시 25분 정각 출발<br>
-              ◎ <strong>6시15분 수업 하원</strong>: 8시 40분 정각 출발<br>
-              ◎ 셔틀 변경·결석 시 기사님께 사전 문자 부탁드립니다.
+          <div style="display:flex;flex-direction:column;gap:2mm;height:100%;">
+            <div class="info-box" style="flex:0 0 auto;">
+              <div class="info-hdr">초등 하원 안내</div>
+              <div class="info-body">
+                ◎ <strong>4시 수업 하원</strong>: 6시 25분 정각 출발<br>
+                ◎ <strong>6시15분 수업 하원</strong>: 8시 40분 정각 출발<br>
+                ◎ 셔틀 변경·결석 시 기사님께 사전 문자 부탁드립니다.
+              </div>
             </div>
+            ${supportHtml}
           </div>
         `;
 
