@@ -3960,6 +3960,8 @@
     .alley-arrow { fill: none; stroke: var(--alley-arrow); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .alley-tag-bg { fill: var(--alley-fill); stroke: var(--alley-edge); stroke-width: 0.9; }
     .alley-tag { font-size: 7.2px; font-weight: 800; fill: var(--alley-label); letter-spacing: 0.2px; }
+    /* 목동서로 노면 표기 — 일방통행 (2026-12-24) */
+    .map-road-mark { font-size: 11px; font-weight: 800; fill: var(--text-muted); opacity: 0.52; letter-spacing: 2.4px; pointer-events: none; }
     /* 건물 위치 노란 씨앤씨 로고 배지 — 매뉴얼바와 같은 황금 광택 알약(2026-12-24) */
     .cnc-badge { cursor: pointer; }
     .map-node.sel .cnc-badge { filter: drop-shadow(0 0 1.1px #c81e2b) drop-shadow(0 0 2.2px rgba(200, 30, 43, 0.62)); }
@@ -8196,6 +8198,7 @@
 
             <path d="M 10 112 Q 340 88 670 82" stroke="var(--border)" stroke-width="34" fill="none" />
             <path d="M 10 112 Q 340 88 670 82" stroke="var(--surface)" stroke-width="28" fill="none" />
+            <text class="map-road-mark" x="421" y="95" text-anchor="middle">일방통행</text>
             <text x="668" y="88" font-size="11" font-weight="700" fill="var(--text-muted)" text-anchor="end">목동서로 (서 → 동)</text>
 
             <path d="M 10 276 Q 340 264 670 256" stroke="var(--border)" stroke-width="28" fill="none" />
@@ -8299,9 +8302,9 @@
             </g>
 
             <g class="map-node" id="c-pin-gwangjang" onclick="selectCampusBuilding('gwangjang')">
-              <path class="pin-stem-halo" d="M 364 78 L 364 127.4" />
-              <path class="pin-stem" d="M 364 78 L 364 127.4" />
-              <g class="pin-mark" transform="translate(364 140)" data-tf="translate(364 140)">
+              <path class="pin-stem-halo" d="M 364 78 L 364 89.4" />
+              <path class="pin-stem" d="M 364 78 L 364 89.4" />
+              <g class="pin-mark" transform="translate(364 102)" data-tf="translate(364 102)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8312,13 +8315,13 @@
               <text class="pin-title" x="368" y="34" font-size="12.5" font-weight="800" fill="#2b2118" text-anchor="middle">광장빌딩3차</text>
               <text class="pin-sub" x="368" y="52" font-size="11" font-weight="700" fill="#a86400" text-anchor="middle">2관(3층) · 3관(4층)</text>
               <text class="pin-addr" x="368" y="68" font-size="9.5" fill="#6f665a" text-anchor="middle">목동서로 49</text>
-              <use class="cnc-badge" href="#cncGoldBadge" x="364" y="151" />
+              <use class="cnc-badge" href="#cncGoldBadge" x="364" y="108.5" />
             </g>
 
             <g class="map-node" id="c-pin-mac" onclick="selectCampusBuilding('mac')">
-              <path class="pin-stem-halo" d="M 484 74 L 484 127.4" />
-              <path class="pin-stem" d="M 484 74 L 484 127.4" />
-              <g class="pin-mark" transform="translate(484 140)" data-tf="translate(484 140)">
+              <path class="pin-stem-halo" d="M 484 74 L 484 84.7" />
+              <path class="pin-stem" d="M 484 74 L 484 84.7" />
+              <g class="pin-mark" transform="translate(484 97.3)" data-tf="translate(484 97.3)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8329,7 +8332,7 @@
               <text class="pin-title" x="502" y="32" font-size="12.5" font-weight="800" fill="#2b2118" text-anchor="middle">맥캠퍼스</text>
               <text class="pin-sub" x="502" y="50" font-size="11" font-weight="700" fill="#a86400" text-anchor="middle">7관(4층)</text>
               <text class="pin-addr" x="502" y="65" font-size="9.5" fill="#6f665a" text-anchor="middle">목동서로 45</text>
-              <use class="cnc-badge" href="#cncGoldBadge" x="484" y="151" />
+              <use class="cnc-badge" href="#cncGoldBadge" x="484" y="103.8" />
             </g>
           </svg>
         </div>
