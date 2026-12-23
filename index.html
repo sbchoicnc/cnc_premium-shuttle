@@ -1174,6 +1174,11 @@
       font-weight: 700;
     }
 
+    /* 차량 상세 노선표 배너: 화면에서는 수업시간 드롭다운만, 인쇄에서는 이 글자 한 줄(vcb-line)만 보인다. */
+    .slot-pop-banner .vcb-line {
+      display: none;
+    }
+
     @media (prefers-color-scheme: dark) {
       .slot-pop-banner {
         --slot-pop-sel-bg: #243247;
@@ -2495,7 +2500,9 @@
       .vehicle-head {
         margin-bottom: 6px !important;
       }
-      .vehicle-class-banner {
+      /* 상단 배너: 화면용 드롭다운은 빼고 글자 한 줄(vcb-line)만 인쇄한다 */
+      .vehicle-detail .slot-pop-banner {
+        display: flex !important;
         background: #fff !important;
         border: 1px solid #999 !important;
         border-radius: 6px !important;
@@ -2504,18 +2511,28 @@
         gap: 6px !important;
         overflow: visible !important;
       }
-      .vehicle-class-banner .vcb-dir {
+      .vehicle-detail .slot-pop-banner .slot-pop-dir {
+        flex: none;
         font-size: 10px !important;
         padding: 1px 7px !important;
         background: #111 !important;
         color: #fff !important;
         font-weight: 900 !important;
       }
-      .vehicle-class-banner .vcb-line {
+      .vehicle-detail .slot-pop-banner .slot-pop-pick {
+        display: none !important;
+      }
+      .vehicle-detail .slot-pop-banner .vcb-line {
+        display: block !important;
+        flex: 1 1 0;
+        min-width: 0;
         font-size: 16px !important;
         font-weight: 900 !important;
-        letter-spacing: -0.02em !important;
+        letter-spacing: -0.03em !important;
+        line-height: 1.2 !important;
         color: #000 !important;
+        text-align: center;
+        white-space: nowrap;
       }
       .vehicle-name {
         font-size: 17px !important;
@@ -6404,6 +6421,39 @@
       openSlotModal(idx);
     }
 
+    // 차량 상세 노선표 배너의 수업시간 드롭다운 — 보고 있던 차량 이름을 기억해 두었다가
+    //  새 수업시간에 같은 차가 있으면 그 차의 노선표를 그대로 보여 주고,
+    //  없으면 그 시간대 차량(호차) 선택 팝업으로 바꿔 준다 (2026-12-23 팀장님 지시).
+    function selectSlotFromDetail(idx) {
+      idx = Number(idx);
+      if (!Number.isFinite(idx) || !DATA) return;
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+      const slots = (dirObj && dirObj.timeSlots) || [];
+      const newSlot = slots[idx];
+      if (!newSlot) return;
+
+      // 바꾸기 전에 보고 있던 차량(이름)
+      const curSIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+      const curSlot = slots[curSIdx];
+      const curVehicles = (curSlot && curSlot.vehicles) || [];
+      const curVIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, curVehicles.length - 1));
+      const curName = curVehicles[curVIdx] ? curVehicles[curVIdx].name : '';
+
+      selectedSlotIdx[currentMode] = idx;
+      const newVehicles = newSlot.vehicles || [];
+      const sameIdx = curName ? newVehicles.findIndex(v => v.name === curName) : -1;
+      selectedVehicleIdx[currentMode] = sameIdx >= 0 ? sameIdx : 0;
+      renderMain();
+
+      if (sameIdx >= 0) {
+        openVehicleModal();   // 같은 차량이 새 수업시간에도 있으면 그 차 노선표 유지
+      } else {
+        openSlotModal(idx);   // 없으면 그 시간대 차량 선택 팝업으로
+        if (curName) showToast('🚌 ' + curName + ' 차량이 ' + slotClassLine(newSlot, currentMode) + '에 없어 차량 선택으로 전환했습니다');
+      }
+    }
+
     // 수업시간 순서 — 메인 화면 선택 버튼과 팝업의 수업시간 드롭다운이 같은 순서를 쓴다(토요일은 맨 뒤).
     function orderedSlotIndices(slots) {
       return (slots || [])
@@ -8477,10 +8527,26 @@
         </div>
       `;
 
+      // 상단 배너의 수업시간 드롭다운 — 다른 수업시간을 고르면 selectSlotFromDetail() 이
+      //  같은 차량이면 노선표를 유지하고, 없으면 차량(호차) 선택 팝업으로 전환한다.
+      const dirKey = mode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[mode === 'boarding' ? 0 : 1];
+      const slots = (dirObj && dirObj.timeSlots) || [];
+      let curSIdx = slots.indexOf(slot);
+      if (curSIdx < 0) curSIdx = Math.min(selectedSlotIdx[mode] || 0, Math.max(0, slots.length - 1));
+      const slotOptions = orderedSlotIndices(slots).map(({ s, idx: i }) =>
+        `<option value="${i}"${i === curSIdx ? ' selected' : ''}>${esc(slotClassLine(s, mode))}</option>`
+      ).join('');
+
       return `
         <div class="vehicle-detail">
-          <div class="vehicle-class-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
-            <span class="vcb-dir">${esc(mode === 'boarding' ? '등원' : '하원')}</span>
+          <div class="slot-pop-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
+            <span class="slot-pop-dir">${esc(dirKey)}</span>
+            <span class="slot-pop-pick">
+              <select class="slot-pop-select" onchange="selectSlotFromDetail(this.value)" aria-label="수업시간 선택 — 누르면 다른 수업시간으로 바로 바뀝니다" title="눌러서 다른 수업시간 선택">
+                ${slotOptions}
+              </select>
+            </span>
             <strong class="vcb-line">${esc(slotClassLine(slot, mode))}</strong>
           </div>
           <div class="vehicle-head">
