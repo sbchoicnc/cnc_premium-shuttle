@@ -63,6 +63,11 @@
       --slot-hero-bg: #eef3fd;
       --slot-hero-border: #c7d8f6;
       --slot-hero-text: #0b1a3a;
+      /* 사잇길(스타벅스 ↔ 목5동 주민센터): 크림·파스텔 톤과 어울리는 부드러운 세이지 */
+      --alley-fill: #e3efe6;
+      --alley-edge: #a3c2ad;
+      --alley-dash: #ffffff;
+      --alley-label: #4f6d5c;
       --shadow: 0 6px 20px rgba(20, 20, 20, 0.09);
       --radius: 16px;
     }
@@ -97,6 +102,10 @@
         --slot-hero-bg: #1c2532;
         --slot-hero-border: #33445c;
         --slot-hero-text: #eef4ff;
+        --alley-fill: #293a31;
+        --alley-edge: #4c6b59;
+        --alley-dash: #86a795;
+        --alley-label: #9cc0ab;
         --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       }
     }
@@ -3942,6 +3951,12 @@
 
     /* 배경 글씨는 구역 상자 위에 걸쳐도 읽히도록 배경색 테두리를 두른다 */
     .map-label { paint-order: stroke; stroke: var(--surface-2); stroke-width: 3px; stroke-linejoin: round; }
+    /* 사잇길: 메인 도로보다 가늘고 부드러운 세이지 톤 도로 + 가운데 흰 점선 */
+    .alley-edge { fill: none; stroke: var(--alley-edge); stroke-width: 15; stroke-linecap: round; }
+    .alley-fill { fill: none; stroke: var(--alley-fill); stroke-width: 10; stroke-linecap: round; }
+    .alley-dash { fill: none; stroke: var(--alley-dash); stroke-width: 1.2; stroke-dasharray: 5 4.5; stroke-linecap: butt; }
+    .alley-tag-bg { fill: var(--alley-fill); stroke: var(--alley-edge); stroke-width: 0.9; }
+    .alley-tag { font-size: 7.2px; font-weight: 800; fill: var(--alley-label); letter-spacing: 0.2px; }
 
     .map-legend {
       display: flex;
@@ -8122,10 +8137,10 @@
             <rect width="680" height="337" fill="var(--surface-2)" />
             <rect x="20" y="128" width="128" height="125" rx="10" fill="var(--border)" opacity="0.45" />
             <rect x="178" y="138" width="128" height="115" rx="10" fill="var(--border)" opacity="0.45" />
-            <rect x="358" y="138" width="132" height="120" rx="10" fill="var(--border)" opacity="0.45" />
-            <rect x="528" y="138" width="132" height="120" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="358" y="138" width="154" height="120" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="542" y="138" width="118" height="120" rx="10" fill="var(--border)" opacity="0.45" />
             <rect x="178" y="295" width="312" height="30" rx="10" fill="var(--teal-soft)" />
-            <rect x="528" y="295" width="132" height="30" rx="10" fill="var(--border)" opacity="0.45" />
+            <rect x="542" y="295" width="118" height="30" rx="10" fill="var(--border)" opacity="0.45" />
 
             <path d="M 10 112 Q 340 88 670 82" stroke="var(--border)" stroke-width="34" fill="none" />
             <path d="M 10 112 Q 340 88 670 82" stroke="var(--surface)" stroke-width="28" fill="none" />
@@ -8141,42 +8156,51 @@
             <path d="M 326 95 L 348 270" stroke="var(--border)" stroke-width="28" fill="none" />
             <path d="M 326 95 L 348 270" stroke="var(--surface)" stroke-width="22" fill="none" />
 
-            <path d="M 508 88 L 520 262" stroke="var(--border)" stroke-width="28" fill="none" />
-            <path d="M 508 88 L 520 262" stroke="var(--surface)" stroke-width="22" fill="none" />
+            <path d="M 526 88 L 526 262" stroke="var(--border)" stroke-width="28" fill="none" />
+            <path d="M 526 88 L 526 262" stroke="var(--surface)" stroke-width="22" fill="none" />
 
+            <!-- 사잇길: 스타벅스 ↔ 목5동 주민센터 (부드러운 세이지 톤 · 메인 도로보다 가늘게) -->
+            <g class="alley" aria-hidden="true">
+              <path class="alley-edge" d="M 27 198 L 653 198" />
+              <path class="alley-fill" d="M 27 198 L 653 198" />
+              <path class="alley-dash" d="M 29 198 L 651 198" />
+              <rect class="alley-tag-bg" x="195.6" y="191.8" width="28.8" height="12.4" rx="6.2" />
+              <text class="alley-tag" x="210" y="200.5" text-anchor="middle">사잇길</text>
+            </g>
             <text x="84" y="168" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">스타벅스 · 공영주차장</text>
-            <text x="84" y="205" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">국민건강보험공단 양천지사</text>
-            <text class="map-label" x="232" y="168" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행</text>
-            <text class="map-label" x="232" y="184" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">프랭크버거</text>
-            <text class="map-label" x="232" y="222" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">현대파리지앙 아파트</text>
-            <text class="map-label" x="421" y="160" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스</text>
-            <text class="map-label" x="421" y="176" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">익스프레스</text>
-            <text class="map-label" x="421" y="204" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">IBK기업은행</text>
-            <text class="map-label" x="421" y="219" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">부영그린2차</text>
-            <text class="map-label" x="421" y="243" font-size="9" fill="var(--text-muted)" text-anchor="middle">목동5단지 B상가</text>
-            <text class="map-label" x="616" y="166" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목5동 주민센터</text>
-            <text class="map-label" x="616" y="204" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">부영그린타운 3차</text>
-            <text class="map-label" x="616" y="236" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">신한은행·스타벅스</text>
+            <text x="84" y="232" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">국민건강보험공단 양천지사</text>
+            <text class="map-label" x="210" y="165" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">우리은행</text>
+            <text class="map-label" x="210" y="181" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">프랭크버거</text>
+            <text class="map-label" x="210" y="226" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">현대파리지앙</text>
+            <text class="map-label" x="210" y="240" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">아파트</text>
+            <text class="map-label" x="474" y="163" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">홈플러스</text>
+            <text class="map-label" x="474" y="178" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">익스프레스</text>
+            <text class="map-label" x="474" y="216.5" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">IBK기업은행</text>
+            <text class="map-label" x="474" y="229.5" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">부영그린2차</text>
+            <text class="map-label" x="474" y="242.5" font-size="9" fill="var(--text-muted)" text-anchor="middle">목동5단지 B상가</text>
+            <text class="map-label" x="601" y="167" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목5동 주민센터</text>
+            <text class="map-label" x="601" y="219" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">부영그린타운 3차</text>
+            <text class="map-label" x="601" y="234" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">신한은행·스타벅스</text>
             <text x="334" y="314" font-size="12" font-weight="600" fill="var(--text-muted)" text-anchor="middle">목동 5단지 (519~521동)</text>
 
             <g class="map-node svg-zone" id="c-svg-zone1" onclick="onSvgZoneClick('z1', event)" role="button" tabindex="0" aria-label="1구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z1')">
-              <rect class="zone-box z1" x="287" y="112" width="94" height="86" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
-              <rect class="zone-gloss" x="289.4" y="114.6" width="89.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
-              <rect class="zone-badge" x="310" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
-              <text x="334" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
-              <text x="334" y="160" font-size="8.4" font-weight="800" fill="#0f766e" text-anchor="middle">(셔틀·등하원장소)</text>
-              <rect class="zone-tap" x="297" y="170" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#0f766e" stroke-opacity="0.5" stroke-width="1" />
-              <text x="334" y="182" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 셔틀 보기 ▸</text>
+              <rect class="zone-box z1" x="243" y="155" width="86" height="86" rx="12" fill="url(#cvZoneMint)" stroke="url(#cvZoneEdgeMint)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
+              <rect class="zone-gloss" x="245.4" y="157.6" width="81.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
+              <rect class="zone-badge" x="262" y="162" width="48" height="26" rx="13" fill="url(#cvBadgeMint)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+              <text x="286" y="179" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">1구역</text>
+              <text x="286" y="203" font-size="8.4" font-weight="800" fill="#0f766e" text-anchor="middle">(셔틀·등하원장소)</text>
+              <rect class="zone-tap" x="249" y="213" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#0f766e" stroke-opacity="0.5" stroke-width="1" />
+              <text x="286" y="225" font-size="7.8" font-weight="700" fill="#0b3b34" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
             <g class="map-node svg-zone" id="c-svg-zone2" onclick="onSvgZoneClick('z2', event)" role="button" tabindex="0" aria-label="2구역 (셔틀·등하원장소) — 누르면 셔틀 보기" onkeydown="onSvgZoneKey(event, 'z2')">
-              <rect class="zone-box z2" x="462" y="112" width="108" height="86" rx="12" fill="url(#cvZoneCoral)" stroke="url(#cvZoneEdgeCoral)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
-              <rect class="zone-gloss" x="464.4" y="114.6" width="103.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
-              <rect class="zone-badge" x="492" y="119" width="48" height="26" rx="13" fill="url(#cvBadgeCoral)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
-              <text x="516" y="136" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2구역</text>
-              <text x="516" y="160" font-size="8.8" font-weight="800" fill="#a1380f" text-anchor="middle">(셔틀·등하원장소)</text>
-              <rect class="zone-tap" x="477" y="170" width="78" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#a1380f" stroke-opacity="0.5" stroke-width="1" />
-              <text x="516" y="182" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
+              <rect class="zone-box z2" x="351" y="155" width="86" height="86" rx="12" fill="url(#cvZoneCoral)" stroke="url(#cvZoneEdgeCoral)" stroke-width="2" stroke-dasharray="5 3" filter="url(#cvZoneShadow)" />
+              <rect class="zone-gloss" x="353.4" y="157.6" width="81.2" height="38" rx="9.4" fill="url(#cvGlossTopZone)" />
+              <rect class="zone-badge" x="370" y="162" width="48" height="26" rx="13" fill="url(#cvBadgeCoral)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.2" />
+              <text x="394" y="179" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">2구역</text>
+              <text x="394" y="203" font-size="8.4" font-weight="800" fill="#a1380f" text-anchor="middle">(셔틀·등하원장소)</text>
+              <rect class="zone-tap" x="357" y="213" width="74" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.72" stroke="#a1380f" stroke-opacity="0.5" stroke-width="1" />
+              <text x="394" y="225" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
             <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
@@ -8212,9 +8236,9 @@
             </g>
 
             <g class="map-node" id="c-pin-gwangjang" onclick="selectCampusBuilding('gwangjang')">
-              <path class="pin-stem-halo" d="M 352 73 L 352 85 Q 352 90.2 357.2 90.2 L 381 90.2" />
-              <path class="pin-stem" d="M 352 73 L 352 85 Q 352 90.2 357.2 90.2 L 381 90.2" />
-              <g class="pin-mark" transform="translate(381 112)" data-tf="translate(381 112)">
+              <path class="pin-stem-halo" d="M 352 73 L 352 128 Q 352 133.2 346.8 133.2 L 329 133.2" />
+              <path class="pin-stem" d="M 352 73 L 352 128 Q 352 133.2 346.8 133.2 L 329 133.2" />
+              <g class="pin-mark" transform="translate(329 155)" data-tf="translate(329 155)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
@@ -8228,9 +8252,9 @@
             </g>
 
             <g class="map-node" id="c-pin-mac" onclick="selectCampusBuilding('mac')">
-              <path class="pin-stem-halo" d="M 502 69 L 502 85 Q 502 90.2 496.8 90.2 L 462 90.2" />
-              <path class="pin-stem" d="M 502 69 L 502 85 Q 502 90.2 496.8 90.2 L 462 90.2" />
-              <g class="pin-mark" transform="translate(462 112)" data-tf="translate(462 112)">
+              <path class="pin-stem-halo" d="M 502 69 L 502 128 Q 502 133.2 496.8 133.2 L 437 133.2" />
+              <path class="pin-stem" d="M 502 69 L 502 128 Q 502 133.2 496.8 133.2 L 437 133.2" />
+              <g class="pin-mark" transform="translate(437 155)" data-tf="translate(437 155)">
                 <path class="pin-mark-halo" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" />
                 <path class="pin-mark-body" d="M 0 0 C -2 -2.9 -9.2 -7.6 -9.2 -12.6 A 9.2 9.2 0 1 1 9.2 -12.6 C 9.2 -7.6 2 -2.9 0 0 Z" filter="url(#cvPinShadow)" />
                 <circle class="pin-mark-disc" cx="0" cy="-12.6" r="5.8" />
