@@ -3597,12 +3597,21 @@
       return s;
     }
 
-    // 대장의 날짜 칸("첫수업 12/15") — 옛 행에 남은 연도("첫수업 2026-12-15")도 월/일로 정리한다.
+    // 대장 전용 월/일 두 자리 표기 — "1/5" → "01/05" (학부모·기사님 문자는 monthDayText 그대로 둔다)
+    function monthDayPadText(v) {
+      const s = monthDayText(v);
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return s;
+      return `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}`;
+    }
+
+    // 대장의 날짜 칸("첫수업:01/05" · "이동일:01/05") — 옛 행에 남은 연도("첫수업 2026-12-15")나
+    //  옛 표기("첫수업 12/15")도 새 표기(구분:MM/DD)로 정리한다. (2026-12-23 팀장님 지시)
     function ledgerDateText(v) {
       const p = parseRowDate(v);
-      const date = monthDayText(p.date);
+      const date = monthDayPadText(p.date);
       if (!date) return '';
-      return `${p.kind || LED_DATE_KIND} ${date}`;
+      return `${p.kind || LED_DATE_KIND}:${date}`;
     }
 
     // 표·CSV·TSV·기사님 문자에 쓰는 대장 값 (날짜는 월/일, 수업시간은 시간만 남긴다)
@@ -4434,7 +4443,7 @@
     function lesson2DateText(baseDate) {
       const v = ledVal('led-date2');
       if (!v) return baseDate;
-      return `${LED_DATE_KIND2} ${monthDayText(v)}`;
+      return ledgerDateText(`${LED_DATE_KIND2} ${v}`);
     }
 
     // 2수업 등원 출발시간 — 2수업 수업시간대에서 그 차량이 그 정류장에 서는 실제 시각.
@@ -4545,7 +4554,7 @@
       const dateVal = ledVal('led-date');
       return {
         className: ledVal('stu-class'),
-        date: dateVal ? `${LED_DATE_KIND} ${monthDayText(dateVal)}` : '',
+        date: dateVal ? ledgerDateText(`${LED_DATE_KIND} ${dateVal}`) : '',
         dow: dowText(),
         classTime: ledVal('led-class'),
         name: ledVal('stu-name'),
@@ -5023,12 +5032,13 @@
       return out;
     }
 
-    // 대장의 날짜 칸("[첫수업] 12/16")을 구분과 날짜로 나눈다 (옛 행의 "[첫수업] 2026-12-16"도 함께 읽는다)
+    // 대장의 날짜 칸("[첫수업] 12/16" · "첫수업:01/05" · "이동일:01/05")을 구분과 날짜로 나눈다
+    //  (옛 행의 "[첫수업] 2026-12-16" · "첫수업 12/16" 도 함께 읽는다)
     function parseRowDate(v) {
       const s = String(v || '').trim();
       const m = s.match(/^\[(.+?)\]\s*(.*)$/);
       if (m) return { kind: m[1].trim(), date: m[2].trim() };
-      const m2 = s.match(/^(첫수업|이동일)\s+(.*)$/);
+      const m2 = s.match(/^(첫수업|이동일)\s*[:\s]\s*(.*)$/);
       if (m2) return { kind: m2[1], date: m2[2].trim() };
       return { kind: '첫수업', date: s };
     }
