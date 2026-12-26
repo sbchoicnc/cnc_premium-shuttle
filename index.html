@@ -5544,7 +5544,7 @@
         </div>
         <div id="gmap-stop-head" class="gmap-stop-head">
           <div id="gmap-stop-name" class="gmap-stop-name"></div>
-          <div id="gmap-stop-sub" class="gmap-stop-sub">📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.</div>
+          <div id="gmap-stop-sub" class="gmap-stop-sub">📍 [씨앤씨] 최순봉 지도에서 이 정류장 위치를 중심으로 보여 드립니다.</div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
           <a id="gmap-open-link" class="act-btn call" href="https://goo.gl/maps/Ww9hFXDmzz94m27j6" target="_blank" rel="noopener">구글지도 크게 열기</a>
@@ -8718,7 +8718,7 @@
             <div class="stop-right">
               <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
               ${isMetaRow ? '' : (hasCoord
-                ? `<button type="button" class="stop-map-link has-coord" data-lat="${st.lat}" data-lng="${st.lng}" data-stop-name="${esc(sName)}" data-stop-time="${esc(st.time ? format12h(st.time, isSat) : '')}" onclick="openStopMyMapsFromBtn(this)" title="내 지도로 이 정류장 위치 보기">📍 구글지도</button>`
+                ? `<button type="button" class="stop-map-link has-coord" data-lat="${st.lat}" data-lng="${st.lng}" data-stop-name="${esc(sName)}" data-stop-time="${esc(st.time ? format12h(st.time, isSat) : '')}" onclick="openStopMyMapsFromBtn(this)" title="지도에서 정류장 위치 보기">📍 구글지도</button>`
                 : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>`)}
             </div>
           </div>
@@ -8942,7 +8942,7 @@
     const GMAP_VIEWER_URL = `https://www.google.com/maps/d/viewer?mid=${GMAP_MID}`;
     const GMAP_ALL_OPEN_URL = 'https://goo.gl/maps/Ww9hFXDmzz94m27j6';
     const GMAP_STOP_ZOOM = 18;            // 정류장 하나가 한눈에 들어오는 확대 (17·18 비교 후 18)
-    const GMAP_STOP_SUB = '📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.';
+    const GMAP_STOP_SUB = '📍 [씨앤씨] 최순봉 지도에서 이 정류장 위치를 중심으로 보여 드립니다.';
     let gmapStopMode = null;              // 정류장·차량 코스 좌표 중심으로 열려 있으면 그 상태 { ... }
 
     // 정류장 좌표 중심 내 지도 주소 — embed(패널 iframe) 와 viewer(크게 열기) 둘 다 ll·z 를 받는다.
@@ -9032,7 +9032,7 @@
       if (allHead) allHead.style.display = 'none';
       if (stopHead) stopHead.classList.add('show');
       if (stopName) stopName.innerHTML = `🗺️ ${esc(v.name || '')} 코스 · ${esc(slotClassLine(slot, currentMode))}`;
-      if (stopSub) stopSub.textContent = `📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 차량 코스 정류장 ${view.count}곳 중심으로 보여 드립니다.`;
+      if (stopSub) stopSub.textContent = `📍 [씨앤씨] 최순봉 지도에서 ${v.name || ''} 정류장 ${view.count}곳이 잘 보이도록 보여 드립니다.`;
       if (openLink) openLink.setAttribute('href', courseMyMapsViewerUrl(view));
       if (frame) {
         frame.setAttribute('title', `${v.name || ''} 코스 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
