@@ -1657,6 +1657,53 @@
       border: 0;
     }
 
+    /* 📍 정류장별 내 지도(My Maps) — 정류장 좌표(ll) 중심으로 확대했을 때 위쪽에 정류장명·출발 시각을 크게 보여 준다 */
+    .gmap-stop-head {
+      display: none;
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .gmap-stop-head.show {
+      display: block;
+    }
+
+    .gmap-stop-name {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .gmap-stop-name .gmap-stop-time {
+      display: inline-block;
+      margin-left: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .gmap-stop-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* 좌표가 있는 정류장의 '📍 구글지도' 버튼 — 누르면 이 패널에서 그 좌표 중심의 내 지도를 연다 */
+    button.stop-map-link {
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
     .print-only-phone {
       display: none;
       font-size: 11px;
@@ -5491,12 +5538,16 @@
   <main class="container">
     <section class="gmap-panel" id="gmap-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-        <div>
+        <div id="gmap-all-head" style="flex:1 1 180px;min-width:0;">
           <strong style="font-size:14.5px;">🗺️ 코스별 전체 탑승장소 (구글 지도)</strong>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">지도에서 정류장 핀을 누르면 호차·기사님 연락처·탑승 장소·시간을 확인하실 수 있습니다.</div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <a class="act-btn call" href="https://goo.gl/maps/Ww9hFXDmzz94m27j6" target="_blank" rel="noopener">구글지도 크게 열기</a>
+        <div id="gmap-stop-head" class="gmap-stop-head">
+          <div id="gmap-stop-name" class="gmap-stop-name"></div>
+          <div class="gmap-stop-sub">📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <a id="gmap-open-link" class="act-btn call" href="https://goo.gl/maps/Ww9hFXDmzz94m27j6" target="_blank" rel="noopener">구글지도 크게 열기</a>
           <button type="button" class="act-btn" onclick="toggleGoogleMap()" style="cursor:pointer;">닫기</button>
         </div>
       </div>
@@ -6570,6 +6621,8 @@
 
     function openVehicleModal() {
       if (!DATA) return;
+      // 정류장 지도를 보다가 다른 셔틀 노선표를 열면 패널도 전체 지도로 되돌린다
+      if (gmapStopMode) resetGoogleMapPanel(true);
       const dirKey = currentMode === 'boarding' ? '등원' : '하원';
       const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
       const slots = dirObj.timeSlots || [];
@@ -8664,7 +8717,9 @@
             </div>
             <div class="stop-right">
               <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
-              ${isMetaRow ? '' : `<a class="stop-map-link${hasCoord ? ' has-coord' : ''}" href="${googleUrl}" target="_blank" rel="noopener"${hasCoord ? ' title="좌표 핀으로 열기"' : ''}>${hasCoord ? '📍 ' : ''}구글지도</a>`}
+              ${isMetaRow ? '' : (hasCoord
+                ? `<button type="button" class="stop-map-link has-coord" data-lat="${st.lat}" data-lng="${st.lng}" data-stop-name="${esc(sName)}" data-stop-time="${esc(st.time ? format12h(st.time, isSat) : '')}" onclick="openStopMyMapsFromBtn(this)" title="내 지도로 이 정류장 위치 보기">📍 구글지도</button>`
+                : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>`)}
             </div>
           </div>
         `;
@@ -8877,15 +8932,79 @@
       URL.revokeObjectURL(url);
     }
 
-    const GMAP_EMBED_URL = 'https://www.google.com/maps/d/embed?mid=1dJZOkuFFCJQfXZzi7DJU4nYSsvnF9BU';
+    // 🗺️ 구글 내 지도(My Maps) — 팀장님이 직접 만드신 '[씨앤씨] 최순봉' 지도.
+    //    · 상단 🗺️ 코스별 구글지도 → 전체 지도 (ll/z 없음)
+    //    · 📍 좌표가 있는 정류장의 '📍 구글지도' → 같은 내 지도를 그 정류장 좌표(ll)·확대(z)로 열고,
+    //      패널 위쪽에 정류장 이름과 출발 시각을 크게 보여 준다. (2026-12-26)
+    const GMAP_MID = '1dJZOkuFFCJQfXZzi7DJU4nYSsvnF9BU';
+    const GMAP_EMBED_URL = `https://www.google.com/maps/d/embed?mid=${GMAP_MID}`;
+    const GMAP_VIEWER_URL = `https://www.google.com/maps/d/viewer?mid=${GMAP_MID}`;
+    const GMAP_ALL_OPEN_URL = 'https://goo.gl/maps/Ww9hFXDmzz94m27j6';
+    const GMAP_STOP_ZOOM = 18;            // 정류장 하나가 한눈에 들어오는 확대 (17·18 비교 후 18)
+    let gmapStopMode = null;              // 정류장 좌표 중심으로 열려 있으면 { lat, lng, name, time }
+
+    // 정류장 좌표 중심 내 지도 주소 — embed(패널 iframe) 와 viewer(크게 열기) 둘 다 ll·z 를 받는다.
+    function stopMyMapsEmbedUrl(lat, lng) {
+      return `${GMAP_EMBED_URL}&ll=${lat},${lng}&z=${GMAP_STOP_ZOOM}`;
+    }
+    function stopMyMapsViewerUrl(lat, lng) {
+      return `${GMAP_VIEWER_URL}&ll=${lat},${lng}&z=${GMAP_STOP_ZOOM}`;
+    }
+
+    // 패널을 전체 지도 상태(제목·링크·ll/z 없음)로 되돌린다.
+    function resetGoogleMapPanel(reloadFrame) {
+      gmapStopMode = null;
+      const allHead = document.getElementById('gmap-all-head');
+      const stopHead = document.getElementById('gmap-stop-head');
+      const openLink = document.getElementById('gmap-open-link');
+      const frame = document.getElementById('gmap-mymaps-frame');
+      if (allHead) allHead.style.display = '';
+      if (stopHead) stopHead.classList.remove('show');
+      if (openLink) openLink.setAttribute('href', GMAP_ALL_OPEN_URL);
+      if (frame) {
+        frame.setAttribute('title', '프리미엄관 셔틀·강의실 위치 안내 코스별 구글 지도');
+        if (reloadFrame || !frame.getAttribute('src')) frame.setAttribute('src', GMAP_EMBED_URL);
+      }
+    }
+
+    // 📍 정류장 좌표(lat, lng) 중심으로 팀장님 내 지도를 연다.
+    function openStopMyMaps(lat, lng, name, time) {
+      const la = Number(lat), ln = Number(lng);
+      if (!isFinite(la) || !isFinite(ln)) return;
+      closeVehicleModal();
+      const panel = document.getElementById('gmap-panel');
+      const allHead = document.getElementById('gmap-all-head');
+      const stopHead = document.getElementById('gmap-stop-head');
+      const stopName = document.getElementById('gmap-stop-name');
+      const openLink = document.getElementById('gmap-open-link');
+      const frame = document.getElementById('gmap-mymaps-frame');
+      gmapStopMode = { lat: la, lng: ln, name: name || '', time: time || '' };
+      if (allHead) allHead.style.display = 'none';
+      if (stopHead) stopHead.classList.add('show');
+      if (stopName) {
+        stopName.innerHTML = `📍 ${esc(name || '정류장')}${time ? ` <span class="gmap-stop-time">· ${esc(time)}</span>` : ''}`;
+      }
+      if (openLink) openLink.setAttribute('href', stopMyMapsViewerUrl(la, ln));
+      if (frame) {
+        frame.setAttribute('title', `${name || '정류장'} 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
+        frame.setAttribute('src', stopMyMapsEmbedUrl(la, ln));
+      }
+      if (panel) {
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openStopMyMapsFromBtn(btn) {
+      if (!btn) return;
+      const d = btn.dataset || {};
+      openStopMyMaps(d.lat, d.lng, d.stopName || '', d.stopTime || '');
+    }
 
     function openGoogleMap() {
       closeVehicleModal();
+      resetGoogleMapPanel(true);   // 정류장을 보다가 눌러도 전체 지도(ll/z 없음)로 되돌린다
       const panel = document.getElementById('gmap-panel');
-      const frame = document.getElementById('gmap-mymaps-frame');
-      if (frame && !frame.getAttribute('src')) {
-        frame.setAttribute('src', GMAP_EMBED_URL);
-      }
       if (panel) {
         panel.classList.add('open');
         panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8894,14 +9013,11 @@
 
     function toggleGoogleMap() {
       const panel = document.getElementById('gmap-panel');
-      const frame = document.getElementById('gmap-mymaps-frame');
       if (!panel) return;
       if (panel.classList.contains('open')) {
         panel.classList.remove('open');
       } else {
-        if (frame && !frame.getAttribute('src')) {
-          frame.setAttribute('src', GMAP_EMBED_URL);
-        }
+        resetGoogleMapPanel(true);   // 닫았다가 다시 열 때는 항상 전체 지도
         panel.classList.add('open');
       }
     }
