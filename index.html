@@ -1541,7 +1541,7 @@
       gap: 8px;
     }
 
-    /* 정류장 한 줄: [번호] 정류장명(폭에 맞춰 글씨 자동) [시간] [카카오지도]
+    /* 정류장 한 줄: [번호] 정류장명(폭에 맞춰 글씨 자동) [시간] [구글지도]
        모바일에서도 줄바꿈 없이 한 줄에 꽉 차게 */
     .stop-row {
       display: flex;
@@ -5699,7 +5699,7 @@
             <figcaption>위쪽 버튼으로 연락·저장·인쇄를, 아래쪽에서 정류장을 확인합니다. 위쪽 수업시간 상자(<strong>∨</strong>)로 다른 시간의 노선표로도 바로 바꿀 수 있습니다.</figcaption>
           </figure>
           <ul class="ms-points">
-            <li>번호 순서대로 정류장과 시간이 나옵니다. '카카오지도'를 누르면 그 자리를 지도로 보여 줍니다.</li>
+            <li>번호 순서대로 정류장과 시간이 나옵니다. '구글지도'를 누르면 그 자리를 지도로 보여 줍니다.</li>
             <li>담당 기사님과 <strong>차량안전선생님</strong> 모두 <strong>📞 전화 · 💬 문자</strong>로 바로 연락합니다. 누르면 호차·등하원·정류장이 자동으로 채워집니다.</li>
             <li>위쪽 <strong>수업시간 상자(∨)</strong>에서 다른 수업시간을 고르면, 같은 셔틀이 있으면 그 시간 노선표로, 없으면 셔틀(호차) 선택 팝업으로 바뀝니다.</li>
             <li><strong>💬 문자</strong>를 누르면 '오늘 셔틀 안 탑니다', '오늘 결석' 등 자주 쓰는 문구를 골라 바로 보낼 수 있습니다.</li>
@@ -5938,46 +5938,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    // ── 정류장 이름 → 카카오지도 검색어 (2026-12-26) ─────────────────────────
-    //  카카오맵 검색은 질의의 모든 단어가 장소 이름·주소에 있어야 결과가 나온다(AND).
-    //  그래서 호차(A-2호·R호·7호…)·설명 말((BUS정류장)·건너·…앞·초등전용)·옛 상호(구'…)를 떼고
-    //  '첫 핵심 상호 + 지역명'만 남긴다.
-    //   · 괄호가 지역어(염창·염창동·목4동…)면 그 지역명을 붙인다: '메가커피,빵굼터(염창)' → '메가커피 염창'
-    //   · 주 상호가 동네·역 이름뿐이면 괄호 지명을 붙인다: '가재울(명품부동산건너편)' → '가재울 명품부동산'
-    //   · 지역어가 없으면 기존 규칙대로 '목동'을 붙인다(이미 목동·역·출구가 있으면 그대로).
-    const KAKAO_REGION_CHUNK_RE = /^(?:마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천|목\s*\d동)(?:동)?$/;
-    const OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
-    function buildKakaoStopQuery(name) {
-      let s = String(name || '').replace(/[’‘]/g, "'").trim();
-      s = s.replace(/(?:[A-Za-z]{1,3}(?:-\d{1,2})?|\d{1,2})\s*호/g, ' ');                               // 호차 표기
-      s = s.replace(/(^|[^\w가-힣])구\s*['’,]\s*[^\s,()（）]*/g, '$1 ');                               // 옛 상호 구'홈마트·구’모닝글로리
-      s = s.replace(/(?:공항|마을)?\s*(?:BUS|Bus|bus|버스)\s*정류장/g, ' ');                           // (BUS정류장)·(버스정류장)
-      s = s.replace(/정류장|버스전용차로|횡단보도|안전지대|건너편|건너|초등전용|중등전용|조금\s*윗?쪽/g, ' ');
-      s = s.replace(/([\w가-힣)）])\s*앞(?=$|[\s,()（）])/g, '$1');                                      // …앞
-      const raw = s.replace(/[(（]/g, '|').replace(/[)）]/g, '|').split('|')
-        .map(function (x) { return x.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim(); })
-        .filter(Boolean);
-      if (!raw.length) return '';
-      const neat = function (x) { return x.replace(/[@/]+/g, ' ').replace(/\s+/g, ' ').trim(); };
-      const main = neat(raw[0].split(/,(?!\d)/)[0]);
-      if (!main) return '';
-      const marks = raw.slice(1).map(neat).filter(Boolean);
-      let region = '';
-      for (let i = 0; i < marks.length; i++) {
-        if (KAKAO_REGION_CHUNK_RE.test(marks[i])) { region = marks[i]; break; }
-      }
-      const thinMain = /^(?:가재울|[가-힣A-Za-z]{1,4}역)$/.test(main);   // 동네·역 이름뿐인 주 상호
-      let out = main;
-      if (region) {
-        if (out.indexOf(region) < 0) out += ' ' + region;
-      } else if (thinMain && marks.length) {
-        out += ' ' + marks[0];
-      } else if (!OUTSIDE_MOKDONG_RE.test(out) && !/목\s*\d?동|양천/.test(out) && !/(?:역|출구)$/.test(out)) {
-        out += ' 목동';
-      }
-      return out.replace(/\s+/g, ' ').trim();
     }
 
     // 공지 본문 강조: 학부모님이 놓치면 안 되는 문구를 세 가지 톤으로만 표시한다.
@@ -6277,7 +6237,7 @@
     }
 
     // 정류장 행의 정류장명을 한 줄에 꽉 차게 맞춘다.
-    //  번호·시간·카카오지도는 그대로 두고, 정류장명만 남는 폭에 맞춰 글씨를 줄인다.
+    //  번호·시간·구글지도는 그대로 두고, 정류장명만 남는 폭에 맞춰 글씨를 줄인다.
     function fitStopNames() {
       try {
         const names = Array.prototype.slice.call(document.querySelectorAll('#v-modal-body .stop-name'));
@@ -8664,12 +8624,14 @@
           digits: sDigits
         }
       };
-      // 정류장 오른쪽 '카카오지도' 검색어는 buildKakaoStopQuery() 가 정리한다(호차·설명 말·옛 상호 제거 → 첫 상호 + 지역명).
+      const OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
+
       const stops = (v.stops || []).map((st, idx) => {
         const sName = String(st.stopName || '').trim();
         const isMetaRow = NON_STOP_RE.test(sName);
-        const q = encodeURIComponent(buildKakaoStopQuery(sName));
-        const kakaoUrl = `https://map.kakao.com/link/search/${q}`;
+        const searchTerm = OUTSIDE_MOKDONG_RE.test(sName) ? sName : `${sName} 목동`;
+        const q = encodeURIComponent(searchTerm);
+        const googleUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
         return `
           <div class="stop-row">
             <div class="stop-left">
@@ -8678,7 +8640,7 @@
             </div>
             <div class="stop-right">
               <span class="stop-time">${esc(st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-'))}</span>
-              ${isMetaRow ? '' : `<a class="stop-map-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오지도</a>`}
+              ${isMetaRow ? '' : `<a class="stop-map-link" href="${googleUrl}" target="_blank" rel="noopener">구글지도</a>`}
             </div>
           </div>
         `;
