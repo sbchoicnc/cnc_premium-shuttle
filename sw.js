@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261226-09';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261226-10';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -242,6 +242,12 @@ var CACHE = 'cnc-shuttle-v20261226-09';   // 내용이 바뀌면 이 이름을 �
 //             stopMyMapsViewerUrl/courseMyMapsViewerUrl → stopMyMapsBigUrl/courseMyMapsBigUrl(embed),
 //             #gmap-open-link 는 버튼(openGmapFullscreen()), Esc·✕ 닫기로 닫는다. (index.html·미니앱 ee8b0627)
 //             캐시 이름을 20261226-09 로 올렸다.
+// 2026-12-26: 나머지 차량 엑셀 7개(C호·C-1호·G호·H호·H-1호·F호·D호·R호·AA호·D-1호·M호·M-2호 등)의 등원 정류장
+//             좌표를 data.json 정류장 192곳에 일괄 연결(기존 B호·K호·K-1호 46곳 그대로 유지, 합계 238곳).
+//             같은 파일의 index.html 은 이전 커밋 그대로 — 정류장 📍 구글지도·🗺️ 코스별 구글지도는 이미
+//             좌표만 있으면 자동으로 동작한다. P호 엑셀 좌표(염창동 M호 좌표 복사 오류)·F호 목동사거리
+//             위도 오타(7.53242)·H호 표기 다른 2곳은 넣지 않았다. data.json·sw.js
+//             캐시 이름을 20261226-10 으로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
