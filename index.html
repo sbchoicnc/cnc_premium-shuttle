@@ -5878,7 +5878,7 @@
             <figcaption>달력에서 휴무일이 붉게 표시되고, 아래에 날짜·요일과 정확한 이름이 나옵니다.</figcaption>
           </figure>
           <ul class="ms-points">
-            <li>위쪽 <strong>휴무일 연도</strong> 상자에서 2026년·2027년을 골라 볼 수 있습니다. (기본은 올해)</li>
+            <li>위쪽 <strong>휴무일 연도</strong> 상자에서 2026년·2027년을 골라 볼 수 있습니다. (기본은 2027년)</li>
             <li>궁금한 달을 누르면 그 달의 휴무·방학 일정이 달력 팝업으로 열립니다.</li>
             <li>팝업 위쪽 <strong>◀ 이전 달</strong> · <strong>다음 달 ▶</strong>로 1월부터 12월까지 넘겨 볼 수 있습니다.</li>
             <li>휴무 <strong>3일 전부터</strong> 화면 위쪽에 알림 배너가 나타납니다.</li>
@@ -6721,9 +6721,11 @@
       return years.length ? years : [kst.getUTCFullYear()];
     }
 
-    // 기본 연도는 오늘(한국 시간) 기준이다. 2026년에는 2026년, 2027년 1월 1일부터는 2027년.
+    // 기본 연도는 2027년이다. (2026-12-27 팀장님 지시: "휴무일 기본 2027년도로 표시 해줘.")
+    // 2027년 일정이 데이터에 없으면 오늘(한국 시간) 기준 연도로 고른다.
     function defaultHolidayYear() {
       const years = holidayYears();
+      if (years.indexOf(2027) !== -1) return 2027;
       const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
       const nowYear = kst.getUTCFullYear();
       if (years.indexOf(nowYear) !== -1) return nowYear;
@@ -7350,7 +7352,7 @@
         const years = holidayYears();
         const year = currentHolidayYear();
         const holidays = holidaysOfYear(year);
-        // 연도는 콤보 박스로 고른다. 기본값은 올해(2026년), 2027년은 골라서 본다.
+        // 연도는 콤보 박스로 고른다. 기본값은 2027년, 2026년은 골라서 본다.
         const yearOptions = years.map(y => {
           const n = holidaysOfYear(y).length;
           return `<option value="${y}"${y === year ? ' selected' : ''}>${y}년 (${n}건)</option>`;
