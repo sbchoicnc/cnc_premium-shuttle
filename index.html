@@ -1629,14 +1629,6 @@
       background: #fff5f5;
     }
 
-    /* 🗺️ 코스별 구글지도가 이 차량 실제 좌표 코스로 연결된다는 작은 안내 한 줄 */
-    .course-hint {
-      font-size: 11.5px;
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--red);
-    }
-
     .gmap-panel {
       display: none;
       background: var(--surface);
@@ -8585,7 +8577,7 @@
 
     // 📍 정류장 좌표(lat, lng) 연결 — 2026-12-26 B호·K호·K-1호 등원 정류장부터 적용.
     //    좌표가 있는 정류장은 정확한 좌표 핀으로, 아직 없는 정류장은 기존 검색어(query=정류장명 + 목동) 그대로 연다.
-    const STOP_NON_LIST_RE = /학원출발|학원도착|전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
+    //    (상단 🗺️ 코스별 구글지도는 팀장님이 만드신 구글 내 지도(My Maps)를 openGoogleMap() 으로 그대로 연다)
     const STOP_OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
 
     function hasStopCoord(st) {
@@ -8599,18 +8591,6 @@
       const sName = String((st && st.stopName) || '').trim();
       const searchTerm = STOP_OUTSIDE_MOKDONG_RE.test(sName) ? sName : `${sName} 목동`;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchTerm)}`;
-    }
-
-    // 🗺️ 차량 코스 — 좌표가 있는 정류장이 2곳 이상이면 정류장 순서 그대로 구글지도 경로(Directions) URL을 만든다.
-    //    (학원도착장소처럼 좌표가 없는 행은 건너뛰고 마지막 좌표 정류장까지 연결)
-    function vehicleCoursePoints(v) {
-      return ((v && v.stops) || []).filter(st => hasStopCoord(st) && !STOP_NON_LIST_RE.test(String((st && st.stopName) || '').trim()));
-    }
-
-    function vehicleCourseUrl(v) {
-      const pts = vehicleCoursePoints(v);
-      if (pts.length < 2) return '';
-      return 'https://www.google.com/maps/dir/' + pts.map(st => `${st.lat},${st.lng}`).join('/');
     }
 
     function renderVehicleDetail(v, mode, slot) {
@@ -8670,8 +8650,6 @@
         }
       };
       const OUTSIDE_MOKDONG_RE = STOP_OUTSIDE_MOKDONG_RE;
-      const coursePts = vehicleCoursePoints(v);
-      const courseUrl = vehicleCourseUrl(v);
 
       const stops = (v.stops || []).map((st, idx) => {
         const sName = String(st.stopName || '').trim();
@@ -8750,13 +8728,10 @@
             </div>
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" class="act-btn fav${isFav ? ' active' : ''}" onclick="toggleFavShuttle()" style="cursor:pointer;">${isFav ? '⭐ 내 셔틀 (저장됨)' : '⭐ 내 셔틀 저장'}</button>
-              ${courseUrl
-                ? `<a class="act-btn call" href="${courseUrl}" target="_blank" rel="noopener" style="cursor:pointer;text-decoration:none;">🗺️ 코스별 구글지도</a>`
-                : `<button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>`}
+              <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
               <button type="button" class="act-btn" onclick="printCurrentVehicle()" style="cursor:pointer;">🖨️ 인쇄</button>
               <button type="button" class="act-btn" onclick="downloadVehicleExcel()" style="cursor:pointer;">📥 엑셀 다운</button>
             </div>
-            ${courseUrl ? `<div class="course-hint no-print">📍 정류장 좌표 기반 실제 코스(${coursePts.length}곳) 연결</div>` : ''}
           </div>
 
           <div class="crew-grid${(safety.name || sDigits) ? '' : ' crew-one'}">
