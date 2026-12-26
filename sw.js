@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261226-08';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261226-09';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -236,6 +236,12 @@ var CACHE = 'cnc-shuttle-v20261226-08';   // 내용이 바뀌면 이 이름을 �
 //             '📍 [씨앤씨] 최순봉 지도에서 {차량명} 정류장 N곳이 잘 보이도록 보여 드립니다.',
 //             정류장 📍 구글지도 버튼 title '지도에서 정류장 위치 보기'. (index.html·미니앱 ee8b0627)
 //             캐시 이름을 20261226-08 로 올렸다.
+// 2026-12-26: '구글지도 크게 열기'를 새 창(viewer URL → 안드로이드에서 구글 지도 앱이 ll·z 를 무시하고
+//             내 지도 기본 위치(목동 일대)를 보여 주던 문제) 대신, 화면 안 전체 화면 오버레이(#gmap-fs)에
+//             패널과 같은 embed 주소(ll·z 그대로)를 띄운다 — 정류장(z=18)·차량 코스(ll·z)·전체 지도 모두.
+//             stopMyMapsViewerUrl/courseMyMapsViewerUrl → stopMyMapsBigUrl/courseMyMapsBigUrl(embed),
+//             #gmap-open-link 는 버튼(openGmapFullscreen()), Esc·✕ 닫기로 닫는다. (index.html·미니앱 ee8b0627)
+//             캐시 이름을 20261226-09 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
