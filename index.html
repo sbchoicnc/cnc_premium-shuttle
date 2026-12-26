@@ -5544,7 +5544,7 @@
         </div>
         <div id="gmap-stop-head" class="gmap-stop-head">
           <div id="gmap-stop-name" class="gmap-stop-name"></div>
-          <div class="gmap-stop-sub">📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.</div>
+          <div id="gmap-stop-sub" class="gmap-stop-sub">📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.</div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
           <a id="gmap-open-link" class="act-btn call" href="https://goo.gl/maps/Ww9hFXDmzz94m27j6" target="_blank" rel="noopener">구글지도 크게 열기</a>
@@ -8630,7 +8630,7 @@
 
     // 📍 정류장 좌표(lat, lng) 연결 — 2026-12-26 B호·K호·K-1호 등원 정류장부터 적용.
     //    좌표가 있는 정류장은 정확한 좌표 핀으로, 아직 없는 정류장은 기존 검색어(query=정류장명 + 목동) 그대로 연다.
-    //    (상단 🗺️ 코스별 구글지도는 팀장님이 만드신 구글 내 지도(My Maps)를 openGoogleMap() 으로 그대로 연다)
+    //    (상단 🗺️ 코스별 구글지도는 이 차량 좌표 정류장들의 중심·배율로 팀장님 구글 내 지도(My Maps)를 openVehicleCourseMyMaps() 로 연다)
     const STOP_OUTSIDE_MOKDONG_RE = /마포|광흥창|상암|합정|홍대|가재울|성산|염창|화곡|발산|마곡|가양|등촌|신정|신월|영등포|당산|선유도|여의도|공덕|대흥|망원|연남|DMC|증산|수색|덕은|양천/;
 
     function hasStopCoord(st) {
@@ -8783,7 +8783,7 @@
             </div>
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" class="act-btn fav${isFav ? ' active' : ''}" onclick="toggleFavShuttle()" style="cursor:pointer;">${isFav ? '⭐ 내 셔틀 (저장됨)' : '⭐ 내 셔틀 저장'}</button>
-              <button type="button" class="act-btn call" onclick="openGoogleMap()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
+              <button type="button" class="act-btn call" onclick="openVehicleCourseMyMaps()" style="cursor:pointer;">🗺️ 코스별 구글지도</button>
               <button type="button" class="act-btn" onclick="printCurrentVehicle()" style="cursor:pointer;">🖨️ 인쇄</button>
               <button type="button" class="act-btn" onclick="downloadVehicleExcel()" style="cursor:pointer;">📥 엑셀 다운</button>
             </div>
@@ -8933,7 +8933,8 @@
     }
 
     // 🗺️ 구글 내 지도(My Maps) — 팀장님이 직접 만드신 '[씨앤씨] 최순봉' 지도.
-    //    · 상단 🗺️ 코스별 구글지도 → 전체 지도 (ll/z 없음)
+    //    · 상단 🗺️ 코스별 구글지도 → 지금 열린 차량의 좌표 정류장들 중심(ll)·알맞은 배율(z)로 연다.
+    //      (좌표가 없는 차량은 예전처럼 ll/z 없는 전체 지도)
     //    · 📍 좌표가 있는 정류장의 '📍 구글지도' → 같은 내 지도를 그 정류장 좌표(ll)·확대(z)로 열고,
     //      패널 위쪽에 정류장 이름과 출발 시각을 크게 보여 준다. (2026-12-26)
     const GMAP_MID = '1dJZOkuFFCJQfXZzi7DJU4nYSsvnF9BU';
@@ -8941,7 +8942,8 @@
     const GMAP_VIEWER_URL = `https://www.google.com/maps/d/viewer?mid=${GMAP_MID}`;
     const GMAP_ALL_OPEN_URL = 'https://goo.gl/maps/Ww9hFXDmzz94m27j6';
     const GMAP_STOP_ZOOM = 18;            // 정류장 하나가 한눈에 들어오는 확대 (17·18 비교 후 18)
-    let gmapStopMode = null;              // 정류장 좌표 중심으로 열려 있으면 { lat, lng, name, time }
+    const GMAP_STOP_SUB = '📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 정류장 좌표를 중심으로 확대해 보여 드립니다.';
+    let gmapStopMode = null;              // 정류장·차량 코스 좌표 중심으로 열려 있으면 그 상태 { ... }
 
     // 정류장 좌표 중심 내 지도 주소 — embed(패널 iframe) 와 viewer(크게 열기) 둘 다 ll·z 를 받는다.
     function stopMyMapsEmbedUrl(lat, lng) {
@@ -8951,19 +8953,94 @@
       return `${GMAP_VIEWER_URL}&ll=${lat},${lng}&z=${GMAP_STOP_ZOOM}`;
     }
 
+    // 🚌 차량 코스의 좌표 정류장들을 모두 담는 중심 좌표(lat·lng)와 배율(z).
+    //    좌표 정류장이 없으면 null. 배율은 375px 화면(지도 319×360)에서 그 차량 핀이 모두
+    //    한눈에 들어오는 값으로 실제 캡처를 보고 맞췄다:
+    //    최대 범위 0.025° 초과(K호 초등 0.0325·K호 중등 0.0271) → 13, 0.012° 초과(B호 중등 0.0203) → 14, 그보다 좁으면 15.
+    function vehicleMyMapsView(v) {
+      const pts = ((v && v.stops) || []).filter(hasStopCoord);
+      if (!pts.length) return null;
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      pts.forEach(st => {
+        if (st.lat < minLat) minLat = st.lat;
+        if (st.lat > maxLat) maxLat = st.lat;
+        if (st.lng < minLng) minLng = st.lng;
+        if (st.lng > maxLng) maxLng = st.lng;
+      });
+      const latSpan = maxLat - minLat;
+      const lngSpan = maxLng - minLng;
+      const maxSpan = Math.max(latSpan, lngSpan);
+      let z = 15;
+      if (maxSpan > 0.025) z = 13;
+      else if (maxSpan > 0.012) z = 14;
+      return {
+        lat: ((minLat + maxLat) / 2).toFixed(6),
+        lng: ((minLng + maxLng) / 2).toFixed(6),
+        z: z,
+        count: pts.length
+      };
+    }
+
+    function courseMyMapsEmbedUrl(view) {
+      return `${GMAP_EMBED_URL}&ll=${view.lat},${view.lng}&z=${view.z}`;
+    }
+    function courseMyMapsViewerUrl(view) {
+      return `${GMAP_VIEWER_URL}&ll=${view.lat},${view.lng}&z=${view.z}`;
+    }
+
     // 패널을 전체 지도 상태(제목·링크·ll/z 없음)로 되돌린다.
     function resetGoogleMapPanel(reloadFrame) {
       gmapStopMode = null;
       const allHead = document.getElementById('gmap-all-head');
       const stopHead = document.getElementById('gmap-stop-head');
+      const stopSub = document.getElementById('gmap-stop-sub');
       const openLink = document.getElementById('gmap-open-link');
       const frame = document.getElementById('gmap-mymaps-frame');
       if (allHead) allHead.style.display = '';
       if (stopHead) stopHead.classList.remove('show');
+      if (stopSub) stopSub.textContent = GMAP_STOP_SUB;
       if (openLink) openLink.setAttribute('href', GMAP_ALL_OPEN_URL);
       if (frame) {
         frame.setAttribute('title', '프리미엄관 셔틀·강의실 위치 안내 코스별 구글 지도');
         if (reloadFrame || !frame.getAttribute('src')) frame.setAttribute('src', GMAP_EMBED_URL);
+      }
+    }
+
+    // 🗺️ 상단 '코스별 구글지도' — 지금 열린 차량의 좌표 정류장들 중심·배율로 팀장님 내 지도를 연다.
+    //    좌표가 없는 차량은 예전처럼 ll/z 없는 전체 지도(openGoogleMap)로 연다.
+    function openVehicleCourseMyMaps() {
+      if (!DATA) { openGoogleMap(); return; }
+      const dirKey = currentMode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[currentMode === 'boarding' ? 0 : 1];
+      const slots = (dirObj && dirObj.timeSlots) || [];
+      const sIdx = Math.min(selectedSlotIdx[currentMode], Math.max(0, slots.length - 1));
+      const slot = slots[sIdx];
+      const vehicles = (slot && slot.vehicles) || [];
+      const vIdx = Math.min(selectedVehicleIdx[currentMode], Math.max(0, vehicles.length - 1));
+      const v = vehicles[vIdx];
+      const view = vehicleMyMapsView(v);
+      if (!view) { openGoogleMap(); return; }
+      closeVehicleModal();
+      const panel = document.getElementById('gmap-panel');
+      const allHead = document.getElementById('gmap-all-head');
+      const stopHead = document.getElementById('gmap-stop-head');
+      const stopName = document.getElementById('gmap-stop-name');
+      const stopSub = document.getElementById('gmap-stop-sub');
+      const openLink = document.getElementById('gmap-open-link');
+      const frame = document.getElementById('gmap-mymaps-frame');
+      gmapStopMode = { type: 'course', vehicleName: v.name || '', lat: view.lat, lng: view.lng, z: view.z };
+      if (allHead) allHead.style.display = 'none';
+      if (stopHead) stopHead.classList.add('show');
+      if (stopName) stopName.innerHTML = `🗺️ ${esc(v.name || '')} 코스 · ${esc(slotClassLine(slot, currentMode))}`;
+      if (stopSub) stopSub.textContent = `📍 팀장님 내 지도([씨앤씨] 최순봉)에서 이 차량 코스 정류장 ${view.count}곳 중심으로 보여 드립니다.`;
+      if (openLink) openLink.setAttribute('href', courseMyMapsViewerUrl(view));
+      if (frame) {
+        frame.setAttribute('title', `${v.name || ''} 코스 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
+        frame.setAttribute('src', courseMyMapsEmbedUrl(view));
+      }
+      if (panel) {
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -8976,6 +9053,7 @@
       const allHead = document.getElementById('gmap-all-head');
       const stopHead = document.getElementById('gmap-stop-head');
       const stopName = document.getElementById('gmap-stop-name');
+      const stopSub = document.getElementById('gmap-stop-sub');
       const openLink = document.getElementById('gmap-open-link');
       const frame = document.getElementById('gmap-mymaps-frame');
       gmapStopMode = { lat: la, lng: ln, name: name || '', time: time || '' };
@@ -8984,6 +9062,7 @@
       if (stopName) {
         stopName.innerHTML = `📍 ${esc(name || '정류장')}${time ? ` <span class="gmap-stop-time">· ${esc(time)}</span>` : ''}`;
       }
+      if (stopSub) stopSub.textContent = GMAP_STOP_SUB;
       if (openLink) openLink.setAttribute('href', stopMyMapsViewerUrl(la, ln));
       if (frame) {
         frame.setAttribute('title', `${name || '정류장'} 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
