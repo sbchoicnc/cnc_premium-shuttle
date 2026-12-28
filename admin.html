@@ -2644,21 +2644,22 @@
       50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
     }
 
+    /* 2026-12-29: '2026. 12. 29.'(연·월·일 전체)와 달력 아이콘이 잘리지 않도록 폭을 넓혔다(99 → 148px). */
     .copy-hero-date {
       flex: 0 0 auto;
-      width: 99px;
+      width: 148px;
+      min-width: 148px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
-      padding: 4px;
+      gap: 3px;
+      padding: 5px 6px;
       border: 1.5px solid #d97706;
       border-radius: 12px;
       background: #fffdf3;
-      min-width: 0;
     }
     .copy-hero-date .chd-cap {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 900;
       color: #92400e;
       line-height: 1.2;
@@ -2672,9 +2673,11 @@
       background: #ffffff;
       color: #78350f;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 3px 2px;
+      line-height: 1.2;
+      padding: 4px 4px;
+      min-height: 28px;
       -webkit-appearance: none;
       appearance: none;
     }
@@ -2761,10 +2764,30 @@
       .cho-pre { background: #111318; border-color: #115e59; color: #e5e7eb; }
     }
 
-    @media (max-width: 349px) {
+    /* 좁은 화면(휴대폰) — 복사 버튼을 한 줄 꽉 채우고, '복사할 날짜'는 그 아래 가로 줄로 따로 둔다.
+       2026-12-29: 예전에는 349px 이하에서만 줄을 바꿨는데, 360~412px 에서도 날짜 칸(99px)이 좁아
+       '2026. 12.'까지만 보이던 것을 479px 이하 모두 이 배치로 넓혀 해결했다. */
+    @media (max-width: 479px) {
       .copy-hero-row { flex-wrap: wrap; }
-      .copy-hero-date { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-      .copy-hero-date input[type="date"] { width: 132px; }
+      .copy-hero-date {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 9px;
+      }
+      .copy-hero-date .chd-cap { font-size: 11px; }
+      .copy-hero-date input[type="date"] {
+        width: 176px;
+        min-width: 150px;
+        flex: 0 1 176px;
+        font-size: 12px;
+        padding: 5px 6px;
+        min-height: 32px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
