@@ -1588,6 +1588,142 @@
       display: block;
     }
 
+    /* ── [2026-12-28] 지도 아래 현재 차량 정류장 목록 ──
+       정류장·차량 코스 지도가 열리면(body.gmap-route-open) 지도 아래의 기존 메뉴(탑승 안내 띠·공지·검색·탭·본문)를
+       숨기고, 지도 바로 아래에 현재 차량 정류장 목록 카드를 보여 준다. 닫기를 누르면 원래 메뉴로 돌아온다. */
+    body.gmap-route-open .reminder-strip,
+    body.gmap-route-open .holiday-alert-banner,
+    body.gmap-route-open #holiday-alert-banner,
+    body.gmap-route-open #notices-wrap,
+    body.gmap-route-open .fav-shuttle-card,
+    body.gmap-route-open #fav-shuttle-card,
+    body.gmap-route-open .search-card,
+    body.gmap-route-open .mode-tabs,
+    body.gmap-route-open #main-panel {
+      display: none !important;
+    }
+
+    .gmap-stop-list {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px 12px 10px;
+    }
+
+    body.gmap-route-open .gmap-stop-list {
+      display: block;
+    }
+
+    .gmap-stop-list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .gsl-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+      min-width: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .gsl-title .gsl-vehicle {
+      color: var(--red);
+    }
+
+    .gsl-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-muted);
+      min-width: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .gsl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gsl-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      min-height: 40px;
+      min-width: 0;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gsl-row.no-coord {
+      cursor: default;
+    }
+
+    /* 현재 지도에서 보고 있는 정류장 — 연한 크림 바탕 + 빨간 테두리 */
+    .gsl-row.is-active {
+      background: #fff8e6;
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px var(--red-soft);
+    }
+
+    .gsl-row.is-active .stop-num {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .gsl-row .stop-name {
+      font-size: 14px;
+    }
+
+    .gsl-row .stop-time {
+      font-size: 13.5px;
+    }
+
+    .gsl-go {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--red);
+      background: #fff5f5;
+      color: var(--red);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .gsl-row.is-active .gsl-go {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    @media print {
+      .gmap-stop-list { display: none !important; }
+    }
+
     .gmap-embed-wrap {
       border-radius: 12px;
       overflow: hidden;
@@ -5485,6 +5621,8 @@
         <iframe id="gmap-mymaps-frame" src="" title="프리미엄관 셔틀·강의실 위치 안내 코스별 구글 지도" loading="lazy"></iframe>
       </div>
     </section>
+    <!-- [2026-12-28] 지도 아래 현재 차량 정류장 목록 — 정류장·코스 지도가 열릴 때만 보인다 -->
+    <section class="gmap-stop-list" id="gmap-stop-list" aria-label="현재 차량 정류장 목록"></section>
     <div class="reminder-strip">
       ※ 셔틀 탑승 시간 3분 전까지 탑승 장소에 도착해 주시기 바랍니다. &lt;보강:개별 등하원. 셔틀이용 불가&gt;
     </div>
@@ -8892,6 +9030,95 @@
     const GMAP_STOP_SUB = '📍 씨앤씨프리미엄관 지도에서 이 정류장 위치를 중심으로 보여 드립니다.';
     let gmapStopMode = null;              // 정류장·차량 코스 좌표 중심으로 열려 있으면 그 상태 { ... }
 
+    // [2026-12-28 · 1안] 지도 아래 정류장 목록·닫기 복귀
+    //    · 정류장 지도(openStopMyMaps)나 차량 코스 지도(openVehicleCourseMyMaps)를 열면 body.gmap-route-open 으로
+    //      기존 메뉴(탑승 안내 띠·공지·검색·탭·본문)를 숨기고, 지도 바로 아래에 현재 차량 정류장 목록을 보여 준다.
+    //    · 닫기(toggleGoogleMap)를 누르면 목록·숨김을 해제해 전 메뉴를 되살리고,
+    //      지도를 열기 직전에 차량 노선표 모달이 열려 있었다면 그 모달로 되돌아간다. (모달 ✕ 닫으면 메인 화면)
+    let gmapStopListCtx = null;            // 목록에 그린 차량 문맥 { v, slot, mode, dirKey }
+    let gmapActiveStopIdx = -1;            // 지금 지도에서 보고 있는 정류장 순번(0부터, 없으면 -1)
+    let gmapReturnToVehicleModal = false;  // 지도를 열기 직전 차량 노선표 모달이 열려 있었는지
+
+    function currentVehicleContext() {
+      if (!DATA) return null;
+      const mode = currentMode;
+      const dirKey = mode === 'boarding' ? '등원' : '하원';
+      const dirObj = DATA.directions.find(d => d.key === dirKey || d.label === dirKey) || DATA.directions[mode === 'boarding' ? 0 : 1];
+      const slots = (dirObj && dirObj.timeSlots) || [];
+      const sIdx = Math.min(selectedSlotIdx[mode], Math.max(0, slots.length - 1));
+      const slot = slots[sIdx];
+      const vehicles = (slot && slot.vehicles) || [];
+      const vIdx = Math.min(selectedVehicleIdx[mode], Math.max(0, vehicles.length - 1));
+      const v = vehicles[vIdx];
+      if (!v) return null;
+      return { mode, dirKey, slot, v };
+    }
+
+    // 지도 아래 정류장 목록 카드를 그린다. (현재 선택된 차량의 정류장 전체)
+    function renderGmapStopList() {
+      const box = document.getElementById('gmap-stop-list');
+      if (!box) return;
+      const ctx = currentVehicleContext();
+      gmapStopListCtx = ctx;
+      if (!ctx || !ctx.v) { box.innerHTML = ''; return; }
+      const v = ctx.v;
+      const slot = ctx.slot;
+      const mode = ctx.mode;
+      const isSat = ((slot && slot.label) || '').includes('토요일');
+      const stops = v.stops || [];
+      const driverName = (v.driver && v.driver.name) || '';
+      const subParts = [];
+      if (driverName) subParts.push(`담당 기사님 ${esc(driverName)}`);
+      subParts.push(`총 ${stops.length}개 정류장`);
+      const rows = stops.map((st, idx) => {
+        const sName = String(st.stopName || '').trim();
+        const coord = hasStopCoord(st);
+        const active = idx === gmapActiveStopIdx;
+        const timeTxt = st.time ? format12h(st.time, isSat) : (mode === 'alighting' ? '교통상황 변동' : '-');
+        const cls = `gsl-row${active ? ' is-active' : ''}${coord ? '' : ' no-coord'}`;
+        const inner = `
+            <span class="stop-left">
+              <span class="stop-num">${idx + 1}</span>
+              <span class="stop-name">${esc(st.stopName)}</span>
+            </span>
+            <span class="stop-right">
+              <span class="stop-time">${esc(timeTxt)}</span>
+              ${coord ? '<span class="gsl-go">📍 지도</span>' : ''}
+            </span>`;
+        if (!coord) {
+          return `<div class="${cls}">${inner}</div>`;
+        }
+        return `<button type="button" class="${cls}" onclick="selectGmapStop(${idx})" aria-pressed="${active ? 'true' : 'false'}" aria-label="${esc(sName)} 지도에서 보기">${inner}</button>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="gmap-stop-list-head">
+          <div class="gsl-title">🚌 <span class="gsl-vehicle">${esc(v.name || '')}</span> · ${esc(slotClassLine(slot, mode))}</div>
+          <div class="gsl-sub">${subParts.join(' · ')}</div>
+        </div>
+        <div class="gsl-list">${rows || '<div class="empty-msg" style="padding:4px 2px;">표시할 정류장이 없습니다.</div>'}</div>
+      `;
+    }
+
+    // 지도 아래 목록·메뉴 숨김을 해제한다. (전 메뉴 복원)
+    function leaveGmapRouteMode() {
+      document.body.classList.remove('gmap-route-open');
+      gmapStopListCtx = null;
+      gmapActiveStopIdx = -1;
+      const box = document.getElementById('gmap-stop-list');
+      if (box) box.innerHTML = '';
+    }
+
+    // 목록에서 다른 정류장 행(또는 📍 지도)을 누르면 페이지 이동 없이 위 지도를 그 정류장으로 전환한다.
+    function selectGmapStop(idx) {
+      const ctx = gmapStopListCtx || currentVehicleContext();
+      if (!ctx || !ctx.v) return;
+      const st = (ctx.v.stops || [])[idx];
+      if (!st || !hasStopCoord(st)) return;
+      const isSat = ((ctx.slot && ctx.slot.label) || '').includes('토요일');
+      gmapActiveStopIdx = idx;
+      openStopMyMaps(st.lat, st.lng, String(st.stopName || '').trim(), st.time ? format12h(st.time, isSat) : '', { fromStopList: true });
+    }
+
     // 정류장 좌표 중심 내 지도 주소 — 패널 iframe 과 '크게 열기' 전체 화면이 같은 embed 주소를 쓴다.
     function stopMyMapsEmbedUrl(lat, lng) {
       return `${GMAP_EMBED_URL}&ll=${lat},${lng}&z=${GMAP_STOP_ZOOM}`;
@@ -8980,6 +9207,8 @@
     // 패널을 전체 지도 상태(제목·링크·ll/z 없음)로 되돌린다.
     function resetGoogleMapPanel(reloadFrame) {
       gmapStopMode = null;
+      leaveGmapRouteMode();              // 정류장 지도 모드 해제 — 지도 아래 목록을 닫고 숨겼던 메뉴를 되살린다
+      gmapReturnToVehicleModal = false;  // 전체 지도로 연 경우 닫아도 메인 화면으로 돌아간다
       const allHead = document.getElementById('gmap-all-head');
       const stopHead = document.getElementById('gmap-stop-head');
       const stopSub = document.getElementById('gmap-stop-sub');
@@ -9008,6 +9237,9 @@
       const v = vehicles[vIdx];
       const view = vehicleMyMapsView(v);
       if (!view) { openGoogleMap(); return; }
+      // 지도 닫기 복귀: 차량 노선표 모달에서 열었는지 기억하고, 정류장 하이라이트는 초기화
+      gmapReturnToVehicleModal = document.getElementById('v-modal').classList.contains('open');
+      gmapActiveStopIdx = -1;
       closeVehicleModal();
       const panel = document.getElementById('gmap-panel');
       const allHead = document.getElementById('gmap-all-head');
@@ -9025,6 +9257,9 @@
         frame.setAttribute('title', `${v.name || ''} 코스 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
         frame.setAttribute('src', courseMyMapsEmbedUrl(view));
       }
+      // 코스 지도 아래에도 현재 차량 정류장 목록을 보여 주고, 기존 메뉴는 숨긴다
+      document.body.classList.add('gmap-route-open');
+      renderGmapStopList();
       if (panel) {
         panel.classList.add('open');
         panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -9032,11 +9267,19 @@
     }
 
     // 📍 정류장 좌표(lat, lng) 중심으로 팀장님 내 지도를 연다.
-    function openStopMyMaps(lat, lng, name, time) {
+    //    opts.fromStopList: 지도 아래 정류장 목록에서 다른 정류장을 누른 경우 (복귀 상태는 유지, 하이라이트는 이미 정해 둔 순번)
+    function openStopMyMaps(lat, lng, name, time, opts) {
       const la = Number(lat), ln = Number(lng);
       if (!isFinite(la) || !isFinite(ln)) return;
-      closeVehicleModal();
+      const fromList = !!(opts && opts.fromStopList);
       const panel = document.getElementById('gmap-panel');
+      const panelWasOpen = !!(panel && panel.classList.contains('open'));
+      if (!fromList) {
+        // 지도 닫기 복귀: 차량 노선표 모달에서 정류장 지도를 열었는지 기억한다
+        gmapReturnToVehicleModal = document.getElementById('v-modal').classList.contains('open');
+        gmapActiveStopIdx = -1;
+      }
+      closeVehicleModal();
       const allHead = document.getElementById('gmap-all-head');
       const stopHead = document.getElementById('gmap-stop-head');
       const stopName = document.getElementById('gmap-stop-name');
@@ -9054,9 +9297,31 @@
         frame.setAttribute('title', `${name || '정류장'} 위치 — 씨앤씨 프리미엄관 셔틀 내 지도`);
         frame.setAttribute('src', stopMyMapsEmbedUrl(la, ln));
       }
+      // 지도 아래 정류장 목록: 현재 차량 정류장에서 지금 연 정류장을 찾아 하이라이트한다
+      if (!fromList) {
+        const ctx = currentVehicleContext();
+        let hit = -1;
+        if (ctx && ctx.v) {
+          const stops = ctx.v.stops || [];
+          const nm = String(name || '').trim();
+          for (let i = 0; i < stops.length; i++) {
+            const st = stops[i];
+            if (hasStopCoord(st) && Math.abs(st.lat - la) < 1e-6 && Math.abs(st.lng - ln) < 1e-6 && (!nm || String(st.stopName || '').trim() === nm)) { hit = i; break; }
+          }
+          if (hit < 0) {
+            for (let i = 0; i < stops.length; i++) {
+              const st = stops[i];
+              if (hasStopCoord(st) && Math.abs(st.lat - la) < 1e-6 && Math.abs(st.lng - ln) < 1e-6) { hit = i; break; }
+            }
+          }
+        }
+        gmapActiveStopIdx = hit;
+      }
+      document.body.classList.add('gmap-route-open');
+      renderGmapStopList();
       if (panel) {
         panel.classList.add('open');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!panelWasOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -9080,7 +9345,16 @@
       const panel = document.getElementById('gmap-panel');
       if (!panel) return;
       if (panel.classList.contains('open')) {
+        // 닫기: 정류장 지도 모드였고 직전에 차량 노선표 모달을 보고 있었다면 그 모달로 복귀한다
+        const wasRouteMode = document.body.classList.contains('gmap-route-open');
+        const returnToModal = wasRouteMode && gmapReturnToVehicleModal;
         panel.classList.remove('open');
+        resetGoogleMapPanel(false);   // 정류장 모드·목록 해제, body.gmap-route-open 제거 → 전 메뉴 복원
+        if (returnToModal) {
+          openVehicleModal();         // 지도를 열기 직전의 차량 노선표 모달로 복귀
+        } else {
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        }
       } else {
         resetGoogleMapPanel(true);   // 닫았다가 다시 열 때는 항상 전체 지도
         panel.classList.add('open');
