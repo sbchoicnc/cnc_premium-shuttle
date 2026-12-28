@@ -204,30 +204,33 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
 
-    /* ── 상단 배너 맨 윗줄 · 현재 시간 디지털(LED) 시계 (2026-12-19) ──
-       배너 위쪽 가운데에 7세그먼트 숫자판처럼 보이는 어두운 금테 알약을 둔다.
+    /* ── 상단 배너 제목 오른쪽 · 현재 시간 디지털(LED) 시계 (2026-12-19 · 2026-12-28 제목 오른쪽으로 이동) ──
+       제목(h1.header-title) 바로 오른쪽에 7세그먼트 숫자판처럼 보이는 어두운 금테 알약을 둔다.
        숫자는 initHeaderClock()이 1초마다 서울 시간(HH:MM:SS)으로 바꿔 끼운다.
+       520px 이하 좁은 화면에서는 '현재 시간' 글자를 숨기고 숫자만 컴팩트하게 보여 제목 폭을 지킨다.
        인쇄에서는 숨긴다. */
-    .header-clock-row {
-      display: flex;
-      justify-content: center;
-      margin: 0 0 3px;
-    }
-
     .header-clock {
       display: inline-flex;
       align-items: center;
+      align-self: center;
+      flex: 0 0 auto;
       gap: 4px;
-      padding: 2px 8px 2px 8px;
+      padding: 3px 4px;
       border-radius: 999px;
       background: linear-gradient(180deg, #2c1608 0%, #120702 100%);
       border: 1px solid rgba(255, 216, 112, 0.82);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), inset 0 1px 1px rgba(255, 224, 140, 0.22), inset 0 -2px 5px rgba(0, 0, 0, 0.55);
-      --dc-h: 13px;
+      --dc-h: 10px;
+      --dc-w: calc(var(--dc-h) * 0.5);
+      --dc-gap: 0.5px;
+      --dc-colon-w: calc(var(--dc-h) * 0.2);
+      --dc-dot: calc(var(--dc-h) * 0.16);
       line-height: 1;
+      white-space: nowrap;
     }
 
     .header-clock .dc-label {
+      display: none;
       font-size: 9px;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -238,14 +241,14 @@
     .header-clock .dc-digits {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: var(--dc-gap);
       height: var(--dc-h);
     }
 
     .header-clock .dc-digit {
       position: relative;
       display: inline-block;
-      width: calc(var(--dc-h) * 0.58);
+      width: var(--dc-w);
       height: 100%;
       filter: drop-shadow(0 0 2.5px rgba(255, 190, 40, 0.7));
     }
@@ -284,17 +287,23 @@
       align-items: center;
       justify-content: center;
       gap: calc(var(--dc-h) * 0.24);
-      width: calc(var(--dc-h) * 0.26);
+      width: var(--dc-colon-w);
       height: 100%;
     }
 
     .header-clock .dc-colon i {
       display: block;
-      width: calc(var(--dc-h) * 0.17);
-      height: calc(var(--dc-h) * 0.17);
+      width: var(--dc-dot);
+      height: var(--dc-dot);
       border-radius: 50%;
       background: #ffd84a;
       box-shadow: 0 0 3px rgba(255, 190, 40, 0.9);
+    }
+
+    /* 521px 이상(태블릿·PC): '현재 시간' 글자를 함께 보여 주고 시계를 조금 키운다 */
+    @media (min-width: 521px) {
+      .header-clock { --dc-h: 13px; --dc-w: calc(var(--dc-h) * 0.58); --dc-gap: 2px; --dc-colon-w: calc(var(--dc-h) * 0.26); --dc-dot: calc(var(--dc-h) * 0.17); gap: 5px; padding: 2px 8px; }
+      .header-clock .dc-label { display: inline; }
     }
 
     @media (min-width: 640px) {
@@ -303,7 +312,7 @@
     }
 
     @media print {
-      .header-clock-row { display: none !important; }
+      .header-clock { display: none !important; }
     }
 
     /* ── 상단 배너 · 본관 연락처 + 업무시간 (한 줄) ──
@@ -4587,7 +4596,7 @@
 
     @media (max-width: 400px) {
       .header { padding-left: 10px; padding-right: 10px; }
-      .header-top { gap: 4px; }
+      .header-top { gap: 3px; }
       .manual-badge { padding: 3px 6px; gap: 2px; }
       .qr-badge img { width: 30px; }
     }
@@ -5420,13 +5429,6 @@
     </svg>
 
     <div class="header-inner">
-      <!-- 🕒 현재 시간 디지털(LED) 시계 — 배너 맨 윗줄 가운데 · 1초마다 갱신 · 인쇄에서는 숨김 -->
-      <div class="header-clock-row">
-        <div class="header-clock" id="header-clock" role="timer" aria-label="현재 시간">
-          <span class="dc-label" aria-hidden="true">현재 시간</span>
-          <span class="dc-digits" id="header-clock-digits" aria-hidden="true"></span>
-        </div>
-      </div>
       <div class="header-top">
         <div class="header-brand">
           <div class="logo-badge">
@@ -5434,6 +5436,11 @@
           </div>
         </div>
         <h1 class="header-title">프리미엄관 셔틀·강의실 위치 안내</h1>
+        <!-- 🕒 현재 시간 디지털(LED) 시계 — 제목 오른쪽 · 1초마다 갱신 · 인쇄에서는 숨김 -->
+        <div class="header-clock" id="header-clock" role="timer" aria-label="현재 시간">
+          <span class="dc-label" aria-hidden="true">현재 시간</span>
+          <span class="dc-digits" id="header-clock-digits" aria-hidden="true"></span>
+        </div>
         <button type="button" class="manual-badge" onclick="openManualModal()" title="프리미엄관 셔틀·강의실 위치 안내 메뉴얼 보기" aria-label="메뉴얼 보기">📖 메뉴얼</button>
         <button type="button" class="qr-badge" onclick="openQrModal()" title="QR 코드 크게 보기">
           <img src="qr-code.png" alt="프리미엄관 셔틀·강의실 위치 안내 QR 코드" />
@@ -6063,7 +6070,7 @@
     }
 
     // ── 상단 배너 · 현재 시간 디지털(LED) 시계 ──
-    //  배너 맨 윗줄의 7세그먼트 숫자판(.header-clock)에 서울 시간 HH:MM:SS 를
+    //  제목 오른쪽의 7세그먼트 숫자판(.header-clock)에 서울 시간 HH:MM:SS 를
     //  1초마다 바꿔 끼운다(기기 시간대와 상관없이 한국 시간 기준).
     function initHeaderClock() {
       try {
@@ -6119,7 +6126,7 @@
     // 팝업 안의 수업시간 한 줄(팝업 배너·셔틀 상세 배너)을 폭에 맞춘다.
     // 상단 제목이 어떤 화면 폭에서도 한 줄로 잘리지 않게 글씨 크기를 맞춘다.
     function fitHeaderTitle() {
-      try { fitOneLine(document.querySelector('.header-title'), 21, 9.5); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
+      try { fitOneLine(document.querySelector('.header-title'), 21, (window.innerWidth <= 344 ? 7 : 8.5)); } catch (e) { /* 글씨 크기 보정은 화면을 막지 않는다 */ }
     }
 
     // 상단 한 줄(본관 전화 + 업무시간 + 지도)을 어떤 화면 폭에서도 한 줄로 유지한다.
