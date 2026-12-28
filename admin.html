@@ -1577,6 +1577,25 @@
       flex-shrink: 0;
     }
 
+    /* 날짜 입력칸 + 첫수업/이동일 칩 — 한 줄 배치 (2026-12-28 팀장님 지시: "첫수업.이동일 왼쪽으로 날짜를 한줄로") */
+    .led-date-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .led-date-row > input[type="date"] {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+    }
+
+    .led-date-row .dk-chips {
+      flex-shrink: 0;
+    }
+
     .dk-chip {
       border: 1.5px solid var(--border);
       background: var(--surface-2);
@@ -2487,6 +2506,11 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
+    /* ✨ 날짜 기록 입력칸 — 앰버/골드 테두리 + 글로우 펄스 (2026-12-28 팀장님 지시: "날짜 기록 부분도 깜빡이 넣어줘") */
+    @keyframes dateBlink {
+      0%, 100% { border-color: #f59e0b; box-shadow: inset 0 0 0 100px rgba(245, 158, 11, 0.02), 0 0 0 1.5px rgba(245, 158, 11, 0.35); }
+      50% { border-color: #f59e0b; box-shadow: inset 0 0 0 100px rgba(245, 158, 11, 0.12), 0 0 0 4px rgba(245, 158, 11, 0.72); }
+    }
 
     .blink-need { animation: needBlink 1.15s ease-in-out infinite; border-radius: 10px; }
     /* ✨ 첫수업/이동일 — 선택된(active) 칩만 번쩍인다. 반대쪽은 즉시 멈춘다. (2026-12-23 팀장님 지시: "선택한 부분만 번쩍이도록") */
@@ -2494,6 +2518,7 @@
     .dk-chip { animation: none; }
     .dk-chip.active { animation: dkBlink 1.25s ease-in-out infinite; }
     .dk-chips:not(:has(.dk-chip.active)) .dk-chip { animation: dkBlink 1.25s ease-in-out infinite; }
+    .led-date-row > input[type="date"] { animation: dateBlink 1.25s ease-in-out infinite; }
     .blink-badge {
       display: inline-block;
       margin: 0 0 4px 4px;
@@ -2518,8 +2543,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blink-need, .dk-chip, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip, .blink-badge { animation: none; }
-      .blink-need, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip { outline: 2px solid #f59e0b; outline-offset: 2px; }
+      .blink-need, .dk-chip, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip, .blink-badge, .led-date-row > input[type="date"] { animation: none; }
+      .blink-need, .dk-chip.active, .dk-chips:not(:has(.dk-chip.active)) .dk-chip, .led-date-row > input[type="date"] { outline: 2px solid #f59e0b; outline-offset: 2px; }
     }
 
     /* ══════════ 📋 오늘 명단 복사 — 아주 크고 잘 보이며 번쩍번쩍 (2026-12-22 팀장님 지시) ══════════ */
@@ -2818,14 +2843,14 @@
       </div>
       <div class="input-grid" id="auto-fields">
         <div class="field span-4">
-          <div class="led-date-head">
-            <label for="led-date">날짜</label>
+          <label for="led-date">날짜</label>
+          <div class="led-date-row">
+            <input id="led-date" type="date" onchange="onLedgerDateChange()" />
             <div class="dk-chips" id="dk-chips" role="group" aria-label="날짜 구분">
               <button type="button" class="dk-chip active" data-kind="첫수업" aria-pressed="true" onclick="setDateKind('첫수업')">첫수업</button>
               <button type="button" class="dk-chip" data-kind="이동일" aria-pressed="false" onclick="setDateKind('이동일')">이동일</button>
             </div>
           </div>
-          <input id="led-date" type="date" onchange="onLedgerDateChange()" />
         </div>
         <div class="field span-4">
           <div class="led-dow-head">
@@ -3012,14 +3037,14 @@
           </div>
           <div class="input-grid" id="l2-auto-fields">
             <div class="field span-4">
-              <div class="led-date-head">
-                <label for="led-date2">2수업 날짜</label>
+              <label for="led-date2">2수업 날짜</label>
+              <div class="led-date-row">
+                <input id="led-date2" type="date" onchange="onLesson2DateChange()" />
                 <div class="dk-chips" id="dk2-chips" role="group" aria-label="2수업 날짜 구분">
                   <button type="button" class="dk-chip active" data-kind="첫수업" aria-pressed="true" onclick="setDateKind2('첫수업')">첫수업</button>
                   <button type="button" class="dk-chip" data-kind="이동일" aria-pressed="false" onclick="setDateKind2('이동일')">이동일</button>
                 </div>
               </div>
-              <input id="led-date2" type="date" onchange="onLesson2DateChange()" />
               <p class="lesson2-note" style="margin-top:5px;">비우면 1수업 날짜·구분(첫수업/이동일)과 같게 기록됩니다.</p>
             </div>
             <div class="field span-4">
