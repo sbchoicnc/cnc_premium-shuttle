@@ -7312,7 +7312,7 @@
           html += `<div class="reminder-strip" style="margin-bottom:12px;">⏰ 하원 셔틀은 수업 종료 10분 후 정각에 학원에서 출발하며, 도착 시간은 교통상황에 따라 변동됩니다.</div>`;
         }
 
-        html += `<p class="section-label">1. 수업시간 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
+        html += `<p class="section-label">수업시간 선택 (${esc(dirKey)})</p><div class="slot-grid">`;
         const orderedIndices = orderedSlotIndices(slots);
         orderedIndices.forEach(({ s, idx: i }) => {
           const isSat = (s.label || '').includes('토요일');
@@ -7321,17 +7321,6 @@
             <button type="button" class="slot-btn${isSat ? ' slot-sat-center' : ''}${i === sIdx ? ' active' : ''}" onclick="selectSlot(${i})">
               <span class="slot-label">${esc(s.label)}</span>
               <span class="slot-time">${esc(timeText)}</span>
-            </button>
-          `;
-        });
-        html += `</div>`;
-
-        html += `<p class="section-label">2. 셔틀(호차) 선택 <span style="font-weight:500;">(누르면 팝업으로 열립니다)</span></p><div class="vehicle-pick-grid">`;
-        vehicles.forEach((v, i) => {
-          html += `
-            <button type="button" class="vehicle-pick${i === vIdx ? ' active' : ''}" onclick="selectVehicle(${i})">
-              <span class="vp-name">${esc(v.name)}</span>
-              <span class="vp-route">${esc(v.route || '노선 안내')}</span>
             </button>
           `;
         });
