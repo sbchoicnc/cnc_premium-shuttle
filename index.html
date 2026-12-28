@@ -1449,6 +1449,56 @@
       flex-shrink: 0;
     }
 
+    /* 승무원 2명(담당 기사님 + 안전선생님/추가 기사님): 좁은 화면에서도 한 줄에 나란히 2열
+       (2026-12-29 팀장님 지시 — 1명뿐인 .crew-one 은 지금처럼 한 칸을 꽉 차게 둔다) */
+    .crew-grid:not(.crew-one) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      align-items: stretch;
+    }
+    .crew-grid:not(.crew-one) .crew-card {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 8px 9px;
+      min-width: 0;
+    }
+    .crew-grid:not(.crew-one) .crew-role {
+      font-size: 10.5px;
+      line-height: 1.25;
+    }
+    .crew-grid:not(.crew-one) .crew-name {
+      margin-top: 1px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .crew-grid:not(.crew-one) .crew-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      width: 100%;
+      flex-shrink: 1;
+    }
+    .crew-grid:not(.crew-one) .crew-actions:empty {
+      display: none;
+    }
+    .crew-grid:not(.crew-one) .crew-actions .act-btn {
+      font-size: 11.5px;
+      padding: 5px 4px;
+      white-space: nowrap;
+      min-width: 0;
+      gap: 2px;
+    }
+    .crew-grid:not(.crew-one) .crew-actions > span {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+
     .act-btn {
       display: inline-flex;
       align-items: center;
@@ -1898,6 +1948,63 @@
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+    }
+
+    /* 🧷 2026-12-29 팀장님 빨간선: 셔틀 상세 노선표 상단 틀고정
+       모달(#v-modal-dialog) 자체가 스크롤되고, 제목줄(.v-modal-top) · 수업시간 배너 ·
+       호차 이름(.vd-sticky-head)만 맨 위에 고정된다. 노선 설명·버튼 줄·승무원·정류장 목록은
+       빨간선 아래쪽이라 스크롤과 함께 올라간다. */
+    .v-modal-dialog.vd-pinned {
+      max-height: calc(100vh - 28px);
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-top: 0;
+    }
+    .v-modal-dialog.vd-pinned .v-modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 7;
+      margin: 0 -16px;
+      padding: 14px 16px 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .v-modal-dialog.vd-pinned .vehicle-detail {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .v-modal-dialog.vd-pinned .vd-sticky-head {
+      position: sticky;
+      top: var(--vd-top, 56px);
+      z-index: 6;
+      background: var(--surface);
+      margin: 0 -16px;
+      padding: 10px 16px 9px;
+      border-bottom: 1px solid #e6dfd1;
+      box-shadow: 0 5px 10px -5px rgba(20, 20, 20, 0.22);
+    }
+    .vd-sticky-head .slot-pop-banner {
+      margin: 0 0 9px;
+    }
+    .vd-sticky-head .vehicle-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 400px) {
+      .v-modal-dialog.vd-pinned { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+      .v-modal-dialog.vd-pinned .v-modal-top { margin: 0 -10px; padding: 11px 10px 7px; }
+      .v-modal-dialog.vd-pinned .vd-sticky-head { margin: 0 -10px; padding: 8px 10px 8px; }
+    }
+    @media (max-width: 344px) {
+      .v-modal-dialog.vd-pinned { max-height: calc(100vh - 8px); max-height: calc(100dvh - 8px); }
+      .v-modal-dialog.vd-pinned .v-modal-top { margin: 0 -8px; padding: 10px 8px 6px; }
+      .v-modal-dialog.vd-pinned .vd-sticky-head { margin: 0 -8px; padding: 7px 8px 7px; }
     }
 
     .v-modal-close {
@@ -2603,6 +2710,23 @@
         max-width: 100% !important;
         margin: 0 !important;
       }
+      /* 🧷 화면용 틀고정(모달 안 스크롤·sticky)은 인쇄에서 모두 되돌린다 — A4 한 장 레이아웃 그대로 */
+      .v-modal-dialog.vd-pinned {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      .v-modal-dialog.vd-pinned .v-modal-top {
+        position: static !important;
+      }
+      .v-modal-dialog.vd-pinned .vd-sticky-head {
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border-bottom: 0 !important;
+        box-shadow: none !important;
+      }
       .print-only-phone {
         display: block !important;
       }
@@ -2756,6 +2880,13 @@
         grid-template-columns: 1fr 1fr !important;
         gap: 6px !important;
         margin-bottom: 8px !important;
+      }
+      .crew-grid.crew-one {
+        grid-template-columns: 1fr !important;
+      }
+      .vd-sticky-head .vehicle-name {
+        font-size: 17px !important;
+        font-weight: 900 !important;
       }
       .crew-card {
         background: #fff !important;
@@ -6563,6 +6694,7 @@
     }
 
     function openQrModal() {
+      clearVehicleSticky();
       document.getElementById('v-modal-title').textContent = '📱 모바일 셔틀 안내 QR 코드';
       document.getElementById('v-modal-body').innerHTML = `
         <div style="text-align:center;padding:8px 0;">
@@ -6577,6 +6709,7 @@
     function openNoticeModal(idx) {
       if (!DATA || !DATA.notices || !DATA.notices[idx]) return;
       const n = DATA.notices[idx];
+      clearVehicleSticky();
       document.getElementById('v-modal-title').textContent = '📢 공지사항';
       document.getElementById('v-modal-body').innerHTML = `
         <div style="font-size:16px;font-weight:800;margin-bottom:10px;color:var(--text);line-height:1.35;">📢 ${esc(n.title)}</div>
@@ -6665,6 +6798,7 @@
         `<option value="${i}"${i === idx ? ' selected' : ''}>${esc(slotClassLine(s, currentMode))}</option>`
       ).join('');
 
+      clearVehicleSticky();
       document.getElementById('v-modal-title').textContent = `🚌 ${dirKey} · 셔틀(호차) 선택`;
       const pills = vehicles.map((v, i) => `
         <button type="button" class="vp-tile" onclick="selectVehicle(${i})" aria-label="${esc(v.name)} ${esc(v.route || '노선 안내')} 노선 보기">
@@ -6696,6 +6830,25 @@
       openVehicleModal();
     }
 
+    // 🧷 셔틀 상세 노선표만 모달 안에서 스크롤하고 제목줄·수업시간 배너·호차 이름을 위에 틀고정한다.
+    function clearVehicleSticky() {
+      const dialog = document.getElementById('v-modal-dialog');
+      if (!dialog) return;
+      dialog.classList.remove('vd-pinned');
+      dialog.style.removeProperty('--vd-top');
+    }
+    function applyVehicleSticky() {
+      const dialog = document.getElementById('v-modal-dialog');
+      if (!dialog) return;
+      const heads = Array.prototype.slice.call(dialog.querySelectorAll('.vd-sticky-head'));
+      const shown = heads.some(function (el) { return el.getClientRects().length > 0; });
+      dialog.classList.toggle('vd-pinned', shown);
+      if (!shown) { dialog.style.removeProperty('--vd-top'); return; }
+      const top = dialog.querySelector('.v-modal-top');
+      const h = top ? Math.ceil(top.getBoundingClientRect().height) : 0;
+      dialog.style.setProperty('--vd-top', (h > 0 ? h : 56) + 'px');
+    }
+
     function openVehicleModal() {
       if (!DATA) return;
       // 정류장 지도를 보다가 다른 셔틀 노선표를 열면 패널도 전체 지도로 되돌린다
@@ -6714,8 +6867,10 @@
       document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
+      applyVehicleSticky();
       fitClassLines();
       fitStopNames();
+      requestAnimationFrame(applyVehicleSticky);
     }
 
     let selectedHolidayMonth = 0;
@@ -6859,6 +7014,7 @@
           </div>`;
       }).join('');
 
+      clearVehicleSticky();
       document.getElementById('v-modal-title').textContent = '📅 휴무 · 방학 월 달력';
       document.getElementById('v-modal-body').innerHTML = `
         <div class="hm-head">
@@ -6912,6 +7068,7 @@
     function closeVehicleModal() {
       document.getElementById('v-modal').classList.remove('open');
       document.body.style.overflow = '';
+      clearVehicleSticky();
       // 달력 팝업에서 다른 해·달로 넘겨 보았다면 뒤의 휴무일 탭도 그 달을 가리키게 맞춘다.
       if (hmOpen) {
         hmOpen = false;
@@ -7516,6 +7673,7 @@
       campusModalId = campusId;
       campusFloorFocus = 'all';
       const titleEl = document.getElementById('v-modal-title');
+      clearVehicleSticky();
       if (titleEl) titleEl.textContent = `🏢 ${b.name} · 강사 배치도`;
       const bodyEl = document.getElementById('v-modal-body');
       if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(campusId);
@@ -7530,6 +7688,7 @@
       const id = campusModalId || selectedCampusId;
       if (!CAMPUS_INSTRUCTORS[id]) return;
       campusFloorFocus = key || 'all';
+      clearVehicleSticky();
       const bodyEl = document.getElementById('v-modal-body');
       if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(id);
       fitInstRows();
@@ -7713,6 +7872,7 @@
       campusModalId = bId;
       campusFloorFocus = floor;
       const titleEl = document.getElementById('v-modal-title');
+      clearVehicleSticky();
       if (titleEl) titleEl.textContent = '🏢 ' + b.name + ' · 강사 배치도';
       const bodyEl = document.getElementById('v-modal-body');
       if (bodyEl) bodyEl.innerHTML = campusInstructorsHtml(bId);
@@ -8835,18 +8995,20 @@
 
       return `
         <div class="vehicle-detail">
-          <div class="slot-pop-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
-            <span class="slot-pop-dir">${esc(dirKey)}</span>
-            <span class="slot-pop-pick">
-              <select class="slot-pop-select" onchange="selectSlotFromDetail(this.value)" aria-label="수업시간 선택 — 누르면 다른 수업시간으로 바로 바뀝니다" title="눌러서 다른 수업시간 선택">
-                ${slotOptions}
-              </select>
-            </span>
-            <strong class="vcb-line">${esc(slotClassLine(slot, mode))}</strong>
+          <div class="vd-sticky-head">
+            <div class="slot-pop-banner${mode === 'alighting' ? ' dir-alighting' : ''}">
+              <span class="slot-pop-dir">${esc(dirKey)}</span>
+              <span class="slot-pop-pick">
+                <select class="slot-pop-select" onchange="selectSlotFromDetail(this.value)" aria-label="수업시간 선택 — 누르면 다른 수업시간으로 바로 바뀝니다" title="눌러서 다른 수업시간 선택">
+                  ${slotOptions}
+                </select>
+              </span>
+              <strong class="vcb-line">${esc(slotClassLine(slot, mode))}</strong>
+            </div>
+            <h2 class="vehicle-name">${esc(v.name)}</h2>
           </div>
           <div class="vehicle-head">
             <div>
-              <h2 class="vehicle-name">${esc(v.name)}</h2>
               <div class="vehicle-route">${esc(v.route || '')} ${timeSummary ? `· <strong style="color:var(--red);font-weight:900;">${esc(timeSummary)}</strong>` : ''}</div>
               ${vehicleZoneChip(v.name, mode, slot)}
             </div>
@@ -9425,6 +9587,7 @@
         if (modal && modal.classList.contains('open') && campusModalId) fitInstRows();
         if (modal && modal.classList.contains('open')) fitClassLines();
         if (modal && modal.classList.contains('open')) fitStopNames();
+        if (document.getElementById('v-modal-dialog').classList.contains('vd-pinned')) applyVehicleSticky();
         if (currentMode === 'campus') fitCampusHint();
         fitSatBars(document.getElementById('main-panel'));
         fitHeaderTitle();
