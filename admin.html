@@ -5852,7 +5852,9 @@
       const ct = classTimeOnly(r.classTime || ''); if (ct) parts.push(ct);
       const trText = rcTeacherRoomText(r); if (trText) parts.push(trText);
       const bld = rcBuildingFloor(r); if (bld) parts.push(bld);
-      return '● ' + nameText + ' 부모폰:' + phone + ' (' + parts.join(' · ') + ')';
+      // 2026-12-29 팀장님 지시: 명단 출력에 첫수업·이동일·보강일 구분을 ● 바로 뒤에 [구분] 으로 넣는다.
+      const kind = String(r.startKind || '').trim();
+      return '● ' + (kind ? '[' + kind + '] ' : '') + nameText + ' 부모폰:' + phone + ' (' + parts.join(' · ') + ')';
     }
 
     // 수업시간 빠른 순 — 노선 데이터의 그 시간대 시작 시각(없으면 대장 수업시간)을 분으로.
