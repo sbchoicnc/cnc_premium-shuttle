@@ -6502,7 +6502,11 @@
         if (!r || !r.name) return;
         const k = r.name + '|' + (r.class || '');
         if (!map[k]) added++;
-        map[k] = Object.assign({}, map[k] || {}, r);
+        // 새 엑셀 값으로 덮어쓴다 — 예전 불러오기에서 남은 날짜 경고·확인 표시는 새 값에 없으면 지운다.
+        const merged = Object.assign({}, map[k] || {}, r);
+        if (!r.startWarn) delete merged.startWarn;
+        if (!r.flag) delete merged.flag;
+        map[k] = merged;
       });
       ROSTER_IMPORT = Object.keys(map).map(k => map[k]);
       return added;
@@ -6820,25 +6824,35 @@
         teacher: String(r.teacher || '').trim(),
         room: String(r.room || '').trim(),
       };
-      const kindM = String(r.startRaw || '').match(/^(첫수업|이동일)/);
+      // 시작일 표기 — '첫수업:01/04' · '보강일:12/30' · '이동일:12/23' · 옛 '첫수업 1/5' · '[첫수업] 12/16' · 엑셀 날짜값
+      //  (2026-12-29 수정: 12-23부터 엑셀 시작일이 '첫수업:01/04' 처럼 콜론 표기로 바뀌었는데 예전 파서는 공백만
+      //   떼고 콜론(:)을 남겨 날짜를 못 읽었다 → 엑셀을 불러와도 날짜별 신규생 명단이 비어 있었다.)
+      let sr = String(r.startRaw || '').trim();
+      const brM = sr.match(/^\[(.+?)\]\s*(.*)$/);
+      if (brM) sr = brM[1].trim() + ' ' + brM[2].trim();
+      const kindM = sr.match(/^(첫수업|이동일|보강일)/);
       let kind = kindM ? kindM[1] : '';
       if (!kind) {
         const note = String(r.note || '');
-        if (/이동일/.test(note)) kind = '이동일';
+        if (/보강일/.test(note)) kind = '보강일';
+        else if (/이동일/.test(note)) kind = '이동일';
         else if (/첫수업/.test(note)) kind = '첫수업';
       }
       rec.startKind = kind;
+      rec.startRaw = sr;
       if (String(r.gwan || '').trim()) rec.gwan = String(r.gwan).trim();
       if (String(r.floor || '').trim()) rec.floor = String(r.floor).trim();
-      let ds = String(r.startRaw || '').trim().replace(/^(첫수업|이동일)\s*/, '');
+      let ds = sr.replace(/^(첫수업|이동일|보강일)\s*[:：]?\s*/, '');
       if (/^\d{4,5}(\.\d+)?$/.test(ds)) ds = rsSerialDate(Number(ds));
       const md = ds.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})/);
       if (md) {
-        rec.startDate = md[1] + '-' + String(Number(md[2])).padStart(2, '0') + '-' + String(Number(md[3])).padStart(2, '0');
+        let yy = Number(md[1]);
+        if (yy === 2026 && Number(md[2]) <= 6) yy = 2027;   // 엑셀 날짜값이 1월을 2026년으로 적은 경우(미니앱 파이썬 파서와 같은 규칙)
+        rec.startDate = yy + '-' + String(Number(md[2])).padStart(2, '0') + '-' + String(Number(md[3])).padStart(2, '0');
       } else {
-        const md2 = ds.match(/^(\d{1,2})[-./](\d{1,2})$/);
+        const md2 = ds.match(/(\d{1,2})[-./](\d{1,2})(?!\d)/);
         if (md2) {
-          const y = Number(md2[1]) >= 7 ? 2026 : 2027;
+          const y = Number(md2[1]) >= 7 ? 2026 : 2027;   // 7~12월 → 2026년 · 1~6월 → 2027년
           rec.startDate = y + '-' + String(Number(md2[1])).padStart(2, '0') + '-' + String(Number(md2[2])).padStart(2, '0');
         } else rec.startDate = '';
       }
