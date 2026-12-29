@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261229-09';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261230-01';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -322,6 +322,12 @@ var CACHE = 'cnc-shuttle-v20261229-09';   // 내용이 바뀌면 이 이름을 �
 // 2026-12-29: 관리자 명단 복사·문자 원문(rcStudentLine)의 ● 바로 뒤에 수업 구분을 [첫수업]·[이동일]·[보강일]로
 //             표시하도록 했다(비어 있으면 표시 안 함). admin.html·미니앱 06f366bf·99c384fd 가 바뀌었으므로
 //             캐시 이름을 20261229-09 로 올렸다.
+// 2026-12-30: 관리자용 admin.html·admin.webmanifest 를 독립된 설치형 앱(PWA)으로 보강 — 헤드에
+//             theme-color(라이트 #1e293b·다크 #0f172a)·mobile-web-app-capable·apple-mobile-web-app-* 메타 추가,
+//             매니페스트 링크 ?v=20261230, 관리자 매니페스트는 scope 를 ./admin.html 로 좁혀 index/campus 와
+//             분리하고 theme_color·background_color #1e293b, 192·512 아이콘 any/maskable 분리,
+//             .header 에 safe-area-inset-top 패딩을 넣었다. admin.html·admin.webmanifest 가 바뀌었으므로
+//             캐시 이름을 20261230-01 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
