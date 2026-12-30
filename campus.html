@@ -2628,6 +2628,33 @@
       #gwan-detail .gd-title small, #gwan-detail .gd-sum, #gwan-detail .gd-sum .gd-src { font-size: 9px; }
     }
 
+    /* ── 5관·6관 스마트폰(≤559px) 좌우 스크롤 확대 보기 — 2026-12-31 팀장님 선택 "📱 좌우 스크롤로 시원하게 확대 (원래 배치 그대로, 추천)" ──
+       · @media screen and (max-width: 559px) 전용 — 태블릿(≥560px)·PC(≥900px)·인쇄(@media print)의 5관·6관은 변경 0px.
+       · 5관(#gd-panel-5)·6관(#gd-panel-6)만: 배치도(.gd-plan)를 .gd-scroll-wrap 안에서 가로로 밀어 보고,
+         안쪽 그리드는 min-width: 560px 로 넓혀 가장 좁은 칸(6관 209호 프림로즈 등)도 이름이 한 줄로 들어간다.
+       · 문서(html/body) 가로 넘침 0 — 스크롤은 이 박스 안에서만 생긴다. */
+    .gd-scroll-hint { display: none; }
+    @media screen and (max-width: 559px) {
+      #gd-panel-5 .gd-scroll-wrap,
+      #gd-panel-6 .gd-scroll-wrap {
+        overflow-x: auto; overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+        padding-bottom: 2px;
+      }
+      #gd-panel-5 .gd-scroll-wrap .gd-plan,
+      #gd-panel-6 .gd-scroll-wrap .gd-plan { min-width: 560px; }
+      #gd-panel-5 .gd-scroll-hint,
+      #gd-panel-6 .gd-scroll-hint {
+        display: flex; align-items: center; justify-content: center; gap: 4px;
+        margin: 0 0 6px; padding: 4px 8px; border-radius: 999px;
+        background: var(--g-bg); border: 1px dashed var(--g-line); color: var(--g-ink);
+        font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+        text-align: center; word-break: keep-all;
+      }
+    }
+
     /* ── 관별 상세 배치도 끝 ── */
   </style>
 </head>
@@ -3260,6 +3287,8 @@
               <div class="gd-pt-row"><span class="gd-pbadge">5관</span><span class="gd-pname">프리미엄 5관</span><span class="gd-pbld">우성에펠타운 6층 · 목동서로 67</span></div>
               <div class="gd-pstats">강의실 15실 · 정원 247석 · 스파실 30석 · 스파실 추가</div>
             </div>
+            <p class="gd-scroll-hint" aria-hidden="true">↔ 좌우로 밀어서 크게 보세요</p>
+            <div class="gd-scroll-wrap">
             <div class="gd-plan gd-g5" style="grid-template-columns:12.662fr 10.61fr 7.45fr 7.45fr 7.45fr 7.45fr 10.61fr 3.167fr 7.078fr 7.078fr 7.078fr 11.918fr;grid-auto-rows:minmax(46px,auto)">
             <div class="gd-cell gd-brand" style="grid-row:1 / span 5;grid-column:1 / span 1"><div class="gd-btitle"><span class="gd-bfull">프리미엄 5관</span><span class="gd-bshort">5관</span></div><div class="gd-bsub">우성에펠타운 6층</div><div class="gd-bsub">목동서로 67</div><div class="gd-bsub">강의실 15실</div><div class="gd-bsub">정원 247석</div></div>
             <div class="gd-cell gd-class" style="grid-row:1 / span 1;grid-column:2 / span 1"><div class="gd-ctop"><span class="gd-room">601호</span><span class="gd-cap">17석</span></div><div class="gd-name">스테판</div><div class="gd-ext">☎1393</div></div>
@@ -3280,6 +3309,7 @@
             <div class="gd-cell gd-class" style="grid-row:5 / span 1;grid-column:4 / span 2"><div class="gd-ctop"><span class="gd-room">612호</span><span class="gd-cap">17석</span></div><div class="gd-name">노아</div><div class="gd-ext">☎5878</div></div>
             <div class="gd-cell gd-class" style="grid-row:5 / span 1;grid-column:6 / span 2"><div class="gd-ctop"><span class="gd-room">613호</span><span class="gd-cap">19석</span></div><div class="gd-name">제이니</div><div class="gd-ext">☎5877</div></div>
             </div>
+            </div>
 
           </div>
           <div class="gd-panel gd-g6" id="gd-panel-6" data-gwan="6" role="tabpanel" aria-labelledby="gd-tab-6">
@@ -3287,6 +3317,8 @@
               <div class="gd-pt-row"><span class="gd-pbadge">6관</span><span class="gd-pname">프리미엄 6관</span><span class="gd-pbld">우성에펠타운 2층 · 목동서로 67</span></div>
               <div class="gd-pstats">강의실 14실 · 정원 238석 · 스파실 39석</div>
             </div>
+            <p class="gd-scroll-hint" aria-hidden="true">↔ 좌우로 밀어서 크게 보세요</p>
+            <div class="gd-scroll-wrap">
             <div class="gd-plan gd-g6" style="grid-template-columns:14.053fr 13.154fr 3.425fr 12.254fr 10.628fr 10.628fr 3.425fr 9.909fr 9.909fr 12.614fr;grid-auto-rows:minmax(40px,auto)">
             <div class="gd-cell gd-brand" style="grid-row:1 / span 8;grid-column:1 / span 1"><div class="gd-btitle"><span class="gd-bfull">프리미엄 6관</span><span class="gd-bshort">6관</span></div><div class="gd-bsub">우성에펠타운 2층</div><div class="gd-bsub">목동서로 67</div><div class="gd-bsub">강의실 14실 · 정원 238석</div></div>
             <div class="gd-cell gd-spa" style="grid-row:1 / span 3;grid-column:2 / span 1"><div class="gd-ctop"><span class="gd-room">스파실</span><span class="gd-cap">39석</span></div><div class="gd-ext">☎5828</div></div>
@@ -3304,6 +3336,7 @@
             <div class="gd-cell gd-class" style="grid-row:6 / span 3;grid-column:4 / span 1"><div class="gd-ctop"><span class="gd-room">204호</span><span class="gd-cap">20석</span></div><div class="gd-name">박헌/코난</div><div class="gd-ext">☎1370</div></div>
             <div class="gd-cell gd-class gd-ref" style="grid-row:7 / span 2;grid-column:8 / span 2"><div class="gd-ctop"><span class="gd-room">213호</span><span class="gd-cap">16석</span></div><div class="gd-name">수학신규</div><div class="gd-refmark">12.9 기준</div><div class="gd-ext">☎1371</div></div>
             <div class="gd-cell gd-class" style="grid-row:8 / span 1;grid-column:5 / span 2"><div class="gd-ctop"><span class="gd-room">205호</span><span class="gd-cap">18석</span></div><div class="gd-name">제시카최</div><div class="gd-ext">☎1397</div></div>
+            </div>
             </div>
 <p class="gd-note">※ 213호는 12.9 배치도 기준 <b>수학신규</b> 강좌 자리로, 현재 강사 배치도(71명)에는 강사가 없습니다.</p>
           </div>
