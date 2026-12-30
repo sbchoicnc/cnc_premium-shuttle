@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-04';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-05';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -373,6 +373,14 @@ var CACHE = 'cnc-shuttle-v20261231-04';   // 내용이 바뀌면 이 이름을 �
 // 2026-12-31: 문자발송(관리) 상단 '복사할 날짜' 상자 정렬 — 라벨('복사할 날짜')·날짜 글씨를 가운데로, 라벨+입력칸 묶음을
 //             상자 세로 가운데에 두었다(.copy-hero-date align-items:center·text-align:center, 입력칸 ::-webkit-date-and-time-value/::-webkit-datetime-edit 가운데, 달력 아이콘 오른쪽 고정).
 //             admin.html·미니앱 06f366bf 이 바뀌었으므로 캐시 이름을 20261231-04 로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#22642] 건물강사와 똑 같아 내가 빨간원 그린 부분은 카카오맵으로 연결 해주도록..."
+//             — 🗺️ 배치도·지도 탭 SVG 배치도의 건물 상자 4개(우성어펠타운·양지빌딩(본관)·광장빌딩3차·맥캠퍼스)를
+//               누르면 강사 배치도 팝업 대신 그 건물의 카카오맵(place.map.kakao.com)이 바로 열리게 했다.
+//               동작: SVG 상자 위에 같은 % 자리로 투명 링크(.svg-bld-link, viewBox 680×337 기준)를 얹고
+//               <g> 의 onclick="selectCampusBuilding(...)" 를 뺐다. 1·2구역 버튼·건물·강사 탭 카드·
+//               카카오맵 그림 위 핀 링크는 그대로. 안내 한 줄(.svg-map-hint, no-print) 추가.
+//               index.html 이 바뀌었고 미니앱 ee8b0627 도 같은 CSS·링크(정적 <a href> 4개는 #campus-kakao-host 에서
+//               .svg-bld-slot 자리로 옮김)로 갱신했으므로 캐시 이름을 20261231-05 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +

@@ -3180,6 +3180,7 @@
       #main-panel[data-campus-subtab="finder"] .campus-print-bar,
       #main-panel[data-campus-subtab="finder"] .svg-map-wrap,
       #main-panel[data-campus-subtab="finder"] .map-legend,
+      #main-panel[data-campus-subtab="finder"] .svg-map-hint,
       #main-panel[data-campus-subtab="finder"] .map-zone-attach,
       #main-panel[data-campus-subtab="finder"] .campus-map-label,
       #main-panel[data-campus-subtab="finder"] .campus-kakao-bar,
@@ -3190,6 +3191,7 @@
       #main-panel[data-campus-subtab="buildings"] .campus-print-bar,
       #main-panel[data-campus-subtab="buildings"] .svg-map-wrap,
       #main-panel[data-campus-subtab="buildings"] .map-legend,
+      #main-panel[data-campus-subtab="buildings"] .svg-map-hint,
       #main-panel[data-campus-subtab="buildings"] .map-zone-attach,
       #main-panel[data-campus-subtab="buildings"] .campus-map-label,
       #main-panel[data-campus-subtab="buildings"] .campus-kakao-bar,
@@ -4257,6 +4259,7 @@
 
     /* Interactive SVG Schematic Map inside Campus Tab */
     .svg-map-wrap {
+      position: relative;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -4276,6 +4279,41 @@
     /* SVG 1·2구역 상자 키보드 포커스 표시(2026-12-23) */
     .svg-zone:focus { outline: none; }
     .svg-zone:focus-visible .zone-box { stroke-width: 3.4; }
+    /* 2026-12-31: 배치도 SVG 건물 상자 4곳 → 카카오맵 바로 열기(팀장님 지시 [#22642]).
+       SVG(viewBox 680×337) 상자와 같은 % 자리에 얹는 투명 링크(.svg-bld-link)다.
+       미니앱은 파일에 직접 적힌 <a href> 만 열리므로 #campus-kakao-host 의 정적 링크를
+       .svg-bld-slot 자리로 옮긴다(placeCampusKakaoLinks). */
+    .svg-bld-link {
+      position: absolute;
+      z-index: 2;
+      display: block;
+      border-radius: 9px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .svg-bld-link.sb-woosung { left: 2.20588%; top: 5.63798%; width: 20.88235%; height: 21.36499%; }
+    .svg-bld-link.sb-yangji { left: 25.73529%; top: 3.85757%; width: 19.11765%; height: 21.95846%; }
+    .svg-bld-link.sb-gwangjang { left: 45.88235%; top: 3.26409%; width: 16.47059%; height: 20.77151%; }
+    .svg-bld-link.sb-mac { left: 63.97059%; top: 2.67062%; width: 19.70588%; height: 20.17804%; }
+    .svg-bld-link:hover { background: rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
+    .svg-bld-link:active { background: rgba(255, 255, 255, 0.30); }
+    .svg-bld-link:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .svg-bld-slot { display: none; }
+    /* 배치도 범례 아래 한 줄 안내(화면 전용) */
+    .svg-map-hint {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: -4px 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .svg-map-hint b { color: var(--text); font-weight: 900; }
+    .svg-map-hint-ico { flex: 0 0 auto; font-size: 12px; line-height: 1; }
 
     /* ── 배치도 건물 4곳 · 1·2구역 카드 ──
        상단 4개 탭(황금 광택 알약)과 결은 맞추되, 지도 위 요소답게 완전 둥근 알약이 아닌
@@ -8938,7 +8976,7 @@
               <text x="516" y="177" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
             </g>
 
-            <g class="map-node" id="c-pin-woosung" onclick="selectCampusBuilding('woosung')">
+            <g class="map-node" id="c-pin-woosung">
               <path class="pin-stem-halo" d="M 86 84 L 86 127.4" />
               <path class="pin-stem" d="M 86 84 L 86 127.4" />
               <g class="pin-mark" transform="translate(86 140)" data-tf="translate(86 140)">
@@ -8955,7 +8993,7 @@
               <use class="cnc-badge" href="#cncGoldBadge" x="86" y="151" />
             </g>
 
-            <g class="map-node" id="c-pin-yangji" onclick="selectCampusBuilding('yangji')">
+            <g class="map-node" id="c-pin-yangji">
               <path class="pin-stem-halo" d="M 240 84 L 240 127.4" />
               <path class="pin-stem" d="M 240 84 L 240 127.4" />
               <g class="pin-mark" transform="translate(240 134)" data-tf="translate(240 134)">
@@ -8972,7 +9010,7 @@
               <use class="cnc-badge" href="#cncGoldBadge" x="240" y="145" />
             </g>
 
-            <g class="map-node" id="c-pin-gwangjang" onclick="selectCampusBuilding('gwangjang')">
+            <g class="map-node" id="c-pin-gwangjang">
               <path class="pin-stem-halo" d="M 364 78 L 364 89.4" />
               <path class="pin-stem" d="M 364 78 L 364 89.4" />
               <g class="pin-mark" transform="translate(364 102)" data-tf="translate(364 102)">
@@ -8989,7 +9027,7 @@
               <use class="cnc-badge" href="#cncGoldBadge" x="364" y="108.5" />
             </g>
 
-            <g class="map-node" id="c-pin-mac" onclick="selectCampusBuilding('mac')">
+            <g class="map-node" id="c-pin-mac">
               <path class="pin-stem-halo" d="M 484 74 L 484 84.7" />
               <path class="pin-stem" d="M 484 74 L 484 84.7" />
               <g class="pin-mark" transform="translate(484 97.3)" data-tf="translate(484 97.3)">
@@ -9011,6 +9049,11 @@
               <text class="map-road-mark" x="250" y="272" text-anchor="middle">일방통행</text>
               <text class="map-road-mark" x="434" y="266" text-anchor="middle">이대목동병원 방향 →</text>
           </svg>
+          <!-- 2026-12-31: 배치도 건물 상자 4곳 → 카카오맵 바로 열기(상자와 같은 % 자리의 투명 링크) -->
+          <a class="svg-bld-link sb-woosung no-print" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener noreferrer" aria-label="우성어펠타운 위치를 카카오맵에서 열기" title="카카오맵에서 우성어펠타운 열기"></a>
+          <a class="svg-bld-link sb-yangji no-print" href="https://place.map.kakao.com/27235301" target="_blank" rel="noopener noreferrer" aria-label="양지빌딩 본관 위치를 카카오맵에서 열기" title="카카오맵에서 양지빌딩 본관 열기"></a>
+          <a class="svg-bld-link sb-gwangjang no-print" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener noreferrer" aria-label="광장빌딩3차 위치를 카카오맵에서 열기" title="카카오맵에서 광장빌딩3차 열기"></a>
+          <a class="svg-bld-link sb-mac no-print" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener noreferrer" aria-label="맥캠퍼스 위치를 카카오맵에서 열기" title="카카오맵에서 맥캠퍼스 열기"></a>
         </div>
 
         <div class="map-legend">
@@ -9019,6 +9062,8 @@
           <span class="legend-item"><span class="dot" style="background:var(--teal)"></span> 등하원 1구역</span>
           <span class="legend-item"><span class="dot" style="background:var(--orange)"></span> 등하원 2구역</span>
         </div>
+
+        <div class="svg-map-hint no-print"><span class="svg-map-hint-ico" aria-hidden="true">👆</span><span><b>건물 상자</b>를 누르면 카카오맵이 바로 열립니다</span></div>
 
         <div class="campus-print-maps">
           <div class="cpm-kakao">
