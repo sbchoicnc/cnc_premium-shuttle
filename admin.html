@@ -2653,7 +2653,9 @@
       50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
     }
 
-    /* 2026-12-29: '2026. 12. 29.'(연·월·일 전체)와 달력 아이콘이 잘리지 않도록 폭을 넓혔다(99 → 148px). */
+    /* 2026-12-29: '2026. 12. 29.'(연·월·일 전체)와 달력 아이콘이 잘리지 않도록 폭을 넓혔다(99 → 148px).
+       2026-12-31: '복사할 날짜' 상자를 좌우·상하 정중앙으로 정렬 — 라벨 가운데, 날짜 글씨 가운데,
+                   라벨+입력칸 묶음을 상자 세로 가운데에 둔다(왼쪽 버튼과 높이는 stretch 로 나란히). */
     .copy-hero-date {
       flex: 0 0 auto;
       width: 148px;
@@ -2661,13 +2663,17 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 3px;
+      align-items: center;
+      gap: 4px;
       padding: 5px 6px;
       border: 1.5px solid #d97706;
       border-radius: 12px;
       background: #fffdf3;
+      text-align: center;
     }
     .copy-hero-date .chd-cap {
+      display: block;
+      text-align: center;
       font-size: 10px;
       font-weight: 900;
       color: #92400e;
@@ -2675,6 +2681,8 @@
       white-space: nowrap;
     }
     .copy-hero-date input[type="date"] {
+      position: relative;
+      display: block;
       width: 100%;
       min-width: 0;
       border: 1px solid #fcd34d;
@@ -2687,8 +2695,20 @@
       line-height: 1.2;
       padding: 4px 4px;
       min-height: 28px;
+      text-align: center;
       -webkit-appearance: none;
       appearance: none;
+    }
+    .copy-hero-date input[type="date"]::-webkit-date-and-time-value { text-align: center; }
+    .copy-hero-date input[type="date"]::-webkit-datetime-edit { text-align: center; }
+    /* 달력 아이콘을 오른쪽 끝에 겹쳐 두어, 글씨가 입력칸의 정확한 가운데에 오게 한다. */
+    .copy-hero-date input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      margin: 0;
+      padding: 0;
     }
 
     .copy-hero.is-empty .copy-hero-btn {
