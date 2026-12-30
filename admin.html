@@ -5918,20 +5918,24 @@
       return h * 60 + Number(m[2]);
     }
 
-    // 정렬(Sort) — 2026-12-22 팀장님 지시: 수업요일 → 수업시간(빠른 순) → 셔틀(등원 호차순, 없으면 맨 뒤)
-    //                              → 출발시간(빠른 순) → 이름 가나다순
+    // 정렬(Sort) — 2026-12-31 팀장님 지시: 0. 날짜(시작일 오름차순, 빈 값 맨 뒤)
+    //      → 1. 수업시간(빠른 순) → 2. 셔틀(등원 호차순, 없으면 맨 뒤) → 3. 이름 가나다순
+    //      (신규생자료(27년도) 미니앱 rcSortRows() 와 같은 4단계 순서)
     function rcSortRows(rows) {
       return rows.slice().sort((a, b) => {
-        const ad = rcDowKey(a), bd = rcDowKey(b);
-        if (ad !== bd) return ad < bd ? -1 : 1;
+        const ad = String(a.startDate || '').trim(), bd = String(b.startDate || '').trim();
+        if (!ad && bd) return 1;
+        if (ad && !bd) return -1;
+        if (ad && bd && ad !== bd) return ad < bd ? -1 : 1;
         const at = rcClassStartMin(a.classTime), bt = rcClassStartMin(b.classTime);
         if (at !== bt) return at - bt;
         const av = rcVehText(a.boardVeh), bv = rcVehText(b.boardVeh);
         if (!av && bv) return 1;
         if (av && !bv) return -1;
-        if (av && bv && av !== bv) return av.localeCompare(bv, 'ko', { numeric: true });
-        const ap = rcDepartMin(a), bp = rcDepartMin(b);
-        if (ap !== bp) return ap - bp;
+        if (av && bv && av !== bv) {
+          const c = av.localeCompare(bv, 'ko', { numeric: true });
+          if (c) return c;
+        }
         return String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true });
       });
     }
@@ -6011,26 +6015,21 @@
       return s + '학년';
     }
 
-    // ── 이름·반·학교로 찾기 (이름이 맞는 순서로 앞에) ──
+    // ── 이름·반·학교로 찾기 ──
+    //  2026-12-31 팀장님 지시: 찾은 목록도 신규생자료 미니앱과 같은 Sort 기준
+    //    0. 날짜 → 1. 수업시간 → 2. 차량 → 3. 이름 (rcSortRows) 순으로 보여 준다.
     function rsSearch(q) {
       const key = String(q || '').trim().toLowerCase();
       const list = rsAll();
-      if (!key) return list.slice(0, RS_MAX_RESULTS);
-      const scored = [];
+      if (!key) return rcSortRows(list).slice(0, RS_MAX_RESULTS);
+      const hits = [];
       list.forEach(r => {
         const nm = String(r.name || '').toLowerCase();
         const cl = String(r.class || '').toLowerCase();
         const sc = String(r.school || '').toLowerCase();
-        let s = 0;
-        if (nm === key) s = 100;
-        else if (nm.indexOf(key) === 0) s = 80;
-        else if (nm.indexOf(key) > 0) s = 60;
-        else if (cl.indexOf(key) >= 0) s = 40;
-        else if (sc.indexOf(key) >= 0) s = 20;
-        if (s) scored.push({ s, r });
+        if (nm.indexOf(key) >= 0 || cl.indexOf(key) >= 0 || sc.indexOf(key) >= 0) hits.push(r);
       });
-      scored.sort((a, b) => b.s - a.s || String(a.r.name).localeCompare(String(b.r.name), 'ko'));
-      return scored.slice(0, RS_MAX_RESULTS).map(x => x.r);
+      return rcSortRows(hits).slice(0, RS_MAX_RESULTS);
     }
 
     function rsDateText(r) {
