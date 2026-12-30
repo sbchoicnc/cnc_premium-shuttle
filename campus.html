@@ -351,6 +351,39 @@
     /* SVG 1·2구역 상자 키보드 포커스 표시(2026-12-23) */
     .svg-zone:focus { outline: none; }
     .svg-zone:focus-visible .zone-box { stroke-width: 3.4; }
+    /* 2026-12-31: 배치도 SVG 건물 상자 4곳 → 카카오맵 바로 열기.
+       SVG(viewBox 680×337) 상자와 같은 % 자리에 얹는 투명 링크(.svg-bld-link)다. */
+    .svg-bld-link {
+      position: absolute;
+      z-index: 2;
+      display: block;
+      border-radius: 9px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .15s ease, box-shadow .15s ease;
+    }
+    .svg-bld-link.sb-woosung { left: 2.20588%; top: 5.63798%; width: 20.88235%; height: 21.36499%; }
+    .svg-bld-link.sb-yangji { left: 25.73529%; top: 3.85757%; width: 19.11765%; height: 21.95846%; }
+    .svg-bld-link.sb-gwangjang { left: 45.88235%; top: 3.26409%; width: 16.47059%; height: 20.77151%; }
+    .svg-bld-link.sb-mac { left: 63.97059%; top: 2.67062%; width: 19.70588%; height: 20.17804%; }
+    .svg-bld-link:hover { background: rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(15, 23, 42, 0.28); }
+    .svg-bld-link:active { background: rgba(255, 255, 255, 0.30); }
+    .svg-bld-link:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    /* 배치도 범례 아래 한 줄 안내(화면 전용) */
+    .svg-map-hint {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: -4px 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .svg-map-hint b { color: var(--text); font-weight: 900; }
+    .svg-map-hint-ico { flex: 0 0 auto; font-size: 12px; line-height: 1; }
+
 
     /* ── 배치도 건물 4곳 · 1·2구역 카드 ──
        상단 4개 탭(황금 광택 알약)과 결은 맞추되, 지도 위 요소답게 완전 둥근 알약이 아닌
@@ -1223,6 +1256,126 @@
     }
 
     /* ── 건물 카드 4개 ── */
+    /* ── 🗂️ 상단 3개 알약 탭 (2026-12-31 팀장님 확정 1번: 상단 3개 탭 전환) ──
+       🗺️ 배치도·지도(기본) / 🚌 셔틀등.하원 위치 / 🏢 캠퍼스/강사블로그 — 광택 알약형 3등분.
+       고른 탭의 영역만 보여 주고 나머지는 @media screen 에서만 display:none (DOM 은 그대로 둔다).
+       ※ 숨김 규칙은 반드시 @media screen 안에만! 인쇄(@media print) 때는 예전처럼 전부 나온다. */
+    .campus-subtabs {
+      display: grid;
+      /* 2026-12-31: 2번 탭 '셔틀등.하원 위치'·3번 탭 '캠퍼스/강사블로그' 가 길어져 칸 비율을 내용에 맞춰 1 : 1.29 : 1.4 로 둔다(320~412px 에서 잘림·줄바꿈 없음) */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.29fr) minmax(0, 1.4fr);
+      gap: 6px;
+      margin: 0 0 11px;
+      padding: 0;
+    }
+
+    .campus-subtab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      margin: 0;
+      border: 1.5px solid #9ed8d0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #e8fbf7 50%, #c9f0e9 100%);
+      color: #0b5f59;
+      font-family: inherit;
+      font-size: clamp(10.5px, 3vw, 13px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+      padding: 10px 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .campus-subtab:hover,
+    .campus-subtab:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .campus-subtab:active { transform: translateY(0); }
+
+    .campus-subtab:focus-visible {
+      outline: 2px solid #b45309;
+      outline-offset: 2px;
+    }
+
+    .campus-subtab .cst-ico {
+      flex: none;
+      font-size: 1em;
+      line-height: 1;
+    }
+
+    .campus-subtab .cst-tx {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 선택된 탭: 청록/틸 입체 광택 + 금빛 글자 */
+    .campus-subtab.active {
+      border-color: rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #1a9488 0%, #0f766e 52%, #0a5a54 100%);
+      color: #fde047;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .campus-subtab.active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-18deg);
+      animation: manualShine 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes manualShine {
+      0%, 64% { left: -60%; }
+      88%, 100% { left: 135%; }
+    }
+
+    @media (max-width: 344px) {
+      .campus-subtabs { gap: 4px; }
+      .campus-subtab { gap: 2px; padding: 9px 2px; font-size: 9.5px; letter-spacing: -0.07em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .campus-subtab { transition: none; }
+      .campus-subtab.active::after { animation: none; }
+    }
+
+    /* 탭별 표시 — 화면에서만! (@media screen) */
+    @media screen {
+      /* 🗺️ 배치도·지도(기본): 인쇄 버튼 바 · SVG 배치도 · 범례 · 안내 · 카카오맵 · 구역 안내줄만 */
+      #main-panel[data-campus-subtab="map"] #inst-search,
+      #main-panel[data-campus-subtab="map"] #campus-finder,
+      #main-panel[data-campus-subtab="map"] #campus-buildings { display: none !important; }
+
+      /* 🚌 셔틀등.하원 위치: 구역 찾기 카드만 */
+      #main-panel[data-campus-subtab="finder"] #campus-section,
+      #main-panel[data-campus-subtab="finder"] #campus-buildings { display: none !important; }
+
+      /* 🏢 캠퍼스/강사블로그: 강사·강의실 검색 + 건물 안내 띠 + 1~7관 건물 카드만 */
+      #main-panel[data-campus-subtab="buildings"] #campus-section > *:not(#inst-search),
+      #main-panel[data-campus-subtab="buildings"] #campus-finder { display: none !important; }
+    }
+
     .campus-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1317,6 +1470,41 @@
     .finder-result.z1 { background: var(--zone1-soft); border-color: var(--zone1); }
     .finder-result.z2 { background: var(--zone2-soft); border-color: var(--zone2); }
     .finder-result-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; word-break: keep-all; }
+    /* 2026-12-31(1번): 구역 찾기 결과 → '🗺️ 지도에서 위치 보기' 버튼 */
+    .finder-map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #149a8c 0%, #0f766e 55%, #0b5a54 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .finder-map-btn.z2 {
+      background: linear-gradient(135deg, #ea7a2a 0%, #c2410c 55%, #9a3412 100%);
+      box-shadow: 0 3px 10px rgba(194, 65, 12, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .finder-map-btn:hover { filter: brightness(1.05); }
+    .finder-map-btn:active { transform: translateY(1px); }
+    .finder-map-btn:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+
 
     /* ── 강사 줄(사진 + 강사명 + 강의실 호수) ── */
     .inst-group {
@@ -2336,7 +2524,12 @@
     </div>
   </header>
 
-  <main class="container" id="main-panel">
+  <main class="container" id="main-panel" data-campus-subtab="map">
+    <nav class="campus-subtabs no-print" role="tablist" aria-label="강의실·등하원 위치 보기 선택">
+      <button type="button" role="tab" class="campus-subtab active" data-subtab="map" aria-selected="true" onclick="setCampusSubtab('map')"><span class="cst-ico" aria-hidden="true">🗺️</span><span class="cst-tx">배치도·지도</span></button>
+      <button type="button" role="tab" class="campus-subtab" data-subtab="finder" aria-selected="false" onclick="setCampusSubtab('finder')"><span class="cst-ico" aria-hidden="true">🚌</span><span class="cst-tx">셔틀등.하원 위치</span></button>
+      <button type="button" role="tab" class="campus-subtab" data-subtab="buildings" aria-selected="false" onclick="setCampusSubtab('buildings')"><span class="cst-ico" aria-hidden="true">🏢</span><span class="cst-tx">캠퍼스/강사블로그</span></button>
+    </nav>
     <section class="card campus-printable" id="campus-section">
       <!-- CAMPUS:START -->
         <div class="inst-search no-print" id="inst-search">
@@ -2352,7 +2545,7 @@
       <div class="campus-print-bar">
         <p class="section-label" style="margin:0;">🗺️ 한눈에 보는 캠퍼스 · 셔틀 등하원 배치도</p>
         <div class="campus-print-acts">
-          <button type="button" class="btn-print" onclick="printCampusMap()">🖨️ A4 1장 인쇄하기</button>
+          <button type="button" class="btn-print" onclick="printCampusMap()">🖨️ 전체 배치도 1장 인쇄</button>
         </div>
         <p class="campus-print-hint" id="campus-print-hint" hidden>📄 A4 PDF를 열었습니다. 인쇄 또는 저장을 골라 주세요.</p>
       </div>
@@ -2579,7 +2772,7 @@
                         <text x="516" y="177" font-size="7.8" font-weight="700" fill="#3d1f10" text-anchor="middle">누르면 셔틀 보기 ▸</text>
                       </g>
 
-                      <g class="map-node" id="c-pin-woosung" onclick="selectBuilding('woosung')">
+                      <g class="map-node" id="c-pin-woosung">
                         <path class="pin-stem-halo" d="M 86 84 L 86 127.4" />
                         <path class="pin-stem" d="M 86 84 L 86 127.4" />
                         <g class="pin-mark" transform="translate(86 140)" data-tf="translate(86 140)">
@@ -2596,7 +2789,7 @@
                         <use class="cnc-badge" href="#cncGoldBadge" x="86" y="151" />
                       </g>
 
-                      <g class="map-node" id="c-pin-yangji" onclick="selectBuilding('yangji')">
+                      <g class="map-node" id="c-pin-yangji">
                         <path class="pin-stem-halo" d="M 240 84 L 240 127.4" />
                         <path class="pin-stem" d="M 240 84 L 240 127.4" />
                         <g class="pin-mark" transform="translate(240 134)" data-tf="translate(240 134)">
@@ -2613,7 +2806,7 @@
                         <use class="cnc-badge" href="#cncGoldBadge" x="240" y="145" />
                       </g>
 
-                      <g class="map-node" id="c-pin-gwangjang" onclick="selectBuilding('gwangjang')">
+                      <g class="map-node" id="c-pin-gwangjang">
                         <path class="pin-stem-halo" d="M 364 78 L 364 89.4" />
                         <path class="pin-stem" d="M 364 78 L 364 89.4" />
                         <g class="pin-mark" transform="translate(364 102)" data-tf="translate(364 102)">
@@ -2630,7 +2823,7 @@
                         <use class="cnc-badge" href="#cncGoldBadge" x="364" y="108.5" />
                       </g>
 
-                      <g class="map-node" id="c-pin-mac" onclick="selectBuilding('mac')">
+                      <g class="map-node" id="c-pin-mac">
                         <path class="pin-stem-halo" d="M 484 74 L 484 84.7" />
                         <path class="pin-stem" d="M 484 74 L 484 84.7" />
                         <g class="pin-mark" transform="translate(484 97.3)" data-tf="translate(484 97.3)">
@@ -2651,8 +2844,13 @@
                         <text class="map-road-mark" x="424" y="92" text-anchor="middle" style="font-size:10px;letter-spacing:1.2px">← 현대백화점 방향</text>
                         <text class="map-road-mark" x="250" y="272" text-anchor="middle">일방통행</text>
                         <text class="map-road-mark" x="434" y="266" text-anchor="middle">이대목동병원 방향 →</text>
-                    </svg>
-      </div>
+                              </svg>
+          <!-- 2026-12-31: 배치도 건물 상자 4곳 → 카카오맵 바로 열기(상자와 같은 % 자리의 투명 링크) -->
+          <a class="svg-bld-link sb-woosung no-print" href="https://place.map.kakao.com/24002500" target="_blank" rel="noopener noreferrer" aria-label="우성어펠타운 위치를 카카오맵에서 열기" title="카카오맵에서 우성어펠타운 열기"></a>
+          <a class="svg-bld-link sb-yangji no-print" href="https://place.map.kakao.com/27235301" target="_blank" rel="noopener noreferrer" aria-label="양지빌딩 본관 위치를 카카오맵에서 열기" title="카카오맵에서 양지빌딩 본관 열기"></a>
+          <a class="svg-bld-link sb-gwangjang no-print" href="https://place.map.kakao.com/10149006" target="_blank" rel="noopener noreferrer" aria-label="광장빌딩3차 위치를 카카오맵에서 열기" title="카카오맵에서 광장빌딩3차 열기"></a>
+          <a class="svg-bld-link sb-mac no-print" href="https://place.map.kakao.com/1313688907" target="_blank" rel="noopener noreferrer" aria-label="맥캠퍼스 위치를 카카오맵에서 열기" title="카카오맵에서 맥캠퍼스 열기"></a>
+        </div>
 
       <div class="map-legend">
         <span class="legend-item"><span class="dot" style="background:var(--red)"></span> 선택된 건물</span>
@@ -2660,6 +2858,8 @@
         <span class="legend-item"><span class="dot" style="background:var(--teal)"></span> 등하원 1구역</span>
         <span class="legend-item"><span class="dot" style="background:var(--orange)"></span> 등하원 2구역</span>
       </div>
+
+      <div class="svg-map-hint no-print"><span class="svg-map-hint-ico" aria-hidden="true">👆</span><span><b>건물 상자</b>를 누르면 카카오맵이 바로 열립니다</span></div>
 
         <div class="campus-print-maps">
                   <div class="cpm-kakao">
@@ -2701,7 +2901,7 @@
                 </div>
       <div class="map-zone-attach" id="map-zone-attach"></div>
 
-      <p class="section-label">🏢 씨앤씨프리미엄관/강사배치도</p>
+      <p class="section-label campus-map-label">🏢 씨앤씨프리미엄관/강사배치도</p>
 
         <div class="campus-kakao-bar no-print">
                   <div class="campus-map-shot">
@@ -2743,7 +2943,7 @@
     </section>
 
     <!-- 셔틀 등하원 구역 찾기 -->
-    <section class="card no-print">
+    <section class="card no-print finder-card" id="campus-finder">
       <div class="card-head">
         <h2 class="card-title">🚌 셔틀 등하원 구역 찾기</h2>
         <span class="card-hint">등·하원 위치가 셔틀별 변동이 있어요. 확인 要</span>
@@ -3520,6 +3720,27 @@
       requestAnimationFrame(() => fitInstRows(pop));
     }
 
+    // ── 🗂️ 상단 3개 알약 탭 (2026-12-31 팀장님 확정 1번: 상단 3개 탭 전환) ──
+    //   'map'(배치도·지도, 기본) · 'finder'(셔틀등.하원 위치) · 'buildings'(캠퍼스/강사블로그)
+    //   화면에서는 #main-panel[data-campus-subtab] 에 맞는 영역만 CSS 로 보여 준다(DOM 은 그대로).
+    var campusSubtab = 'map';
+    function setCampusSubtab(name) {
+      if (name !== 'map' && name !== 'finder' && name !== 'buildings') return;
+      campusSubtab = name;
+      var panel = document.getElementById('main-panel');
+      if (panel) panel.setAttribute('data-campus-subtab', name);
+      var btns = document.querySelectorAll('#main-panel .campus-subtabs .campus-subtab');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-subtab') === name;
+        btns[i].classList.toggle('active', on);
+        btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      // 건물 안내 띠(.campus-hint)는 숨어 있으면 fitCampusHint 가 잰 값을 못 내므로, 보이게 된 뒤에 다시 맞춘다
+      if (name === 'buildings') {
+        try { requestAnimationFrame(fitCampusHint); } catch (e) { /* 글씨 맞춤 실패는 화면을 막지 않는다 */ }
+      }
+    }
+
     /* ── 구역(1·2구역) 상세 ── */
     function renderZoneAttach(zoneKey) {
       const info = ZONES[zoneKey];
@@ -3665,12 +3886,39 @@
     }
     /* ZONEPOP-JS:END */
 
+    /* 2026-12-31(1번): 구역 찾기 결과의 '🗺️ 지도에서 위치 보기'.
+       배치도·지도 탭으로 넘어가 그 구역을 깜빡이고(.kmap-zone-blink.on · .map-zone-attach.show)
+       카카오맵 자리로 부드럽게 스크롤한다. 현장사진 팝업(openZonePopup)은 열지 않아 지도를 가리지 않는다. */
+    function finderMapBtnHtml(zoneKey) {
+      if (zoneKey !== 'z1' && zoneKey !== 'z2') return '';
+      return '<button type="button" class="finder-map-btn ' + zoneKey
+        + '" onclick="jumpFinderZoneToMap(\'' + zoneKey + '\')">🗺️ 지도에서 위치 보기</button>';
+    }
+    function jumpFinderZoneToMap(zoneKey) {
+      if (zoneKey !== 'z1' && zoneKey !== 'z2') return;
+      setCampusSubtab('map');
+      selectZone(zoneKey, true);   // 결과 상자는 그대로 두고 지도 깜빡임·안내줄만 켠다
+      try { closeZonePopup(); } catch (e0) {}
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          // 구역 안내줄(.map-zone-attach)이 바로 위에 있고 그 아래 카카오맵(.campus-kakao-bar)이
+          // 한 화면에 다 들어오도록 안내줄을 화면 위쪽 여백 12px 자리로 부드럽게 끌어온다.
+          var attach = document.getElementById('map-zone-attach');
+          var bar = document.querySelector('.campus-kakao-bar');
+          var anchor = (attach && attach.getClientRects().length) ? attach : bar;
+          if (!anchor || !anchor.getBoundingClientRect) return;
+          var y = Math.max(0, anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 12);
+          try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+          catch (e1) { window.scrollTo(0, y); }
+        });
+      });
+    }
 
-    function selectZone(zoneKey) {
+    function selectZone(zoneKey, keepFinderResult) {
       const info = ZONES[zoneKey];
       const box = document.getElementById('finder-result');
       if (!info) {          // 같은 구역을 다시 누르면 깜빡임·상세를 닫는다
-        if (box) {
+        if (box && !keepFinderResult) {
           box.className = 'finder-result';
           box.innerHTML = `
         <div class="finder-result-title">위에서 반 또는 셔틀 기호를 눌러 보세요</div>
@@ -3686,12 +3934,13 @@
         kmapSetBlink('');
         return;
       }
-      if (box) {
+      if (box && !keepFinderResult) {
         box.className = `finder-result ${zoneKey}`;
         box.innerHTML = `
         <div class="finder-result-title">${info.title}</div>
         <div>${info.desc}</div>
         <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
+        ${finderMapBtnHtml(zoneKey)}
       `;
       }
       renderZoneAttach(zoneKey);
@@ -3731,6 +3980,7 @@
         <div>${info.desc}</div>
         ${item.note ? `<div style="margin-top:5px;font-size:12px;font-weight:700;">※ ${item.note}</div>` : ''}
         <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
+        ${finderMapBtnHtml(item.zone)}
       `;
       renderZoneAttach(item.zone);
       highlightSvgZone(item.zone);
@@ -4060,6 +4310,7 @@
 
     /* ── 관별 상세 배치도 스크립트 끝 ── */
     // Initialize
+    setCampusSubtab('map');
     renderCodes();
     updateSvgPins(selectedBuildingId);
     fitInstRows();
