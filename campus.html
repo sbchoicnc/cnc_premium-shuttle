@@ -1272,6 +1272,15 @@
       padding: 0;
     }
 
+    /* 2026-12-31 팀장님 지시: 상단 4개 탭 바 ↔ 아래 첫 카드 사이 빈 여백 제거 — 3개 탭만(캠퍼스맵지도·셔틀등.하원 위치·관별 상세 배치도).
+       · .campus-subtabs margin-bottom 11px + .container row-gap 14/16px = 25/27px 이던 자리를 6px 로 줄인다.
+       · '캠퍼스/강사블로그' 탭은 기존 그대로(2026-12-31 오전 축소 값: row-gap 6px·margin-bottom 0) — 이 규칙에서 제외한다.
+       · 화면(@media screen)에서만! 인쇄(@media print) 레이아웃은 손대지 않는다. */
+    @media screen {
+      #main-panel:not([data-campus-subtab="buildings"]) { row-gap: 6px; }
+      #main-panel:not([data-campus-subtab="buildings"]) .campus-subtabs { margin-bottom: 0; }
+    }
+
     .campus-subtab {
       position: relative;
       display: flex;
