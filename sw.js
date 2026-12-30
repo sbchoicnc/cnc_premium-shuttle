@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-01';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-02';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -361,6 +361,15 @@ var CACHE = 'cnc-shuttle-v20261231-01';   // 내용이 바뀌면 이 이름을 �
 //             #main-panel[data-campus-subtab] · .campus-subtabs/.campus-subtab · setCampusSubtab() 추가.
 //             index.html 이 바뀌었고 미니앱 ee8b0627 도 같은 CSS·JS 로 갱신했으므로
 //             캐시 이름을 20261231-01 로 올렸다.
+// 2026-12-31: 팀장님 확정(1번·3번)
+//             · 1번 — 구역 찾기 결과 상자에 '🗺️ 지도에서 위치 보기' 버튼(.finder-map-btn)을 넣어,
+//               누르면 배치도·지도 탭으로 넘어가 그 구역이 깜빡이고(.kmap-zone-blink.on) 안내줄
+//               (.map-zone-attach.show)이 함께 보이게 했다(현장사진 팝업은 열지 않음).
+//               jumpFinderZoneToMap() · finderMapBtnHtml() · selectCampusZone(zId, keepFinderResult) 추가.
+//             · 3번 — 배치도·지도 탭 인쇄 버튼 문구 '🖨️ A4 1장 인쇄하기' → '🖨️ 전체 배치도 1장 인쇄'
+//               (기능·인쇄 규칙은 그대로).
+//             index.html 이 바뀌었고 미니앱 ee8b0627 도 같은 CSS·JS 로 갱신했으므로
+//             캐시 이름을 20261231-02 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +

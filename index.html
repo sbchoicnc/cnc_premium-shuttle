@@ -3355,6 +3355,40 @@
     .finder-result.z1 { background: var(--teal-soft); border-color: var(--teal); }
     .finder-result.z2 { background: var(--orange-soft); border-color: var(--orange); }
     .finder-result-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; word-break: keep-all; }
+    /* 2026-12-31(1번): 구역 찾기 결과 → '🗺️ 지도에서 위치 보기' 버튼 */
+    .finder-map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #149a8c 0%, #0f766e 55%, #0b5a54 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .finder-map-btn.z2 {
+      background: linear-gradient(135deg, #ea7a2a 0%, #c2410c 55%, #9a3412 100%);
+      box-shadow: 0 3px 10px rgba(194, 65, 12, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .finder-map-btn:hover { filter: brightness(1.05); }
+    .finder-map-btn:active { transform: translateY(1px); }
+    .finder-map-btn:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
     /* FINDER-CSS:END */
 
     /* 강사배치도 팝업: 건물 카드·지도 핀을 누르면 큰 글씨로 열림 */
@@ -8197,6 +8231,34 @@
       openZonePopup(zoneKey);
       kmapScrollToMap();
     }
+
+    /* 2026-12-31(1번): 구역 찾기 결과의 '🗺️ 지도에서 위치 보기'.
+       배치도·지도 탭으로 넘어가 그 구역을 깜빡이고(.kmap-zone-blink.on · .map-zone-attach.show)
+       카카오맵 자리로 부드럽게 스크롤한다. 현장사진 팝업(openZonePopup)은 열지 않아 지도를 가리지 않는다. */
+    function finderMapBtnHtml(zoneKey) {
+      if (zoneKey !== 'z1' && zoneKey !== 'z2') return '';
+      return '<button type="button" class="finder-map-btn ' + zoneKey
+        + '" onclick="jumpFinderZoneToMap(\'' + zoneKey + '\')">🗺️ 지도에서 위치 보기</button>';
+    }
+    function jumpFinderZoneToMap(zoneKey) {
+      if (zoneKey !== 'z1' && zoneKey !== 'z2') return;
+      setCampusSubtab('map');
+      selectCampusZone(zoneKey, true);   // 결과 상자는 그대로 두고 지도 깜빡임·안내줄만 켠다
+      try { closeZonePopup(); } catch (e0) {}
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          // 구역 안내줄(.map-zone-attach)이 바로 위에 있고 그 아래 카카오맵(.campus-kakao-bar)이
+          // 한 화면에 다 들어오도록 안내줄을 화면 위쪽 여백 12px 자리로 부드럽게 끌어온다.
+          var attach = document.getElementById('campus-zone-attach');
+          var bar = document.querySelector('.campus-kakao-bar');
+          var anchor = (attach && attach.getClientRects().length) ? attach : bar;
+          if (!anchor || !anchor.getBoundingClientRect) return;
+          var y = Math.max(0, anchor.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 12);
+          try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+          catch (e1) { window.scrollTo(0, y); }
+        });
+      });
+    }
     /* ZONEBLINK-JS:END */
 
     /* ZONEPOP-JS:START — 1·2구역 승하차 위치 현장 사진 팝업(2026-12-19) */
@@ -8278,7 +8340,7 @@
     /* ZONEPOP-JS:END */
 
 
-    function selectCampusZone(zId) {
+    function selectCampusZone(zId, keepFinderResult) {
       const info = CAMPUS_ZONES[zId];
       selectedZoneId = info ? zId : '';
       const attach = document.getElementById('campus-zone-attach');
@@ -8301,7 +8363,7 @@
         z1.style.opacity = zId === 'z2' ? '0.42' : '1';
         z2.style.opacity = zId === 'z1' ? '0.42' : '1';
       }
-      updateFinderResult(zId);
+      if (!keepFinderResult) updateFinderResult(zId);
       kmapSetBlink(selectedZoneId);
     }
 
@@ -8356,6 +8418,7 @@
         <div>${esc(info.desc)}</div>
         ${item.note ? `<div style="margin-top:5px;font-size:12px;font-weight:700;">※ ${esc(item.note)}</div>` : ''}
         <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
+        ${finderMapBtnHtml(item.zone)}
       `;
     }
 
@@ -8403,6 +8466,7 @@
         <div class="finder-result-title">${esc(info.title)}</div>
         <div>${esc(info.desc)}</div>
         <div style="margin-top:6px;font-size:12px;font-weight:700;">해당 셔틀: ${info.list.join(', ')}</div>
+        ${finderMapBtnHtml(zId)}
       `;
     }
     /* FINDER-JS:END */
@@ -8650,7 +8714,7 @@
 
         <div class="campus-print-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
           <p class="section-label" style="margin:0;">🗺️ 한눈에 보는 캠퍼스 · 셔틀 등하원 배치도</p>
-          <button type="button" class="act-btn call" onclick="printCampusMap()" style="font-size:12px;padding:6px 12px;cursor:pointer;border:0;background:#c81e2b;color:#fff;border-radius:8px;font-weight:800;">🖨️ A4 1장 인쇄하기</button>
+          <button type="button" class="act-btn call" onclick="printCampusMap()" style="font-size:12px;padding:6px 12px;cursor:pointer;border:0;background:#c81e2b;color:#fff;border-radius:8px;font-weight:800;">🖨️ 전체 배치도 1장 인쇄</button>
         </div>
 
         <div class="campus-print-header" style="display:none;">
