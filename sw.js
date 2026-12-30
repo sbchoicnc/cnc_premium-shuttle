@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-23';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-24';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -503,6 +503,16 @@ var CACHE = 'cnc-shuttle-v20261231-23';   // 내용이 바뀌면 이 이름을 �
 //             · admin.html 엑셀 명단 가져오기의 안내행 건너뛰기 필터는 이름 없이 /^개발자(\s|$)/ 로 유지.
 //             · admin.html·driver.html·미니앱 06f366bf·076a370b·99c384fd 내 개발자 표기 잔여 0건. 다른 내용·ROSTER_SEED []·비공개 유지.
 //             admin.html·driver.html·미니앱이 바뀌었으므로 캐시 이름을 20261231-23 으로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#23443] 셔틀안내 메인도 강의실 안내 처럼 아래도 틀고정하고... 본원 전화번호 넣어주고..." —
+//             index.html(학부모용)·미니앱 ee8b0627 하단에 campus.html 과 같은 '📞 본관 전화 02-2647-2025' 고정 바 추가.
+//             · @media screen: .bottom-bar fixed bottom 0 left/right 0 · z-index 40 · padding 10px 14px calc(10px + env(safe-area-inset-bottom)) ·
+//               흰 배경·border-top·위쪽 그림자, .bottom-bar-inner max-width 860px, .call-btn 빨강(var(--red))·흰 글씨 13px/700·padding 10px·radius 11px.
+//             · body padding-bottom 36→calc(84px + env(safe-area-inset-bottom)) (최하단 카드가 바(높이 59.84px)에 가리지 않음 — 실측 여유 34px).
+//             · ≥1000px(PC)에서는 campus.html 과 같이 position static 으로 페이지 맨 아래 한 줄(260px 가운데) · body padding-bottom 0.
+//             · html: <footer class="site-footer"> 자리에 <nav class="bottom-bar no-print"> 추가 · @media print 에서 .bottom-bar display none !important.
+//             · 팀장님 추가 지시 "[#23455] 개발자 전체적으로 다 빼..." — index.html·미니앱 ee8b0627 의 개발자 표기 문구(화면 하단 footer·매뉴얼 팝업 하단)와
+//               쓰이지 않게 된 .site-footer/.dev-credit CSS 블록을 전부 삭제(잔여 0건). 모달(z 100/130/220/250/280)은 고정 바(z 40) 위에 그대로 표시.
+//             index.html·미니앱 ee8b0627 이 바뀌었으므로 캐시 이름을 20261231-24 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
