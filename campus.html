@@ -1423,6 +1423,9 @@
 
     .campus-card.active { border: 1.5px solid var(--red); }
 
+    /* 2026-12-31: 건물 카드 머리 줄 — 건물명(왼쪽) + 👩‍🏫 강사 N명(오른쪽 옆) */
+    .campus-card-head { min-width: 0; }
+
     .campus-card h3 {
       margin: 0;
       font-size: 14px;
@@ -1435,6 +1438,55 @@
     .campus-floors { font-size: 11.5px; font-weight: 700; color: var(--text-muted); line-height: 1.35; }
     .campus-addr { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
     .campus-teachers { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── 🏢 캠퍼스/강사블로그 탭 — 세로 여백 축소 + 강사 인원을 건물명 오른쪽 옆으로 (2026-12-31 팀장님 지시) ──
+       · 상단 탭 ↔ 검색창 ↔ 안내 띠 ↔ 건물 카드 사이를 바짝 붙여 한 화면에 4개 건물이 다 들어오게 한다.
+       · 건물 카드 머리 줄: 건물명(왼쪽) + 👩‍🏫 강사 N명(오른쪽 옆, 같은 줄).
+       · 화면(@media screen)에서만! 인쇄(@media print) 레이아웃은 손대지 않는다. */
+    @media screen {
+      /* 탭 아래 · 카드 사이 간격 */
+      #main-panel[data-campus-subtab="buildings"] { row-gap: 6px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-subtabs { margin-bottom: 0; }
+
+      /* 검색창을 담은 카드(#campus-section)와 그 안의 #inst-search */
+      #main-panel[data-campus-subtab="buildings"] #campus-section { padding: 5px 8px; }
+      #main-panel[data-campus-subtab="buildings"] #inst-search { margin: 0; padding: 5px 6px; }
+
+      /* 건물 카드 영역(#campus-buildings): 안내 띠 + 4개 카드 */
+      #main-panel[data-campus-subtab="buildings"] #campus-buildings { padding: 8px 10px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-hint {
+        margin: 0 0 6px; padding: 4px 8px; border-radius: 4px 10px 10px 4px;
+      }
+      #main-panel[data-campus-subtab="buildings"] .campus-hint .campus-hint-text { line-height: 1.15; }
+      #main-panel[data-campus-subtab="buildings"] .campus-grid { gap: 6px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-card { padding: 9px 11px; gap: 2px; border-radius: 11px; }
+
+      /* 머리 줄: 건물명(왼쪽) + 강사 인원(오른쪽 옆, 같은 줄) */
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
+      }
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head h3 { flex: 0 1 auto; min-width: 0; }
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head .campus-teachers {
+        flex: 0 0 auto; margin-top: 0; white-space: nowrap;
+        font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em;
+      }
+    }
+
+    /* 좁은 폰(≤459px): 건물명 옆에 '👩‍🏫 N명'만 — '강사' 글자는 숨긴다(잘림 방지) */
+    @media screen and (max-width: 459px) {
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head .ct-word { display: none; }
+    }
+    /* 더 좁은 폰(≤373px): 건물명 13px · 강사 인원 11px · 간격 4px 로 한 줄 유지(360px 포함) */
+    @media screen and (max-width: 373px) {
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head { gap: 4px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head h3 { font-size: 13px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head .campus-teachers { font-size: 11px; }
+    }
+    /* 아주 좁은 화면(≤355px): 한 줄에 못 넣으면 잘리지 않고 강사 인원이 아래 줄로 내려간다(4개 카드 모두 같은 모양) */
+    @media screen and (max-width: 355px) {
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head { flex-wrap: wrap; row-gap: 1px; }
+      #main-panel[data-campus-subtab="buildings"] .campus-card-head .campus-teachers { flex-basis: 100%; }
+    }
 
     /* 건물 카드 안에는 카카오맵 버튼을 두지 않는다(2026-12-14 삭제). */
 
@@ -2994,28 +3046,36 @@
 
       <div class="campus-grid">
       <div class="campus-card" data-building="yangji" onclick="selectBuilding('yangji')">
-        <h3>양지빌딩 본관</h3>
+        <div class="campus-card-head">
+          <h3>양지빌딩 본관</h3>
+          <div class="campus-teachers">👩‍🏫 <span class="ct-word">강사 </span>10명</div>
+        </div>
         <div class="campus-floors">프리미엄관 (본관) · 8층</div>
         <div class="campus-addr">서울 양천구 목동서로 61</div>
-        <div class="campus-teachers">👩‍🏫 강사 10명</div>
       </div>
       <div class="campus-card" data-building="gwangjang" onclick="selectBuilding('gwangjang')">
-        <h3>광장빌딩3차</h3>
+        <div class="campus-card-head">
+          <h3>광장빌딩3차</h3>
+          <div class="campus-teachers">👩‍🏫 <span class="ct-word">강사 </span>17명</div>
+        </div>
         <div class="campus-floors">프리미엄관 (2관 3층 · 3관 4층)</div>
         <div class="campus-addr">서울 양천구 목동서로 49</div>
-        <div class="campus-teachers">👩‍🏫 강사 17명</div>
       </div>
       <div class="campus-card" data-building="woosung" onclick="selectBuilding('woosung')">
-        <h3>우성어펠타운</h3>
+        <div class="campus-card-head">
+          <h3>우성어펠타운</h3>
+          <div class="campus-teachers">👩‍🏫 <span class="ct-word">강사 </span>34명</div>
+        </div>
         <div class="campus-floors">프리미엄관 (4관 9층 · 5관 6층 · 6관 2층)</div>
         <div class="campus-addr">서울 양천구 목동서로 67</div>
-        <div class="campus-teachers">👩‍🏫 강사 34명</div>
       </div>
       <div class="campus-card" data-building="mac" onclick="selectBuilding('mac')">
-        <h3>맥캠퍼스</h3>
+        <div class="campus-card-head">
+          <h3>맥캠퍼스</h3>
+          <div class="campus-teachers">👩‍🏫 <span class="ct-word">강사 </span>10명</div>
+        </div>
         <div class="campus-floors">프리미엄관 (7관) · 4층</div>
         <div class="campus-addr">서울 양천구 목동서로 45</div>
-        <div class="campus-teachers">👩‍🏫 강사 10명</div>
       </div>
       </div>
 

@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-10';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-11';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -421,6 +421,17 @@ var CACHE = 'cnc-shuttle-v20261231-10';   // 내용이 바뀌면 이 이름을 �
 //               탭 글씨 clamp(12px, 1.9vw, 13.5px), gap 4px, padding 10px 4px (540·640·768·1024px 잘림·줄바꿈·넘침 0px)
 //             · CSS만 추가 — 마크업·JS·인쇄(@media print) 규칙 무변경.
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-10 으로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#23023] 세로공간 축소하고... 빌딩 옆으로 강사 인원 보여주고 세로 축소" —
+//             campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])의 '🏢 캠퍼스/강사블로그' 탭 세로 여백을 줄이고
+//             건물 카드의 '👩‍🏫 강사 N명'을 건물명 오른쪽 옆(같은 줄)으로 옮겼다.
+//             · @media screen + data-campus-subtab="buildings" 한정: 탭 아래·카드 사이 간격 25→6px, 검색 카드 padding 14→5px,
+//               #inst-search padding/margin 축소, #campus-buildings padding 14→8px, 안내 띠 margin/padding 축소,
+//               카드 padding 12→9px·gap 3→2px·그리드 gap 10→6px. 화면 768px 에서 탭 아래~카드 끝 423.2→274.7px (-35%).
+//             · 건물 카드: <div class="campus-card-head"> 안에 건물명 h3(왼쪽) + .campus-teachers(오른쪽 옆) —
+//               data-building·onclick="selectBuilding(...)"·강사 팝업·검색·fitCampusHint 그대로.
+//             · 좁은 폭(≤459px)은 '강사' 글자 숨김(👩‍🏫 N명), ≤373px 은 건물명 13px, ≤355px 은 강사 인원이 아래 줄로.
+//             · 인쇄(@media print) 규칙·마크업 인쇄 결과 무변경(A4 1장 before/after 실측 동일).
+//             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-11 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
