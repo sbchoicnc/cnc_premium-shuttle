@@ -4325,6 +4325,67 @@
       .hm-week span { font-size: 10px; padding: 5px 0; }
     }
 
+    /* 2026-12-31: 휴무 · 방학 월 달력 팝업(hm-*) 안 글씨 크게(화면 전용, 웹·미니앱 동일) */
+    @media screen {
+      .hm-head { padding: 8px; gap: 6px; }
+      .hm-nav { font-size: 12px; padding: 9px 11px; }
+      .hm-title .hm-ym { font-size: 22px; line-height: 1.1; }
+      .hm-title .hm-sub { font-size: 13px; font-weight: 800; margin-top: 3px; }
+      .hm-week span { font-size: 14px; font-weight: 900; padding: 7px 0; }
+      .hm-grid { gap: 3px; padding: 4px; }
+      .hm-cell { min-height: 58px; padding: 5px 0 4px; gap: 2px; border-radius: 9px; }
+      .hm-day { min-width: 26px; height: 26px; padding: 0 3px; font-size: 18px; font-weight: 800; }
+      .hm-cell.off .hm-day { font-weight: 900; }
+      .hm-tag { font-size: 11px; line-height: 1.15; letter-spacing: -0.05em; }
+      .hm-tag.pair { padding: 0; font-size: 10.5px; letter-spacing: -0.08em; }
+      .hm-detail-head { font-size: 16px; font-weight: 900; margin: 0 2px 7px; }
+      .hm-item { font-size: 16px; padding: 10px 11px; gap: 7px; }
+      .hm-item .hm-dow { font-size: 15px; }
+      .hm-empty { font-size: 15px; padding: 20px 12px; }
+      .holiday-note.in-modal { font-size: 15px; }
+    }
+
+    @media screen and (min-width: 600px) {
+      .hm-head { padding: 10px 12px; gap: 10px; }
+      .hm-nav { font-size: 15px; padding: 10px 15px; }
+      .hm-title .hm-ym { font-size: 28px; }
+      .hm-title .hm-sub { font-size: 16px; margin-top: 4px; }
+      .hm-week span { font-size: 17px; padding: 8px 0; }
+      .hm-grid { gap: 4px; padding: 5px; }
+      .hm-cell { min-height: 84px; padding: 7px 2px 5px; gap: 3px; border-radius: 12px; }
+      .hm-day { min-width: 34px; height: 34px; padding: 0 4px; font-size: 25px; font-weight: 800; }
+      .hm-tag { font-size: 14px; line-height: 1.15; letter-spacing: -0.04em; }
+      .hm-tag.pair { padding: 0; font-size: 14px; letter-spacing: -0.04em; }
+      .hm-detail-head { font-size: 19px; margin: 0 2px 8px; }
+      .hm-item { font-size: 19px; padding: 11px 13px; gap: 8px; }
+      .hm-item .hm-dow { font-size: 17px; }
+      .hm-empty { font-size: 18px; }
+      .holiday-note.in-modal { font-size: 18px; }
+    }
+
+    @media screen and (max-width: 699px) {
+      /* 글씨를 키운 만큼 두 칸 나눔이 좁아져 이름이 잘리므로 한 줄씩 전체 폭으로 */
+      .hm-items { grid-template-columns: 1fr; }
+    }
+
+    @media screen and (max-width: 360px) {
+      .hm-head { padding: 7px; gap: 5px; }
+      .hm-nav { font-size: 11px; padding: 8px 8px; }
+      .hm-title .hm-ym { font-size: 20px; }
+      .hm-title .hm-sub { font-size: 12px; }
+      .hm-week span { font-size: 13px; padding: 6px 0; }
+      .hm-grid { gap: 2px; padding: 3px; }
+      .hm-cell { min-height: 52px; padding: 4px 0 3px; border-radius: 8px; }
+      .hm-day { min-width: 23px; height: 23px; padding: 0 2px; font-size: 17px; }
+      .hm-tag { font-size: 10.5px; letter-spacing: -0.05em; }
+      .hm-tag.pair { padding: 0; font-size: 10.5px; letter-spacing: -0.08em; }
+      .hm-detail-head { font-size: 15px; }
+      .hm-item { font-size: 15px; padding: 9px 10px; gap: 6px; }
+      .hm-item .hm-dow { font-size: 14px; }
+      .hm-empty { font-size: 14px; }
+      .holiday-note.in-modal { font-size: 14px; }
+    }
+
     /* Interactive SVG Schematic Map inside Campus Tab */
     .svg-map-wrap {
       position: relative;
