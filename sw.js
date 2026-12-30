@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-09';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-10';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -414,6 +414,13 @@ var CACHE = 'cnc-shuttle-v20261231-09';   // 내용이 바뀌면 이 이름을 �
 //             · .campus-subtabs grid-template-columns: repeat(2, minmax(0, 1fr))·gap 6px, 탭 글씨 clamp(12px, 3.4vw, 14px)
 //               (≤344px 11px) — 320~412px 잘림·줄바꿈·넘침 0px.
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-09 로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#22957] 가로 한줄로..." — campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])의
+//             상단 4개 알약 탭을 넓은 화면(가로·태블릿·PC, 540px 이상)에서 가로 한 줄(4열)로 펼치게 했다.
+//             · 좁은 세로 폰(≤539px)은 기존 2×2 알약 그리드 그대로
+//             · @media (min-width: 540px) — grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.28fr) minmax(0,1.17fr),
+//               탭 글씨 clamp(12px, 1.9vw, 13.5px), gap 4px, padding 10px 4px (540·640·768·1024px 잘림·줄바꿈·넘침 0px)
+//             · CSS만 추가 — 마크업·JS·인쇄(@media print) 규칙 무변경.
+//             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-10 으로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
