@@ -3070,6 +3070,132 @@
       .stop-row.is-passed .stop-time { color: #000 !important; }
     }
 
+    /* ── 🗂️ 강의실·등하원 위치 상단 3개 탭 (2026-12-31 팀장님 확정 1번: 상단 3개 탭 전환) ──
+       🗺️ 배치도·지도(기본) / 🚌 구역 찾기 / 🏢 건물·강사 — .mode-tab 과 같은 광택 알약형 3등분.
+       고른 탭의 영역만 보여 주고 나머지는 display:none (DOM 은 그대로 둔다).
+       ※ 숨김 규칙은 반드시 @media screen 안에만! 인쇄(@media print) 때는 예전처럼 전부 나온다. */
+    .campus-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0 0 11px;
+      padding: 0;
+    }
+
+    .campus-subtab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      margin: 0;
+      border: 1.5px solid #9ed8d0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #e8fbf7 50%, #c9f0e9 100%);
+      color: #0b5f59;
+      font-family: inherit;
+      font-size: clamp(11.5px, 3.4vw, 13.5px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+      padding: 10px 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .campus-subtab:hover,
+    .campus-subtab:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .campus-subtab:active { transform: translateY(0); }
+
+    .campus-subtab:focus-visible {
+      outline: 2px solid #b45309;
+      outline-offset: 2px;
+    }
+
+    .campus-subtab .cst-ico {
+      flex: none;
+      font-size: 1em;
+      line-height: 1;
+    }
+
+    .campus-subtab .cst-tx {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 선택된 탭: '강의실·등하원 위치' 탭과 같은 청록/틸 입체 광택 + 금빛 글자 */
+    .campus-subtab.active {
+      border-color: rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #1a9488 0%, #0f766e 52%, #0a5a54 100%);
+      color: #fde047;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .campus-subtab.active::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-18deg);
+      animation: manualShine 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (max-width: 344px) {
+      .campus-subtab { gap: 2px; padding: 9px 2px; letter-spacing: -0.06em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .campus-subtab { transition: none; }
+      .campus-subtab.active::after { animation: none; }
+    }
+
+    /* 탭별 표시 — 화면에서만! (@media screen) */
+    @media screen {
+      /* 🗺️ 배치도·지도(기본): SVG 배치도 · 범례 · 카카오맵 · 인쇄 버튼 바만 */
+      #main-panel[data-campus-subtab="map"] .inst-search,
+      #main-panel[data-campus-subtab="map"] .finder-card,
+      #main-panel[data-campus-subtab="map"] .campus-hint,
+      #main-panel[data-campus-subtab="map"] .campus-grid { display: none !important; }
+
+      /* 🚌 구역 찾기: .finder-card 만 */
+      #main-panel[data-campus-subtab="finder"] .inst-search,
+      #main-panel[data-campus-subtab="finder"] .campus-print-bar,
+      #main-panel[data-campus-subtab="finder"] .svg-map-wrap,
+      #main-panel[data-campus-subtab="finder"] .map-legend,
+      #main-panel[data-campus-subtab="finder"] .map-zone-attach,
+      #main-panel[data-campus-subtab="finder"] .campus-map-label,
+      #main-panel[data-campus-subtab="finder"] .campus-kakao-bar,
+      #main-panel[data-campus-subtab="finder"] .campus-hint,
+      #main-panel[data-campus-subtab="finder"] .campus-grid { display: none !important; }
+
+      /* 🏢 건물·강사: 강사·강의실 검색 + 건물 안내 띠 + 1~7관 건물 카드만 */
+      #main-panel[data-campus-subtab="buildings"] .campus-print-bar,
+      #main-panel[data-campus-subtab="buildings"] .svg-map-wrap,
+      #main-panel[data-campus-subtab="buildings"] .map-legend,
+      #main-panel[data-campus-subtab="buildings"] .map-zone-attach,
+      #main-panel[data-campus-subtab="buildings"] .campus-map-label,
+      #main-panel[data-campus-subtab="buildings"] .campus-kakao-bar,
+      #main-panel[data-campus-subtab="buildings"] .finder-card { display: none !important; }
+    }
+
     .campus-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6838,6 +6964,8 @@
     }
 
     function setMode(mode) {
+      // 강의실·등하원 위치 탭으로 들어오면 상단 하위 탭은 기본 '🗺️ 배치도·지도'부터 (2026-12-31)
+      if (mode === 'campus') campusSubtab = 'map';
       currentMode = mode;
       // 캠퍼스 A4 인쇄가 끝난 뒤 남겨 둔 인쇄용 클래스는 탭을 옮길 때 정리한다
       document.body.classList.remove('printing-campus');
@@ -7581,6 +7709,7 @@
     function renderMain() {
       const panel = document.getElementById('main-panel');
       if (!DATA) return;
+      if (currentMode !== 'campus') panel.removeAttribute('data-campus-subtab');
 
       if (currentMode === 'boarding' || currentMode === 'alighting') {
         const dirKey = currentMode === 'boarding' ? '등원' : '하원';
@@ -7622,6 +7751,7 @@
 
       if (currentMode === 'campus') {
         panel.innerHTML = renderCampusTab();
+        panel.setAttribute('data-campus-subtab', campusSubtab);
         updateCampusHighlight();
         selectCampusZone(selectedZoneId);   // 선택해 둔 구역의 상세 상자·깜빡임을 다시 살린다
         renderFinderCodes();
@@ -8445,6 +8575,45 @@
       }).join('');
     }
 
+    // ── 🗂️ 강의실·등하원 위치 상단 3개 탭 (2026-12-31 팀장님 확정 1번: 상단 3개 탭 전환) ──
+    //   'map'(배치도·지도, 기본) · 'finder'(구역 찾기) · 'buildings'(건물·강사)
+    //   화면에서는 #main-panel[data-campus-subtab] 에 맞는 영역만 CSS 로 보여 준다(DOM 은 그대로).
+    var campusSubtab = 'map';
+    function campusSubtabsHtml() {
+      var tabs = [
+        ['map', '🗺️', '배치도·지도'],
+        ['finder', '🚌', '구역 찾기'],
+        ['buildings', '🏢', '건물·강사']
+      ];
+      var out = '<nav class="campus-subtabs no-print" role="tablist" aria-label="강의실·등하원 위치 보기 선택">';
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i][0] === campusSubtab;
+        out += '<button type="button" role="tab" class="campus-subtab' + (on ? ' active' : '') + '"'
+          + ' data-subtab="' + tabs[i][0] + '" aria-selected="' + (on ? 'true' : 'false') + '"'
+          + ' onclick="setCampusSubtab(\'' + tabs[i][0] + '\')">'
+          + '<span class="cst-ico" aria-hidden="true">' + tabs[i][1] + '</span>'
+          + '<span class="cst-tx">' + tabs[i][2] + '</span></button>';
+      }
+      out += '</nav>';
+      return out;
+    }
+    function setCampusSubtab(name) {
+      if (name !== 'map' && name !== 'finder' && name !== 'buildings') return;
+      campusSubtab = name;
+      var panel = document.getElementById('main-panel');
+      if (panel) panel.setAttribute('data-campus-subtab', name);
+      var btns = document.querySelectorAll('#main-panel .campus-subtabs .campus-subtab');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-subtab') === name;
+        btns[i].classList.toggle('active', on);
+        btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      // 건물 안내 띠(.campus-hint)는 숨어 있으면 fitOneLine 이 잰 값을 못 내므로, 보이게 된 뒤에 다시 맞춘다
+      if (name === 'buildings') {
+        try { requestAnimationFrame(fitCampusHint); } catch (e) { /* 글씨 맞춤 실패는 화면을 막지 않는다 */ }
+      }
+    }
+
     function renderCampusTab() {
       const printZonesHtml = campusPrintZonesHtml();
       // 인쇄 하단 공지 박스: data.json 의 공지 중 printNotice 표시가 있는 공지(없으면 첫 공지)를 그대로 쓴다
@@ -8468,6 +8637,7 @@
       `).join('');
 
       return `
+        ${campusSubtabsHtml()}
         <div class="inst-search no-print" id="inst-search">
           <div class="inst-search-bar">
             <span class="inst-search-ico" aria-hidden="true">🔍</span>
@@ -8816,7 +8986,7 @@
 
         <div class="map-zone-attach" id="campus-zone-attach"></div>
 
-        <p class="section-label">🏢 씨앤씨프리미엄관/강사배치도</p>
+        <p class="section-label campus-map-label">🏢 씨앤씨프리미엄관/강사배치도</p>
 
         <div class="campus-kakao-bar no-print">
           <div class="campus-map-shot">
