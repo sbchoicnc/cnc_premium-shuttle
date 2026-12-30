@@ -9015,6 +9015,7 @@
     //   · 현재 시각(한국 시간)과 정류장 시간표(HH:MM)를 견줘 노선표를 열 때와 30초마다 다시 칠한다.
     //   · 출발 정류장 = 등원의 첫 탑승 정류장 / 하원의 학원출발 → 에메랄드 + 🚩 출발
     //   · 다음 도착 정류장 1곳 → 오렌지 깜빡임 + 🚌 N분 후 · 지난 정류장 → 회색 + ✓ 지남
+    //     (정류장 시각 +2분까지 다음 도착으로 유지, +3분부터 지남 — 2026-12-30 1분 늦춤)
     //   · 미니앱의 정적 노선표 패널(#v-static-host 의 보이는 .v-panel)과 웹의 동적 노선표(#v-modal-body)를
     //     같은 규칙으로 칠한다. 노선표를 통째로 다시 그리지 않고 클래스·배지만 바꾸므로 스크롤이 유지된다.
     const STOP_LIVE_NOTICE_RE = /전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
@@ -9085,19 +9086,20 @@
       timed.forEach(function (r) { if (r.t < firstT) firstT = r.t; if (r.t > lastT) lastT = r.t; });
       const depOnly = mode === 'alighting';                // 하원은 학원출발 시각만 있다
       const winStart = firstT - 15;                         // 첫 정류장 15분 전부터
-      const winEnd = depOnly ? lastT + 5 : lastT + 2;       // 마지막 정류장 +2분(하원은 출발 +5분)까지
+      const winEnd = depOnly ? lastT + 6 : lastT + 3;       // 마지막 정류장 +3분(하원은 출발 +6분)까지 — 지남 1분 늦춤에 맞춤
       const running = nowMin >= winStart && nowMin <= winEnd;
       let liveRow = null;
       if (running) {
         if (depOnly) {
-          liveRow = rows[originIdx] || null;               // 하원: 출발 정류장이 출발 15분 전~직후 5분 깜빡인다
+          liveRow = rows[originIdx] || null;               // 하원: 출발 정류장이 출발 15분 전~직후 6분 깜빡인다
         } else {
           let best = null;
           timed.forEach(function (r) {
-            if (r.t >= nowMin - 1 && (!best || r.t < best.t)) best = r;
+            // 정류장 시각 +2분까지 다음 도착으로 유지하고 +3분부터 지남 — 2026-12-30 팀장님 지시로 1분 늦춤
+            if (r.t >= nowMin - 2 && (!best || r.t < best.t)) best = r;
           });
           liveRow = best;
-          timed.forEach(function (r) { if (r.t < nowMin - 1) r.passed = true; });
+          timed.forEach(function (r) { if (r.t < nowMin - 2) r.passed = true; });
         }
       }
       if (liveRow) { liveRow.live = true; liveRow.passed = false; liveRow.diff = liveRow.t - nowMin; }
