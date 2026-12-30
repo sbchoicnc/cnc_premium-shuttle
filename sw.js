@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-16';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-17';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -460,6 +460,12 @@ var CACHE = 'cnc-shuttle-v20261231-16';   // 내용이 바뀌면 이 이름을 �
 //               (.gd-drole 6.6px 유지). 실측 1084.7px(A4 본문 폭)·PDF 1페이지 유지, 잘림·겹침 0건, 관별 높이 before=after.
 //             · 1관 화면은 before와 픽셀 동일, 2~7관 칸 배치·텍스트·탭·다른 인쇄는 무변경.
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-15 로 올렸다.
+// 2026-12-31: 팀장님 지시 "세로 박스 간격 줄이고 안에 글씨는 꽉 차게..." —
+//             index.html(학부모용)·미니앱 ee8b0627 의 휴무일 탭 월별 박스(.month-grid/.month-btn/.m-name/.m-count)만
+//             세로 슬림 + 글씨 확대: padding 12px 8px→2px 6px, gap 3→1px, line-height 1.05, justify-content center,
+//             row-gap 8→5px(열 간격 8px 유지), m-name clamp(17.5px,4.9vw,20px)·태블릿 clamp(21px,2.9vw,26px),
+//             m-count clamp(13px,3.6vw,15px)·태블릿 clamp(15.5px,2.1vw,18px). 달력 팝업·연도 콤보·다른 탭·인쇄 무수정.
+//             index.html·미니앱 ee8b0627 이 바뀌었으므로 캐시 이름을 20261231-17 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
