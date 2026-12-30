@@ -3076,7 +3076,8 @@
        ※ 숨김 규칙은 반드시 @media screen 안에만! 인쇄(@media print) 때는 예전처럼 전부 나온다. */
     .campus-subtabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* 2026-12-31: 2번 탭 '셔틀등.하원 위치'·3번 탭 '캠퍼스/강사블로그' 가 길어져 칸 비율을 내용에 맞춰 1 : 1.29 : 1.4 로 둔다(360~375px 에서 잘림·줄바꿈 없음) */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.29fr) minmax(0, 1.4fr);
       gap: 6px;
       margin: 0 0 11px;
       padding: 0;
@@ -3087,7 +3088,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
       margin: 0;
       border: 1.5px solid #9ed8d0;
@@ -3095,11 +3096,11 @@
       background: linear-gradient(135deg, #ffffff 0%, #e8fbf7 50%, #c9f0e9 100%);
       color: #0b5f59;
       font-family: inherit;
-      font-size: clamp(11.5px, 3.4vw, 13.5px);
+      font-size: clamp(10.5px, 3vw, 13px);
       font-weight: 900;
       letter-spacing: -0.05em;
       line-height: 1.2;
-      padding: 10px 4px;
+      padding: 10px 3px;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
@@ -3159,7 +3160,8 @@
     }
 
     @media (max-width: 344px) {
-      .campus-subtab { gap: 2px; padding: 9px 2px; letter-spacing: -0.06em; }
+      .campus-subtabs { gap: 4px; }
+      .campus-subtab { gap: 2px; padding: 9px 2px; font-size: 9.5px; letter-spacing: -0.07em; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -8684,8 +8686,8 @@
     function campusSubtabsHtml() {
       var tabs = [
         ['map', '🗺️', '배치도·지도'],
-        ['finder', '🚌', '구역 찾기'],
-        ['buildings', '🏢', '건물·강사']
+        ['finder', '🚌', '셔틀등.하원 위치'],
+        ['buildings', '🏢', '캠퍼스/강사블로그']
       ];
       var out = '<nav class="campus-subtabs no-print" role="tablist" aria-label="강의실·등하원 위치 보기 선택">';
       for (var i = 0; i < tabs.length; i++) {
