@@ -2628,15 +2628,16 @@
       #gwan-detail .gd-title small, #gwan-detail .gd-sum, #gwan-detail .gd-sum .gd-src { font-size: 9px; }
     }
 
-    /* ── 5관·6관 스마트폰(≤559px) 좌우 스크롤 확대 보기 — 2026-12-31 팀장님 선택 "📱 좌우 스크롤로 시원하게 확대 (원래 배치 그대로, 추천)" ──
-       · @media screen and (max-width: 559px) 전용 — 태블릿(≥560px)·PC(≥900px)·인쇄(@media print)의 5관·6관은 변경 0px.
-       · 5관(#gd-panel-5)·6관(#gd-panel-6)만: 배치도(.gd-plan)를 .gd-scroll-wrap 안에서 가로로 밀어 보고,
+    /* ── 5관·6관·7관 스마트폰(≤559px) 좌우 스크롤 확대 보기 — 2026-12-31 팀장님 선택 "📱 좌우 스크롤로 시원하게 확대 (원래 배치 그대로, 추천)" ──
+       · @media screen and (max-width: 559px) 전용 — 태블릿(≥560px)·PC(≥900px)·인쇄(@media print)의 5·6·7관은 변경 0px.
+       · 5관(#gd-panel-5)·6관(#gd-panel-6)·7관(#gd-panel-7)만: 배치도(.gd-plan)를 .gd-scroll-wrap 안에서 가로로 밀어 보고,
          안쪽 그리드는 min-width: 560px 로 넓혀 가장 좁은 칸(6관 209호 프림로즈 등)도 이름이 한 줄로 들어간다.
        · 문서(html/body) 가로 넘침 0 — 스크롤은 이 박스 안에서만 생긴다. */
     .gd-scroll-hint { display: none; }
     @media screen and (max-width: 559px) {
       #gd-panel-5 .gd-scroll-wrap,
-      #gd-panel-6 .gd-scroll-wrap {
+      #gd-panel-6 .gd-scroll-wrap,
+      #gd-panel-7 .gd-scroll-wrap {
         overflow-x: auto; overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
@@ -2644,9 +2645,11 @@
         padding-bottom: 2px;
       }
       #gd-panel-5 .gd-scroll-wrap .gd-plan,
-      #gd-panel-6 .gd-scroll-wrap .gd-plan { min-width: 560px; }
+      #gd-panel-6 .gd-scroll-wrap .gd-plan,
+      #gd-panel-7 .gd-scroll-wrap .gd-plan { min-width: 560px; }
       #gd-panel-5 .gd-scroll-hint,
-      #gd-panel-6 .gd-scroll-hint {
+      #gd-panel-6 .gd-scroll-hint,
+      #gd-panel-7 .gd-scroll-hint {
         display: flex; align-items: center; justify-content: center; gap: 4px;
         margin: 0 0 6px; padding: 4px 8px; border-radius: 999px;
         background: var(--g-bg); border: 1px dashed var(--g-line); color: var(--g-ink);
@@ -3345,6 +3348,8 @@
               <div class="gd-pt-row"><span class="gd-pbadge">7관</span><span class="gd-pname">프리미엄 7관</span><span class="gd-pbld">맥캠퍼스 4층 · 목동서로 45</span></div>
               <div class="gd-pstats">강의실 10실 · 정원 180석 · 스파실 18석</div>
             </div>
+            <p class="gd-scroll-hint" aria-hidden="true">↔ 좌우로 밀어서 크게 보세요</p>
+            <div class="gd-scroll-wrap">
             <div class="gd-plan gd-g7" style="grid-template-columns:14.463fr 12.116fr 11.033fr 11.033fr 11.033fr 9.763fr 9.763fr 9.763fr 11.033fr;grid-auto-rows:minmax(54px,auto)">
             <div class="gd-cell gd-brand" style="grid-row:1 / span 4;grid-column:1 / span 1"><div class="gd-btitle"><span class="gd-bfull">프리미엄 7관</span><span class="gd-bshort">7관</span></div><div class="gd-bsub">맥캠퍼스 4층</div><div class="gd-bsub">목동서로 45</div><div class="gd-bsub">강의실 10실 · 정원 180석</div></div>
             <div class="gd-cell gd-class" style="grid-row:1 / span 1;grid-column:2 / span 1"><div class="gd-ctop"><span class="gd-room">404호</span><span class="gd-cap">18석</span></div><div class="gd-name">브라이언c</div><div class="gd-ext">☎4184</div></div>
@@ -3358,6 +3363,7 @@
             <div class="gd-cell gd-class" style="grid-row:4 / span 1;grid-column:4 / span 2"><div class="gd-ctop"><span class="gd-room">408호</span><span class="gd-cap">18석</span></div><div class="gd-name">라일라</div><div class="gd-ext">☎4178</div></div>
             <div class="gd-cell gd-class" style="grid-row:4 / span 1;grid-column:6 / span 3"><div class="gd-ctop"><span class="gd-room">409호</span><span class="gd-cap">18석</span></div><div class="gd-name">셸</div><div class="gd-ext">☎4179</div></div>
             <div class="gd-cell gd-class" style="grid-row:4 / span 1;grid-column:9 / span 1"><div class="gd-ctop"><span class="gd-room">410호</span><span class="gd-cap">18석</span></div><div class="gd-name">잭키</div><div class="gd-ext">☎4176</div></div>
+            </div>
             </div>
 
           </div>

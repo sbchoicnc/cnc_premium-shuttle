@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-26';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-27';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -528,6 +528,12 @@ var CACHE = 'cnc-shuttle-v20261231-26';   // 내용이 바뀌면 이 이름을 �
 //               overflow-x:auto + 내부 .gd-plan min-width:560px, 위에 '↔ 좌우로 밀어서 크게 보세요' 안내 한 줄.
 //             · 문서 가로 넘침 0 · 태블릿(≥560px)·PC·인쇄(A4 1장)의 5관·6관은 변경 0px(스크린샷·PDF 픽셀 동일).
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-26 로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#23600] 7관도 좌우스크롤..." — campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])의
+//             7관(#gd-panel-7) 상세 배치도에 5관·6관과 동일한 스마트폰(≤559px) 전용 좌우 스크롤 확대 보기를 추가.
+//             · @media screen and (max-width: 559px) 한정 — 기존 #gd-panel-5·#gd-panel-6 선택자에 #gd-panel-7 추가,
+//               .gd-scroll-wrap(overflow-x:auto) 안 .gd-plan min-width:560px, 위에 '↔ 좌우로 밀어서 크게 보세요' 안내 한 줄(7관 남색/슬레이트 색조).
+//             · 문서 가로 넘침 0 · 태블릿(≥560px)·PC·인쇄(A4 1장)의 7관은 변경 0px(스크린샷·PDF 픽셀 동일) · 1~6관 무수정.
+//             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-27 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
