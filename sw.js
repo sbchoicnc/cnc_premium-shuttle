@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-14';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-15';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -451,6 +451,15 @@ var CACHE = 'cnc-shuttle-v20261231-14';   // 내용이 바뀌면 이 이름을 �
 //             admin.html rcSortRows() 정렬을 0.날짜(startDate)→1.수업시간(rcClassStartMin)→2.차량(등원 호차 rcVehText)
 //             →3.이름 순으로 통일(기존 수업요일·출발시간 기준 제거), rsSearch() 검색 목록도 같은 순서.
 //             admin.html(ROSTER_SEED [] 유지 — 데이터 없음)·미니앱 06f366bf 가 바뀌었으므로 캐시 이름을 20261231-14 로 올렸다.
+// 2026-12-31: 팀장님 지시 "[#23177] 관전체 내선번호 본관크기로." —
+//             campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])의 1~7관 전체 상세 배치도 내선번호를 1관(본관) 크기로 통일했다.
+//             · 화면(@media screen): #gd-panel-1 한정이던 규칙을 전 관(.gd-panel)으로 일반화 —
+//               .gd-ext 9.5/11/12px(≤360 9px) · weight 800 · #334155 · letter-spacing -0.01em,
+//               .gd-dext 10/11.8/13px(≤360 9px) · weight 800 · #173f66 (1관과 동일값).
+//             · 인쇄(전체 1~7관 A4 1장): #gwan-all .gd-g1 한정이던 .gd-ext 8.2px·.gd-dext 7.6px 를 전 관으로 확대
+//               (.gd-drole 6.6px 유지). 실측 1084.7px(A4 본문 폭)·PDF 1페이지 유지, 잘림·겹침 0건, 관별 높이 before=after.
+//             · 1관 화면은 before와 픽셀 동일, 2~7관 칸 배치·텍스트·탭·다른 인쇄는 무변경.
+//             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-15 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +

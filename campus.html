@@ -2315,8 +2315,7 @@
       body.printing-gwan-all #gwan-all .gd-cell .gd-room { font-size: 7.8px !important; }
       body.printing-gwan-all #gwan-all .gd-cell .gd-cap { font-size: 7px !important; padding: 0 1.5px !important; border-radius: 3px !important; }
       body.printing-gwan-all #gwan-all .gd-cell .gd-name { font-size: 9.4px !important; }
-      body.printing-gwan-all #gwan-all .gd-cell .gd-ext { font-size: 7px !important; }
-      body.printing-gwan-all #gwan-all .gd-g1 .gd-cell .gd-ext { font-size: 8.2px !important; }
+      body.printing-gwan-all #gwan-all .gd-cell .gd-ext { font-size: 8.2px !important; }
       body.printing-gwan-all #gwan-all .gd-support .gd-sub { font-size: 8.2px !important; }
       body.printing-gwan-all #gwan-all .gd-support .gd-room.gd-plain { font-size: 8.6px !important; }
       body.printing-gwan-all #gwan-all .gd-class .gd-refmark { font-size: 6px !important; padding: 0 1.5px !important; }
@@ -2331,8 +2330,8 @@
       body.printing-gwan-all #gwan-all .gd-desk { flex-direction: column !important; gap: 0.5px !important; padding: 2px 2px 3px !important; border-radius: 999px !important; }
       body.printing-gwan-all #gwan-all .gd-desk .gd-dchair { font-size: 7.5px !important; }
       body.printing-gwan-all #gwan-all .gd-desk .gd-dname { font-size: 8.8px !important; }
-      body.printing-gwan-all #gwan-all .gd-desk .gd-drole, body.printing-gwan-all #gwan-all .gd-desk .gd-dext { font-size: 6.6px !important; }
-      body.printing-gwan-all #gwan-all .gd-g1 .gd-desk .gd-dext { font-size: 7.6px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-drole { font-size: 6.6px !important; }
+      body.printing-gwan-all #gwan-all .gd-desk .gd-dext { font-size: 7.6px !important; }
       body.printing-gwan-all #gwan-all .gd-desk .gd-ddot { display: none !important; }
 
       body.printing-gwan-all #gwan-all .gd-note { margin: 2.5px 1px 0 !important; font-size: 7.2px !important; line-height: 1.28 !important; display: block !important; }
@@ -2586,23 +2585,26 @@
       .gd-desk .gd-dname { font-size: 14.5px; } .gd-desk .gd-drole, .gd-desk .gd-dext { font-size: 11px; }
     }
 
-    /* ── 1관(#gd-panel-1) 내선번호 ☎ 확대 (2026-12-31 팀장님 지시 "내선 번호는 조금크게") ──
-       · 1관 상세 배치도 안의 모든 내선번호(데스크 4명 + 상담실1~5 + 강의실1~10 + 스파실)만
-         기존보다 +2px 크게, 굵기 800, 조금 더 진한 색으로.
-       · 다른 관(2~7관)의 .gd-ext·.gd-dext 는 그대로 둔다 — #gd-panel-1 로만 한정. */
-    #gd-panel-1 .gd-cell .gd-ext { font-size: 9.5px; font-weight: 800; color: #334155; letter-spacing: -0.01em; }
-    #gd-panel-1 .gd-desk .gd-dext { font-size: 10px; font-weight: 800; color: #173f66; }
-    @media (max-width: 360px) {
-      #gd-panel-1 .gd-cell .gd-ext { font-size: 9px; }
-      #gd-panel-1 .gd-desk .gd-dext { font-size: 9px; }
+    /* ── 1관~7관 전체 내선번호 ☎ 확대 — 1관(본관) 크기로 통일 (2026-12-31 팀장님 지시 "[#23177] 관전체 내선번호 본관크기로.") ──
+       · 전 관 상세 배치도(.gd-panel) 안의 모든 내선번호(칸 .gd-ext + 데스크 .gd-dext)를
+         1관에 적용했던 크기·굵기·색 그대로 통일했다.
+         .gd-ext 9.5/11/12px(≤360 9px) weight 800 #334155 · .gd-dext 10/11.8/13px(≤360 9px) weight 800 #173f66.
+       · @media screen 전용 — 인쇄 클론(#gwan-all)은 아래 @media print 규칙(!important)이 따로 정한다. */
+    @media screen {
+      .gd-panel .gd-cell .gd-ext { font-size: 9.5px; font-weight: 800; color: #334155; letter-spacing: -0.01em; }
+      .gd-panel .gd-desk .gd-dext { font-size: 10px; font-weight: 800; color: #173f66; }
     }
-    @media (min-width: 560px) {
-      #gd-panel-1 .gd-cell .gd-ext { font-size: 11px; }
-      #gd-panel-1 .gd-desk .gd-dext { font-size: 11.8px; }
+    @media screen and (max-width: 360px) {
+      .gd-panel .gd-cell .gd-ext { font-size: 9px; }
+      .gd-panel .gd-desk .gd-dext { font-size: 9px; }
     }
-    @media (min-width: 900px) {
-      #gd-panel-1 .gd-cell .gd-ext { font-size: 12px; }
-      #gd-panel-1 .gd-desk .gd-dext { font-size: 13px; }
+    @media screen and (min-width: 560px) {
+      .gd-panel .gd-cell .gd-ext { font-size: 11px; }
+      .gd-panel .gd-desk .gd-dext { font-size: 11.8px; }
+    }
+    @media screen and (min-width: 900px) {
+      .gd-panel .gd-cell .gd-ext { font-size: 12px; }
+      .gd-panel .gd-desk .gd-dext { font-size: 13px; }
     }
 
     /* ── 관별 상세 배치도 끝 ── */
