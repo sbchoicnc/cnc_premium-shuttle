@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-17';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-18';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -466,6 +466,14 @@ var CACHE = 'cnc-shuttle-v20261231-17';   // 내용이 바뀌면 이 이름을 �
 //             row-gap 8→5px(열 간격 8px 유지), m-name clamp(17.5px,4.9vw,20px)·태블릿 clamp(21px,2.9vw,26px),
 //             m-count clamp(13px,3.6vw,15px)·태블릿 clamp(15.5px,2.1vw,18px). 달력 팝업·연도 콤보·다른 탭·인쇄 무수정.
 //             index.html·미니앱 ee8b0627 이 바뀌었으므로 캐시 이름을 20261231-17 로 올렸다.
+// 2026-12-31: 팀장님 지시 "사이사이 간격을 촘촘하게 줄여 주고 ...휴무일 연도는 꽉차게 넣어" —
+//             index.html(학부모용)·미니앱 ee8b0627 에 @media screen 한정 CSS 추가:
+//             · main.container > .mode-tabs margin-top -4px·padding 5px 8px → 검색 카드↔4개 탭 바 10→6px, 탭 바 높이 56→50px(768)·99→93px(375/360).
+//             · main.container > .mode-tabs + #main-panel margin-top -4px → 탭 바↔메인 카드 10→6px(모든 탭 공통).
+//             · .year-picker padding 6px 10px 6px 12px · .year-picker .yp-title font-weight 900·letter-spacing -0.03em·
+//               font-size clamp(14px,4.9vw,20px)/≥600px clamp(24px,3.4vw,28px)/≤344px clamp(13.5px,4.5vw,15px) — 13.5→26.1px(768)·28px(1024)·18.4px(375)·17.6px(360).
+//             월별 박스·달력 팝업·연도 콤보·다른 탭·인쇄 규칙 무수정.
+//             index.html·미니앱 ee8b0627 이 바뀌었으므로 캐시 이름을 20261231-18 로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +

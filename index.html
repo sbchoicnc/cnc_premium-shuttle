@@ -3821,6 +3821,41 @@
       outline-offset: 1px;
     }
 
+    /* 2026-12-31: 검색 카드 ↔ 4개 탭 바 ↔ 메인 카드 사이 여백을 촘촘하게 + '📅 휴무일 연도' 크게(화면 전용, 웹·미니앱 동일) */
+    @media screen {
+      main.container > .mode-tabs {
+        margin-top: -4px;   /* 검색 카드 ↔ 탭 바: 10px → 6px */
+        padding: 5px 8px;   /* 탭 바 상하 여백만 슬림하게(버튼 크기·광택 알약 디자인은 그대로) */
+      }
+
+      main.container > .mode-tabs + #main-panel {
+        margin-top: -4px;   /* 탭 바 ↔ 메인 카드: 10px → 6px */
+      }
+
+      .year-picker {
+        padding: 6px 10px 6px 12px;
+      }
+
+      .year-picker .yp-title {
+        font-size: clamp(14px, 4.9vw, 20px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+    }
+
+    @media screen and (min-width: 600px) {
+      .year-picker .yp-title {
+        font-size: clamp(24px, 3.4vw, 28px);
+      }
+    }
+
+    @media screen and (max-width: 344px) {
+      .year-picker .yp-title {
+        font-size: clamp(13.5px, 4.5vw, 15px);
+      }
+    }
+
     /* 2026-12-31: 휴무일 월별 박스 세로 슬림 + 글씨 꽉 차게(웹·미니앱 동일) */
     .month-grid {
       display: grid;
