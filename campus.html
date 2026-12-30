@@ -2616,25 +2616,26 @@
       .gd-panel .gd-desk .gd-dext { font-size: 13px; }
     }
 
-    /* ── 관별 상세 배치도 상단 안내 두 줄 — 최소 글씨로 한 줄 정리·위로 바짝 (2026-12-31 팀장님 지시 "[#23335] 글씨체 최대한 작은 글씨체로 한줄에 넣고... 위로 올려줘...") ──
-       · @media screen 전용 — 인쇄(@media print)·제목·1~7관 탭·배치도는 건드리지 않는다.
-       · 첫 줄 한 줄(nowrap)에 들어가는 가장 큰 크기를 화면 폭별로 실측해 고른 단계값.
-         (작은 글씨에서 글자 폭이 1px 단위로 반올림되는 경우까지 포함: 7.4px≈300px · 8.4px≈331px · 9px≈372px · 9.5px≈424px · 10px≈424px · 10.5px≈469px, 자간 -0.02em) */
+    /* ── 관별 상세 배치도 상단 안내 세 문구 — 제일 작은 글씨로 한 줄씩·제목에 바짝 (2026-12-31 팀장님 지시 "[#23405] 아래 글씨폰트 크기를 제일 작은 체로 해주고 1줄에 들어 가도록...") ──
+       · @media screen 전용 — 인쇄(@media print)·1~7관 탭·1관 배치도·다른 카드는 건드리지 않는다.
+       · 세 문구(제목 옆 <small> · .gd-sum 첫 줄 · .gd-src 둘째 줄)를 모두 같은 '제일 작은' 크기로 맞춘다.
+         화면 폭별 실측(자간 -0.02em·nowrap, 가장 긴 .gd-sum 첫 줄 기준):
+         6.4px≈260px · 7.4px≈300px · 8.4px≈331px · 9px≈372px → 카드 안쪽 폭(351·361 305 · 375 319 · 392 336 · 434 378)에 맞춘 단계.
+       · 폭이 넓어도 '제일 작은 글씨' 지시대로 9px 을 넘기지 않는다. 제목 줄 높이·문구 사이 여백도 바짝 줄였다. */
     @media screen {
-      #gwan-detail .gd-sum { margin: 2px 0 4px; font-size: 7.4px; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
-      #gwan-detail .gd-sum .gd-src { display: block; margin-top: 0; font-size: 8.5px; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
+      #gwan-detail .gd-title { gap: 0 4px; line-height: 1.15; }
+      #gwan-detail .gd-title small { font-size: 7.4px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+      #gwan-detail .gd-sum { margin: 1px 0 3px; font-size: 7.4px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+      #gwan-detail .gd-sum .gd-src { display: block; margin-top: 0; font-size: 7.4px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
     }
-    @media screen and (max-width: 351px) { #gwan-detail .gd-sum { font-size: 6.4px; } }
-    @media screen and (min-width: 392px) { #gwan-detail .gd-sum { font-size: 8.4px; } }
-    @media screen and (min-width: 434px) { #gwan-detail .gd-sum { font-size: 9px; } }
-    @media screen and (min-width: 485px) { #gwan-detail .gd-sum { font-size: 9.5px; } }
-    @media screen and (min-width: 560px) {
-      #gwan-detail .gd-sum { font-size: 10px; }
-      #gwan-detail .gd-sum .gd-src { font-size: 9px; }
+    @media screen and (max-width: 351px) {
+      #gwan-detail .gd-title small, #gwan-detail .gd-sum, #gwan-detail .gd-sum .gd-src { font-size: 6.4px; }
     }
-    @media screen and (min-width: 900px) {
-      #gwan-detail .gd-sum { font-size: 10.5px; }
-      #gwan-detail .gd-sum .gd-src { font-size: 9.5px; }
+    @media screen and (min-width: 392px) {
+      #gwan-detail .gd-title small, #gwan-detail .gd-sum, #gwan-detail .gd-sum .gd-src { font-size: 8.4px; }
+    }
+    @media screen and (min-width: 434px) {
+      #gwan-detail .gd-title small, #gwan-detail .gd-sum, #gwan-detail .gd-sum .gd-src { font-size: 9px; }
     }
 
     /* ── 관별 상세 배치도 끝 ── */
