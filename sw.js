@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261231-22';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261231-23';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -492,11 +492,17 @@ var CACHE = 'cnc-shuttle-v20261231-22';   // 내용이 바뀌면 이 이름을 �
 //             · 1관 배치도·내선번호·탭·다른 카드·다른 탭·인쇄(A4 1장 동일) 무수정.
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-21 로 올렸다.
 // 2026-12-31: 팀장님 추가 지시 "[#23455] 개발자 전체적으로 다 빼..." —
-//             campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])에서 '개발자 가별鑫' 문구를 전부 삭제했다.
-//             · 화면 맨 아래 <div class="dev-credit">개발자 가별鑫</div> 삭제(+ 쓰이지 않게 된 .dev-credit CSS 블록·인쇄 숨김 목록 정리).
-//             · 전체(1~7관) A4 인쇄 푸터(buildGwanAll() 의 .ga-foot) '<span>개발자 가별鑫</span>' 삭제 — 출처·범례만 남음.
+//             campus.html·미니앱 dae49251(강의실 및 차량안내도[개별])에서 '개발자 표기' 문구를 전부 삭제했다.
+//             · 화면 맨 아래 <div class="dev-credit">개발자 표기</div> 삭제(+ 쓰이지 않게 된 .dev-credit CSS 블록·인쇄 숨김 목록 정리).
+//             · 전체(1~7관) A4 인쇄 푸터(buildGwanAll() 의 .ga-foot) '<span>개발자 표기</span>' 삭제 — 출처·범례만 남음.
 //             · campus.html·미니앱 dae49251 내 '개발자'/'가별鑫' 잔여 0건. 인쇄 A4 1장·다른 내용 무수정.
 //             campus.html·미니앱 dae49251 이 바뀌었으므로 캐시 이름을 20261231-22 로 올렸다.
+// 2026-12-31: 팀장님 추가 지시 "[#23455] 개발자 전체적으로 다 빼..." —
+//             admin.html·driver.html 및 미니앱 06f366bf(문자발송(관리))·076a370b(직원(기사용) 문자 발송)·99c384fd(신규생자료(27년도))에서 화면 맨 아래 개발자 표기 문구를 삭제했다.
+//             · admin.html·driver.html·신규생 템플릿: <footer class="site-footer"> 안의 .dev-credit 요소 삭제(+ 쓰이지 않게 된 .site-footer/.dev-credit/.dev CSS 정리).
+//             · admin.html 엑셀 명단 가져오기의 안내행 건너뛰기 필터는 이름 없이 /^개발자(\s|$)/ 로 유지.
+//             · admin.html·driver.html·미니앱 06f366bf·076a370b·99c384fd 내 개발자 표기 잔여 0건. 다른 내용·ROSTER_SEED []·비공개 유지.
+//             admin.html·driver.html·미니앱이 바뀌었으므로 캐시 이름을 20261231-23 으로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
