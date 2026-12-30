@@ -1605,6 +1605,96 @@
       flex: 0 0 auto;
     }
 
+    /* ── 🚏 정류장 도착 시간 연동 깜빡임 + 출발 정류장 색 구분 (2026-12-30 팀장님 지시) ──
+       · 출발 정류장(.is-origin)           : 에메랄드 + 🚩 출발 (운행 시간 밖에도 항상 유지)
+       · 다음 도착 정류장(.is-live-next)   : 오렌지 깜빡임(stopArriveBlink) + 🚌 N분 후
+       · 출발 정류장이 깜빡일 때(.is-origin.is-live-next) : 에메랄드 바탕으로 깜빡임(stopOriginBlink)
+       · 이미 지난 정류장(.is-passed)      : 옅은 회색 + ✓ 지남 */
+    .stop-row.is-origin {
+      background: #ecfdf5;
+      border-color: #10b981;
+      box-shadow: inset 3px 0 0 #10b981;
+    }
+    .stop-row.is-origin .stop-num { background: #d1fae5; color: #047857; }
+    .stop-row.is-origin .stop-time { color: #047857; }
+
+    /* 배지는 좁은 화면에서 정류장명 폭을 뺏지 않도록 정류장 줄의 둘째 줄(이름 아래)에 둔다.
+       넓은 화면(561px 이상)에서는 줄 오른쪽 끝에 나란히 붙는다. */
+    .stop-badge-line { display: none; }
+    .stop-row.has-badge { flex-wrap: wrap; row-gap: 5px; }
+    .stop-row.has-badge .stop-left { flex: 1 1 0; }
+    .stop-row.has-badge .stop-badge-line { display: flex; flex: 1 0 100%; padding-left: 26px; }
+    .stop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .stop-badge.is-origin { background: #10b981; color: #ffffff; }
+    .stop-badge.is-live { background: #ea580c; color: #ffffff; }
+    .stop-badge.is-live.is-origin { background: #10b981; color: #ffffff; }
+    .stop-badge.is-passed { background: #e2e8f0; color: #475569; }
+
+    @keyframes stopArriveBlink {
+      0%, 100% { background: #fff7ed; border-color: #fb923c; box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      50% { background: #ffedd5; border-color: #f97316; box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+    }
+    @keyframes stopOriginBlink {
+      0%, 100% { background: #ecfdf5; border-color: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { background: #a7f3d0; border-color: #059669; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+    .stop-row.is-live-next {
+      animation: stopArriveBlink 1s ease-in-out infinite;
+      background: #fff7ed;
+      border-color: #fb923c;
+    }
+    .stop-row.is-live-next .stop-num { background: #f97316; color: #ffffff; }
+    .stop-row.is-live-next .stop-time { color: #c2410c; }
+    .stop-row.is-origin.is-live-next {
+      animation: stopOriginBlink 1s ease-in-out infinite;
+      background: #ecfdf5;
+      border-color: #10b981;
+      box-shadow: inset 3px 0 0 #10b981;
+    }
+    .stop-row.is-origin.is-live-next .stop-num { background: #10b981; color: #ffffff; }
+    .stop-row.is-origin.is-live-next .stop-time { color: #047857; }
+    .stop-row.is-passed {
+      opacity: 0.62;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      box-shadow: none;
+    }
+    .stop-row.is-passed .stop-num { background: #e2e8f0; color: #64748b; }
+    .stop-row.is-passed .stop-name { color: #475569; }
+    .stop-row.is-passed .stop-time { color: #64748b; }
+
+    /* 노선표 정류장 헤더 바로 아래 한 줄 안내 */
+    .stop-live-note {
+      margin: -3px 2px 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: -0.02em;
+    }
+    .stop-live-note.is-running { color: #047857; }
+
+    @media (max-width: 400px) {
+      .stop-badge { font-size: 10px; padding: 2px 6px; }
+      .stop-row.has-badge .stop-badge-line { padding-left: 25px; }
+    }
+    @media (min-width: 561px) {
+      .stop-row.has-badge { flex-wrap: nowrap; row-gap: 0; }
+      .stop-row.has-badge .stop-badge-line { flex: 0 0 auto; padding-left: 4px; }
+    }
+
     .stop-map-link {
       font-size: 11px;
       font-weight: 700;
@@ -2950,6 +3040,34 @@
         white-space: nowrap !important;
         letter-spacing: 0 !important;
       }
+      /* 🚏 시간표 연동 깜빡임·출발지 색·배지·안내 줄은 인쇄에서 깨끗한 기본 노선표로 되돌린다 (2026-12-30) */
+      .stop-live-note,
+      .stop-badge-line,
+      .stop-badge { display: none !important; }
+      .stop-row.is-origin,
+      .stop-row.is-live-next,
+      .stop-row.is-origin.is-live-next,
+      .stop-row.is-passed {
+        background: #fff !important;
+        border: 1px solid #999 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .stop-row.is-origin .stop-num,
+      .stop-row.is-live-next .stop-num,
+      .stop-row.is-origin.is-live-next .stop-num,
+      .stop-row.is-passed .stop-num {
+        background: #eee !important;
+        color: #000 !important;
+        border: 1px solid #999 !important;
+      }
+      .stop-row.is-origin .stop-name,
+      .stop-row.is-passed .stop-name { color: #000 !important; }
+      .stop-row.is-origin .stop-time,
+      .stop-row.is-live-next .stop-time,
+      .stop-row.is-origin.is-live-next .stop-time,
+      .stop-row.is-passed .stop-time { color: #000 !important; }
     }
 
     .campus-grid {
@@ -6865,12 +6983,20 @@
 
       document.getElementById('v-modal-title').textContent = '🚌 셔틀 상세 노선표';
       document.getElementById('v-modal-body').innerHTML = renderVehicleDetail(vehicle, currentMode, slot);
+      const stopLiveKey = currentMode + '|' + sIdx + '|' + vIdx;
+      const stopLiveFresh = stopLiveShownKey !== stopLiveKey;
+      stopLiveShownKey = stopLiveKey;
       document.getElementById('v-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
       applyVehicleSticky();
+      updateStopLiveState();       // 🚏 도착 예정 깜빡임·출발지 색 — 배지 자리를 먼저 잡고 글씨 폭을 맞춘다
       fitClassLines();
       fitStopNames();
-      requestAnimationFrame(applyVehicleSticky);
+      requestAnimationFrame(function () {
+        applyVehicleSticky();
+        if (stopLiveFresh) scrollToLiveStopOnce();   // 열릴 때 1회만 — 깜빡이는 정류장이 첫 정류장이 아니면 가운데로
+      });
+      startStopLiveTimer();
     }
 
     let selectedHolidayMonth = 0;
@@ -7069,6 +7195,8 @@
       document.getElementById('v-modal').classList.remove('open');
       document.body.style.overflow = '';
       clearVehicleSticky();
+      stopStopLiveTimer();
+      stopLiveShownKey = '';
       // 달력 팝업에서 다른 해·달로 넘겨 보았다면 뒤의 휴무일 탭도 그 달을 가리키게 맞춘다.
       if (hmOpen) {
         hmOpen = false;
@@ -8881,6 +9009,233 @@
       const sName = String((st && st.stopName) || '').trim();
       const searchTerm = STOP_OUTSIDE_MOKDONG_RE.test(sName) ? sName : `${sName} 목동`;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchTerm)}`;
+    }
+
+    // ── 🚏 정류장 도착 시간 연동 깜빡임 + 출발 정류장 색 구분 (2026-12-30 팀장님 지시) ──
+    //   · 현재 시각(한국 시간)과 정류장 시간표(HH:MM)를 견줘 노선표를 열 때와 30초마다 다시 칠한다.
+    //   · 출발 정류장 = 등원의 첫 탑승 정류장 / 하원의 학원출발 → 에메랄드 + 🚩 출발
+    //   · 다음 도착 정류장 1곳 → 오렌지 깜빡임 + 🚌 N분 후 · 지난 정류장 → 회색 + ✓ 지남
+    //   · 미니앱의 정적 노선표 패널(#v-static-host 의 보이는 .v-panel)과 웹의 동적 노선표(#v-modal-body)를
+    //     같은 규칙으로 칠한다. 노선표를 통째로 다시 그리지 않고 클래스·배지만 바꾸므로 스크롤이 유지된다.
+    const STOP_LIVE_NOTICE_RE = /전화\s*해주세요|운행\s*예정|정식운행|임시운행|문의/;
+    const STOP_LIVE_DEST_RE = /학원도착/;
+    const STOP_LIVE_DEP_RE = /학원출발/;
+    let stopLiveTimer = null;
+    let stopLiveShownKey = '';
+
+    function stopLiveKst() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+      return { h: kst.getHours(), m: kst.getMinutes() };
+    }
+    function stopLiveMinutes(t) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(t == null ? '' : t).trim());
+      if (!m) return null;
+      const h = Number(m[1]), mi = Number(m[2]);
+      if (h > 23 || mi > 59) return null;
+      return h * 60 + mi;
+    }
+    function stopLiveHHMM() {
+      const p = stopLiveKst();
+      return ('0' + p.h).slice(-2) + ':' + ('0' + p.m).slice(-2);
+    }
+
+    // 지금 화면에 열려 있는 노선표 영역 — 피클 미니앱은 정적 패널의 보이는 .v-panel, 웹은 #v-modal-body
+    function activeVehicleDetailEl() {
+      const host = document.getElementById('v-static-host');
+      if (host && host.getClientRects().length > 0) {
+        const panels = host.querySelectorAll('.v-panel');
+        for (let i = 0; i < panels.length; i++) {
+          if (panels[i].getClientRects().length > 0) return panels[i];
+        }
+      }
+      const body = document.getElementById('v-modal-body');
+      return (body && body.getClientRects().length > 0) ? body : null;
+    }
+
+    // 정류장마다 [시간(분), 안내문 여부, 출발 정류장 여부]를 뽑고 지금 시각 기준 상태를 계산한다.
+    function computeStopLive(v, mode, nowMin) {
+      const stops = (v && v.stops) || [];
+      let originIdx = -1;
+      for (let i = 0; i < stops.length; i++) {
+        const nm = String(stops[i] && stops[i].stopName || '').trim();
+        if (STOP_LIVE_NOTICE_RE.test(nm)) continue;          // '토요일 탑승 시…' 안내 줄은 정류장이 아니다
+        if (mode === 'alighting') {
+          if (STOP_LIVE_DEP_RE.test(nm)) { originIdx = i; break; }
+        } else {
+          if (STOP_LIVE_DEST_RE.test(nm)) continue;           // 학원도착장소는 탑승 정류장이 아니다
+          originIdx = i; break;
+        }
+      }
+      if (originIdx < 0 && mode === 'alighting') {
+        for (let i = 0; i < stops.length; i++) {
+          const nm = String(stops[i] && stops[i].stopName || '').trim();
+          if (!STOP_LIVE_NOTICE_RE.test(nm) && stopLiveMinutes(stops[i].time) != null) { originIdx = i; break; }
+        }
+      }
+      const rows = stops.map(function (st, i) {
+        const nm = String(st && st.stopName || '').trim();
+        const notice = STOP_LIVE_NOTICE_RE.test(nm);
+        const t = notice ? null : stopLiveMinutes(st && st.time);
+        return { idx: i, t: t, notice: notice, isOrigin: i === originIdx, live: false, passed: false, diff: 0 };
+      });
+      const timed = rows.filter(function (r) { return r.t != null; });
+      if (!timed.length) return null;                       // 시간표가 없는 지원 셔틀은 표시하지 않는다
+      let firstT = timed[0].t, lastT = timed[0].t;
+      timed.forEach(function (r) { if (r.t < firstT) firstT = r.t; if (r.t > lastT) lastT = r.t; });
+      const depOnly = mode === 'alighting';                // 하원은 학원출발 시각만 있다
+      const winStart = firstT - 15;                         // 첫 정류장 15분 전부터
+      const winEnd = depOnly ? lastT + 5 : lastT + 2;       // 마지막 정류장 +2분(하원은 출발 +5분)까지
+      const running = nowMin >= winStart && nowMin <= winEnd;
+      let liveRow = null;
+      if (running) {
+        if (depOnly) {
+          liveRow = rows[originIdx] || null;               // 하원: 출발 정류장이 출발 15분 전~직후 5분 깜빡인다
+        } else {
+          let best = null;
+          timed.forEach(function (r) {
+            if (r.t >= nowMin - 1 && (!best || r.t < best.t)) best = r;
+          });
+          liveRow = best;
+          timed.forEach(function (r) { if (r.t < nowMin - 1) r.passed = true; });
+        }
+      }
+      if (liveRow) { liveRow.live = true; liveRow.passed = false; liveRow.diff = liveRow.t - nowMin; }
+      return { rows: rows, originIdx: originIdx, running: running, liveIdx: liveRow ? liveRow.idx : -1 };
+    }
+
+    function setStopBadge(rowEl, text, cls) {
+      let line = rowEl.querySelector('.stop-badge-line');
+      if (!text) {
+        if (line && line.parentNode) line.parentNode.removeChild(line);
+        rowEl.classList.remove('has-badge');
+        return;
+      }
+      if (!line) {
+        line = document.createElement('div');
+        line.className = 'stop-badge-line';
+        const b = document.createElement('span');
+        b.className = 'stop-badge';
+        line.appendChild(b);
+        rowEl.appendChild(line);
+      }
+      const b = line.querySelector('.stop-badge');
+      rowEl.classList.add('has-badge');
+      b.className = 'stop-badge' + (cls ? ' ' + cls : '');
+      if (b.textContent !== text) b.textContent = text;
+    }
+
+    function liveBadgeText(st) {
+      const d = st.diff;
+      if (st.isOrigin) {
+        if (d > 0) return '🚌 ' + d + '분 후 출발';
+        if (d === 0) return '🚌 지금 출발';
+        return '🚌 출발 직후';
+      }
+      if (d > 0) return '🚌 ' + d + '분 후';
+      if (d === 0) return '🚌 지금 예정';
+      return '🚌 곧 통과';
+    }
+
+    // 노선표의 정류장 줄에 클래스·배지를 입히고 헤더 아래 안내 한 줄을 갱신한다. (다시 그리지 않는다)
+    function updateStopLiveState() {
+      const modal = document.getElementById('v-modal');
+      if (!modal || !modal.classList.contains('open')) { stopStopLiveTimer(); return; }
+      const root = activeVehicleDetailEl();
+      const ctx = currentVehicleContext();
+      if (!root || !ctx) return;
+      const timeline = root.querySelector('.timeline');
+      const rowEls = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('.stop-row')) : [];
+      if (!rowEls.length) return;
+
+      const kst = stopLiveKst();
+      const state = computeStopLive(ctx.v, ctx.mode, kst.h * 60 + kst.m);
+      let note = root.querySelector('.stop-live-note');
+
+      if (!state) {
+        rowEls.forEach(function (el) {
+          el.classList.remove('is-origin', 'is-live-next', 'is-passed');
+          setStopBadge(el, '', '');
+        });
+        if (note && note.parentNode) note.parentNode.removeChild(note);
+        return;
+      }
+
+      if (!note) {
+        note = document.createElement('div');
+        note.className = 'stop-live-note';
+        const prev = timeline.previousElementSibling;
+        if (prev && prev.classList && prev.classList.contains('section-label')) prev.insertAdjacentElement('afterend', note);
+        else timeline.parentNode.insertBefore(note, timeline);
+      }
+      note.classList.toggle('is-running', state.running);
+      const noteText = state.running
+        ? '🟢 시간표 기준 현재 운행 중 · ' + stopLiveHHMM() + ' (교통상황 변동 가능)'
+        : '⏰ 시간표 기준 예정 · 교통상황에 따라 실제와 다를 수 있음';
+      if (note.textContent !== noteText) note.textContent = noteText;
+
+      rowEls.forEach(function (el, i) {
+        const st = state.rows[i];
+        if (!st) return;
+        el.classList.toggle('is-origin', !!st.isOrigin);
+        el.classList.toggle('is-live-next', !!st.live);
+        el.classList.toggle('is-passed', !!st.passed);
+        if (st.live) {
+          setStopBadge(el, liveBadgeText(st), st.isOrigin ? 'is-live is-origin' : 'is-live');
+        } else if (st.passed) {
+          setStopBadge(el, '✓ 지남', 'is-passed');
+        } else if (st.isOrigin) {
+          setStopBadge(el, '🚩 출발', 'is-origin');
+        } else {
+          setStopBadge(el, '', '');
+        }
+      });
+      // 배지가 붙고 떨어지면 정류장명 폭이 달라지므로 웹 노선표는 글씨 크기를 다시 맞춘다.
+      try { if (root.id === 'v-modal-body') fitStopNames(); } catch (e) { /* 글씨 맞춤 실패는 화면을 막지 않는다 */ }
+    }
+
+    // 노선표를 열 때 한 번만 — 깜빡이는 정류장이 첫 정류장이 아니면 틀고정 머리 높이를 빼고 가운데쯤으로 부드럽게 스크롤
+    function scrollToLiveStopOnce() {
+      try {
+        const root = activeVehicleDetailEl();
+        if (!root) return;
+        const rows = Array.prototype.slice.call(root.querySelectorAll('.timeline .stop-row'));
+        let live = -1;
+        for (let i = 0; i < rows.length; i++) { if (rows[i].classList.contains('is-live-next')) { live = i; break; } }
+        if (live <= 0) return;                              // 첫 정류장이면 이미 보이므로 스크롤하지 않는다
+        const dialog = document.getElementById('v-modal-dialog');
+        const backdrop = document.getElementById('v-modal');
+        const pinned = !!(dialog && dialog.classList.contains('vd-pinned') && dialog.scrollHeight > dialog.clientHeight + 4);
+        const scroller = pinned ? dialog : backdrop;
+        if (!scroller) return;
+        const row = rows[live];
+        const sRect = scroller.getBoundingClientRect();
+        const rRect = row.getBoundingClientRect();
+        let stickyH = 0;
+        if (pinned) {
+          const top = dialog.querySelector('.v-modal-top');
+          const head = root.querySelector('.vd-sticky-head');
+          stickyH = Math.ceil((top ? top.getBoundingClientRect().height : 0) + (head ? head.getBoundingClientRect().height : 0));
+        }
+        const rowTop = rRect.top - sRect.top + scroller.scrollTop;
+        const visibleH = scroller.clientHeight - stickyH;
+        let target = rowTop - stickyH - Math.max(0, (visibleH - rRect.height) / 2);
+        target = Math.max(0, Math.min(target, scroller.scrollHeight - scroller.clientHeight));
+        if (scroller.scrollTo) scroller.scrollTo({ top: target, behavior: 'smooth' });
+        else scroller.scrollTop = target;
+      } catch (e) { /* 스크롤 보정 실패는 화면을 막지 않는다 */ }
+    }
+
+    function stopStopLiveTimer() {
+      if (stopLiveTimer) { clearInterval(stopLiveTimer); stopLiveTimer = null; }
+    }
+    function startStopLiveTimer() {
+      stopStopLiveTimer();
+      stopLiveTimer = setInterval(function () {
+        const modal = document.getElementById('v-modal');
+        if (!modal || !modal.classList.contains('open')) { stopStopLiveTimer(); return; }
+        updateStopLiveState();
+      }, 30000);
     }
 
     function renderVehicleDetail(v, mode, slot) {

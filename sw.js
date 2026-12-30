@@ -11,7 +11,7 @@
  *       따로 만들므로 여기서 다루지 않는다.
  */
 
-var CACHE = 'cnc-shuttle-v20261230-02';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
+var CACHE = 'cnc-shuttle-v20261230-03';   // 내용이 바뀌면 이 이름을 올리면 옛 캐시가 지워진다
 // 2026-12-18: driver.html 문자 보내기(sms: 링크) — 번호가 빈 경우 'sms:?&body='(안드로이드·아이폰), 문자 앱이
 //             안 열리면 문구 자동 복사+안내 띠, 받는 번호 상태 줄을 넣었으므로 캐시 이름을 한 단계 올렸다.
 // 2026-12-18: admin.html 기사님 문자에 하원 셔틀 탑승 위치를 넣었으므로 캐시 이름을 한 단계 올렸다.
@@ -332,6 +332,11 @@ var CACHE = 'cnc-shuttle-v20261230-02';   // 내용이 바뀌면 이 이름을 �
 //             헤더 h1·<title>·og:title·twitter:title·apple-mobile-web-app-title·admin.webmanifest 의
 //             name·short_name 모두 '문자발송(관리)'. admin.html·admin.webmanifest 가 바뀌었으므로
 //             캐시 이름을 20261230-02 로 올렸다.
+// 2026-12-30: index.html 셔틀 상세 노선표에 정류장 도착 시간 연동 깜빡임 + 출발 정류장 색 구분을 넣었다 —
+//             현재 시각(한국 시간) 기준 다음 도착 정류장은 오렌지 깜빡임(.is-live-next)과 🚌 N분 후 배지,
+//             출발 정류장은 에메랄드 + 🚩 출발(.is-origin), 지난 정류장은 회색 + ✓ 지남(.is-passed),
+//             정류장 헤더 아래 한 줄 안내, 열 때 1회 자동 스크롤, 30초마다 가볍게 다시 계산.
+//             미니앱 ee8b0627 에도 같은 CSS·JS 를 넣었으므로 캐시 이름을 20261230-03 으로 올렸다.
 var MAX_ENTRIES = 48;                     // 캐시에 남겨 둘 파일 수 상한
 
 var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8" />' +
