@@ -2875,6 +2875,8 @@
       </div>
       <div class="rb-list" id="roster-list" hidden></div>
       <p class="rb-msg" id="roster-msg" hidden></p>
+      <!-- 🚏 노선 데이터를 못 불러왔을 때의 안내 — '다시 불러오기' 단추 포함 (2026-12-31 보강) -->
+      <p class="rb-msg warn" id="data-load-error" hidden></p>
       <div class="auto-summary" id="auto-summary">
         <span class="as-item board" id="badge-boarding-veh">🚌 등원: -</span>
         <span class="as-dot">·</span>
@@ -5562,8 +5564,12 @@
       } catch (e) { ok = false; }
       try { document.body.removeChild(tmp); } catch (e) {}
       if (btn) {
-        btn.textContent = ok ? '✅ 복사됨!' : '문구를 길게 눌러 복사';
-        setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 2200);
+        btn.textContent = ok ? '✅ 복사됨!' : '⚠️ 길게 눌러 복사';
+        setTimeout(() => { if (btn && btn.isConnected) btn.textContent = '📋 문구 복사'; }, 2200);
+      }
+      if (!ok && ta) {
+        // 자동 복사가 막히면 기사님 문자 칸을 골라 둔 채로 두어, 길게 눌러 바로 복사하실 수 있게 한다. (2026-12-31)
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
       }
     }
 
@@ -7193,6 +7199,50 @@
       renderLedger();
     }
 
+    /* ROUTE_DATA_WEB_START — (웹 전용) 노선 데이터를 3번까지 다시 받아 본다. 피클 미니앱은 INLINE_DATA 로 들어 있어 build_admin_mini.py 가 이 블록을 지운다. */
+    function showRouteDataError() {
+      const banner = document.getElementById('data-load-error');
+      if (banner) {
+        banner.innerHTML = '⚠️ <b>노선 데이터를 불러오지 못했습니다.</b> 인터넷 연결을 확인한 뒤 '
+          + '<button type="button" id="data-retry-btn" onclick="retryRouteData()" style="margin-left:3px;border:1.5px solid #d97706;background:#fff7e6;color:#92400e;border-radius:8px;padding:5px 9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">🔄 다시 불러오기</button>'
+          + ' 를 눌러 주십시오.';
+        banner.hidden = false;
+      }
+      const box = document.getElementById('stop-list');
+      if (box) box.innerHTML = '<div style="color:#c81e2b;font-weight:700;line-height:1.55;">노선 데이터를 불러오지 못했습니다. 위 <b>🔄 다시 불러오기</b>를 눌러 주십시오.</div>';
+    }
+
+    async function loadRouteData() {
+      for (let i = 0; i < 3; i++) {
+        try {
+          if (i > 0) await new Promise(r => setTimeout(r, 600 * i));
+          const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !Array.isArray(data.directions) || !data.directions.length) throw new Error('노선 데이터 없음');
+          DATA = data;
+          const banner = document.getElementById('data-load-error');
+          if (banner) banner.hidden = true;
+          return true;
+        } catch (e) { /* 다음 시도 */ }
+      }
+      showRouteDataError();
+      return false;
+    }
+
+    async function retryRouteData() {
+      const ok = await loadRouteData();
+      if (!ok) return;
+      populateVehicleLists();
+      ensureAlightingLink(true);
+      renderAll();
+      renderL2();
+      syncLedgerAutoFields();
+      buildSmsText();
+      refreshFieldStates();
+    }
+    /* ROUTE_DATA_WEB_END */
+
     async function init() {
       initLedgerUi();
       // 🎨 입력 상태 색 + ✨ 깜박임 안내 — 어떤 칸에서든 타이핑·선택(input·change)하면 그 자리에서 다시 칠한다.
@@ -7203,14 +7253,18 @@
       }
       refreshFieldStates();
       try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        DATA = await res.json();
-        populateVehicleLists();
-        ensureAlightingLink(true);
-        renderAll();
-        renderL2();
+        // ══════════ 🚏 노선 데이터 불러오기 — 잠깐 끊겨도 스스로 3번 다시 시도 + '다시 불러오기' 단추 (2026-12-31 보강) ══════════
+        //  한 번 실패한 채로 두면 수업시간·셔틀·정류장 선택기가 모두 비어 2수업·대장(2줄)·기사님 문자가 전부 안 되므로,
+        //  실패하면 기다렸다 다시 받아 보고, 그래도 안 되면 정류장 자리에 사유와 다시 불러오기 단추를 띄운다.
+        const dataOk = await loadRouteData();
+        if (dataOk) {
+          populateVehicleLists();
+          ensureAlightingLink(true);
+          renderAll();
+          renderL2();
+        }
       } catch (e) {
-        document.getElementById('stop-list').innerHTML = '<div style="color:#c81e2b;font-weight:700;">노선 데이터를 불러오지 못했습니다.</div>';
+        showRouteDataError();
       }
       syncLedgerAutoFields();
       // 가장 최근에 저장한 줄을 담당기사 문자 폼의 기본으로 잡는다.
@@ -8652,13 +8706,33 @@ ${teacherBlock ? teacherBlock + '\n' : ''}》 탑승장소: ${stopName}
     function copySms() {
       const ta = document.getElementById('sms-preview');
       const btn = document.getElementById('copy-btn');
+      if (!ta) return;
+      ta.focus();
       ta.select();
       ta.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+        // 예전 방식이 막히는 브라우저에서는 클립보드 API 로 한 번 더 시도한다. (2026-12-31)
+        navigator.clipboard.writeText(ta.value).then(function () {
+          btn.textContent = '✅ 복사됨!';
+          setTimeout(function () { btn.textContent = '📋 문구 복사'; }, 2000);
+        }).catch(function () { showCopyFail(btn, ta); });
+        return;
+      }
+      if (ok) {
         btn.textContent = '✅ 복사됨!';
-        setTimeout(() => { btn.textContent = '📋 문구 복사'; }, 2000);
-      } catch (e) {}
+        setTimeout(function () { btn.textContent = '📋 문구 복사'; }, 2000);
+      } else {
+        showCopyFail(btn, ta);
+      }
+    }
+
+    // 자동 복사가 막혔을 때 — 거짓 '복사됨'을 띄우지 않고, 원문을 골라 둔 채 '길게 눌러 복사'로 안내한다. (2026-12-31)
+    function showCopyFail(btn, ta) {
+      if (btn) btn.textContent = '⚠️ 길게 눌러 복사';
+      setTimeout(function () { if (btn && btn.isConnected) btn.textContent = '📋 문구 복사'; }, 2600);
+      if (ta) { try { ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); } catch (e) {} }
     }
 
     init();
