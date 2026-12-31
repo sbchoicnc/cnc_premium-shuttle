@@ -6628,9 +6628,33 @@
       return out;
     }
 
+    // CSV 원문을 줄 단위로 나눈다 — 따옴표("...") 안의 줄바꿈은 줄을 가르지 않는다(여러 줄 메모 칸 보존). (2027-01-01)
+    function rsSplitCsvLines(src) {
+      const out = [];
+      let cur = '';
+      let q = false;
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (q) {
+          cur += ch;
+          if (ch === '"') {
+            if (src[i + 1] === '"') { cur += '"'; i++; }
+            else q = false;
+          }
+          continue;
+        }
+        if (ch === '"') { q = true; cur += ch; continue; }
+        if (ch === '\r') { if (src[i + 1] === '\n') i++; out.push(cur); cur = ''; continue; }
+        if (ch === '\n') { out.push(cur); cur = ''; continue; }
+        cur += ch;
+      }
+      out.push(cur);
+      return out.filter(l => l.trim());
+    }
+
     function rsParseCsv(text) {
       const src = String(text || '').replace(/^\uFEFF/, '');
-      const lines = src.split(/\r?\n/).filter(l => l.trim());
+      const lines = rsSplitCsvLines(src);
       if (!lines.length) return [];
       const tabs = (lines[0].match(/\t/g) || []).length;
       const commas = (lines[0].match(/,/g) || []).length;
@@ -6831,6 +6855,12 @@
       note: ['비고'],
     };
 
+    // 📝 메모 열 — 머리글이 메모·비고·참고·특이사항·memo 인 칸을 `memo` 필드로 읽는다. (2027-01-01 팀장님 지시 "둘 다 준비")
+    //  · 공백은 rsHeadKey 가 지우고, 영문 대소문자(memo·Memo·MEMO)는 소문자로 맞춰 본다.
+    //  · 여러 칸이 함께 있으면 이 순서에서 먼저 값이 들어 있는 칸을 쓴다. (메모 → 참고 → 특이사항 → memo → 비고)
+    //  · 여러 줄 셀의 줄바꿈은 그대로 저장하고, 화면·문자에서는 cleanMemo()/rcStudentLine() 이 ' / ' 로 정돈한다.
+    const RS_MEMO_HEADS = ['메모', '참고', '특이사항', 'memo', '비고'];
+
     function rsHeadKey(h) {
       return String(h || '').replace(/[\s()（）\[\]]/g, '');
     }
@@ -6844,6 +6874,7 @@
       }
       if (hi < 0) return [];
       const header = rows[hi].map(rsHeadKey);
+      const headerLc = header.map(h => String(h == null ? '' : h).toLowerCase());   // 📝 메모 열 이름은 영문 대소문자를 가리지 않는다
       const col = {};
       Object.keys(RS_HEAD_MAP).forEach(k => {
         RS_HEAD_MAP[k].forEach(nm => {
@@ -6856,6 +6887,19 @@
       const get = (cells, k) => {
         const i = col[k];
         return (i == null) ? '' : String(cells[i] == null ? '' : cells[i]).trim();
+      };
+      // 📝 메모 열 위치 — RS_MEMO_HEADS 순서대로(메모 → 참고 → 특이사항 → memo → 비고), 같은 이름이 여러 칸이면 왼쪽 칸부터.
+      const memoCols = [];
+      RS_MEMO_HEADS.forEach(nm => {
+        headerLc.forEach((h, idx) => { if (h === nm && memoCols.indexOf(idx) < 0) memoCols.push(idx); });
+      });
+      // 그 줄에서 값이 들어 있는 첫 메모 칸. 줄바꿈은 살리려고 양끝 공백만 뗀다. 메모 열이 없으면 '' (예전과 똑같이 빈 값).
+      const getMemo = (cells) => {
+        for (let k = 0; k < memoCols.length; k++) {
+          const v = cells[memoCols[k]];
+          if (v != null && String(v).trim() !== '') return String(v).trim();
+        }
+        return '';
       };
       const out = [];
       for (let i = hi + 1; i < rows.length; i++) {
@@ -6881,6 +6925,7 @@
           gwan: get(cells, 'gwan'),
           floor: get(cells, 'floor'),
           note: get(cells, 'note'),
+          memo: getMemo(cells),
         });
         if (rec.name) out.push(rec);
       }
@@ -6915,6 +6960,10 @@
         teacher: String(r.teacher || '').trim(),
         room: String(r.room || '').trim(),
       };
+      // 📝 메모 — 엑셀의 메모·비고·참고·특이사항·memo 열을 그대로 보존한다(여러 줄이면 줄바꿈도 그대로 \n 으로). (2027-01-01)
+      //  · 값이 없으면 memo 칸 자체를 만들지 않는다 — 메모 열이 없는 예전 엑셀과 레코드 모양이 100% 같다.
+      const memoText = String(r.memo == null ? '' : r.memo).replace(/\r\n?/g, '\n').trim();
+      if (memoText) rec.memo = memoText;
       // 시작일 표기 — '첫수업:01/04' · '보강일:12/30' · '이동일:12/23' · 옛 '첫수업 1/5' · '[첫수업] 12/16' · 엑셀 날짜값
       //  (2026-12-29 수정: 12-23부터 엑셀 시작일이 '첫수업:01/04' 처럼 콜론 표기로 바뀌었는데 예전 파서는 공백만
       //   떼고 콜론(:)을 남겨 날짜를 못 읽었다 → 엑셀을 불러와도 날짜별 신규생 명단이 비어 있었다.)
