@@ -69,16 +69,16 @@ button{
 
 /* ───── 상단 탭: 볼록한 입체 광택 알약 ───── */
 .tabs{
-  display:flex; gap:7px; padding:6px; border-radius:999px;
+  display:flex; gap:6px; padding:5px; border-radius:999px;
   background:var(--fill);
   box-shadow:var(--inset-shadow);
 }
 .tab{
   position:relative; overflow:hidden; isolation:isolate;
   flex:1 1 0; min-width:0; height:46px; border-radius:999px;
-  display:inline-flex; align-items:center; justify-content:center; gap:4px;
-  padding:0 6px 3px; line-height:1;
-  font-size:14px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  padding:0 4px 3px; line-height:1;
+  font-size:clamp(11.5px, 3.2vw, 13.5px); font-weight:800; letter-spacing:-0.03em; white-space:nowrap;
   color:var(--quiet);
   background:var(--raise);
   box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.09), inset 0 1px 0.5px var(--raise-hi);
@@ -105,21 +105,22 @@ button{
 .panel{min-width:0}
 
 /* ───── 날짜 ───── */
-.datebar{display:flex; align-items:center; gap:6px; margin-top:2px}
+.datebar{display:flex; align-items:center; gap:5px; margin-top:2px}
 .sqbtn{
-  flex:0 0 46px; width:46px; height:48px; border-radius:15px;
+  flex:0 0 40px; width:40px; height:48px; border-radius:14px;
   background:var(--raise); color:var(--text);
   display:inline-flex; align-items:center; justify-content:center; line-height:1;
   padding:0 0 3px;
-  font-size:14px; font-weight:800;
+  font-size:13px; font-weight:800;
   box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
   transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
 }
 .sqbtn:active{transform:translateY(3px); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--bevel), inset 0 1px 3px rgba(15,23,42,.15)}
 .datefield{
   position:relative; flex:1 1 auto; min-width:0; height:48px;
-  border-radius:15px; background:var(--card);
-  display:flex; align-items:center; justify-content:center; gap:6px;
+  border-radius:14px; background:var(--card);
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  padding:0 4px;
   overflow:hidden;
   box-shadow:var(--inset-shadow);
 }
@@ -127,20 +128,20 @@ button{
   position:absolute; inset:0; width:100%; height:100%;
   opacity:0; border:0; margin:0; padding:0; cursor:pointer;
 }
-.dmain{font-size:17px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap}
+.dmain{font-size:clamp(13px, 3.9vw, 16.5px); font-weight:800; letter-spacing:-0.02em; white-space:nowrap}
 .wkbadge{
-  display:inline-flex; align-items:center; height:24px; padding:0 7px;
+  display:inline-flex; align-items:center; height:23px; padding:0 6px;
   border-radius:8px; background:var(--fill);
-  font-size:13.5px; font-weight:800; color:var(--quiet); white-space:nowrap;
+  font-size:clamp(11.5px, 3.2vw, 13.5px); font-weight:800; color:var(--quiet); white-space:nowrap;
 }
 .wkbadge.sun{color:var(--danger)}
 .wkbadge.sat{color:#1D4ED8}
 @media (prefers-color-scheme: dark){ .wkbadge.sat{color:#8AB4FF} }
 .todaybtn{
-  flex:0 0 auto; height:48px; padding:0 14px 3px; border-radius:15px;
+  flex:0 0 auto; height:48px; padding:0 11px 3px; border-radius:14px;
   background:var(--raise); color:var(--text);
   display:inline-flex; align-items:center; justify-content:center; line-height:1;
-  font-size:14px; font-weight:800; white-space:nowrap;
+  font-size:clamp(13px, 3.6vw, 14px); font-weight:800; white-space:nowrap;
   box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
   transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
 }
@@ -326,8 +327,8 @@ button{
 .card{background:var(--card); border-radius:26px; padding:12px; box-shadow:0 1px 2px rgba(15,23,42,.035), 0 10px 26px rgba(15,23,42,.06)}
 .counter{margin-top:12px; padding:14px 14px 16px}
 .ctx{
-  font-size:13px; font-weight:700; color:var(--quiet); text-align:center;
-  letter-spacing:-0.005em; line-height:1.4;
+  font-size:clamp(11px, 3vw, 13px); font-weight:700; color:var(--quiet); text-align:center;
+  letter-spacing:-0.02em; line-height:1.4;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .bigrow{display:flex; align-items:center; justify-content:center; margin-top:4px; padding:2px 0 0}
@@ -667,15 +668,20 @@ select:focus{outline:2px solid var(--focus); outline-offset:-2px}
     height:37px; padding:0 4px 3px;
     font-size:11.5px; font-weight:700; letter-spacing:-0.02em;
   }
+  /* 호차 21대·글씨 크게 설정에서도 차량 줄 머리글과 버튼이 한 줄에 앉도록 좌우 여백만 살짝 줄인다 */
+  .rowlab{gap:3px}
+  .labbtn{padding:0 9px 2px}
+  .labbtn.pin{padding:0 8px 2px; margin-right:4px}
+  .labbtn.add{margin-right:4px}
 }
 @media (max-width:350px){
-  .tab{font-size:12.5px; height:44px; padding:0 2px}
+  .tab{font-size:clamp(11px, 3.3vw, 12.5px); height:44px; padding:0 2px}
   .rowlab{gap:2px}
   .rowlab.vehlab{font-size:11.5px; letter-spacing:-0.02em}
-  .labbtn{padding:0 8px 2px; font-size:11.5px}
-  .labbtn.pin{padding:0 7px 2px; margin-right:3px; max-width:104px}
-  .labbtn.add{margin-right:3px}
-  .dmain{font-size:15.5px}
+  .labbtn{padding:0 7px 2px; font-size:11.5px}
+  .labbtn.pin{padding:0 6px 2px; margin-right:2px; max-width:104px}
+  .labbtn.add{margin-right:2px}
+  .dmain{font-size:13px}
   .big{font-size:82px}
   .plus1{font-size:36px}
   .direct{gap:6px}
@@ -842,13 +848,17 @@ select:focus{outline:2px solid var(--focus); outline-offset:-2px}
 (function(){
 'use strict';
 
-/* ───── 범용 기본 호차 (사용자가 ＋ 추가 / 편집으로 자기 차량을 등록) ───── */
-var DEFAULT_VEHICLES = ['1호차','2호차','3호차','4호차','5호차'];
+/* ───── 기본 호차: 셔틀탑승인원보고 미니앱과 같은 21대 (사용자가 ＋ 추가 / 편집으로 바꿀 수 있음) ───── */
+var DEFAULT_VEHICLES = ['A호','A-2호','AA호','B호','C호','C-1호','D호','D-1호','F호','G호','H호','H-1호','K호','K-1호','M호','M-2호','P호','Q호','R호','7호','10호'];
 var VEH_KEY = 'cnc_cnt_vehicles';
 var VEH_MAX = 40;
 var VEH_NAME_MAX = 14;
-var SLOTS = ['전체','오전','오후','저녁'];
-/* 등원/하원별 수업시간대 칩 저장 키 (없으면 기본 SLOTS 사용, 로드 시에는 쓰지 않음) */
+/* 수업시간대 기본값: 등원·하원 각각 미니앱과 동일 (저장값이 있으면 그 값을 먼저 쓴다) */
+var DEFAULT_SLOTS_IN = ['전체','4:00','5:30','6:15','7:45'];
+var DEFAULT_SLOTS_OUT = ['전체','6:25','7:55','8:40','10:10'];
+var DEFAULT_SLOTS = { '등원':DEFAULT_SLOTS_IN, '하원':DEFAULT_SLOTS_OUT };
+function defaultSlots(dir){ return (DEFAULT_SLOTS[dir] || DEFAULT_SLOTS_IN).slice(); }
+/* 등원/하원별 수업시간대 칩 저장 키 (없으면 위 기본값 사용, 로드 시에는 쓰지 않음) */
 var SLOT_KEYS = { '등원':'cnc_cnt_slots_in', '하원':'cnc_cnt_slots_out' };
 var SLOT_MAX = 24;
 var DIRS = ['등원','하원'];
@@ -1128,13 +1138,13 @@ function dayTotalFor(date, veh, dir){
   }
   return sum;
 }
-/* 방향별 시간대 기본 목록: 저장값(cnc_cnt_slots_in / cnc_cnt_slots_out)이 있으면 그것, 없으면 SLOTS */
+/* 방향별 시간대 기본 목록: 저장값(cnc_cnt_slots_in / cnc_cnt_slots_out)이 있으면 그것, 없으면 방향별 기본값 */
 function readSlots(dir){
   var key = SLOT_KEYS[dir];
-  if(!key) return SLOTS.slice();
+  if(!key) return defaultSlots(dir);
   try{
     var raw = localStorage.getItem(key);
-    if(raw === null) return SLOTS.slice();
+    if(raw === null) return defaultSlots(dir);
     var arr = JSON.parse(raw);
     var out = [], seen = {};
     if(Array.isArray(arr)){
@@ -1146,8 +1156,8 @@ function readSlots(dir){
         if(out.length >= SLOT_MAX) break;
       }
     }
-    return out.length ? out : SLOTS.slice();
-  }catch(e){ return SLOTS.slice(); }
+    return out.length ? out : defaultSlots(dir);
+  }catch(e){ return defaultSlots(dir); }
 }
 /* 방향별 시간대 + 예전 기록에 남아 있는 시간대 라벨(예전 저장값도 고를 수 있게) */
 function slotList(dir){
@@ -1210,7 +1220,12 @@ function allRecords(){
       out.push({ date:d, veh:p.veh, dir:p.dir, slot:p.slot, n:Math.floor(n), ekey:entryKey(p.veh,p.dir,p.slot) });
     }
   }
-  var slotRank = function(s){ var i = SLOTS.indexOf(s); return i<0 ? 99 : i; };
+  var slotRank = function(s){
+    if(s === '전체') return -1;
+    var m = /^(\d{1,2}):(\d{2})$/.exec(s);
+    if(m) return (+m[1]) * 60 + (+m[2]);
+    return 2000;
+  };
   out.sort(function(a,b){
     if(a.date !== b.date) return a.date < b.date ? 1 : -1;
     var vc = cmpVeh(a.veh, b.veh);
@@ -1318,6 +1333,7 @@ function renderDate(){
   el.className = 'wkbadge' + (wd === '일' ? ' sun' : (wd === '토' ? ' sat' : ''));
   var inp = $('dateInput');
   if(inp.value !== ui.date) inp.value = ui.date;
+  fitDateBar();
 }
 function countForChip(v){
   if(ui.slot === '전체') return dayTotalFor(ui.date, v, ui.dir);
@@ -1587,10 +1603,64 @@ function renderCounter(doBump){
   if(bv.textContent !== s) bv.textContent = s;
   var ctx = ui.date + ' (' + wdOf(ui.date) + ') · ' + ui.veh + ' · ' + ui.dir + ' · ' + (ui.slot === '전체' ? '전체 시간대' : ui.slot);
   var cl = $('ctxLine');
-  if(cl.textContent !== ctx) cl.textContent = ctx;
+  if(cl.textContent !== ctx){ cl.textContent = ctx; fitCtx(); }
   updateHint();
   if(doBump) bumpAnim();
 }
+/* ───── 좁은 화면·기기 글씨 크기 설정에서도 잘리지 않게: 넘치는 줄만 살짝 줄인다 ───── */
+function rangeBox(el){
+  try{ var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); }catch(e){ return el.getBoundingClientRect(); }
+}
+/* 상단 탭 3개: 글자가 탭 경계에 닿으면 폰트를 조금씩 줄여 한 줄로 가지런하게 */
+function fitTabs(){
+  var tabs = document.querySelectorAll('.tab');
+  if(!tabs.length) return;
+  var base = [], i, k = 1, guard = 0;
+  for(i=0;i<tabs.length;i++){ tabs[i].style.fontSize = ''; base.push(parseFloat(getComputedStyle(tabs[i]).fontSize) || 14); }
+  while(guard++ < 40){
+    var ok = true;
+    for(i=0;i<tabs.length;i++){
+      var b = tabs[i].getBoundingClientRect(), tb = rangeBox(tabs[i]);
+      if(tb.left < b.left + 6 || tb.right > b.right - 6){ ok = false; break; }
+    }
+    if(ok) break;
+    k -= 0.03;
+    if(k < 0.5) break;
+    for(i=0;i<tabs.length;i++) tabs[i].style.fontSize = (base[i]*k).toFixed(2) + 'px';
+  }
+}
+/* 날짜 상자: '2027-01-01 (금)' 이 앞뒤로 잘리지 않도록 두 조각을 같이 줄인다 */
+function fitDateBar(){
+  var field = document.querySelector('.datefield');
+  var dm = $('dateMain'), wk = $('dateWk');
+  if(!field || !dm || !wk) return;
+  dm.style.fontSize = ''; wk.style.fontSize = '';
+  var fs1 = parseFloat(getComputedStyle(dm).fontSize) || 17;
+  var fs2 = parseFloat(getComputedStyle(wk).fontSize) || 13.5;
+  var k = 1, guard = 0;
+  while(guard++ < 40){
+    var fr = field.getBoundingClientRect();
+    var a = dm.getBoundingClientRect(), b = wk.getBoundingClientRect();
+    if(a.left >= fr.left + 6 && b.right <= fr.right - 6) break;
+    k -= 0.03;
+    if(k < 0.5) break;
+    dm.style.fontSize = (fs1*k).toFixed(2) + 'px';
+    wk.style.fontSize = (fs2*k).toFixed(2) + 'px';
+  }
+}
+/* 카드 상단 캐션: 말줄임표(...)가 생기면 글자를 줄여 전체를 보여 준다 */
+function fitCtx(){
+  var ctx = $('ctxLine');
+  if(!ctx) return;
+  ctx.style.fontSize = '';
+  var fs = parseFloat(getComputedStyle(ctx).fontSize) || 13, guard = 0;
+  while(ctx.scrollWidth > ctx.clientWidth + 0.5 && guard++ < 30){
+    if(fs <= 9) break;
+    fs -= 0.5;
+    ctx.style.fontSize = fs.toFixed(2) + 'px';
+  }
+}
+function fitTexts(){ fitTabs(); fitDateBar(); fitCtx(); }
 function summaryRows(){
   var rows = [], total = 0;
   for(var i=0;i<VEHICLES.length;i++){
@@ -1892,8 +1962,7 @@ function slotRank(s){
   if(s === '전체') return -1;
   var m = /^(\d{1,2}):(\d{2})$/.exec(s);
   if(m) return (+m[1]) * 60 + (+m[2]);
-  var i = SLOTS.indexOf(s);
-  return i >= 0 ? 1000 + i : 2000;
+  return 2000;
 }
 function cmpSlot(a, b){
   var ra = slotRank(a), rb = slotRank(b);
@@ -2470,6 +2539,12 @@ function init(){
   renderStats();
   switchTab(ui.tab);
   centerChip();
+  fitTexts();
+  var fitTimer = 0;
+  window.addEventListener('resize', function(){
+    if(fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(function(){ fitTimer = 0; fitTexts(); }, 120);
+  });
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
