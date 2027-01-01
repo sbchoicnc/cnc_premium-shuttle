@@ -509,7 +509,7 @@ select:focus{outline:2px solid var(--focus); outline-offset:-2px}
   max-height:300px; overflow-y:auto; overscroll-behavior:contain;
 }
 .rpreview.empty{color:var(--quiet); font-weight:600}
-.rbtnrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.rbtnrow{display:grid; grid-template-columns:1fr; margin-top:10px}
 .rbtnrow .sec{height:52px; font-size:15px}
 .sms-btn{text-decoration:none; color:#fff}
 .sms-btn.off{opacity:.5; pointer-events:none}
@@ -790,7 +790,6 @@ select:focus{outline:2px solid var(--focus); outline-offset:-2px}
         </div>
         <pre class="rpreview" id="repText" aria-live="polite"></pre>
         <div class="rbtnrow">
-          <button type="button" id="repCopyBtn" class="sec b3d sky">📋 복사하기</button>
           <a class="sec b3d green sms-btn" id="smsReportBtn" role="button" tabindex="0">💬 문자 보고</a>
         </div>
         <div class="copymsg" id="repMsg" aria-live="polite"></div>
@@ -2014,9 +2013,6 @@ function renderReport(){
   var pre = $('repText');
   pre.textContent = rep.text;
   pre.className = 'rpreview' + (rep.empty ? ' empty' : '');
-  var copyBtn = $('repCopyBtn');
-  copyBtn.disabled = !!rep.empty;
-  copyBtn.classList.toggle('off', !!rep.empty);
   var sms = $('smsReportBtn');
   if(rep.empty){
     sms.removeAttribute('href');
@@ -2045,19 +2041,6 @@ function selectRepText(){
     sel.removeAllRanges();
     sel.addRange(r);
   }catch(e){}
-}
-function doReportCopy(){
-  var rep = buildReport();
-  if(rep.empty){ showRepMsg('복사할 보고 양식이 없습니다.', false); return false; }
-  var ok = copyText(rep.text);
-  if(ok){
-    vibrate(10);
-    showRepMsg('✅ 보고 양식 복사됨!', true);
-  } else {
-    selectRepText();
-    showRepMsg('⚠️ 길게 눌러 복사하세요.', false);
-  }
-  return ok;
 }
 
 /* ───── 요일별 통계 ───── */
@@ -2438,7 +2421,6 @@ function bindEvents(){
     vibrate(8);
     switchTab('records');
   });
-  $('repCopyBtn').addEventListener('click', doReportCopy);
   $('smsReportBtn').addEventListener('click', function(e){
     if(this.classList.contains('off')){ e.preventDefault(); return; }
     var rep = buildReport();
