@@ -1936,7 +1936,11 @@ function buildReport(){
     if(rows.length) secs.push({ dir:dirs[i], rows:rows });
   }
   if(!count) return { empty:true, text:'해당 조건의 탑승 기록이 없습니다.', total:0, cars:0 };
-  var head = '[' + date + (wd ? '(' + wd + ')' : '') + ' ' + (ui.rVeh ? ui.rVeh + ' ' : '') + (ui.rDir || '전체') + (ui.rSlot ? ' · ' + ui.rSlot : '') + ' 인원보고]';
+  /* 날짜는 연도 끝 두 자리만: 2026-12-31 → 26-12-31(목) */
+  var dshort = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.slice(2) : date;
+  /* 시간대가 '전체'(빈 값)면 가운데 점을 넣지 않는다 */
+  var slotLbl = (ui.rSlot && ui.rSlot !== '전체') ? ui.rSlot : '';
+  var head = '[' + dshort + (wd ? '(' + wd + ')' : '') + ' ' + (ui.rVeh ? ui.rVeh + ' ' : '') + (ui.rDir || '전체') + (slotLbl ? ' · ' + slotLbl : '') + ' 인원보고]';
   var lines = [head];
   function rowLine(r){
     return '• ' + r.veh + (r.slot && r.slot !== '전체' ? ' (' + r.slot + ')' : '') + ' : ' + r.n + '명';
@@ -1952,8 +1956,8 @@ function buildReport(){
       for(var t=0;t<secs[s].rows.length;t++) lines.push(rowLine(secs[s].rows[t]));
     }
   }
+  /* 본문 바로 아래 구분선 한 줄로 끝낸다 (합계 줄 없음) */
   lines.push(REP_LINE);
-  lines.push(ui.rVeh ? ('합계 : ' + total + '명') : ('합계 : ' + total + '명 (' + Object.keys(vset).length + '대)'));
   return { empty:false, text:lines.join('\n'), total:total, cars:Object.keys(vset).length };
 }
 function renderReport(){
