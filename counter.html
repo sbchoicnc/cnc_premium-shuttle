@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>셔틀탑승인원보고</title>
+<style>
+:root{
+  --ground:#F2F5FA; --card:#FFFFFF; --fill:#EEF1F7;
+  --text:#111214; --quiet:#5B6270; --faint:#98A0AC;
+  --key:#111214; --on-key:#FFFFFF; --focus:#2E78F2;
+  --ok:#0B6B3A; --danger:#B42318;
+  --bevel:#C7CEDA; --raise-hi:rgba(255,255,255,.92);
+  --raise:linear-gradient(180deg,#FFFFFF 0%,#F2F4F8 52%,#E5E9F0 100%);
+  --track:#E3E8F1;
+  --inset-shadow:inset 0 2px 4px rgba(15,23,42,.10), inset 0 -1px 0 rgba(255,255,255,.85);
+  --inset-line:rgba(15,23,42,.09);
+  --well-shadow:inset 0 2px 4px rgba(15,23,42,.09), inset 0 1px 0 rgba(15,23,42,.05), inset 0 -1px 0 rgba(255,255,255,.85);
+  --gloss-strong:linear-gradient(180deg, rgba(255,255,255,.36) 0%, rgba(255,255,255,.11) 42%, rgba(255,255,255,0) 62%);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235B6270' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F1116; --card:#1A1D25; --fill:rgba(255,255,255,.075);
+    --text:#F4F5F7; --quiet:#B4BAC6; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214; --focus:#6FA8FF;
+    --ok:#5BD68C; --danger:#FF7A6E;
+    --bevel:#07080B; --raise-hi:rgba(255,255,255,.14);
+    --raise:linear-gradient(180deg,#353B4A 0%,#282D3A 52%,#212531 100%);
+    --track:#242938;
+    --inset-shadow:inset 0 2px 5px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.06);
+    --inset-line:rgba(255,255,255,.08);
+    --well-shadow:inset 0 2px 5px rgba(0,0,0,.5), inset 0 1px 0 rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.05);
+    --gloss-strong:linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.06) 42%, rgba(255,255,255,0) 62%);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B4BAC6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;background:var(--ground)}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground); color:var(--text);
+  font-family:Pretendard,'Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; line-height:1.45;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  overflow-x:hidden;
+}
+button,input,select{font:inherit;color:inherit}
+button{
+  border:0;background:none;padding:0;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+[hidden]{display:none !important}
+
+.app{
+  max-width:520px; margin:0 auto; min-width:0;
+  padding:8px 12px calc(30px + env(safe-area-inset-bottom));
+}
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:var(--ground);
+  padding:4px 0 8px;
+}
+
+/* ───── 상단 탭: 볼록한 입체 광택 알약 ───── */
+.tabs{
+  display:flex; gap:7px; padding:6px; border-radius:999px;
+  background:var(--fill);
+  box-shadow:var(--inset-shadow);
+}
+.tab{
+  position:relative; overflow:hidden; isolation:isolate;
+  flex:1 1 0; min-width:0; height:46px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  padding:0 6px 3px; line-height:1;
+  font-size:14px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap;
+  color:var(--quiet);
+  background:var(--raise);
+  box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.09), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, color .15s ease;
+}
+.tab:active{
+  transform:translateY(3px) scale(.985); transition-duration:.06s; transition-timing-function:ease-out;
+  box-shadow:0 0 0 var(--bevel), inset 0 2px 3px rgba(15,23,42,.16);
+}
+.tab.on{
+  color:#fff; text-shadow:0 1px 2px rgba(6,16,64,.42);
+  background:linear-gradient(180deg,#4F80F4 0%,#2950C8 46%,#1B369C 100%);
+  box-shadow:0 3px 0 #0F2068, 0 7px 13px rgba(26,51,150,.30),
+             inset 0 1px 1px rgba(255,255,255,.55), inset 0 -3px 5px rgba(6,18,80,.30);
+}
+.tab.on::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:var(--gloss-strong);
+}
+.tab.on:active{
+  box-shadow:0 0 0 #0F2068, inset 0 2px 4px rgba(0,0,0,.30), inset 0 1px 1px rgba(255,255,255,.32);
+}
+
+.panel{min-width:0}
+
+/* ───── 날짜 ───── */
+.datebar{display:flex; align-items:center; gap:6px; margin-top:2px}
+.sqbtn{
+  flex:0 0 46px; width:46px; height:48px; border-radius:15px;
+  background:var(--raise); color:var(--text);
+  display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  padding:0 0 3px;
+  font-size:14px; font-weight:800;
+  box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+}
+.sqbtn:active{transform:translateY(3px); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--bevel), inset 0 1px 3px rgba(15,23,42,.15)}
+.datefield{
+  position:relative; flex:1 1 auto; min-width:0; height:48px;
+  border-radius:15px; background:var(--card);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  overflow:hidden;
+  box-shadow:var(--inset-shadow);
+}
+.datefield input{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; border:0; margin:0; padding:0; cursor:pointer;
+}
+.dmain{font-size:17px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap}
+.wkbadge{
+  display:inline-flex; align-items:center; height:24px; padding:0 7px;
+  border-radius:8px; background:var(--fill);
+  font-size:13.5px; font-weight:800; color:var(--quiet); white-space:nowrap;
+}
+.wkbadge.sun{color:var(--danger)}
+.wkbadge.sat{color:#1D4ED8}
+@media (prefers-color-scheme: dark){ .wkbadge.sat{color:#8AB4FF} }
+.todaybtn{
+  flex:0 0 auto; height:48px; padding:0 14px 3px; border-radius:15px;
+  background:var(--raise); color:var(--text);
+  display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  font-size:14px; font-weight:800; white-space:nowrap;
+  box-shadow:0 3px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+}
+.todaybtn:active{transform:translateY(3px); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--bevel), inset 0 1px 3px rgba(15,23,42,.15)}
+
+.rowlab{
+  margin:12px 2px 4px; font-size:12.5px; font-weight:700; color:var(--quiet);
+  display:flex; align-items:baseline; gap:4px;
+}
+.rowlab .opt{font-weight:600; color:var(--faint)}
+.rowlab.vehlab{align-items:center}
+.rowlab .spacer{flex:1 1 auto}
+.labbtn{
+  height:32px; padding:0 12px 2px; border-radius:999px;
+  font-size:12.5px; font-weight:800; color:var(--quiet); white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  background:var(--raise);
+  box-shadow:0 2px 0 var(--bevel), 0 3px 6px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .15s;
+}
+.labbtn:active{transform:translateY(2px); box-shadow:0 0 0 var(--bevel)}
+.labbtn.on{color:#fff; background:linear-gradient(180deg,#4C7BF2 0%,#2647C0 100%); box-shadow:0 2px 0 #0F2068, inset 0 1px 0 rgba(255,255,255,.4)}
+.labbtn.add{
+  color:#0B7A52; margin-right:6px;
+  background:linear-gradient(180deg,#F4FFFA 0%,#DFF7EC 55%,#C9F0E0 100%);
+  box-shadow:0 2px 0 #9FDCC4, 0 2px 6px rgba(16,150,100,.18), inset 0 1px 0 rgba(255,255,255,.9);
+}
+@media (prefers-color-scheme: dark){
+  .labbtn.add{
+    color:#7FF0C4;
+    background:linear-gradient(180deg,#1E3B34 0%,#173029 55%,#12261F 100%);
+    box-shadow:0 2px 0 #08140F, 0 2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+}
+/* 내 셔틀 고정 알약 버튼 */
+.labbtn.pin{
+  padding:0 10px 2px; font-size:12px; letter-spacing:-0.02em;
+  margin-right:6px; min-width:0; max-width:132px; overflow:hidden;
+}
+.labbtn.pin .pinlbl{display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.labbtn.pin.on{
+  color:#4A2A00; text-shadow:0 1px 0 rgba(255,255,255,.55);
+  background:linear-gradient(180deg,#FFF6D2 0%,#FFD65C 55%,#F3B41B 100%);
+  box-shadow:0 2px 0 #A97400, 0 3px 8px rgba(190,130,0,.26), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.labbtn.pin.other{
+  color:#8A5A00;
+  background:linear-gradient(180deg,#FFFDF4 0%,#FFF6DA 55%,#FBEFC6 100%);
+  box-shadow:0 2px 0 #E0C680, 0 3px 6px rgba(190,140,20,.14), inset 0 1px 0.5px rgba(255,255,255,.9);
+}
+@media (prefers-color-scheme: dark){
+  .labbtn.pin.on{
+    color:#2B1A00; text-shadow:none;
+    background:linear-gradient(180deg,#FFEDB0 0%,#F2C445 55%,#D69E16 100%);
+    box-shadow:0 2px 0 #6E4F00, 0 3px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .labbtn.pin.other{
+    color:#FFD98A;
+    background:linear-gradient(180deg,#3A2F18 0%,#2E2512 55%,#251D0D 100%);
+    box-shadow:0 2px 0 #120D04, 0 3px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+}
+
+/* 가로 스크롤 칩 */
+.strip{
+  position:relative;
+  display:flex; gap:8px; overflow-x:auto; overscroll-behavior-x:contain;
+  padding:3px 12px 10px; margin:0 -12px; min-width:0;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.strip::-webkit-scrollbar{display:none}
+.chip{
+  position:relative; overflow:hidden; isolation:isolate;
+  flex:0 0 auto; height:44px; padding:0 14px 3px; border-radius:999px;
+  background:var(--raise); color:var(--text);
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; line-height:1;
+  font-size:15px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap;
+  box-shadow:0 3px 0 var(--bevel), 0 5px 10px rgba(15,23,42,.09), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s, color .18s;
+}
+.chip:active{transform:translateY(3px); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--bevel), inset 0 1px 3px rgba(15,23,42,.14)}
+.chip.on{
+  color:#fff; text-shadow:0 1px 2px rgba(10,25,90,.38);
+  background:linear-gradient(180deg,#62BAFF 0%,#2E78F2 48%,#1C4FD0 100%);
+  box-shadow:0 0 0 2px rgba(70,150,255,.32), 0 3px 0 #123490, 0 7px 13px rgba(37,99,235,.32),
+             inset 0 1px 1px rgba(255,255,255,.6), inset 0 -3px 5px rgba(10,30,110,.26);
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+}
+.chip.on::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:var(--gloss-strong);
+}
+.chip.on:active{
+  box-shadow:0 0 0 2px rgba(70,150,255,.28), 0 0 0 #123490, inset 0 2px 4px rgba(10,30,110,.30), inset 0 1px 1px rgba(255,255,255,.34);
+}
+.chip .cnt{
+  min-width:20px; height:20px; padding:0 6px; border-radius:999px;
+  background:var(--track); color:var(--text);
+  font-size:12px; font-weight:800; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.chip.on .cnt{background:rgba(255,255,255,.26); color:#fff}
+.chip.slot{height:44px; font-size:14px; padding:0 14px 3px; color:var(--quiet)}
+.chip.slot.on{
+  color:#fff;
+  background:linear-gradient(180deg,#55CFF4 0%,#1384CF 48%,#0E67AC 100%);
+  box-shadow:0 0 0 2px rgba(60,180,240,.28), 0 3px 0 #0A4478, 0 7px 13px rgba(18,127,200,.32),
+             inset 0 1px 1px rgba(255,255,255,.6), inset 0 -3px 5px rgba(8,60,110,.28);
+}
+.chip .pinmark{font-size:11px; line-height:1; margin-right:-3px}
+.chip.my{--bevel:#DFB34A}
+@media (prefers-color-scheme: dark){ .chip.my{--bevel:#6A5220} }
+
+/* 호차 추가/관리 박스 */
+.vehstatus{min-height:0; margin:4px 4px 0; font-size:12.5px; font-weight:700; color:var(--quiet)}
+.vehstatus:empty{display:none}
+.vehstatus.ok{color:var(--ok)}
+.vehstatus.err{color:var(--danger)}
+.vehbox{margin-top:8px; padding:10px; border-radius:18px; background:var(--card); box-shadow:0 1px 2px rgba(15,23,42,.05), 0 6px 16px rgba(15,23,42,.06)}
+.vehform{display:flex; gap:6px; align-items:center}
+.vehform input{
+  flex:1 1 auto; min-width:0; height:52px; border-radius:14px;
+  border:1px solid var(--inset-line); background:var(--fill); padding:0 12px;
+  font-size:15px; font-weight:700; color:var(--text); outline:none;
+  box-shadow:var(--inset-shadow);
+}
+.vehform input::placeholder{color:var(--faint); font-weight:600}
+.vehform input:focus{outline:2px solid var(--focus); outline-offset:-2px}
+.vehform .sec{flex:0 0 auto; padding:0 13px 4px; font-size:15px; min-width:60px}
+.vehmsg{font-size:13px; font-weight:700; color:var(--danger); margin:6px 4px 0}
+.vehmsg:empty{display:none}
+.vmhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:2px 2px 8px; font-size:14.5px; font-weight:800}
+.vmsub{font-size:11.5px; font-weight:600; color:var(--quiet); white-space:nowrap}
+.vmlist{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-height:264px; overflow-y:auto; overscroll-behavior:contain; padding:1px}
+.vmitem{
+  display:flex; align-items:center; gap:6px; min-width:0;
+  background:var(--fill); border-radius:14px; padding:6px 6px 6px 10px;
+  min-height:52px;
+}
+.vmitem.pend{grid-column:1 / -1}
+.vmname{flex:1 1 auto; min-width:0; font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vmpend{font-size:12.5px; font-weight:800; color:var(--danger); white-space:nowrap; margin-left:auto}
+.vmitem .tiny{height:40px; min-width:44px; padding:0 8px 2px}
+
+/* 등원/하원 입체 광택 토글 */
+.dirrow{display:flex; gap:9px; margin-top:10px}
+.dirbtn{
+  position:relative; overflow:hidden; isolation:isolate;
+  flex:1 1 0; min-width:0; height:52px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; line-height:1; padding:0 8px 3px;
+  font-size:17px; font-weight:800; letter-spacing:-0.01em; white-space:nowrap;
+  color:var(--tcol,#1D56C4);
+  background:var(--tbg,linear-gradient(180deg,#FBFDFF 0%,#E9F2FF 55%,#D8E8FF 100%));
+  box-shadow:0 3px 0 var(--tedge,#B5CCF0), 0 5px 9px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, background .2s, color .2s;
+}
+.dirbtn[data-dir="등원"]{--tcol:#1D56C4; --tbg:linear-gradient(180deg,#FBFDFF 0%,#E9F2FF 55%,#D8E8FF 100%); --tedge:#B5CCF0}
+.dirbtn[data-dir="하원"]{--tcol:#C2530A; --tbg:linear-gradient(180deg,#FFFDF8 0%,#FFF1DF 55%,#FFE4C4 100%); --tedge:#EFC79B}
+.dirbtn::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+  background:var(--gloss-strong);
+  transition:opacity .15s;
+}
+.dirbtn:active{transform:translateY(3px) scale(.985); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--tedge,#B5CCF0), inset 0 1px 3px rgba(15,23,42,.14)}
+.dirbtn.on{color:#fff}
+.dirbtn.on::before{opacity:1}
+.dirbtn.on[data-dir="등원"]{
+  background:linear-gradient(180deg,#6BC6FF 0%,#1F63E0 48%,#174FBC 100%);
+  box-shadow:0 4px 0 #0F3585, 0 8px 15px rgba(31,99,224,.30), inset 0 1px 1px rgba(255,255,255,.58), inset 0 -3px 5px rgba(8,28,100,.24);
+  text-shadow:0 1px 2px rgba(10,25,90,.42);
+}
+.dirbtn.on[data-dir="하원"]{
+  background:linear-gradient(180deg,#FFB65C 0%,#DD6200 48%,#BF4E00 100%);
+  box-shadow:0 4px 0 #7E3300, 0 8px 15px rgba(215,95,0,.30), inset 0 1px 1px rgba(255,255,255,.58), inset 0 -3px 5px rgba(120,45,0,.24);
+  text-shadow:0 1px 2px rgba(110,40,0,.42);
+}
+@media (prefers-color-scheme: dark){
+  .dirbtn[data-dir="등원"]{--tcol:#8CC0FF; --tbg:linear-gradient(180deg,#25304A 0%,#1D2740 55%,#182035 100%); --tedge:#070B16}
+  .dirbtn[data-dir="하원"]{--tcol:#FFBE7A; --tbg:linear-gradient(180deg,#3A2A1C 0%,#2E2015 55%,#251A10 100%); --tedge:#150D06}
+}
+
+/* ───── 계수기 카드 ───── */
+.card{background:var(--card); border-radius:26px; padding:12px; box-shadow:0 1px 2px rgba(15,23,42,.035), 0 10px 26px rgba(15,23,42,.06)}
+.counter{margin-top:12px; padding:14px 14px 16px}
+.ctx{
+  font-size:13px; font-weight:700; color:var(--quiet); text-align:center;
+  letter-spacing:-0.005em; line-height:1.4;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bigrow{display:flex; align-items:center; justify-content:center; margin-top:4px; padding:2px 0 0}
+.big{display:inline-flex; align-items:baseline; gap:0.11em; font-size:92px; line-height:1; font-weight:800; letter-spacing:-0.035em; font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1; -webkit-user-select:none; user-select:none}
+.big .unit{font-size:27px; font-weight:700; color:var(--quiet); letter-spacing:0; line-height:1}
+#bigVal{display:inline-block}
+#bigVal.bump{animation:bump .34s cubic-bezier(.3,1.2,.5,1)}
+@keyframes bump{
+  0%{transform:scale(1) translateY(0)}
+  32%{transform:scale(1.2) translateY(-7px)}
+  62%{transform:scale(.95) translateY(1px)}
+  100%{transform:scale(1) translateY(0)}
+}
+.hint{
+  min-height:18px; font-size:13px; font-weight:600; color:var(--quiet); line-height:18px;
+  text-align:center; margin-top:3px;
+}
+.hint.ok{color:var(--ok); font-weight:800}
+
+/* 초대형 3D 입체 광택 ＋1 메인 버튼 */
+.plus1{
+  position:relative; overflow:hidden; isolation:isolate;
+  margin-top:10px; width:100%; height:140px; border-radius:24px;
+  padding:0 2px 7px 0;
+  color:#fff; font-size:40px; font-weight:900; letter-spacing:.005em; line-height:1;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  --edge:#12308F;
+  background:linear-gradient(180deg,#7CD3FF 0%,#3F92FF 26%,#2463E8 64%,#1A46C4 100%);
+  box-shadow:0 6px 0 var(--edge), 0 13px 20px rgba(18,48,143,.24), 0 4px 8px rgba(18,48,143,.16),
+             inset 0 1.5px 1px rgba(255,255,255,.6), inset 0 -6px 10px rgba(9,26,88,.26);
+  text-shadow:0 2px 3px rgba(9,24,88,.45);
+  transition:transform .36s cubic-bezier(.34,1.56,.64,1), box-shadow .36s cubic-bezier(.34,1.56,.64,1);
+  -webkit-user-select:none; user-select:none;
+}
+.plus1::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:
+    radial-gradient(120% 85% at 50% -30%, rgba(255,255,255,.42) 0%, rgba(255,255,255,.12) 38%, rgba(255,255,255,0) 64%),
+    linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.07) 42%, rgba(255,255,255,0) 58%);
+}
+.plus1[data-dir="하원"]{
+  --edge:#8F3A00;
+  background:linear-gradient(180deg,#FFDC86 0%,#FFA63A 26%,#EE6A06 64%,#D25400 100%);
+  box-shadow:0 6px 0 var(--edge), 0 13px 20px rgba(190,80,0,.24), 0 4px 8px rgba(190,80,0,.16),
+             inset 0 1.5px 1px rgba(255,255,255,.6), inset 0 -6px 10px rgba(120,45,0,.24);
+  text-shadow:0 2px 3px rgba(110,42,0,.45);
+}
+.plus1:active, .plus1.press{
+  transform:translateY(6px) scale(.986);
+  transition-duration:.06s; transition-timing-function:ease-out;
+  box-shadow:0 0 0 var(--edge), 0 4px 8px rgba(18,48,143,.26),
+             inset 0 1.5px 1px rgba(255,255,255,.35), inset 0 -4px 8px rgba(9,26,88,.3);
+}
+
+/* 보조 3D 입체 버튼 */
+.sec{
+  height:52px; border-radius:16px;
+  font-size:15px; font-weight:800; white-space:nowrap; letter-spacing:-0.01em;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; line-height:1; padding:0 12px;
+}
+.b3d{
+  position:relative; overflow:hidden; isolation:isolate;
+  color:#fff; border-radius:16px; padding-bottom:4px;
+  font-weight:800; letter-spacing:-0.01em; line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.32);
+  background:linear-gradient(180deg,var(--g-hi,#AEB9C8) 0%, var(--g-mid,#6B7789) 50%, var(--g-lo,#576374) 100%);
+  --edge:#3A4453;
+  box-shadow:0 4px 0 var(--edge), 0 8px 14px rgba(15,23,42,.14), 0 2px 4px rgba(15,23,42,.10),
+             inset 0 1.5px 1px rgba(255,255,255,.46), inset 0 -3px 5px rgba(0,0,0,.14);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s cubic-bezier(.34,1.56,.64,1);
+}
+.b3d::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.09) 42%, rgba(255,255,255,0) 60%);
+}
+.b3d:active{
+  transform:translateY(4px) scale(.985); transition-duration:.06s; transition-timing-function:ease-out;
+  box-shadow:0 0 0 var(--edge), 0 3px 6px rgba(15,23,42,.14), inset 0 1px 1px rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.16);
+}
+.b3d.rose{--g-hi:#FF8FA0; --g-mid:#DC3450; --g-lo:#BE2542; --edge:#84122A}
+.b3d.green{--g-hi:#5FE39E; --g-mid:#0E8A50; --g-lo:#0A6C3E; --edge:#064A2A}
+.b3d.slate{--g-hi:#AEB9C8; --g-mid:#6B7789; --g-lo:#576374; --edge:#3A4453}
+.b3d.navy{--g-hi:#7186E6; --g-mid:#2B3F9E; --g-lo:#1E2E7C; --edge:#111B52}
+.b3d.sky{--g-hi:#6CC8FF; --g-mid:#1F7FE0; --g-lo:#145FB5; --edge:#0C3F7C}
+.b3d.pill{border-radius:999px}
+.b3d.pill::before{border-radius:999px}
+
+.minirow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px}
+.minirow .sec{font-size:16px; height:54px}
+.direct{display:flex; gap:8px; margin-top:16px; align-items:stretch}
+.direct input{
+  flex:1 1 auto; min-width:0; height:52px; border-radius:14px;
+  background:var(--fill); border:1px solid var(--inset-line); padding:0 8px; text-align:center;
+  font-size:17px; font-weight:800; appearance:none; -moz-appearance:textfield; outline:none;
+  box-shadow:var(--well-shadow);
+}
+.direct input::placeholder{font-weight:600; color:var(--quiet); font-size:15px}
+.direct input:focus{outline:2px solid var(--focus); outline-offset:-2px}
+.direct input::-webkit-outer-spin-button,
+.direct input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.direct .sec{flex:0 0 auto; padding-left:11px; padding-right:11px; font-size:15px; letter-spacing:-0.02em}
+
+/* 합계·요약 카드 */
+.sumhead{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  margin:18px 4px 8px;
+}
+.sumhead .st{
+  font-size:13px; font-weight:600; color:var(--quiet); letter-spacing:-0.005em;
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.sumhead .sn{font-size:20px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap}
+.sumgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:10px}
+.sumcard{
+  position:relative; overflow:hidden; isolation:isolate;
+  min-width:0; border-radius:16px; padding:11px 14px 12px;
+  background:var(--raise); color:var(--text);
+  box-shadow:0 2px 0 var(--bevel), 0 4px 9px rgba(15,23,42,.07), inset 0 1px 0.5px var(--raise-hi);
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left;
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s, color .18s;
+}
+.sumcard:active{transform:translateY(2px) scale(.98); transition-duration:.06s; transition-timing-function:ease-out; box-shadow:0 0 0 var(--bevel), inset 0 1px 3px rgba(15,23,42,.14)}
+.sumcard .sv{
+  font-size:13px; font-weight:700; color:var(--quiet);
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.sumcard .sn2{font-size:22px; font-weight:800; letter-spacing:-0.02em; line-height:1.15}
+.sumcard .sn2 small{font-size:12px; font-weight:700; color:var(--quiet); margin-left:2px}
+.sumcard.on{
+  background:linear-gradient(180deg,#62BAFF 0%,#2E78F2 48%,#1C4FD0 100%);
+  color:#fff; text-shadow:0 1px 2px rgba(10,25,90,.38);
+  box-shadow:0 2px 0 #123490, 0 5px 11px rgba(37,99,235,.30),
+             inset 0 1px 1px rgba(255,255,255,.58), inset 0 -2px 4px rgba(10,30,110,.22);
+}
+.sumcard.on::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:var(--gloss-strong);
+}
+.sumcard.on .sv,.sumcard.on .sn2 small{color:rgba(255,255,255,.82); text-shadow:none}
+.sumcard:only-child{flex-direction:row; align-items:baseline; justify-content:space-between; gap:10px; padding:12px 16px 13px}
+.sumempty{
+  grid-column:1 / -1; background:var(--card); border-radius:16px; padding:14px;
+  font-size:13.5px; font-weight:600; color:var(--quiet); text-align:center;
+  box-shadow:var(--inset-shadow);
+}
+
+/* 기록·수정 */
+.panel > .card:first-child{margin-top:2px}
+.fgrid{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:6px}
+select{
+  appearance:none; -webkit-appearance:none;
+  width:100%; min-width:0; height:44px; border-radius:14px; border:1px solid var(--inset-line);
+  background-color:var(--fill); background-image:var(--chev);
+  background-repeat:no-repeat; background-position:right 8px center; background-size:10px 6px;
+  padding:0 22px 0 9px; font-size:13.5px; font-weight:700; color:var(--text);
+  outline:none; text-overflow:ellipsis;
+  box-shadow:var(--inset-shadow);
+}
+select:focus{outline:2px solid var(--focus); outline-offset:-2px}
+.btnrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.btnrow .sec{font-size:14.5px; height:52px}
+.copymsg{min-height:17px; margin-top:6px; font-size:12.5px; font-weight:700; text-align:center; color:var(--quiet)}
+.copymsg.ok{color:var(--ok)}
+
+/* 차량별 인원보고 카드 */
+.repcard{margin-top:2px}
+.rgrid{display:grid; grid-template-columns:1.15fr 1fr; gap:6px}
+.rgrid select{font-size:13px; padding:0 20px 0 8px; background-position:right 6px center}
+/* 계수기 탭 하단: 이 차량 보고 바로가기 (작은 입체 알약 버튼) */
+.repjump{margin-top:12px; display:flex; justify-content:flex-end}
+.repjumpbtn{height:46px; padding:0 17px 4px; font-size:14.5px; font-weight:800; letter-spacing:-0.01em}
+.rpreview{
+  margin:10px 0 0; padding:12px 13px; border-radius:16px;
+  background:var(--fill); border:1px solid var(--inset-line);
+  box-shadow:var(--inset-shadow);
+  font-family:inherit; font-size:14.5px; font-weight:700; line-height:1.62; color:var(--text);
+  white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-user-select:text; user-select:text;
+  max-height:300px; overflow-y:auto; overscroll-behavior:contain;
+}
+.rpreview.empty{color:var(--quiet); font-weight:600}
+.rbtnrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.rbtnrow .sec{height:52px; font-size:15px}
+.sms-btn{text-decoration:none; color:#fff}
+.sms-btn.off{opacity:.5; pointer-events:none}
+.rbtnrow .sec.off, .rbtnrow .sec:disabled{opacity:.5}
+.recmeta{
+  display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  margin:12px 2px 6px; font-size:13px; font-weight:600; color:var(--quiet);
+}
+.recmeta strong{color:var(--text); font-weight:800}
+#recList{display:flex; flex-direction:column; gap:8px}
+.rec{background:var(--card); border-radius:16px; padding:10px 12px 10px; box-shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.05)}
+.rec-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.rec-d{font-size:14.5px; font-weight:800; letter-spacing:-0.01em}
+.rec-tags{display:flex; gap:4px; flex:0 0 auto}
+.tag{
+  display:inline-flex; align-items:center; height:22px; padding:0 8px;
+  border-radius:999px; background:var(--fill);
+  font-size:12px; font-weight:700; color:var(--text); white-space:nowrap;
+}
+.rec-mid{display:flex; align-items:center; gap:8px; margin-top:6px}
+.rec-v{font-size:17px; font-weight:800; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rec-n{font-size:24px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin-right:auto}
+.rec-n small{font-size:12px; font-weight:700; color:var(--quiet); margin-left:1px}
+.rec-acts{display:flex; gap:6px; margin-left:auto; flex:0 0 auto}
+.rec-warn{font-size:13px; font-weight:800; color:var(--danger); margin-right:auto}
+.tiny{
+  position:relative; overflow:hidden; isolation:isolate;
+  height:44px; min-width:48px; padding:0 10px 2px; border-radius:14px;
+  background:var(--raise); color:var(--text);
+  font-size:13px; font-weight:800; white-space:nowrap; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 0 var(--bevel), 0 3px 7px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .15s;
+}
+.tiny:active{transform:translateY(2px); transition-duration:.06s; box-shadow:0 0 0 var(--bevel)}
+.tiny.danger{color:var(--danger)}
+.tiny.key{background:linear-gradient(180deg,#7186E6 0%,#2B3F9E 50%,#1E2E7C 100%); color:#fff; box-shadow:0 2px 0 #111B52, 0 3px 6px rgba(43,63,158,.3), inset 0 1px 0 rgba(255,255,255,.4); text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.tiny.solid-danger{background:linear-gradient(180deg,#F0525F 0%,#C42034 100%); color:#fff; box-shadow:0 2px 0 #7E1220, 0 3px 6px rgba(196,32,52,.3), inset 0 1px 0 rgba(255,255,255,.4); text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.editnum{
+  flex:0 0 74px; width:74px; height:44px; border-radius:14px; border:1px solid var(--inset-line);
+  background:var(--fill); text-align:center; font-size:18px; font-weight:800;
+  appearance:none; -moz-appearance:textfield; outline:none; box-shadow:var(--inset-shadow);
+}
+.editnum:focus{outline:2px solid var(--focus); outline-offset:-2px}
+.editnum::-webkit-outer-spin-button,
+.editnum::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.empty{
+  background:var(--card); border-radius:16px; padding:22px 16px;
+  text-align:center; font-size:14px; font-weight:600; color:var(--quiet); line-height:1.6;
+}
+
+/* 요일별 통계 */
+.seg3{display:flex; gap:5px; background:var(--fill); padding:5px; border-radius:999px; margin-top:8px; box-shadow:var(--inset-shadow)}
+.seg3 button{
+  position:relative; overflow:hidden; isolation:isolate;
+  flex:1 1 0; min-width:0; height:42px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0 4px 2px; line-height:1;
+  font-size:14px; font-weight:800; color:var(--quiet);
+  background:var(--raise);
+  box-shadow:0 2px 0 var(--bevel), 0 3px 6px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s, color .18s;
+}
+.seg3 button:active{transform:translateY(2px); transition-duration:.06s; box-shadow:0 0 0 var(--bevel)}
+.seg3 button.on{
+  color:#fff; text-shadow:0 1px 2px rgba(10,25,90,.4);
+  background:linear-gradient(180deg,#5FB8FF 0%,#2E78F2 48%,#1C4FD0 100%);
+  box-shadow:0 2px 0 #123490, 0 4px 10px rgba(37,99,235,.4), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.statsnote{margin:10px 4px 0; font-size:13px; font-weight:600; color:var(--quiet); line-height:1.5}
+.statsnote:empty{display:none}
+.stats .card, .statsgrid > .card{margin-top:10px}
+.ctitle{
+  margin:2px 2px 6px; font-size:15px; font-weight:800; letter-spacing:-0.01em;
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+}
+.ctitle .csub{font-size:12px; font-weight:600; color:var(--quiet); white-space:nowrap}
+.wkrow{padding:9px 2px 7px}
+.wkhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.wkday{font-size:15px; font-weight:800}
+.wkavg{font-size:19px; font-weight:800; letter-spacing:-0.02em}
+.wkavg small{font-size:12px; font-weight:700; color:var(--quiet); margin-left:2px}
+.wkrow.dim .wkday,.wkrow.dim .wkavg{color:var(--quiet)}
+.wktrack{height:14px; border-radius:999px; background:var(--track); overflow:hidden; margin:6px 0 5px; box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
+.wkbar{
+  height:100%; border-radius:999px; min-width:0;
+  background:linear-gradient(90deg,var(--b1,#60A5FA),var(--b2,#2563EB));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(15,23,42,.2);
+  transition:width .45s cubic-bezier(.3,.9,.3,1);
+}
+.wkrow[data-wd="0"] .wkbar{--b1:#FB7185; --b2:#EF4444}
+.wkrow[data-wd="1"] .wkbar{--b1:#3B82F6; --b2:#22D3EE}
+.wkrow[data-wd="2"] .wkbar{--b1:#8B5CF6; --b2:#D946EF}
+.wkrow[data-wd="3"] .wkbar{--b1:#F59E0B; --b2:#FACC15}
+.wkrow[data-wd="4"] .wkbar{--b1:#10B981; --b2:#84CC16}
+.wkrow[data-wd="5"] .wkbar{--b1:#F43F5E; --b2:#FB923C}
+.wkrow[data-wd="6"] .wkbar{--b1:#6366F1; --b2:#A855F7}
+.wkmeta{font-size:12.5px; font-weight:600; color:var(--quiet)}
+.rhead,.rrow{
+  display:grid; grid-template-columns:56px minmax(0,1fr) 46px 46px; gap:8px;
+  align-items:center; padding:6px 2px;
+}
+.rhead{font-size:12px; font-weight:700; color:var(--quiet); padding-bottom:2px}
+.rhead span:nth-child(3),.rhead span:nth-child(4),.rc,.ra{text-align:right}
+.rrow{font-size:14px}
+.rn{font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rbar{height:11px; border-radius:999px; background:var(--track); overflow:hidden; box-shadow:inset 0 1px 2px rgba(15,23,42,.18)}
+.rbar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#60A5FA,#2563EB); opacity:.55; box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.rrow.sel .rn,.rrow.sel .rc,.rrow.sel .ra{font-weight:800}
+.rrow.sel .rbar i{opacity:1; background:linear-gradient(90deg,#38BDF8,#2563EB); box-shadow:0 0 8px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.45)}
+.rc{font-weight:700}
+.ra{font-weight:600; color:var(--quiet)}
+.trendsum{font-size:13px; font-weight:700; margin:0 2px 4px}
+.trendsum span{color:var(--quiet); font-weight:600}
+.trow{
+  display:grid; grid-template-columns:102px minmax(0,1fr) 46px; gap:8px;
+  align-items:center; padding:5px 2px; font-size:13px;
+}
+.td{font-weight:600; color:var(--quiet); white-space:nowrap}
+.trow.today .td{color:var(--text); font-weight:800}
+.ttrack{height:11px; border-radius:999px; background:var(--track); overflow:hidden; box-shadow:inset 0 1px 2px rgba(15,23,42,.18)}
+.ttrack i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#A78BFA,#6366F1); opacity:.5; box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.trow.today .ttrack i{opacity:1; background:linear-gradient(90deg,#22D3EE,#6366F1); box-shadow:0 0 8px rgba(99,102,241,.4), inset 0 1px 0 rgba(255,255,255,.45)}
+.tn{text-align:right; font-weight:700}
+
+/* 누르는 순간 퍼지는 리플 */
+.ripple{
+  position:absolute; border-radius:50%; pointer-events:none; z-index:0;
+  background:radial-gradient(circle, rgba(255,255,255,.85) 0%, rgba(255,255,255,.32) 42%, rgba(255,255,255,0) 72%);
+  transform:scale(.12); opacity:.9;
+  animation:ripple .6s ease-out forwards;
+}
+@keyframes ripple{
+  0%{transform:scale(.12); opacity:.9}
+  100%{transform:scale(1); opacity:0}
+}
+
+@media (min-width:640px){
+  .app{max-width:760px; padding:12px 20px calc(36px + env(safe-area-inset-bottom))}
+  .strip{flex-wrap:wrap; overflow:visible; gap:9px; margin:0; padding:2px 0 10px}
+  .sumgrid{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+  .big{font-size:112px}
+  .plus1{height:148px}
+  .fgrid{grid-template-columns:1.2fr 1fr 1fr}
+  .rgrid{grid-template-columns:1.25fr 1.05fr .8fr 1fr}
+}
+/* 수업시간대 칩: 좁은 화면에서 작은 글씨로 아담하게, 한 줄에 균등 배치(넘치면 wrap) */
+@media screen and (max-width:480px){
+  #slotStrip{
+    flex-wrap:wrap; overflow:visible; gap:5px;
+    padding:3px 12px 10px; margin:0 -12px;
+  }
+  #slotStrip .chip.slot{
+    flex:1 1 52px; min-width:max-content; max-width:100%;
+    height:37px; padding:0 4px 3px;
+    font-size:11.5px; font-weight:700; letter-spacing:-0.02em;
+  }
+}
+@media (max-width:350px){
+  .tab{font-size:12.5px; height:44px; padding:0 2px}
+  .rowlab{gap:2px}
+  .rowlab.vehlab{font-size:11.5px; letter-spacing:-0.02em}
+  .labbtn{padding:0 8px 2px; font-size:11.5px}
+  .labbtn.pin{padding:0 7px 2px; margin-right:3px; max-width:104px}
+  .labbtn.add{margin-right:3px}
+  .dmain{font-size:15.5px}
+  .big{font-size:82px}
+  .plus1{font-size:36px}
+  .direct{gap:6px}
+  .direct input{font-size:15px; padding:0 4px}
+  .direct input::placeholder{font-size:13px}
+  .direct .sec{font-size:13.5px; padding-left:8px; padding-right:8px}
+  .rgrid{gap:4px}
+  .rgrid select{font-size:12px; padding:0 16px 0 6px; background-position:right 4px center}
+  .rpreview{font-size:13.5px; padding:10px 10px}
+  .rbtnrow{gap:8px}
+  .rbtnrow .sec{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button type="button" class="tab on" data-tab="counter" role="tab" aria-selected="true">🔢 계수기</button>
+      <button type="button" class="tab" data-tab="records" role="tab" aria-selected="false">📋 기록·수정</button>
+      <button type="button" class="tab" data-tab="stats" role="tab" aria-selected="false">📊 요일별 통계</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. 계수기 -->
+    <section id="tab-counter" class="panel" role="tabpanel" aria-label="계수기">
+      <div class="datebar">
+        <button type="button" id="prevDay" class="sqbtn" aria-label="이전 날짜">◀</button>
+        <label class="datefield" aria-label="날짜 선택">
+          <span class="dmain" id="dateMain">2027-01-01</span>
+          <span class="wkbadge" id="dateWk">(금)</span>
+          <input type="date" id="dateInput" aria-label="날짜" />
+        </label>
+        <button type="button" id="nextDay" class="sqbtn" aria-label="다음 날짜">▶</button>
+        <button type="button" id="todayBtn" class="todaybtn">오늘</button>
+      </div>
+
+      <div class="rowlab vehlab">
+        <span>차량(호차)</span>
+        <span class="opt" id="vehCount"></span>
+        <span class="spacer"></span>
+        <button type="button" id="myVehPin" class="labbtn pin" aria-pressed="false" aria-label="내 셔틀 고정"><span class="pinlbl">📌 고정</span></button>
+        <button type="button" id="vehAddBtn" class="labbtn add" aria-label="차량 추가">＋ 추가</button>
+        <button type="button" id="vehEditBtn" class="labbtn" aria-pressed="false">편집</button>
+      </div>
+      <div class="strip" id="vehStrip" role="group" aria-label="차량 선택"></div>
+      <div class="vehstatus" id="vehStatus" aria-live="polite"></div>
+
+      <div class="vehbox" id="vehAddBox" hidden>
+        <div class="vehform">
+          <input type="text" id="vehAddInput" maxlength="14" placeholder="새 호차 이름 (예: 1호)" aria-label="새 호차 이름" autocomplete="off" />
+          <button type="button" id="vehAddOk" class="sec b3d green">추가</button>
+          <button type="button" id="vehAddCancel" class="sec b3d slate">취소</button>
+        </div>
+        <div class="vehmsg" id="vehAddMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="vehbox" id="vehMgrBox" hidden>
+        <div class="vmhead">호차 관리 <span class="vmsub">삭제해도 지난 기록·통계는 남습니다</span></div>
+        <div class="vmlist" id="vehMgrList"></div>
+      </div>
+
+      <div class="dirrow" role="group" aria-label="등원 하원 선택">
+        <button type="button" class="dirbtn on" data-dir="등원">등원</button>
+        <button type="button" class="dirbtn" data-dir="하원">하원</button>
+      </div>
+
+      <div class="rowlab">수업시간대 <span class="opt">선택</span></div>
+      <div class="strip" id="slotStrip" role="group" aria-label="수업시간대 선택"></div>
+
+      <div class="counter card">
+        <div class="ctx" id="ctxLine"></div>
+        <div class="bigrow"><div class="big" aria-live="polite"><span id="bigVal">0</span><span class="unit">명</span></div></div>
+        <div class="hint" id="hintLine" aria-live="polite"></div>
+        <button type="button" id="plus1" class="plus1" data-dir="등원" aria-label="한 명 추가">＋ 1</button>
+        <div class="minirow">
+          <button type="button" id="minus1" class="sec b3d rose">− 1</button>
+          <button type="button" id="plus5" class="sec b3d green">＋ 5</button>
+          <button type="button" id="reset" class="sec b3d slate">초기화</button>
+        </div>
+        <div class="direct">
+          <input type="number" id="directInput" inputmode="numeric" min="0" step="1" placeholder="직접 숫자 입력" aria-label="직접 숫자 입력" />
+          <button type="button" id="directAdd" class="sec b3d green" aria-label="입력한 숫자만큼 더하기">＋ 더하기</button>
+          <button type="button" id="directApply" class="sec b3d navy" aria-label="입력한 숫자로 바꾸기">적용</button>
+        </div>
+      </div>
+
+      <div class="sumhead">
+        <span class="st" id="sumTitle"></span>
+        <span class="sn" id="sumTotal">0명</span>
+      </div>
+      <div class="sumgrid" id="sumGrid"></div>
+      <div class="repjump">
+        <button type="button" id="repJump" class="sec b3d navy pill repjumpbtn" aria-label="현재 선택한 차량의 인원보고 보기">📋 이 차량 보고</button>
+      </div>
+    </section>
+
+    <!-- 2. 기록·수정 -->
+    <section id="tab-records" class="panel" role="tabpanel" aria-label="기록·수정" hidden>
+      <div class="card repcard">
+        <h2 class="ctitle">차량별 인원보고 <span class="csub">날짜·차량·구분·시간대 기준</span></h2>
+        <div class="rgrid">
+          <select id="rDate" aria-label="보고 날짜"></select>
+          <select id="repVeh" aria-label="보고 차량"></select>
+          <select id="rDir" aria-label="보고 구분">
+            <option value="등원">등원</option>
+            <option value="하원">하원</option>
+            <option value="">전체</option>
+          </select>
+          <select id="rSlot" aria-label="보고 시간대"></select>
+        </div>
+        <pre class="rpreview" id="repText" aria-live="polite"></pre>
+        <div class="rbtnrow">
+          <button type="button" id="repCopyBtn" class="sec b3d sky">📋 복사하기</button>
+          <a class="sec b3d green sms-btn" id="smsReportBtn" role="button" tabindex="0">💬 문자 보고</a>
+        </div>
+        <div class="copymsg" id="repMsg" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="fgrid">
+          <select id="fDate" aria-label="날짜 필터"></select>
+          <select id="fVeh" aria-label="차량 필터"></select>
+          <select id="fWk" aria-label="요일 필터"></select>
+        </div>
+        <div class="btnrow">
+          <button type="button" id="copyBtn" class="sec b3d sky pill">📋 요약 복사</button>
+          <button type="button" id="csvBtn" class="sec b3d green pill">⬇️ CSV 내보내기</button>
+        </div>
+        <div class="copymsg" id="copyMsg" aria-live="polite"></div>
+      </div>
+      <div class="recmeta"><span id="recMeta"></span><span id="recSum"></span></div>
+      <div id="recList"></div>
+    </section>
+
+    <!-- 3. 요일별 통계 -->
+    <section id="tab-stats" class="panel stats" role="tabpanel" aria-label="요일별 통계" hidden>
+      <div class="card">
+        <select id="sVeh" aria-label="통계 차량 선택"></select>
+        <div class="seg3" id="sDir" role="group" aria-label="구분 선택">
+          <button type="button" data-dir="" class="on">전체</button>
+          <button type="button" data-dir="등원">등원</button>
+          <button type="button" data-dir="하원">하원</button>
+        </div>
+      </div>
+      <div class="statsnote" id="statsNote"></div>
+      <div class="card">
+        <h2 class="ctitle">요일별 평균 인원</h2>
+        <div id="wkList"></div>
+      </div>
+      <div class="card">
+        <h2 class="ctitle">차량별 누적·평균 <span class="csub" id="rankSub"></span></h2>
+        <div id="rankList"></div>
+      </div>
+      <div class="card">
+        <h2 class="ctitle">오늘·최근 7일 추이</h2>
+        <div class="trendsum" id="trendSum"></div>
+        <div id="trendList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───── 범용 기본 호차 (사용자가 ＋ 추가 / 편집으로 자기 차량을 등록) ───── */
+var DEFAULT_VEHICLES = ['1호차','2호차','3호차','4호차','5호차'];
+var VEH_KEY = 'cnc_cnt_vehicles';
+var VEH_MAX = 40;
+var VEH_NAME_MAX = 14;
+var SLOTS = ['전체','오전','오후','저녁'];
+/* 등원/하원별 수업시간대 칩 저장 키 (없으면 기본 SLOTS 사용, 로드 시에는 쓰지 않음) */
+var SLOT_KEYS = { '등원':'cnc_cnt_slots_in', '하원':'cnc_cnt_slots_out' };
+var SLOT_MAX = 24;
+var DIRS = ['등원','하원'];
+var WDS = ['일','월','화','수','목','금','토'];
+var WD_ORDER = [1,2,3,4,5,6,0];
+var PREFIX = 'cnc_cnt_d_';
+var SS_KEY = 'cnc_cnt_ui_v1';
+var MY_KEY = 'cnc_cnt_my_veh';
+var WEEKDAYS_KO = ['월','화','수','목','금','토','일'];
+
+/* ───── 호차 목록: 로드 시에는 읽기만, 추가/삭제 때만 cnc_cnt_vehicles에 저장 ───── */
+function cleanVehList(arr){
+  var out = [], seen = {};
+  if(!Array.isArray(arr)) return out;
+  for(var i=0;i<arr.length;i++){
+    var s = String(arr[i] == null ? '' : arr[i]).replace(/\s+/g, ' ').trim();
+    if(!s || s.length > VEH_NAME_MAX) continue;
+    if(seen[s]) continue;
+    seen[s] = 1;
+    out.push(s);
+    if(out.length >= VEH_MAX) break;
+  }
+  return out;
+}
+/* ───── 호차 정렬: 1순위 알파벳(A→Z, 대소문자 무시) → 2순위 숫자(자연 숫자 1<2<10) → 3순위 기타(가나다) ───── */
+function vehGroup(name){
+  var c = String(name == null ? '' : name).charAt(0);
+  if(/^[A-Za-z]$/.test(c)) return 0;
+  if(/^[0-9]$/.test(c)) return 1;
+  return 2;
+}
+function vehHead(name){
+  var s = String(name == null ? '' : name);
+  var m;
+  if(/^[A-Za-z]/.test(s)){
+    m = /^[A-Za-z]+/.exec(s);
+    return { txt: m[0].toLowerCase(), rest: s.slice(m[0].length) };
+  }
+  if(/^[0-9]/.test(s)){
+    m = /^[0-9]+/.exec(s);
+    return { num: parseInt(m[0], 10), rest: s.slice(m[0].length) };
+  }
+  return { txt: s.charAt(0).toLowerCase(), rest: s.slice(1) };
+}
+function vehTokens(str){
+  var toks = [], i = 0, n = str.length;
+  while(i < n){
+    var ch = str.charAt(i);
+    if(ch >= '0' && ch <= '9'){
+      var j = i + 1;
+      while(j < n && str.charAt(j) >= '0' && str.charAt(j) <= '9') j++;
+      toks.push({ num: parseInt(str.slice(i, j), 10) });
+      i = j;
+    } else if(/[\s\-_./()·]/.test(ch)){
+      i++;
+    } else {
+      var k = i + 1;
+      while(k < n && !(str.charAt(k) >= '0' && str.charAt(k) <= '9') && !/[\s\-_./()·]/.test(str.charAt(k))) k++;
+      toks.push({ txt: str.slice(i, k).toLowerCase() });
+      i = k;
+    }
+  }
+  return toks;
+}
+function cmpVehRest(ra, rb){
+  var ta = vehTokens(ra), tb = vehTokens(rb);
+  var len = Math.max(ta.length, tb.length);
+  for(var i = 0; i < len; i++){
+    var x = ta[i], y = tb[i];
+    if(!x && !y) break;
+    if(!x) return -1;          // 같은 접두사면 짧은 이름이 먼저 (1호 < 1호차)
+    if(!y) return 1;
+    var xn = (x.num !== undefined), yn = (y.num !== undefined);
+    if(xn && yn){
+      if(x.num !== y.num) return x.num - y.num;   // 자연 숫자 정렬 (C-2호 < C-10호)
+    } else if(xn !== yn){
+      return xn ? 1 : -1;      // 글자 토큰이 숫자 토큰보다 먼저 (C호 < C-1호)
+    } else if(x.txt !== y.txt){
+      return x.txt < y.txt ? -1 : 1;
+    }
+  }
+  return 0;
+}
+function cmpVehName(a, b){
+  var ha = vehHead(a), hb = vehHead(b);
+  var hn = (ha.num !== undefined), kn = (hb.num !== undefined);
+  if(hn && kn){
+    if(ha.num !== hb.num) return ha.num - hb.num;
+  } else if(hn !== kn){
+    return hn ? 1 : -1;
+  } else if(ha.txt !== hb.txt){
+    return ha.txt < hb.txt ? -1 : 1;             // 알파벳 접두사 먼저 (A-2호 < AA호 < B호)
+  }
+  var rc = cmpVehRest(ha.rest, hb.rest);
+  if(rc !== 0) return rc;
+  if(a === b) return 0;
+  return a < b ? -1 : 1;
+}
+/* 정렬된 새 배열 반환(원본 불변). 같은 이름은 한 번만 남긴다. */
+function sortVehicles(arr){
+  var out = [], seen = {};
+  if(!Array.isArray(arr)) return out;
+  for(var i = 0; i < arr.length; i++){
+    var s = String(arr[i] == null ? '' : arr[i]).replace(/\s+/g, ' ').trim();
+    if(!s || Object.prototype.hasOwnProperty.call(seen, s)) continue;
+    seen[s] = 1;
+    out.push(s);
+  }
+  out.sort(function(a, b){
+    var ga = vehGroup(a), gb = vehGroup(b);
+    if(ga !== gb) return ga - gb;
+    return cmpVehName(a, b);
+  });
+  return out;
+}
+function readVehicles(){
+  try{
+    var raw = localStorage.getItem(VEH_KEY);
+    if(raw === null) return sortVehicles(DEFAULT_VEHICLES);
+    var list = cleanVehList(JSON.parse(raw));
+    return sortVehicles(list.length ? list : DEFAULT_VEHICLES);
+  }catch(e){ return sortVehicles(DEFAULT_VEHICLES); }
+}
+function saveVehicles(list){
+  VEHICLES = list.slice();
+  try{ localStorage.setItem(VEH_KEY, JSON.stringify(VEHICLES)); }catch(e){}
+}
+var VEHICLES = readVehicles();
+
+/* ───── 내 셔틀 고정: 로드 시에는 읽기만, 고정/해제 버튼을 눌렀을 때만 저장 ───── */
+function cleanVehName(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+function readMyVeh(){
+  try{
+    var raw = localStorage.getItem(MY_KEY);
+    if(raw === null) return '';
+    var s = cleanVehName(raw);
+    if(!s || s.length > VEH_NAME_MAX) return '';
+    return VEHICLES.indexOf(s) >= 0 ? s : '';
+  }catch(e){ return ''; }
+}
+function saveMyVeh(v){
+  myVeh = v || '';
+  try{
+    if(myVeh) localStorage.setItem(MY_KEY, myVeh);
+    else localStorage.removeItem(MY_KEY);
+  }catch(e){}
+}
+var myVeh = readMyVeh();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function pad2(n){ return (n<10?'0':'')+n; }
+function fmtDate(dt){ return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate()); }
+function todayStr(){ return fmtDate(new Date()); }
+function parseDate(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var dt = new Date(y, mo-1, d);
+  if(dt.getFullYear()!==y || dt.getMonth()!==mo-1 || dt.getDate()!==d) return null;
+  return dt;
+}
+function wdOf(s){ var d = parseDate(s); return d ? WDS[d.getDay()] : ''; }
+function wdIdxOf(s){ var d = parseDate(s); return d ? d.getDay() : -1; }
+function addDays(s, n){
+  var d = parseDate(s); if(!d) return s;
+  d.setDate(d.getDate()+n);
+  return fmtDate(d);
+}
+function shortDate(s){
+  var d = parseDate(s); if(!d) return s;
+  return (d.getMonth()+1)+'월 '+d.getDate()+'일('+wdOf(s)+')';
+}
+function stampNow(){
+  var d = new Date();
+  return String(d.getFullYear()).slice(2)+pad2(d.getMonth()+1)+pad2(d.getDate())+'_'+pad2(d.getHours())+pad2(d.getMinutes());
+}
+function vibrate(ms){
+  try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+}
+
+/* ───── 저장(localStorage) : 날짜별 1키 ───── */
+function dateKey(d){ return PREFIX + d; }
+/* 날짜별 메모 캐시: 연타 중 저장소 읽기가 느리거나 늦게 반영돼도 항상 최신 값으로 계산한다 */
+var dayCache = {};
+var dayFlushTimers = {};
+function parseDayRaw(d){
+  try{
+    var raw = localStorage.getItem(dateKey(d));
+    if(!raw) return {};
+    var o = JSON.parse(raw);
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }catch(e){ return {}; }
+}
+function readDay(d){
+  if(Object.prototype.hasOwnProperty.call(dayCache, d)) return dayCache[d];
+  var o = parseDayRaw(d);
+  dayCache[d] = o;
+  return o;
+}
+function persistDay(d, obj){
+  try{
+    if(!obj || Object.keys(obj).length === 0) localStorage.removeItem(dateKey(d));
+    else localStorage.setItem(dateKey(d), JSON.stringify(obj));
+  }catch(e){}
+}
+function writeDay(d, obj){
+  dayCache[d] = obj;
+  persistDay(d, obj);
+  /* 연타로 저장이 몰려도 마지막 값은 반드시 남도록, 조용해진 뒤 한 번 더 확인 저장 */
+  if(dayFlushTimers[d]) clearTimeout(dayFlushTimers[d]);
+  dayFlushTimers[d] = setTimeout(function(){
+    delete dayFlushTimers[d];
+    persistDay(d, dayCache[d] || {});
+  }, 320);
+}
+function allDates(){
+  var out = [], seen = {};
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf(PREFIX) === 0){
+        var d = k.slice(PREFIX.length);
+        if(/^\d{4}-\d{2}-\d{2}$/.test(d) && parseDate(d) && !seen[d]){ seen[d] = 1; out.push(d); }
+      }
+    }
+  }catch(e){}
+  for(var cd in dayCache){
+    if(!Object.prototype.hasOwnProperty.call(dayCache, cd)) continue;
+    if(seen[cd] || !/^\d{4}-\d{2}-\d{2}$/.test(cd) || !parseDate(cd)) continue;
+    var co = dayCache[cd];
+    var has = false;
+    for(var ck in co){ if(Object.prototype.hasOwnProperty.call(co, ck)){ has = true; break; } }
+    if(has){ seen[cd] = 1; out.push(cd); }
+  }
+  return out.sort();
+}
+function entryKey(veh, dir, slot){
+  return (slot && slot !== '전체') ? (veh+'|'+dir+'|'+slot) : (veh+'|'+dir);
+}
+function parseEntry(k){
+  var p = String(k).split('|');
+  return { veh: p[0]||'', dir: p[1]||'', slot: p[2]||'전체' };
+}
+function getCount(date, veh, dir, slot){
+  var o = readDay(date);
+  var v = Number(o[entryKey(veh, dir, slot)]);
+  return (isFinite(v) && v > 0) ? Math.floor(v) : 0;
+}
+function setCount(date, veh, dir, slot, val){
+  var cur = readDay(date);
+  var o = {};
+  for(var ck in cur){ if(Object.prototype.hasOwnProperty.call(cur, ck)) o[ck] = cur[ck]; }
+  var k = entryKey(veh, dir, slot);
+  var n = Number(val);
+  if(isFinite(n) && n > 0) o[k] = Math.floor(n);
+  else delete o[k];
+  writeDay(date, o);
+}
+/* 같은 날·차량·구분의 하루 합계: '전체' 기록이 있으면 그 값, 없으면 시간대별 합 */
+function dayTotalFor(date, veh, dir){
+  var o = readDay(date);
+  var whole = Number(o[veh+'|'+dir]);
+  if(isFinite(whole) && whole > 0) return Math.floor(whole);
+  var sum = 0;
+  for(var k in o){
+    if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+    var p = parseEntry(k);
+    if(p.veh === veh && p.dir === dir && p.slot !== '전체'){
+      var n = Number(o[k]);
+      if(isFinite(n) && n > 0) sum += Math.floor(n);
+    }
+  }
+  return sum;
+}
+/* 방향별 시간대 기본 목록: 저장값(cnc_cnt_slots_in / cnc_cnt_slots_out)이 있으면 그것, 없으면 SLOTS */
+function readSlots(dir){
+  var key = SLOT_KEYS[dir];
+  if(!key) return SLOTS.slice();
+  try{
+    var raw = localStorage.getItem(key);
+    if(raw === null) return SLOTS.slice();
+    var arr = JSON.parse(raw);
+    var out = [], seen = {};
+    if(Array.isArray(arr)){
+      for(var i=0;i<arr.length;i++){
+        var s = String(arr[i] == null ? '' : arr[i]).replace(/\s+/g, ' ').trim();
+        if(!s || s.length > 16 || seen[s]) continue;
+        seen[s] = 1;
+        out.push(s);
+        if(out.length >= SLOT_MAX) break;
+      }
+    }
+    return out.length ? out : SLOTS.slice();
+  }catch(e){ return SLOTS.slice(); }
+}
+/* 방향별 시간대 + 예전 기록에 남아 있는 시간대 라벨(예전 저장값도 고를 수 있게) */
+function slotList(dir){
+  if(!SLOT_KEYS[dir]) dir = (ui && ui.dir) ? ui.dir : '등원';
+  var out = readSlots(dir), seen = {};
+  for(var i=0;i<out.length;i++) seen[out[i]] = 1;
+  var dates = allDates();
+  for(var d=0;d<dates.length;d++){
+    var o = readDay(dates[d]);
+    for(var k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var p = parseEntry(k);
+      if(p.dir !== dir) continue;
+      if(!p.slot || p.slot === '전체' || seen[p.slot]) continue;
+      seen[p.slot] = 1;
+      out.push(p.slot);
+    }
+  }
+  return out;
+}
+/* 현재 호차 목록 + 기록에만 남아 있는(삭제된) 호차까지 포함한 표시 순서 */
+function vehUnion(){
+  var out = VEHICLES.slice(), seen = {};
+  for(var i=0;i<out.length;i++) seen[out[i]] = 1;
+  var dates = allDates();
+  for(var d=0;d<dates.length;d++){
+    var o = readDay(dates[d]);
+    for(var k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var n = Number(o[k]);
+      if(!isFinite(n) || n <= 0) continue;
+      var p = parseEntry(k);
+      if(!p.veh || seen[p.veh] || DIRS.indexOf(p.dir) < 0) continue;
+      seen[p.veh] = 1;
+      out.push(p.veh);
+    }
+  }
+  return sortVehicles(out);
+}
+function cmpVeh(a, b){
+  var ia = VEHICLES.indexOf(a), ib = VEHICLES.indexOf(b);
+  if(ia >= 0 && ib >= 0) return ia - ib;
+  if(ia >= 0) return -1;
+  if(ib >= 0) return 1;
+  return a < b ? -1 : (a > b ? 1 : 0);
+}
+function allRecords(){
+  var out = [];
+  var dates = allDates();
+  for(var i=0;i<dates.length;i++){
+    var d = dates[i];
+    var o = readDay(d);
+    for(var k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var n = Number(o[k]);
+      if(!isFinite(n) || n <= 0) continue;
+      var p = parseEntry(k);
+      if(!p.veh) continue;
+      if(DIRS.indexOf(p.dir) < 0) continue;
+      out.push({ date:d, veh:p.veh, dir:p.dir, slot:p.slot, n:Math.floor(n), ekey:entryKey(p.veh,p.dir,p.slot) });
+    }
+  }
+  var slotRank = function(s){ var i = SLOTS.indexOf(s); return i<0 ? 99 : i; };
+  out.sort(function(a,b){
+    if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+    var vc = cmpVeh(a.veh, b.veh);
+    if(vc !== 0) return vc;
+    var da = DIRS.indexOf(a.dir), db = DIRS.indexOf(b.dir);
+    if(da !== db) return da - db;
+    return slotRank(a.slot) - slotRank(b.slot);
+  });
+  return out;
+}
+function aggregate(){
+  var totals = [];
+  var dates = allDates();
+  for(var i=0;i<dates.length;i++){
+    var d = dates[i];
+    var o = readDay(d);
+    var groups = {};
+    for(var k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var n = Number(o[k]);
+      if(!isFinite(n) || n <= 0) continue;
+      var p = parseEntry(k);
+      if(!p.veh || DIRS.indexOf(p.dir) < 0) continue;
+      var gk = p.veh + '|' + p.dir;
+      if(!groups[gk]) groups[gk] = { veh:p.veh, dir:p.dir, whole:null, slotSum:0 };
+      if(p.slot === '전체') groups[gk].whole = Math.floor(n);
+      else groups[gk].slotSum += Math.floor(n);
+    }
+    for(var g in groups){
+      var x = groups[g];
+      totals.push({ date:d, veh:x.veh, dir:x.dir, n: x.whole !== null ? x.whole : x.slotSum });
+    }
+  }
+  return totals;
+}
+
+/* ───── 화면 상태 ───── */
+var ui = {
+  tab:'counter',
+  date: todayStr(),
+  veh: VEHICLES[0],
+  dir: '등원',
+  slot: '전체',
+  fDate:'', fVeh:'', fWk:'',
+  editId:null, delId:null,
+  sVeh:'', sDir:'',
+  rDate:'', rDir:'등원', rSlot:'', rVeh:'',
+  savedUntil:0, savedTimer:null, copyTimer:null, repTimer:null
+};
+var vehUI = { mgrOpen:false, addOpen:false, pendDel:null, statusTimer:null };
+function saveSession(){
+  try{
+    sessionStorage.setItem(SS_KEY, JSON.stringify({ tab:ui.tab, date:ui.date, veh:ui.veh, dir:ui.dir, slot:ui.slot }));
+  }catch(e){}
+}
+function loadSession(){
+  try{
+    var o = JSON.parse(sessionStorage.getItem(SS_KEY) || 'null');
+    if(!o || typeof o !== 'object') return;
+    if(['counter','records','stats'].indexOf(o.tab) >= 0) ui.tab = o.tab;
+    if(parseDate(o.date)) ui.date = o.date;
+    if(VEHICLES.indexOf(o.veh) >= 0) ui.veh = o.veh;
+    if(DIRS.indexOf(o.dir) >= 0) ui.dir = o.dir;
+    if(slotList(ui.dir).indexOf(o.slot) >= 0) ui.slot = o.slot;
+  }catch(e){}
+}
+
+/* ───── 탭 ───── */
+function switchTab(t){
+  if(['counter','records','stats'].indexOf(t) < 0) t = 'counter';
+  ui.tab = t;
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){
+    var on = tabs[i].getAttribute('data-tab') === t;
+    tabs[i].classList.toggle('on', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  $('tab-counter').hidden = (t !== 'counter');
+  $('tab-records').hidden = (t !== 'records');
+  $('tab-stats').hidden = (t !== 'stats');
+  if(t === 'counter'){ renderCounter(); renderSummary(); }
+  if(t === 'records'){ renderRecordFilters(); renderRecords(); renderReport(); }
+  if(t === 'stats'){ renderStats(); }
+  saveSession();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+/* ───── 계수기 ───── */
+function setDate(d){
+  if(!parseDate(d)) return;
+  ui.date = d;
+  ui.editId = null; ui.delId = null;
+  ui.savedUntil = 0;
+  renderDate();
+  renderVehChips();
+  renderCounter();
+  renderSummary();
+  saveSession();
+}
+function renderDate(){
+  $('dateMain').textContent = ui.date;
+  var wd = wdOf(ui.date);
+  var el = $('dateWk');
+  el.textContent = '(' + wd + ')';
+  el.className = 'wkbadge' + (wd === '일' ? ' sun' : (wd === '토' ? ' sat' : ''));
+  var inp = $('dateInput');
+  if(inp.value !== ui.date) inp.value = ui.date;
+}
+function countForChip(v){
+  if(ui.slot === '전체') return dayTotalFor(ui.date, v, ui.dir);
+  return getCount(ui.date, v, ui.dir, ui.slot);
+}
+function renderVehChips(){
+  var html = '';
+  for(var i=0;i<VEHICLES.length;i++){
+    var v = VEHICLES[i];
+    var n = countForChip(v);
+    var on = (v === ui.veh);
+    var mine = (v === myVeh);
+    html += '<button type="button" class="chip' + (on ? ' on' : '') + (mine ? ' my' : '') + '" data-veh="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (mine ? ' title="내 셔틀 고정"' : '') + '>' +
+            (mine ? '<span class="pinmark" aria-hidden="true">📌</span>' : '') + esc(v) +
+            (n > 0 ? '<span class="cnt">' + n + '</span>' : '') + '</button>';
+  }
+  $('vehStrip').innerHTML = html;
+  $('vehCount').textContent = VEHICLES.length + '대';
+  updateVehEditBtn();
+  renderPinBtn();
+}
+/* 연타 때 차량 챕 목록은 그대로 두고 해당 차량의 숫자 배지만 고친다 */
+function updateVehChipBadge(v){
+  var strip = $('vehStrip');
+  var chips = strip.querySelectorAll('.chip[data-veh]');
+  var chip = null;
+  for(var i=0;i<chips.length;i++){
+    if(chips[i].getAttribute('data-veh') === v){ chip = chips[i]; break; }
+  }
+  if(!chip || chips.length !== VEHICLES.length){ renderVehChips(); return; }
+  var n = countForChip(v);
+  var cnt = chip.querySelector('.cnt');
+  if(n > 0){
+    if(!cnt){ cnt = document.createElement('span'); cnt.className = 'cnt'; chip.appendChild(cnt); }
+    var s = String(n);
+    if(cnt.textContent !== s) cnt.textContent = s;
+  } else if(cnt && cnt.parentNode){
+    cnt.parentNode.removeChild(cnt);
+  }
+}
+function centerChip(){
+  var strip = $('vehStrip');
+  var on = strip.querySelector('.chip.on');
+  if(!on) return;
+  var target = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+  strip.scrollLeft = Math.max(0, target);
+}
+function updateVehEditBtn(){
+  var b = $('vehEditBtn');
+  if(!b) return;
+  var on = !!vehUI.mgrOpen;
+  b.textContent = on ? '완료' : '편집';
+  b.className = 'labbtn' + (on ? ' on' : '');
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function renderPinBtn(){
+  var b = $('myVehPin');
+  if(!b) return;
+  var lbl = b.querySelector('.pinlbl');
+  var pinned = !!myVeh;
+  var mine = pinned && myVeh === ui.veh;
+  b.classList.toggle('on', mine);
+  b.classList.toggle('other', pinned && !mine);
+  b.setAttribute('aria-pressed', mine ? 'true' : 'false');
+  if(mine){
+    lbl.textContent = '📌 ' + myVeh + ' 고정';
+    b.setAttribute('aria-label', myVeh + ' 내 셔틀 고정됨 · 눌러서 고정 해제');
+  } else if(pinned){
+    lbl.textContent = '📌 ' + myVeh;
+    b.setAttribute('aria-label', '내 셔틀 ' + myVeh + ' 고정됨 · 눌러서 ' + ui.veh + ' 고정');
+  } else {
+    lbl.textContent = '📌 고정';
+    b.setAttribute('aria-label', ui.veh + ' 내 셔틀로 고정하기');
+  }
+}
+function toggleMyVeh(){
+  if(myVeh && myVeh === ui.veh){
+    var old = myVeh;
+    saveMyVeh('');
+    if(ui.rVeh === old) ui.rVeh = '';
+    vibrate(10);
+    renderVehChips();
+    renderReport();
+    setVehStatus('고정 해제됨', true);
+  } else {
+    var v = ui.veh;
+    if(VEHICLES.indexOf(v) < 0) return;
+    saveMyVeh(v);
+    ui.rVeh = v;
+    vibrate(10);
+    renderVehChips();
+    renderReport();
+    setVehStatus('📌 ' + v + ' 고정됨', true);
+  }
+  saveSession();
+}
+function setVehStatus(text, ok){
+  var el = $('vehStatus');
+  el.textContent = text || '';
+  el.className = 'vehstatus' + (text ? (ok ? ' ok' : ' err') : '');
+  if(vehUI.statusTimer) clearTimeout(vehUI.statusTimer);
+  if(text) vehUI.statusTimer = setTimeout(function(){ el.textContent = ''; el.className = 'vehstatus'; }, 2800);
+}
+function openVehAdd(){
+  vehUI.addOpen = true;
+  vehUI.mgrOpen = false;
+  vehUI.pendDel = null;
+  $('vehAddBox').hidden = false;
+  $('vehMgrBox').hidden = true;
+  $('vehAddInput').value = '';
+  $('vehAddMsg').textContent = '';
+  updateVehEditBtn();
+  try{ $('vehAddInput').focus(); }catch(e){}
+}
+function closeVehAdd(){
+  vehUI.addOpen = false;
+  $('vehAddBox').hidden = true;
+  $('vehAddMsg').textContent = '';
+}
+function toggleVehMgr(){
+  vehUI.mgrOpen = !vehUI.mgrOpen;
+  if(vehUI.mgrOpen){
+    vehUI.addOpen = false;
+    $('vehAddBox').hidden = true;
+    $('vehAddMsg').textContent = '';
+  }
+  vehUI.pendDel = null;
+  $('vehMgrBox').hidden = !vehUI.mgrOpen;
+  updateVehEditBtn();
+  if(vehUI.mgrOpen) renderVehMgr();
+}
+function renderVehMgr(){
+  var html = '';
+  for(var i=0;i<VEHICLES.length;i++){
+    var v = VEHICLES[i];
+    if(vehUI.pendDel === v){
+      html += '<div class="vmitem pend"><span class="vmname">' + esc(v) + '</span><span class="vmpend">삭제할까요?</span>' +
+              '<button type="button" class="tiny solid-danger" data-vdelok="' + esc(v) + '">삭제</button>' +
+              '<button type="button" class="tiny" data-vcancel="1">취소</button></div>';
+    } else {
+      html += '<div class="vmitem"><span class="vmname">' + esc(v) + '</span>' +
+              '<button type="button" class="tiny danger" data-vdel="' + esc(v) + '" aria-label="' + esc(v) + ' 삭제">삭제</button></div>';
+    }
+  }
+  $('vehMgrList').innerHTML = html;
+}
+function refreshAfterVehChange(){
+  renderVehChips();
+  centerChip();
+  renderCounter();
+  renderSummary();
+  renderRecordFilters();
+  renderRecords();
+  renderReport();
+  renderVehMgr();
+  renderStats();
+  saveSession();
+}
+function addVehicle(){
+  var inp = $('vehAddInput');
+  var msg = $('vehAddMsg');
+  var name = String(inp.value || '').replace(/\s+/g, ' ').trim();
+  if(!name){ msg.textContent = '호차 이름을 입력하세요.'; try{ inp.focus(); }catch(e){} return; }
+  if(name.length > VEH_NAME_MAX){ msg.textContent = '호차 이름은 ' + VEH_NAME_MAX + '자 이내로 입력하세요.'; try{ inp.focus(); }catch(e){} return; }
+  if(VEHICLES.indexOf(name) >= 0){ msg.textContent = '이미 있는 호차입니다.'; try{ inp.focus(); }catch(e){} return; }
+  if(VEHICLES.length >= VEH_MAX){ msg.textContent = '호차는 최대 ' + VEH_MAX + '대까지 등록할 수 있습니다.'; return; }
+  saveVehicles(sortVehicles(VEHICLES.concat([name])));
+  ui.veh = name;
+  ui.editId = null; ui.delId = null;
+  closeVehAdd();
+  refreshAfterVehChange();
+  vibrate(15);
+  setVehStatus('✓ ' + name + ' 호차를 추가했습니다.', true);
+}
+function deleteVehicle(v){
+  if(VEHICLES.indexOf(v) < 0) return;
+  if(VEHICLES.length <= 1){
+    vehUI.pendDel = null;
+    renderVehMgr();
+    setVehStatus('호차는 최소 1대는 남아 있어야 합니다.', false);
+    return;
+  }
+  var idx = VEHICLES.indexOf(v);
+  var next = [];
+  for(var i=0;i<VEHICLES.length;i++) if(VEHICLES[i] !== v) next.push(VEHICLES[i]);
+  saveVehicles(sortVehicles(next));
+  if(ui.veh === v) ui.veh = next[Math.min(idx, next.length - 1)];
+  if(ui.fVeh === v) ui.fVeh = '';
+  if(ui.sVeh === v) ui.sVeh = '';
+  /* 고정해 둔 차량을 삭제하면 내 셔틀 고정도 함께 해제 */
+  var wasPinned = (myVeh === v);
+  if(wasPinned){
+    saveMyVeh('');
+    if(ui.rVeh === v) ui.rVeh = '';
+  }
+  vehUI.pendDel = null;
+  refreshAfterVehChange();
+  vibrate(15);
+  setVehStatus('✓ ' + v + ' 호차를 삭제했습니다.' + (wasPinned ? ' (내 셔틀 고정 해제)' : ''), true);
+}
+function renderDirBtns(){
+  var bs = document.querySelectorAll('.dirbtn');
+  for(var i=0;i<bs.length;i++){
+    bs[i].classList.toggle('on', bs[i].getAttribute('data-dir') === ui.dir);
+  }
+  var p1 = $('plus1');
+  p1.setAttribute('data-dir', ui.dir);
+  p1.setAttribute('aria-label', ui.dir + ' 한 명 추가');
+}
+/* 지금 고른 시간대가 바뀐 방향의 칩 목록에 없으면 '전체'(없으면 첫 칩)로 안전하게 이동 */
+function keepSlotForDir(){
+  var list = slotList(ui.dir);
+  if(list.indexOf(ui.slot) >= 0) return;
+  ui.slot = (list.indexOf('전체') >= 0) ? '전체' : (list[0] || '전체');
+}
+function renderSlotChips(){
+  var html = '';
+  var list = slotList();
+  for(var i=0;i<list.length;i++){
+    var s = list[i];
+    var on = (s === ui.slot);
+    html += '<button type="button" class="chip slot' + (on ? ' on' : '') + '" data-slot="' + esc(s) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s) + '</button>';
+  }
+  $('slotStrip').innerHTML = html;
+}
+function updateHint(){
+  var el = $('hintLine');
+  if(ui.savedUntil && Date.now() < ui.savedUntil){
+    el.textContent = '✓ 저장됨';
+    el.className = 'hint ok';
+    return;
+  }
+  var n = getCount(ui.date, ui.veh, ui.dir, ui.slot);
+  if(n > 0){ el.textContent = ''; el.className = 'hint'; return; }
+  if(ui.slot === '전체'){
+    var agg = dayTotalFor(ui.date, ui.veh, ui.dir);
+    if(agg > 0){
+      el.textContent = '구간별 기록 ' + agg + '명 · 시간대를 고르면 수정할 수 있습니다';
+      el.className = 'hint';
+      return;
+    }
+  }
+  el.textContent = '아직 기록이 없습니다. ＋1을 누르면 바로 저장됩니다.';
+  el.className = 'hint';
+}
+function flashSaved(quiet){
+  var showing = (ui.savedUntil && Date.now() < ui.savedUntil);
+  ui.savedUntil = Date.now() + 1400;
+  if(!showing) updateHint();
+  if(ui.savedTimer) clearTimeout(ui.savedTimer);
+  ui.savedTimer = setTimeout(function(){ ui.savedUntil = 0; updateHint(); }, 1450);
+}
+var lastBumpAt = 0;
+function bumpAnim(){
+  var now = Date.now();
+  if(now - lastBumpAt < 70) return;   /* 초고속 연타에서는 애니메이션을 매번 끊지 않고 이어서 반응 */
+  lastBumpAt = now;
+  var b = $('bigVal');
+  b.classList.remove('bump');
+  void b.offsetWidth;
+  b.classList.add('bump');
+}
+function renderCounter(doBump){
+  var n = getCount(ui.date, ui.veh, ui.dir, ui.slot);
+  var bv = $('bigVal');
+  var s = String(n);
+  if(bv.textContent !== s) bv.textContent = s;
+  var ctx = ui.date + ' (' + wdOf(ui.date) + ') · ' + ui.veh + ' · ' + ui.dir + ' · ' + (ui.slot === '전체' ? '전체 시간대' : ui.slot);
+  var cl = $('ctxLine');
+  if(cl.textContent !== ctx) cl.textContent = ctx;
+  updateHint();
+  if(doBump) bumpAnim();
+}
+function summaryRows(){
+  var rows = [], total = 0;
+  for(var i=0;i<VEHICLES.length;i++){
+    var v = VEHICLES[i];
+    var n = countForChip(v);
+    if(n > 0){ rows.push({ v:v, n:n }); total += n; }
+  }
+  return { rows: rows, total: total };
+}
+function renderSummary(soft){
+  var sr = summaryRows(), rows = sr.rows, total = sr.total;
+  $('sumTitle').textContent = shortDate(ui.date) + ' · ' + ui.dir + ' · ' + (ui.slot === '전체' ? '전체 시간대' : ui.slot);
+  $('sumTotal').textContent = total + '명';
+  var grid = $('sumGrid');
+  /* 연타 때는 카드를 다시 그리지 않고 숫자·선택 표시만 제자리에서 고친다 */
+  if(soft){
+    var cards = grid.querySelectorAll('.sumcard[data-veh]');
+    if(cards.length === rows.length && (rows.length > 0 || grid.children.length === 1)){
+      var same = true;
+      for(var j=0;j<rows.length;j++){
+        if(cards[j].getAttribute('data-veh') !== rows[j].v){ same = false; break; }
+      }
+      if(same){
+        for(var k=0;k<rows.length;k++){
+          var c = cards[k];
+          c.classList.toggle('on', rows[k].v === ui.veh);
+          var sn = c.querySelector('.sn2');
+          var want = String(rows[k].n);
+          if(sn && sn.getAttribute('data-n') !== want){
+            sn.setAttribute('data-n', want);
+            sn.innerHTML = rows[k].n + '<small>명</small>';
+          }
+        }
+        return;
+      }
+    }
+  }
+  if(!rows.length){
+    grid.innerHTML = '<div class="sumempty">이 날짜·구분에는 아직 기록이 없습니다.</div>';
+    return;
+  }
+  var html = '';
+  for(var r=0;r<rows.length;r++){
+    var row = rows[r];
+    html += '<button type="button" class="sumcard' + (row.v === ui.veh ? ' on' : '') + '" data-veh="' + esc(row.v) + '">' +
+              '<span class="sv">' + esc(row.v) + '</span>' +
+              '<span class="sn2" data-n="' + row.n + '">' + row.n + '<small>명</small></span>' +
+            '</button>';
+  }
+  grid.innerHTML = html;
+}
+function selectVehicle(v){
+  if(VEHICLES.indexOf(v) < 0 || v === ui.veh) return;
+  ui.veh = v;
+  renderVehChips();
+  centerChip();
+  renderCounter();
+  renderSummary();
+  saveSession();
+}
+/* 계수 반영 공통 마무리: 저장 후 숫자·칩 배지·요약만 최소 변경으로 갱신(버튼 DOM은 그대로) */
+function commitCount(n, vibMs){
+  setCount(ui.date, ui.veh, ui.dir, ui.slot, n);
+  vibrate(vibMs == null ? 10 : vibMs);
+  flashSaved(true);
+  updateVehChipBadge(ui.veh);
+  renderCounter(true);
+  renderSummary(true);
+}
+function bump(delta){
+  var cur = getCount(ui.date, ui.veh, ui.dir, ui.slot);
+  var n = Math.max(0, cur + delta);
+  if(n === cur){ if(delta < 0) bumpAnim(); return; }
+  commitCount(n);
+}
+function applyDirect(){
+  var inp = $('directInput');
+  var raw = inp.value.trim();
+  if(raw === '') { inp.focus(); return; }
+  var num = Math.floor(Number(raw));
+  if(!isFinite(num)) { inp.focus(); return; }
+  var n = Math.max(0, Math.min(99999, num));
+  inp.value = '';
+  try{ inp.blur(); }catch(e){}
+  commitCount(n, 15);
+  renderVehChips();
+}
+/* 입력한 숫자만큼 현재 인원에 누적해서 더한다(계수 완료 후 이어서 추가 계수) */
+function applyAdd(){
+  var inp = $('directInput');
+  var raw = inp.value.trim();
+  if(raw === '') { inp.focus(); return; }
+  var num = Math.floor(Number(raw));
+  if(!isFinite(num) || num <= 0) { inp.focus(); return; }
+  var cur = getCount(ui.date, ui.veh, ui.dir, ui.slot);
+  var n = Math.max(0, Math.min(99999, cur + num));
+  if(n === cur){ try{ inp.select(); }catch(e){} return; }
+  inp.value = '';
+  try{ inp.blur(); }catch(e){}
+  commitCount(n, 15);
+  renderVehChips();
+}
+
+/* ───── 기록·수정 ───── */
+function filteredRecords(){
+  var list = allRecords();
+  if(ui.fDate) list = list.filter(function(r){ return r.date === ui.fDate; });
+  if(ui.fVeh) list = list.filter(function(r){ return r.veh === ui.fVeh; });
+  if(ui.fWk) list = list.filter(function(r){ return wdOf(r.date) === ui.fWk; });
+  return list;
+}
+function recId(r){ return r.date + '::' + r.ekey; }
+function renderRecordFilters(){
+  var dates = allDates().slice().reverse();
+  if(ui.fDate && dates.indexOf(ui.fDate) < 0) ui.fDate = '';
+  var dOpts = '<option value="">전체 날짜</option>';
+  for(var i=0;i<dates.length;i++){
+    dOpts += '<option value="' + esc(dates[i]) + '">' + esc(dates[i]) + ' (' + wdOf(dates[i]) + ')</option>';
+  }
+  var fd = $('fDate'); fd.innerHTML = dOpts; fd.value = ui.fDate;
+
+  var allV = vehUnion();
+  if(ui.fVeh && allV.indexOf(ui.fVeh) < 0) ui.fVeh = '';
+  var vOpts = '<option value="">전체 차량</option>';
+  for(var j=0;j<allV.length;j++) vOpts += '<option value="' + esc(allV[j]) + '">' + esc(allV[j]) + '</option>';
+  var fv = $('fVeh'); fv.innerHTML = vOpts; fv.value = ui.fVeh;
+
+  if(ui.fWk && WEEKDAYS_KO.indexOf(ui.fWk) < 0) ui.fWk = '';
+  var wOpts = '<option value="">전체 요일</option>';
+  for(var k=0;k<WEEKDAYS_KO.length;k++) wOpts += '<option value="' + WEEKDAYS_KO[k] + '">' + WEEKDAYS_KO[k] + '요일</option>';
+  var fw = $('fWk'); fw.innerHTML = wOpts; fw.value = ui.fWk;
+}
+function showCopyMsg(text, ok){
+  var el = $('copyMsg');
+  el.textContent = text;
+  el.className = 'copymsg' + (ok ? ' ok' : '');
+  if(ui.copyTimer) clearTimeout(ui.copyTimer);
+  ui.copyTimer = setTimeout(function(){ el.textContent = ''; el.className = 'copymsg'; }, 2600);
+}
+function renderRecords(){
+  var list = filteredRecords();
+  var sum = 0;
+  for(var i=0;i<list.length;i++) sum += list[i].n;
+  $('recMeta').innerHTML = '기록 <strong>' + list.length + '</strong>건';
+  $('recSum').innerHTML = '합계 <strong>' + sum + '</strong>명';
+  if(!list.length){
+    $('recList').innerHTML = '<div class="empty">저장된 기록이 없습니다.<br>🔢 계수기 탭에서 ＋1을 눌러 기록을 시작하세요.</div>';
+    return;
+  }
+  var html = '';
+  for(var j=0;j<list.length;j++){
+    var r = list[j];
+    var id = recId(r);
+    var head = '<div class="rec-top"><span class="rec-d">' + esc(r.date) + ' (' + wdOf(r.date) + ')</span>' +
+               '<span class="rec-tags"><span class="tag">' + esc(r.dir) + '</span>' +
+               (r.slot !== '전체' ? '<span class="tag">' + esc(r.slot) + '</span>' : '') + '</span></div>';
+    if(ui.editId === id){
+      html += '<div class="rec" data-id="' + esc(id) + '">' + head +
+              '<div class="rec-mid"><span class="rec-v">' + esc(r.veh) + '</span>' +
+              '<input type="number" class="editnum" inputmode="numeric" min="0" step="1" value="' + r.n + '" aria-label="인원 수정" />' +
+              '<button type="button" class="tiny key" data-act="save">저장</button>' +
+              '<button type="button" class="tiny" data-act="cancel">취소</button></div></div>';
+    } else if(ui.delId === id){
+      html += '<div class="rec" data-id="' + esc(id) + '">' + head +
+              '<div class="rec-mid"><span class="rec-v">' + esc(r.veh) + '</span>' +
+              '<span class="rec-warn">삭제할까요?</span>' +
+              '<button type="button" class="tiny solid-danger" data-act="delok">삭제</button>' +
+              '<button type="button" class="tiny" data-act="cancel">취소</button></div></div>';
+    } else {
+      html += '<div class="rec" data-id="' + esc(id) + '">' + head +
+              '<div class="rec-mid"><span class="rec-v">' + esc(r.veh) + '</span>' +
+              '<span class="rec-n">' + r.n + '<small>명</small></span>' +
+              '<span class="rec-acts"><button type="button" class="tiny" data-act="edit">수정</button>' +
+              '<button type="button" class="tiny danger" data-act="del">삭제</button></span></div></div>';
+    }
+  }
+  $('recList').innerHTML = html;
+}
+function decodeRecId(id){
+  var sep = id.indexOf('::');
+  if(sep < 0) return null;
+  var date = id.slice(0, sep);
+  var ekey = id.slice(sep + 2);
+  var p = parseEntry(ekey);
+  return { date:date, veh:p.veh, dir:p.dir, slot:p.slot };
+}
+function saveEdit(recEl){
+  var id = recEl.getAttribute('data-id');
+  var info = decodeRecId(id);
+  var inp = recEl.querySelector('.editnum');
+  if(!info || !inp) return;
+  var raw = inp.value.trim();
+  if(raw === ''){ inp.focus(); return; }
+  var num = Math.floor(Number(raw));
+  if(!isFinite(num)){ inp.focus(); return; }
+  setCount(info.date, info.veh, info.dir, info.slot, Math.max(0, Math.min(99999, num)));
+  vibrate(15);
+  ui.editId = null; ui.delId = null;
+  refreshAfterDataChange();
+}
+function refreshAfterDataChange(){
+  renderRecordFilters();
+  renderRecords();
+  renderReport();
+  renderVehChips();
+  renderCounter();
+  renderSummary();
+  renderStats();
+}
+function copyText(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '0';
+  ta.style.width = '1px';
+  ta.style.height = '1px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  var ok = false;
+  try{
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function csvCell(v){
+  var s = String(v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function doCopy(){
+  var list = filteredRecords();
+  if(!list.length){ showCopyMsg('복사할 기록이 없습니다.', false); return; }
+  var lines = [];
+  lines.push('[셔틀 계수 요약]');
+  lines.push((ui.fDate ? ui.fDate : '전체 날짜') + ' · ' + (ui.fVeh ? ui.fVeh : '전체 차량') + ' · ' + (ui.fWk ? ui.fWk + '요일' : '전체 요일'));
+  lines.push('');
+  var sum = 0;
+  for(var i=0;i<list.length;i++){
+    var r = list[i];
+    sum += r.n;
+    lines.push(r.date + ' (' + wdOf(r.date) + ') ' + r.veh + ' ' + r.dir + (r.slot !== '전체' ? ' ' + r.slot : '') + ' ' + r.n + '명');
+  }
+  lines.push('');
+  lines.push('합계 ' + list.length + '건 · ' + sum + '명');
+  var ok = copyText(lines.join('\n'));
+  showCopyMsg(ok ? '✓ 요약을 복사했습니다.' : '복사하지 못했습니다.', ok);
+}
+function doCsv(){
+  var list = filteredRecords();
+  if(!list.length){ showCopyMsg('내보낼 기록이 없습니다.', false); return; }
+  var rows = [['날짜','요일','호차','구분','수업시간대','인원']];
+  for(var i=0;i<list.length;i++){
+    var r = list[i];
+    rows.push([r.date, wdOf(r.date), r.veh, r.dir, r.slot, String(r.n)]);
+  }
+  var csv = '\uFEFF' + rows.map(function(row){ return row.map(csvCell).join(','); }).join('\r\n');
+  var blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '셔틀_계수_' + stampNow() + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 2000);
+  showCopyMsg('✓ CSV ' + list.length + '건을 내보냈습니다.', true);
+}
+
+/* ───── 차량별 인원보고 양식 ───── */
+var REP_LINE = '────────────';
+/* 문자 앱 바로 열기(sms:) — iOS 는 sms:&body=, 안드로이드·기타는 sms:?body= 로 본문을 넘긴다 */
+function isIOSDevice(){
+  var ua = navigator.userAgent || '';
+  if(/iPhone|iPad|iPod/i.test(ua)) return true;
+  /* iPadOS 13+ 는 데스크톱 UA를 쓰므로 터치 가능한 Mac을 iOS로 판별 */
+  return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+}
+function smsHref(text){
+  var enc = encodeURIComponent(text);
+  return isIOSDevice() ? ('sms:&body=' + enc) : ('sms:?body=' + enc);
+}
+function repDates(){
+  var all = allDates();
+  var out = [], seen = {};
+  for(var i=0;i<all.length;i++){ if(!seen[all[i]]){ seen[all[i]] = 1; out.push(all[i]); } }
+  var extra = [ui.date, todayStr()];
+  for(var j=0;j<extra.length;j++){
+    if(parseDate(extra[j]) && !seen[extra[j]]){ seen[extra[j]] = 1; out.push(extra[j]); }
+  }
+  out.sort();
+  return out.reverse();
+}
+function slotRank(s){
+  if(s === '전체') return -1;
+  var m = /^(\d{1,2}):(\d{2})$/.exec(s);
+  if(m) return (+m[1]) * 60 + (+m[2]);
+  var i = SLOTS.indexOf(s);
+  return i >= 0 ? 1000 + i : 2000;
+}
+function cmpSlot(a, b){
+  var ra = slotRank(a), rb = slotRank(b);
+  if(ra !== rb) return ra - rb;
+  return a < b ? -1 : (a > b ? 1 : 0);
+}
+function repRows(dir){
+  var o = readDay(ui.rDate);
+  var rows = [];
+  for(var k in o){
+    if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+    var p = parseEntry(k);
+    if(p.dir !== dir || !p.veh) continue;
+    if(ui.rVeh && p.veh !== ui.rVeh) continue;
+    var n = Number(o[k]);
+    if(!isFinite(n) || n <= 0) continue;
+    var slot = p.slot || '전체';
+    if(ui.rSlot && slot !== ui.rSlot) continue;
+    rows.push({ veh:p.veh, dir:dir, slot:slot, n:Math.floor(n) });
+  }
+  var names = [];
+  for(var r=0;r<rows.length;r++) names.push(rows[r].veh);
+  var order = sortVehicles(names);
+  rows.sort(function(a, b){
+    var ia = order.indexOf(a.veh), ib = order.indexOf(b.veh);
+    if(ia !== ib) return ia - ib;
+    return cmpSlot(a.slot, b.slot);
+  });
+  return rows;
+}
+function buildReport(){
+  var date = ui.rDate;
+  var wd = wdOf(date);
+  var dirs = ui.rDir ? [ui.rDir] : DIRS;
+  var secs = [], total = 0, vset = {}, count = 0;
+  for(var i=0;i<dirs.length;i++){
+    var rows = repRows(dirs[i]);
+    for(var j=0;j<rows.length;j++){ total += rows[j].n; vset[rows[j].veh] = 1; count++; }
+    if(rows.length) secs.push({ dir:dirs[i], rows:rows });
+  }
+  if(!count) return { empty:true, text:'해당 조건의 탑승 기록이 없습니다.', total:0, cars:0 };
+  var head = '[' + date + (wd ? '(' + wd + ')' : '') + ' ' + (ui.rVeh ? ui.rVeh + ' ' : '') + (ui.rDir || '전체') + (ui.rSlot ? ' · ' + ui.rSlot : '') + ' 인원보고]';
+  var lines = [head];
+  function rowLine(r){
+    return '• ' + r.veh + (r.slot && r.slot !== '전체' ? ' (' + r.slot + ')' : '') + ' : ' + r.n + '명';
+  }
+  if(ui.rDir){
+    for(var a=0;a<secs.length;a++){
+      for(var b=0;b<secs[a].rows.length;b++) lines.push(rowLine(secs[a].rows[b]));
+    }
+  } else {
+    for(var s=0;s<secs.length;s++){
+      lines.push('');
+      lines.push('[' + secs[s].dir + ']');
+      for(var t=0;t<secs[s].rows.length;t++) lines.push(rowLine(secs[s].rows[t]));
+    }
+  }
+  lines.push(REP_LINE);
+  lines.push(ui.rVeh ? ('합계 : ' + total + '명') : ('합계 : ' + total + '명 (' + Object.keys(vset).length + '대)'));
+  return { empty:false, text:lines.join('\n'), total:total, cars:Object.keys(vset).length };
+}
+function renderReport(){
+  var dates = repDates();
+  if(!ui.rDate || dates.indexOf(ui.rDate) < 0){
+    /* 기본값: 기록이 있는 가장 최근 날짜 (기록이 없으면 오늘) */
+    var withData = allDates();
+    ui.rDate = withData.length ? withData[withData.length - 1] : ((dates.indexOf(ui.date) >= 0 ? ui.date : dates[0]) || ui.date);
+  }
+  var rd = $('rDate');
+  var dopt = '';
+  for(var i=0;i<dates.length;i++) dopt += '<option value="' + esc(dates[i]) + '">' + esc(dates[i]) + ' (' + wdOf(dates[i]) + ')</option>';
+  rd.innerHTML = dopt;
+  rd.value = ui.rDate;
+  $('rDir').value = ui.rDir;
+
+  /* 차량 목록: 현재 호차 + 기록에만 남은 호차 (sortVehicles 순서) */
+  var allV = vehUnion();
+  if(ui.rVeh && allV.indexOf(ui.rVeh) < 0) ui.rVeh = '';
+  var rv = $('repVeh');
+  var vopt = '<option value="">전체 차량</option>';
+  for(var v_i=0;v_i<allV.length;v_i++) vopt += '<option value="' + esc(allV[v_i]) + '">' + esc(allV[v_i]) + '</option>';
+  rv.innerHTML = vopt;
+  rv.value = ui.rVeh;
+
+  /* 시간대 목록: 선택한 방향의 기본 시간대 + 이 날짜 기록에 쓰인 시간대 */
+  var dirs = ui.rDir ? [ui.rDir] : DIRS;
+  var slots = [], seen = {};
+  for(var d=0;d<dirs.length;d++){
+    var base = readSlots(dirs[d]);
+    for(var b=0;b<base.length;b++){
+      var sname = base[b];
+      if(sname && sname !== '전체' && !seen[sname]){ seen[sname] = 1; slots.push(sname); }
+    }
+  }
+  var o = readDay(ui.rDate);
+  for(var k in o){
+    if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+    var p = parseEntry(k);
+    if(dirs.indexOf(p.dir) < 0) continue;
+    var n = Number(o[k]);
+    if(!isFinite(n) || n <= 0) continue;
+    if(p.slot && p.slot !== '전체' && !seen[p.slot]){ seen[p.slot] = 1; slots.push(p.slot); }
+  }
+  slots.sort(cmpSlot);
+  if(ui.rSlot && slots.indexOf(ui.rSlot) < 0) ui.rSlot = '';
+  var rs = $('rSlot');
+  var sopt = '<option value="">전체</option>';
+  for(var m=0;m<slots.length;m++) sopt += '<option value="' + esc(slots[m]) + '">' + esc(slots[m]) + '</option>';
+  rs.innerHTML = sopt;
+  rs.value = ui.rSlot;
+
+  var rep = buildReport();
+  var pre = $('repText');
+  pre.textContent = rep.text;
+  pre.className = 'rpreview' + (rep.empty ? ' empty' : '');
+  var copyBtn = $('repCopyBtn');
+  copyBtn.disabled = !!rep.empty;
+  copyBtn.classList.toggle('off', !!rep.empty);
+  var sms = $('smsReportBtn');
+  if(rep.empty){
+    sms.removeAttribute('href');
+    sms.classList.add('off');
+    sms.setAttribute('aria-disabled', 'true');
+  } else {
+    sms.setAttribute('href', smsHref(rep.text));
+    sms.classList.remove('off');
+    sms.removeAttribute('aria-disabled');
+  }
+  return rep;
+}
+function showRepMsg(text, ok){
+  var el = $('repMsg');
+  el.textContent = text || '';
+  el.className = 'copymsg' + (ok ? ' ok' : '');
+  if(ui.repTimer) clearTimeout(ui.repTimer);
+  if(text) ui.repTimer = setTimeout(function(){ el.textContent = ''; el.className = 'copymsg'; }, 2600);
+}
+function selectRepText(){
+  try{
+    var pre = $('repText');
+    var r = document.createRange();
+    r.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }catch(e){}
+}
+function doReportCopy(){
+  var rep = buildReport();
+  if(rep.empty){ showRepMsg('복사할 보고 양식이 없습니다.', false); return false; }
+  var ok = copyText(rep.text);
+  if(ok){
+    vibrate(10);
+    showRepMsg('✅ 보고 양식 복사됨!', true);
+  } else {
+    selectRepText();
+    showRepMsg('⚠️ 길게 눌러 복사하세요.', false);
+  }
+  return ok;
+}
+
+/* ───── 요일별 통계 ───── */
+function computeStats(vehF, dirF){
+  var agg = aggregate();
+  var rows = agg.filter(function(r){
+    return (!vehF || r.veh === vehF) && (!dirF || r.dir === dirF) && r.n > 0;
+  });
+  var byDate = {};
+  for(var i=0;i<rows.length;i++){
+    var r = rows[i];
+    byDate[r.date] = (byDate[r.date] || 0) + r.n;
+  }
+  var wd = {};
+  var total = 0, dates = Object.keys(byDate);
+  for(var j=0;j<dates.length;j++){
+    var d = dates[j];
+    var w = wdIdxOf(d);
+    var v = byDate[d];
+    total += v;
+    if(!wd[w]) wd[w] = { sum:0, n:0, max:-Infinity, min:Infinity };
+    wd[w].sum += v;
+    wd[w].n += 1;
+    if(v > wd[w].max) wd[w].max = v;
+    if(v < wd[w].min) wd[w].min = v;
+  }
+  // 차량별 랭킹 (구분 필터만 적용한 전체 차량 비교)
+  var rankMap = {};
+  var agg2 = agg.filter(function(r){ return (!dirF || r.dir === dirF) && r.n > 0; });
+  for(var k=0;k<agg2.length;k++){
+    var a = agg2[k];
+    if(!rankMap[a.veh]) rankMap[a.veh] = { veh:a.veh, sum:0, days:{} };
+    rankMap[a.veh].sum += a.n;
+    rankMap[a.veh].days[a.date] = 1;
+  }
+  var order = vehUnion();
+  var ranking = Object.keys(rankMap).map(function(key){
+    var x = rankMap[key];
+    var dn = Object.keys(x.days).length;
+    return { veh:x.veh, sum:x.sum, days:dn, avg: dn ? x.sum / dn : 0 };
+  }).sort(function(a,b){
+    if(b.sum !== a.sum) return b.sum - a.sum;
+    return order.indexOf(a.veh) - order.indexOf(b.veh);
+  });
+  // 최근 7일 추이
+  var today = todayStr();
+  var trend = [];
+  for(var t=6;t>=0;t--){
+    var dd = addDays(today, -t);
+    trend.push({ date:dd, n: byDate[dd] || 0 });
+  }
+  return { wd:wd, ranking:ranking, trend:trend, byDate:byDate, total:total, dates:dates.length, rowCount:rows.length, today:today };
+}
+function renderStats(){
+  var sv = $('sVeh');
+  var allV = vehUnion();
+  var vOpts = '<option value="">전체 차량</option>';
+  for(var i=0;i<allV.length;i++) vOpts += '<option value="' + esc(allV[i]) + '">' + esc(allV[i]) + '</option>';
+  sv.innerHTML = vOpts;
+  if(ui.sVeh && allV.indexOf(ui.sVeh) < 0) ui.sVeh = '';
+  sv.value = ui.sVeh;
+  var dirBtns = document.querySelectorAll('#sDir button');
+  for(var j=0;j<dirBtns.length;j++) dirBtns[j].classList.toggle('on', dirBtns[j].getAttribute('data-dir') === ui.sDir);
+
+  var st = computeStats(ui.sVeh, ui.sDir);
+  var note = $('statsNote');
+  if(!st.rowCount){
+    note.textContent = '아직 통계를 낼 기록이 없습니다. 계수기 탭에서 기록하면 여기에 바로 반영됩니다.';
+  } else {
+    note.textContent = (ui.sVeh || '전체 차량') + ' · ' + (ui.sDir || '전체 구분') + ' — ' + st.dates + '일 · ' + st.total + '명';
+  }
+
+  // 요일별
+  var maxAvg = 0;
+  for(var w=0;w<7;w++){
+    var s = st.wd[WD_ORDER[w]];
+    if(s && s.n){ var av = s.sum / s.n; if(av > maxAvg) maxAvg = av; }
+  }
+  var wkHtml = '';
+  for(var q=0;q<7;q++){
+    var wi = WD_ORDER[q];
+    var stt = st.wd[wi];
+    var avg = stt && stt.n ? stt.sum / stt.n : 0;
+    var pct = maxAvg > 0 ? (avg / maxAvg * 100) : 0;
+    if(avg > 0 && pct < 3) pct = 3;
+    wkHtml += '<div class="wkrow' + (stt ? '' : ' dim') + '" data-wd="' + wi + '">' +
+      '<div class="wkhead"><span class="wkday">' + WDS[wi] + '요일</span>' +
+      '<span class="wkavg">' + (stt ? avg.toFixed(1) : '0') + '<small>명 평균</small></span></div>' +
+      '<div class="wktrack"><div class="wkbar" style="width:' + (stt ? pct.toFixed(1) : '0') + '%"></div></div>' +
+      '<div class="wkmeta">' + (stt ? ('누적 ' + stt.sum + '명 · 기록 ' + stt.n + '회 · 최대 ' + stt.max + ' / 최소 ' + stt.min) : '기록 없음') + '</div>' +
+      '</div>';
+  }
+  $('wkList').innerHTML = wkHtml;
+
+  // 차량별 랭킹
+  $('rankSub').textContent = (ui.sDir || '전체 구분') + ' 기준';
+  if(!st.ranking.length){
+    $('rankList').innerHTML = '<div class="wkmeta" style="padding:6px 2px">기록이 없습니다.</div>';
+  } else {
+    var top = st.ranking[0].sum;
+    var rHtml = '<div class="rhead"><span>호차</span><span></span><span>누적</span><span>평균</span></div>';
+    for(var r=0;r<st.ranking.length;r++){
+      var x = st.ranking[r];
+      var rpct = top > 0 ? Math.round(x.sum / top * 100) : 0;
+      rHtml += '<div class="rrow' + (x.veh === ui.sVeh ? ' sel' : '') + '">' +
+        '<span class="rn">' + esc(x.veh) + '</span>' +
+        '<span class="rbar"><i style="width:' + rpct + '%"></i></span>' +
+        '<span class="rc">' + x.sum + '</span>' +
+        '<span class="ra">' + x.avg.toFixed(1) + '</span>' +
+        '</div>';
+    }
+    $('rankList').innerHTML = rHtml;
+  }
+
+  // 최근 7일
+  var tSum = 0, tDays = 0, maxT = 0, todayN = 0;
+  for(var t=0;t<st.trend.length;t++){
+    tSum += st.trend[t].n;
+    if(st.trend[t].n > 0) tDays++;
+    if(st.trend[t].n > maxT) maxT = st.trend[t].n;
+    if(st.trend[t].date === st.today) todayN = st.trend[t].n;
+  }
+  $('trendSum').innerHTML = '오늘 <strong>' + todayN + '명</strong> <span>· 최근 7일 ' + tSum + '명 · 기록 ' + tDays + '일</span>';
+  var tHtml = '';
+  for(var u=0;u<st.trend.length;u++){
+    var tr = st.trend[u];
+    var isToday = (tr.date === st.today);
+    var tpct = maxT > 0 ? Math.round(tr.n / maxT * 100) : 0;
+    tHtml += '<div class="trow' + (isToday ? ' today' : '') + '">' +
+      '<span class="td">' + (isToday ? '오늘 ' : '') + tr.date.slice(5).replace('-', '/') + ' (' + wdOf(tr.date) + ')</span>' +
+      '<span class="ttrack"><i style="width:' + tpct + '%"></i></span>' +
+      '<span class="tn">' + tr.n + '명</span>' +
+      '</div>';
+  }
+  $('trendList').innerHTML = tHtml;
+}
+
+/* ───── 누르는 리플 ───── */
+function spawnRipple(btn, ev){
+  if(!btn) return;
+  var rect = btn.getBoundingClientRect();
+  var x = rect.width / 2, y = rect.height / 2;
+  if(ev && (ev.clientX || ev.clientY)){ x = ev.clientX - rect.left; y = ev.clientY - rect.top; }
+  var size = Math.max(rect.width, rect.height) * 2.4;
+  /* 연타로 리플이 쌓이지 않게 오래된 것은 먼저 지운다 */
+  var olds = btn.querySelectorAll('.ripple');
+  for(var i=0;i<olds.length-3;i++){ if(olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]); }
+  var sp = document.createElement('span');
+  sp.className = 'ripple';
+  sp.style.pointerEvents = 'none';
+  sp.style.width = size + 'px';
+  sp.style.height = size + 'px';
+  sp.style.left = (x - size / 2) + 'px';
+  sp.style.top = (y - size / 2) + 'px';
+  btn.appendChild(sp);
+  setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 700);
+}
+
+/* ───── 계수 버튼: 빠른 연타에서도 씹히지 않게 pointerup에서 즉시 계수 + 길게 누르면 연속 계수 ───── */
+var HOLD_DELAY_MS = 450;
+var HOLD_REPEAT_MS = 170;
+function bindCountButton(btn, delta){
+  if(!btn) return;
+  btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  if(!window.PointerEvent){
+    btn.addEventListener('click', function(){ bump(delta); });
+    return;
+  }
+  var pid = null, sx = 0, sy = 0, holdTimer = null, repTimer = null, repeating = false;
+  function clearHold(){
+    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+    if(repTimer){ clearInterval(repTimer); repTimer = null; }
+  }
+  btn.addEventListener('pointerdown', function(e){
+    if(e.isPrimary === false) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    pid = e.pointerId; sx = e.clientX; sy = e.clientY; repeating = false;
+    clearHold();
+    holdTimer = setTimeout(function(){
+      holdTimer = null;
+      if(pid === null) return;
+      repeating = true;
+      bump(delta);
+      repTimer = setInterval(function(){ bump(delta); }, HOLD_REPEAT_MS);
+    }, HOLD_DELAY_MS);
+  });
+  btn.addEventListener('pointermove', function(e){
+    if(pid === null || e.pointerId !== pid) return;
+    if(Math.abs(e.clientX - sx) > 14 || Math.abs(e.clientY - sy) > 14){ pid = null; repeating = false; clearHold(); }
+  });
+  btn.addEventListener('pointerleave', function(e){
+    if(pid !== null && e.pointerId === pid && e.pointerType === 'mouse'){ pid = null; repeating = false; clearHold(); }
+  });
+  btn.addEventListener('pointerup', function(e){
+    if(pid === null || e.pointerId !== pid) return;
+    var wasRepeating = repeating;
+    pid = null; repeating = false;
+    clearHold();
+    if(wasRepeating) return;      /* 길게 누르기 연속 계수에서 이미 처리됨 */
+    bump(delta);                  /* 한 번 누름은 손을 떼는 즉시 1회 */
+  });
+  btn.addEventListener('pointercancel', function(e){
+    if(pid !== null && e.pointerId !== pid) return;
+    pid = null; repeating = false; clearHold();
+  });
+  /* 포인터 클릭은 pointerup에서 이미 계수했으므로 중복 방지, 키보드(Enter/Space)·보조기술 클릭만 여기서 처리 */
+  btn.addEventListener('click', function(e){
+    if(e.detail === 0){ clearHold(); pid = null; repeating = false; bump(delta); }
+  });
+}
+
+/* ───── 이벤트 ───── */
+function bindEvents(){
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){
+    (function(btn){
+      btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
+    })(tabs[i]);
+  }
+
+  $('prevDay').addEventListener('click', function(){ setDate(addDays(ui.date, -1)); });
+  $('nextDay').addEventListener('click', function(){ setDate(addDays(ui.date, 1)); });
+  $('todayBtn').addEventListener('click', function(){ setDate(todayStr()); });
+  $('dateInput').addEventListener('change', function(e){
+    var v = e.target.value;
+    if(parseDate(v)) setDate(v);
+    else e.target.value = ui.date;
+  });
+
+  $('vehStrip').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip[data-veh]') : null;
+    if(!b) return;
+    selectVehicle(b.getAttribute('data-veh'));
+  });
+  $('myVehPin').addEventListener('click', toggleMyVeh);
+  $('vehAddBtn').addEventListener('click', openVehAdd);
+  $('vehEditBtn').addEventListener('click', toggleVehMgr);
+  $('vehAddOk').addEventListener('click', addVehicle);
+  $('vehAddCancel').addEventListener('click', closeVehAdd);
+  $('vehAddInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addVehicle(); }
+    else if(e.key === 'Escape'){ e.preventDefault(); closeVehAdd(); }
+  });
+  $('vehMgrList').addEventListener('click', function(e){
+    var t = e.target;
+    var ok = t.closest ? t.closest('[data-vdelok]') : null;
+    if(ok){ deleteVehicle(ok.getAttribute('data-vdelok')); return; }
+    var del = t.closest ? t.closest('[data-vdel]') : null;
+    if(del){ vehUI.pendDel = del.getAttribute('data-vdel'); renderVehMgr(); return; }
+    var cancel = t.closest ? t.closest('[data-vcancel]') : null;
+    if(cancel){ vehUI.pendDel = null; renderVehMgr(); return; }
+  });
+
+  var dirBtns = document.querySelectorAll('.dirbtn');
+  for(var d=0;d<dirBtns.length;d++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var dv = btn.getAttribute('data-dir');
+        if(ui.dir === dv) return;
+        ui.dir = dv;
+        ui.editId = null; ui.delId = null; ui.savedUntil = 0;
+        keepSlotForDir();
+        renderDirBtns();
+        renderSlotChips();
+        renderVehChips();
+        renderCounter();
+        renderSummary();
+        saveSession();
+      });
+    })(dirBtns[d]);
+  }
+
+  $('slotStrip').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip[data-slot]') : null;
+    if(!b) return;
+    var sl = b.getAttribute('data-slot');
+    if(ui.slot === sl) return;
+    ui.slot = sl;
+    ui.editId = null; ui.delId = null; ui.savedUntil = 0;
+    renderSlotChips();
+    renderVehChips();
+    renderCounter();
+    renderSummary();
+    saveSession();
+  });
+
+  bindCountButton($('plus1'), 1);
+  bindCountButton($('minus1'), -1);
+  bindCountButton($('plus5'), 5);
+  $('reset').addEventListener('click', function(){
+    var cur = getCount(ui.date, ui.veh, ui.dir, ui.slot);
+    if(cur <= 0) return;
+    commitCount(0, 15);
+    renderVehChips();
+  });
+  $('directApply').addEventListener('click', applyDirect);
+  $('directAdd').addEventListener('click', applyAdd);
+  $('directInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyDirect(); }
+  });
+
+  var p1 = $('plus1');
+  var pressOn = function(){ p1.classList.add('press'); };
+  var pressOff = function(){ p1.classList.remove('press'); };
+  p1.addEventListener('pointerdown', pressOn);
+  p1.addEventListener('pointerup', pressOff);
+  p1.addEventListener('pointercancel', pressOff);
+  p1.addEventListener('pointerleave', pressOff);
+  p1.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.plus1, .b3d, .pill3d') : null;
+    if(t) spawnRipple(t, e);
+  });
+
+  $('sumGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.sumcard[data-veh]') : null;
+    if(!b) return;
+    selectVehicle(b.getAttribute('data-veh'));
+  });
+
+  $('fDate').addEventListener('change', function(e){ ui.fDate = e.target.value; ui.editId = null; ui.delId = null; renderRecords(); });
+  $('fVeh').addEventListener('change', function(e){ ui.fVeh = e.target.value; ui.editId = null; ui.delId = null; renderRecords(); });
+  $('fWk').addEventListener('change', function(e){ ui.fWk = e.target.value; ui.editId = null; ui.delId = null; renderRecords(); });
+  $('copyBtn').addEventListener('click', doCopy);
+  $('csvBtn').addEventListener('click', doCsv);
+
+  $('recList').addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!btn) return;
+    var recEl = btn.closest('.rec');
+    if(!recEl) return;
+    var id = recEl.getAttribute('data-id');
+    var info = decodeRecId(id);
+    if(!info) return;
+    var act = btn.getAttribute('data-act');
+    if(act === 'edit'){
+      ui.editId = id; ui.delId = null;
+      renderRecords();
+      var inp = $('recList').querySelector('.editnum');
+      if(inp){ try{ inp.focus(); inp.select(); }catch(err){} }
+    } else if(act === 'cancel'){
+      ui.editId = null; ui.delId = null;
+      renderRecords();
+    } else if(act === 'del'){
+      ui.delId = id; ui.editId = null;
+      renderRecords();
+    } else if(act === 'delok'){
+      setCount(info.date, info.veh, info.dir, info.slot, 0);
+      vibrate(15);
+      ui.delId = null; ui.editId = null;
+      refreshAfterDataChange();
+    } else if(act === 'save'){
+      saveEdit(recEl);
+    }
+  });
+  $('recList').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    var t = e.target;
+    if(t && t.classList && t.classList.contains('editnum')){
+      e.preventDefault();
+      var recEl = t.closest('.rec');
+      if(recEl) saveEdit(recEl);
+    }
+  });
+
+  $('sVeh').addEventListener('change', function(e){ ui.sVeh = e.target.value; renderStats(); });
+  $('rDate').addEventListener('change', function(e){ ui.rDate = e.target.value; ui.rSlot = ''; renderReport(); });
+  $('rDir').addEventListener('change', function(e){ ui.rDir = e.target.value; renderReport(); });
+  $('rSlot').addEventListener('change', function(e){ ui.rSlot = e.target.value; renderReport(); });
+  $('repVeh').addEventListener('change', function(e){ ui.rVeh = e.target.value; renderReport(); });
+  $('repJump').addEventListener('click', function(){
+    /* 계수기에서 고른 날짜·차량·등하원·수업시간을 그대로 보고 필터에 세팅해 기록·수정 탭으로 이동 */
+    ui.rDate = ui.date;
+    ui.rVeh = ui.veh;
+    ui.rDir = ui.dir;
+    ui.rSlot = (ui.slot && ui.slot !== '전체') ? ui.slot : '';
+    vibrate(8);
+    switchTab('records');
+  });
+  $('repCopyBtn').addEventListener('click', doReportCopy);
+  $('smsReportBtn').addEventListener('click', function(e){
+    if(this.classList.contains('off')){ e.preventDefault(); return; }
+    var rep = buildReport();
+    if(rep.empty){ e.preventDefault(); return; }
+    /* 평범한 <a href="sms:..."> 이동이라 window.open·강제 차단 없이 모바일 브라우저에서 문자 앱이 바로 열린다.
+       누르는 순간 UA에 맞는 href로 다시 채우고, 문자 앱이 안 열릴 때를 대비해 본문을 먼저 복사해 둔다. */
+    this.setAttribute('href', smsHref(rep.text));
+    var ok = copyText(rep.text);
+    if(ok) vibrate(10);
+    showRepMsg('문자 앱을 여는 중입니다 (안 열리면 붙여넣기)', ok);
+  });
+  $('smsReportBtn').addEventListener('keydown', function(e){
+    /* Enter 는 링크 기본 동작(클릭)이 그대로 일어나고, Space 만 클릭으로 바꿔 준다 */
+    if(e.key === ' '){ e.preventDefault(); this.click(); }
+  });
+  var sDirBtns = document.querySelectorAll('#sDir button');
+  for(var s=0;s<sDirBtns.length;s++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        ui.sDir = btn.getAttribute('data-dir');
+        renderStats();
+      });
+    })(sDirBtns[s]);
+  }
+}
+
+/* ───── 시작 ───── */
+function init(){
+  loadSession();
+  /* 내 셔틀 고정이 있으면 sessionStorage 이전 차량보다 우선해 그 차량으로 시작 */
+  myVeh = readMyVeh();
+  if(myVeh){
+    ui.veh = myVeh;
+    ui.rVeh = myVeh;
+  }
+  keepSlotForDir();
+  bindEvents();
+  renderDate();
+  renderDirBtns();
+  renderSlotChips();
+  renderVehChips();
+  renderCounter();
+  renderSummary();
+  renderRecordFilters();
+  renderRecords();
+  renderReport();
+  renderStats();
+  switchTab(ui.tab);
+  centerChip();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
