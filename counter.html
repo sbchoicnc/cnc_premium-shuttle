@@ -306,6 +306,15 @@ button{
 .vmname{flex:1 1 auto; min-width:0; font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .vmpend{font-size:12.5px; font-weight:800; color:var(--danger); white-space:nowrap; margin-left:auto}
 .vmitem .tiny{height:40px; min-width:44px; padding:0 8px 2px}
+/* 수업시간대 추가·관리 박스: 호차 관리와 같은 3D 알약 규칙 */
+.rowlab.slotlab{align-items:center}
+.vmbase{
+  flex:0 0 auto; margin-left:auto; height:28px; padding:0 11px 1px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  font-size:11.5px; font-weight:800; color:var(--quiet); white-space:nowrap;
+  background:var(--raise);
+  box-shadow:0 2px 0 var(--bevel), 0 2px 5px rgba(15,23,42,.08), inset 0 1px 0.5px var(--raise-hi);
+}
 
 /* 등원/하원 입체 광택 토글 */
 .dirrow{display:flex; gap:9px; margin-top:10px}
@@ -771,8 +780,30 @@ select:focus{outline:2px solid var(--focus); outline-offset:-2px}
         <button type="button" class="dirbtn" data-dir="하원">하원</button>
       </div>
 
-      <div class="rowlab">수업시간대 <span class="opt">선택</span></div>
+      <div class="rowlab slotlab">
+        <span>수업시간대</span>
+        <span class="opt">선택</span>
+        <span class="spacer"></span>
+        <button type="button" id="slotAddBtn" class="labbtn add" aria-label="수업시간대 추가">＋ 추가</button>
+        <button type="button" id="slotEditBtn" class="labbtn" aria-pressed="false">편집</button>
+      </div>
       <div class="strip" id="slotStrip" role="group" aria-label="수업시간대 선택"></div>
+      <div class="vehstatus" id="slotStatus" aria-live="polite"></div>
+
+      <div class="vehbox" id="slotAddBox" hidden>
+        <div class="vmhead"><span id="slotAddTitle">등원 시간대 추가</span><span class="vmsub">최대 20개</span></div>
+        <div class="vehform">
+          <input type="text" id="slotAddInput" maxlength="14" placeholder="예: 3:30 또는 9:00" aria-label="새 수업시간대" autocomplete="off" />
+          <button type="button" id="slotAddOk" class="sec b3d green">추가</button>
+          <button type="button" id="slotAddCancel" class="sec b3d slate">취소</button>
+        </div>
+        <div class="vehmsg" id="slotAddMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="vehbox" id="slotMgrBox" hidden>
+        <div class="vmhead"><span id="slotMgrTitle">등원 시간대 관리</span><span class="vmsub">삭제해도 기록·통계는 남습니다</span></div>
+        <div class="vmlist" id="slotMgrList"></div>
+      </div>
 
       <div class="counter card">
         <div class="ctx" id="ctxLine"></div>
@@ -881,7 +912,8 @@ var DEFAULT_SLOTS = { '등원':DEFAULT_SLOTS_IN, '하원':DEFAULT_SLOTS_OUT };
 function defaultSlots(dir){ return (DEFAULT_SLOTS[dir] || DEFAULT_SLOTS_IN).slice(); }
 /* 등원/하원별 수업시간대 칩 저장 키 (없으면 위 기본값 사용, 로드 시에는 쓰지 않음) */
 var SLOT_KEYS = { '등원':'cnc_cnt_slots_in', '하원':'cnc_cnt_slots_out' };
-var SLOT_MAX = 24;
+var SLOT_MAX = 20;
+var SLOT_NAME_MAX = 14;
 var DIRS = ['등원','하원'];
 var WDS = ['일','월','화','수','목','금','토'];
 var WD_ORDER = [1,2,3,4,5,6,0];
@@ -1160,7 +1192,52 @@ function dayTotalFor(date, veh, dir){
   return sum;
 }
 /* 방향별 시간대 기본 목록: 저장값(cnc_cnt_slots_in / cnc_cnt_slots_out)이 있으면 그것, 없으면 방향별 기본값 */
+function slotTimeMin(s){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s));
+  if(!m) return -1;
+  var hh = +m[1], mm = +m[2];
+  if(mm > 59 || hh > 24) return -1;
+  return hh * 60 + mm;
+}
+/* 전체가 항상 맨 앞 → HH:MM 시각 순 → 기타 문자열 가나다순 */
+function sortSlots(list){
+  var out = [], seen = {};
+  if(Array.isArray(list)){
+    for(var i=0;i<list.length;i++){
+      var s = String(list[i] == null ? '' : list[i]).replace(/\s+/g, ' ').trim();
+      if(!s || Object.prototype.hasOwnProperty.call(seen, s)) continue;
+      seen[s] = 1;
+      out.push(s);
+    }
+  }
+  if(!Object.prototype.hasOwnProperty.call(seen, '전체')) out.unshift('전체');
+  out.sort(function(a, b){
+    var ga = (a === '전체') ? 0 : (slotTimeMin(a) >= 0 ? 1 : 2);
+    var gb = (b === '전체') ? 0 : (slotTimeMin(b) >= 0 ? 1 : 2);
+    if(ga !== gb) return ga - gb;
+    if(ga === 1){
+      var ma = slotTimeMin(a), mb = slotTimeMin(b);
+      if(ma !== mb) return ma - mb;
+    }
+    return a < b ? -1 : (a > b ? 1 : 0);
+  });
+  return out;
+}
+/* 쓴 방향의 시간대 목록 캐시: 추가/삭제한 즉시 화면에 반영. 로드 시에는 절대 저장하지 않는다 */
+var cntSlotCache = {};
+function slotView(dir){
+  var list = readSlots(dir).slice();
+  if(list.indexOf('전체') < 0) list.unshift('전체');
+  return list;
+}
+function saveSlots(dir, list){
+  var sorted = sortSlots(list);
+  cntSlotCache[dir] = sorted.slice();
+  try{ localStorage.setItem(SLOT_KEYS[dir], JSON.stringify(sorted)); }catch(e){}
+  return sorted;
+}
 function readSlots(dir){
+  if(cntSlotCache[dir]) return cntSlotCache[dir].slice();
   var key = SLOT_KEYS[dir];
   if(!key) return defaultSlots(dir);
   try{
@@ -1310,7 +1387,7 @@ function loadSession(){
     if(parseDate(o.date)) ui.date = o.date;
     if(VEHICLES.indexOf(o.veh) >= 0) ui.veh = o.veh;
     if(DIRS.indexOf(o.dir) >= 0) ui.dir = o.dir;
-    if(slotList(ui.dir).indexOf(o.slot) >= 0) ui.slot = o.slot;
+    if(slotView(ui.dir).indexOf(o.slot) >= 0) ui.slot = o.slot;
   }catch(e){}
 }
 
@@ -1555,6 +1632,125 @@ function deleteVehicle(v){
   vibrate(15);
   setVehStatus('✓ ' + v + ' 호차를 삭제했습니다.' + (wasPinned ? ' (내 셔틀 고정 해제)' : ''), true);
 }
+
+/* ───── 수업시간대 추가·편집: 로드 시에는 읽기만, 추가/삭제 때만 cnc_cnt_slots_in/out에 저장 ───── */
+var slotUI = { mgrOpen:false, addOpen:false, pendDel:null, statusTimer:null };
+function updateSlotEditBtn(){
+  var b = $('slotEditBtn');
+  if(!b) return;
+  var on = !!slotUI.mgrOpen;
+  b.textContent = on ? '완료' : '편집';
+  b.className = 'labbtn' + (on ? ' on' : '');
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function setSlotStatus(text, ok){
+  var el = $('slotStatus');
+  el.textContent = text || '';
+  el.className = 'vehstatus' + (text ? (ok ? ' ok' : ' err') : '');
+  if(slotUI.statusTimer) clearTimeout(slotUI.statusTimer);
+  if(text) slotUI.statusTimer = setTimeout(function(){ el.textContent = ''; el.className = 'vehstatus'; }, 2800);
+}
+function openSlotAdd(){
+  slotUI.addOpen = true;
+  slotUI.mgrOpen = false;
+  slotUI.pendDel = null;
+  $('slotAddBox').hidden = false;
+  $('slotMgrBox').hidden = true;
+  $('slotAddTitle').textContent = ui.dir + ' 시간대 추가';
+  $('slotAddInput').value = '';
+  $('slotAddMsg').textContent = '';
+  updateSlotEditBtn();
+  try{ $('slotAddInput').focus(); }catch(e){}
+}
+function closeSlotAdd(){
+  slotUI.addOpen = false;
+  $('slotAddBox').hidden = true;
+  $('slotAddMsg').textContent = '';
+}
+function toggleSlotMgr(){
+  slotUI.mgrOpen = !slotUI.mgrOpen;
+  if(slotUI.mgrOpen){
+    slotUI.addOpen = false;
+    $('slotAddBox').hidden = true;
+    $('slotAddMsg').textContent = '';
+  }
+  slotUI.pendDel = null;
+  $('slotMgrBox').hidden = !slotUI.mgrOpen;
+  updateSlotEditBtn();
+  if(slotUI.mgrOpen) renderSlotMgr();
+}
+function renderSlotMgr(){
+  var list = slotView(ui.dir);
+  $('slotMgrTitle').textContent = ui.dir + ' 시간대 관리';
+  var html = '';
+  for(var i=0;i<list.length;i++){
+    var s = list[i];
+    if(s === '전체'){
+      html += '<div class="vmitem base"><span class="vmname">' + esc(s) + '</span><span class="vmbase">기본</span></div>';
+    } else if(slotUI.pendDel === s){
+      html += '<div class="vmitem pend"><span class="vmname">' + esc(s) + '</span><span class="vmpend">삭제할까요?</span>' +
+              '<button type="button" class="tiny solid-danger" data-sdelok="' + esc(s) + '">삭제</button>' +
+              '<button type="button" class="tiny" data-scancel="1">취소</button></div>';
+    } else {
+      html += '<div class="vmitem"><span class="vmname">' + esc(s) + '</span>' +
+              '<button type="button" class="tiny danger" data-sdel="' + esc(s) + '" aria-label="' + esc(s) + ' 삭제">삭제</button></div>';
+    }
+  }
+  $('slotMgrList').innerHTML = html;
+}
+/* 방향을 바꾸면 열려 있는 시간대 패널도 그 방향 목록으로 다시 그린다 */
+function refreshSlotPanelsForDir(){
+  if(slotUI.addOpen){
+    $('slotAddTitle').textContent = ui.dir + ' 시간대 추가';
+    $('slotAddInput').value = '';
+    $('slotAddMsg').textContent = '';
+  }
+  if(slotUI.mgrOpen){ slotUI.pendDel = null; renderSlotMgr(); }
+}
+function refreshAfterSlotChange(){
+  renderSlotChips();
+  renderVehChips();
+  renderCounter();
+  renderSummary();
+  renderReport();
+  renderSlotMgr();
+  saveSession();
+}
+function addSlot(){
+  var inp = $('slotAddInput');
+  var msg = $('slotAddMsg');
+  var dir = ui.dir;
+  var name = String(inp.value || '').replace(/\s+/g, ' ').trim();
+  if(!name){ msg.textContent = '시간대를 입력하세요.'; try{ inp.focus(); }catch(e){} return; }
+  if(name.indexOf('|') >= 0){ msg.textContent = '시간대 이름에 | 기호는 넣을 수 없습니다.'; try{ inp.focus(); }catch(e){} return; }
+  if(name.length > SLOT_NAME_MAX){ msg.textContent = '시간대는 ' + SLOT_NAME_MAX + '자 이내로 입력하세요.'; try{ inp.focus(); }catch(e){} return; }
+  var cur = slotView(dir);
+  if(cur.indexOf(name) >= 0){ msg.textContent = '이미 있는 시간대입니다.'; try{ inp.focus(); }catch(e){} return; }
+  if(cur.length >= SLOT_MAX){ msg.textContent = '시간대는 최대 ' + SLOT_MAX + '개까지 등록할 수 있습니다.'; return; }
+  saveSlots(dir, cur.concat([name]));
+  ui.slot = name;
+  ui.editId = null; ui.delId = null; ui.savedUntil = 0;
+  slotUI.pendDel = null;
+  closeSlotAdd();
+  refreshAfterSlotChange();
+  vibrate(15);
+  setSlotStatus('✓ ' + dir + ' ' + name + ' 시간대를 추가했습니다.', true);
+}
+function deleteSlot(s){
+  if(s === '전체') return;
+  var dir = ui.dir;
+  var cur = slotView(dir);
+  if(cur.indexOf(s) < 0) return;
+  var next = [];
+  for(var i=0;i<cur.length;i++) if(cur[i] !== s) next.push(cur[i]);
+  saveSlots(dir, next);
+  slotUI.pendDel = null;
+  if(ui.slot === s) ui.slot = '전체';
+  keepSlotForDir();
+  refreshAfterSlotChange();
+  vibrate(15);
+  setSlotStatus('✓ ' + dir + ' ' + s + ' 시간대를 삭제했습니다.', true);
+}
 function renderDirBtns(){
   var bs = document.querySelectorAll('.dirbtn');
   for(var i=0;i<bs.length;i++){
@@ -1566,13 +1762,13 @@ function renderDirBtns(){
 }
 /* 지금 고른 시간대가 바뀐 방향의 칩 목록에 없으면 '전체'(없으면 첫 칩)로 안전하게 이동 */
 function keepSlotForDir(){
-  var list = slotList(ui.dir);
+  var list = slotView(ui.dir);
   if(list.indexOf(ui.slot) >= 0) return;
   ui.slot = (list.indexOf('전체') >= 0) ? '전체' : (list[0] || '전체');
 }
 function renderSlotChips(){
   var html = '';
-  var list = slotList();
+  var list = slotView(ui.dir);
   for(var i=0;i<list.length;i++){
     var s = list[i];
     var on = (s === ui.slot);
@@ -2384,6 +2580,24 @@ function bindEvents(){
     if(cancel){ vehUI.pendDel = null; renderVehMgr(); return; }
   });
 
+  $('slotAddBtn').addEventListener('click', openSlotAdd);
+  $('slotEditBtn').addEventListener('click', toggleSlotMgr);
+  $('slotAddOk').addEventListener('click', addSlot);
+  $('slotAddCancel').addEventListener('click', closeSlotAdd);
+  $('slotAddInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addSlot(); }
+    else if(e.key === 'Escape'){ e.preventDefault(); closeSlotAdd(); }
+  });
+  $('slotMgrList').addEventListener('click', function(e){
+    var t = e.target;
+    var ok = t.closest ? t.closest('[data-sdelok]') : null;
+    if(ok){ deleteSlot(ok.getAttribute('data-sdelok')); return; }
+    var del = t.closest ? t.closest('[data-sdel]') : null;
+    if(del){ slotUI.pendDel = del.getAttribute('data-sdel'); renderSlotMgr(); return; }
+    var cancel = t.closest ? t.closest('[data-scancel]') : null;
+    if(cancel){ slotUI.pendDel = null; renderSlotMgr(); return; }
+  });
+
   var dirBtns = document.querySelectorAll('.dirbtn');
   for(var d=0;d<dirBtns.length;d++){
     (function(btn){
@@ -2395,6 +2609,7 @@ function bindEvents(){
         keepSlotForDir();
         renderDirBtns();
         renderSlotChips();
+        refreshSlotPanelsForDir();
         renderVehChips();
         renderCounter();
         renderSummary();
