@@ -1866,7 +1866,7 @@ function doCsv(){
 }
 
 /* ───── 차량별 인원보고 양식 ───── */
-var REP_LINE = '────────────';
+var REP_LINE = '────────────────';   /* 연속 박스 선(U+2500) 16자 — 제목 길이에 맞춰 한 줄, 줄바꿈 없음 */
 /* 문자 앱 바로 열기(sms:) — iOS 는 sms:&body=, 안드로이드·기타는 sms:?body= 로 본문을 넘긴다 */
 function isIOSDevice(){
   var ua = navigator.userAgent || '';
